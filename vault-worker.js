@@ -4,13 +4,13 @@ const api = 'https://api.github.com/';
 const owner = 'Play-Game-Archive';
 const ownerId = 358516810;
 const repo = 'repos/' + owner + '/play-game-archive-notes';
-const revision = '33af1c91e3b38a4d1fd4c79920f04996f3efab89';
+const revision = 'e4228804649bb6bbfbb00a80983b2d3d2fe30787';
 const oauthKeyPath = 'contents/reading-envelope.json?ref=owner-access';
 const publicFiles = new Set([
   '/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png',
   '/__access/favicon.ico','/__access/app-icon-32.png','/__access/app-icon.svg','/__access/app-icon-180.png','/__access/app-icon-192.png','/__access/app-icon-512.png','/__access/site.webmanifest',
   '/vault-worker.js', '/__access/login.html', '/__access/github-callback.html', '/__access/login.css',
-  '/__access/brand-en.svg', '/__access/brand-zh.svg', '/__access/member-protect.js', '/__access/member-session.js', '/__access/member-login.js'
+  '/__access/brand-en.svg', '/__access/brand-zh.svg', '/__access/member-protect.js', '/__access/member-session.js', '/__access/member-login.js', '/__access/reader-access.js'
 ]);
 const encoder = new TextEncoder(), decoder = new TextDecoder('utf-8', { fatal: true });
 const forcedHeaders = {
@@ -284,7 +284,10 @@ async function loginPage() {
 async function handle(event, url) {
   const request = event.request;
   const navigation = request.mode === 'navigate';
-  const inactive = () => navigation ? loginPage() : new Response(null, { status: 401, headers: forcedHeaders });
+  // Only public HTML/assets exist on Pages. No hidden full text is served here.
+  const inactive = () => /^\/(?:texts|api)(?:\/|$)/.test(url.pathname)
+    ? new Response(null, { status:401, headers:forcedHeaders })
+    : fetch(request, {cache:'no-store'});
   const active = await session();
   if (!active) return inactive();
   const change = generation;
@@ -302,7 +305,7 @@ async function handle(event, url) {
     const file = await openFile(active, path, change);
     if (change !== generation || !state) return inactive();
     if (file) return file;
-    return new Response('未找到页面。', { status: 404, headers: { ...forcedHeaders, 'Content-Type': 'text/plain; charset=utf-8' } });
+    return inactive();
   } catch (error) {
     if (error.status === 401) {
       await forget();
@@ -316,5 +319,8 @@ async function handle(event, url) {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin || event.request.method !== 'GET' || publicFiles.has(url.pathname)) return;
+  // Shared UI and public cover art are identical across both reading editions.
+  if (/^\/assets\/(?:[^/]+\.(?:js|css)|(?:fonts|display|graph)\/)/.test(url.pathname) &&
+      !['/assets/catalog.js','/assets/search-index.json'].includes(url.pathname)) return;
   event.respondWith(handle(event, url));
 });

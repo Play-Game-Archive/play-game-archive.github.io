@@ -1,0 +1,200 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="site-root" content="../../"><meta name="archive-notes" content="github-member"><meta name="archive-reading" content="preview"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob:; connect-src &#39;self&#39; https://api.github.com; frame-src &#39;self&#39; blob:; base-uri &#39;none&#39;; object-src &#39;none&#39;; form-action &#39;self&#39;"><meta name="description" content="卡尔蒂克·R.纳拉西姆汉（Karthik R. Narasimhan）是普林斯顿大学计算机科学副教授、语言与智能研究中心副主任，研究自然语言、强化学习与自主智能体。他从文本冒险的语言决策，扩展到搜索、记忆、网页和软件工程评测。2017—2018年曾任OpenAI研究科学家，2023—2025年任Sierra研究负责人，后共同创办Curium。本人学术页"><title>Karthik Narasimhan · 玩/游戏资料馆</title><link rel="icon" href="/__access/favicon.ico?v=dark-20261123a" sizes="any"><link rel="icon" href="/__access/app-icon-32.png?v=dark-20261123a" sizes="32x32" type="image/png"><link rel="icon" href="/__access/app-icon.svg?v=dark-20261123a" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/__access/app-icon-180.png?v=dark-20261123a"><link rel="manifest" href="/__access/site.webmanifest?v=dark-20261123a"><meta name="theme-color" content="#252d38"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="玩/游戏资料馆"><link rel="preload" href="../../assets/brand-en.svg" as="image"><link rel="stylesheet" href="../../assets/style.css"><script src="../../assets/catalog.js" defer></script><script src="../../assets/app.js" defer></script><script src="../../assets/image-viewer.js" defer></script><script src="../../assets/graph.js" defer></script><script src="/__access/member-session.js" defer></script><script src="/__access/member-protect.js" defer></script><script src="/__access/reader-access.js" defer></script><script src="../../assets/account.js" defer></script><script src="../../assets/browser-export.js" defer></script><script src="../../assets/reader-selection.js" defer></script><script src="../../assets/notes.js" defer></script><script src="../../assets/export.js" defer></script></head><body class="reader-body"><header class="site-header"><a class="wordmark" href="../../" aria-label="玩/游戏资料馆首页"><svg class="brand-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#252d38"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"><rect x="16" y="15.5" width="14" height="33" rx=".7"/><rect x="34" y="15.5" width="14" height="33" rx=".7"/></g></svg><span class="brand-words"><img class="brand-zh" src="../../assets/brand-zh.svg" alt="玩/游戏资料馆" width="188" height="36"><img class="brand-en brand-fixed" src="../../assets/brand-en.svg" alt="Play/Game Archive" width="188" height="20"></span></a><div class="header-search-area"><form class="header-search" action="../../search/" role="search"><label class="sr-only" for="header-query">搜索馆藏</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="header-query" name="q" type="search" placeholder="搜索" autocomplete="off"><button type="submit" aria-label="搜索">↵</button></form><div class="header-tools" role="group" aria-label="笔记与导出"><button data-archive-account>登入</button><button data-open-notes data-note-global>笔记</button><button data-export data-export-global>导出</button></div></div><nav aria-label="栏目"><a href="../../articles/" >文章</a><a href="../../books/" >书目</a><a href="../../works/" >作品产品</a><a href="../../archives/" aria-current="page">档案卡片</a><a href="../../concepts/" >索引标签</a><a href="../../courses/" >参考资料</a></nav></header><div class="reading-shell" data-entry="6788a7245712ec"><aside class="reading-toc" aria-label="阅读目录"><div class="toc-top"><a class="back-link" href="../../archives/?view=all">← 档案卡片</a><button class="mobile-toc-button" aria-expanded="false">目录 ▾</button></div><div class="reading-progress"><span>阅读进度</span><output id="progress-percent">0%</output><div class="progress-track"><span id="progress-bar"></span></div></div><nav class="toc-list"><ul class="toc-tree"><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#entry-intro" data-toc="entry-intro">简介</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-20afbb61e3d" data-toc="h-20afbb61e3d">一、学术经历与研究问题</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-b4fea0b5f03" data-toc="h-b4fea0b5f03">二、文本游戏中的语言障碍</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-9acc0a1cff6" data-toc="h-9acc0a1cff6">三、部分观察与状态记忆</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-174524d0377" data-toc="h-174524d0377">四、h-DQN与时间层级</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-1bb193bf77a" data-toc="h-1bb193bf77a">五、CALM：从巨大动作空间中提出候选</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-c896793faab" data-toc="h-c896793faab">六、XTX与战略探索</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-9b5683efba3" data-toc="h-9b5683efba3">七、多目标强化学习与偏好变化</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-8d8a06bd2b7" data-toc="h-8d8a06bd2b7">八、SILG与跨环境语言落地</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-540d3bc4a96" data-toc="h-540d3bc4a96">九、生成式预训练与语言表示</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-9cd1866d31b" data-toc="h-9cd1866d31b">十、ReAct：推理与行动交错</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-10658391d29" data-toc="h-10658391d29">十一、Tree of Thoughts与搜索</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-19d85449ad7" data-toc="h-19d85449ad7">十二、Reflexion与语言经验记忆</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-d06017535c5" data-toc="h-d06017535c5">十三、CoALA与认知架构</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-cbb907f466b" data-toc="h-cbb907f466b">十四、WebShop与模拟网站</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-9aa82533beb" data-toc="h-9aa82533beb">十五、软件工程：SWE-bench与SWE-agent</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-a71e1ed180b" data-toc="h-a71e1ed180b">十六、τ-bench与可靠交互</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-1c0e4f82fbb" data-toc="h-1c0e4f82fbb">十七、评估中的成本与知识边界</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-0cf0a41283a" data-toc="h-0cf0a41283a">十八、游戏研究中的意义</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-0668e6aaec4" data-toc="h-0668e6aaec4">参考文献与原始资料</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#related" data-toc="related">关系图谱</a></div></li></ul></nav></aside><main class="reading-main"><header class="entry-header has-cover" id="entry-title"><figure class="entry-media kind-portrait"><img src="../../assets/display/348d0a7e646c15ecf768f59c.webp" alt="Karthik Narasimhan，本人或官方人物页面所刊真实照片。" width="551" height="551"></figure><div><a class="entry-kicker" href="../../archives/">档案卡片</a><p class="entry-original " lang="en">Karthik Narasimhan</p><h1>卡尔蒂克·纳拉西姆汉</h1><p class="citation"></p></div></header><div class="reading-toolbar"><span></span><div class="reader-actions"><button data-open-notes>笔记</button><button data-export data-export-entry>导出</button><button data-font="minus" aria-label="缩小字号">A−</button><button data-font="plus" aria-label="放大字号">A+</button></div></div><article class="reading-body" id="reading-body"><section class="entry-summary editorial-intro" id="entry-intro" data-heading><h2>简介</h2><p>卡尔蒂克·R.纳拉西姆汉（Karthik R. Narasimhan）是普林斯顿大学计算机科学副教授、语言与智能研究中心副主任，研究自然语言、强化学习与自主智能体。他从文本冒险的语言决策，扩展到搜索、记忆、网页和软件工程评测。2017—2018年曾任OpenAI研究科学家，2023—2025年任Sierra研究负责人，后共同创办Curium。<a href="https://karthiknarasimhan.com/">本人学术页</a></p>
+<p>卡尔蒂克·纳拉西姆汉（Karthik Narasimhan）的持续问题是：机器怎样利用语言获得关于世界的知识，并通过行动检验和调整这些知识。语言在这里既是环境描述和任务指令，也是推理、反思与技能组织的媒介。他参与的Text-DQN、CALM、ReAct、Tree of Thoughts、Reflexion和CoALA提出不同答案；它们应放回各自的动作空间、训练方法和实验条件中理解。</p>
+</section><h2 id="h-20afbb61e3d" data-heading><span class="anchor-alias" id="s-1" data-alias-for="h-20afbb61e3d"></span><span class="heading-chinese">一、学术经历与研究问题</span></h2>
+<div class="reading-block" id="p-79a178deae8"><span class="anchor-alias" id="p-39a89e44dbb" data-alias-for="p-79a178deae8" data-alias-scope="paragraph"></span><p>卡尔蒂克·纳拉西姆汉在麻省理工学院获得博士学位，导师为Regina Barzilay，2018年秋加入普林斯顿大学。2019年校方访谈将其研究概括为自然语言处理与强化学习的结合：代理既从自己的经验学习，也应能够读取手册、维基与他人的经验。<a href="https://www.princeton.edu/news/2019/03/06/computer-scientist-narasimhan-discusses-machine-literacy-and-beyond">普林斯顿访谈</a></p>
+</div>
+<div class="reading-block" id="p-15311a8eff2"><p>这一区分解释了其研究为何长期使用游戏。文本游戏将环境观察、行动和反馈都放进语言通道，允许研究者检验语言表示是否有助于完成任务，而不只是在静态题目上生成正确答案。游戏提供可重复实验的规则，又保留不完全观察与长期依赖。</p>
+</div>
+<div class="reading-block" id="p-bee73364184"><span class="anchor-alias" id="p-d175f767068" data-alias-for="p-bee73364184" data-alias-scope="paragraph"></span><span class="anchor-alias" id="p-2038687e17e" data-alias-for="p-bee73364184" data-alias-scope="paragraph"></span><p>纳拉辛汉的个人网站将Sierra职务列为2023—2025年的经历。此前的作者简介保留了当时的机构署名；学术任职、企业经历与论文合作，分别记录了其职业活动的不同阶段和关系。</p>
+</div>
+<div class="reading-block" id="p-0e3bedd2d36"><span class="anchor-alias" id="p-1e1141ee270" data-alias-for="p-0e3bedd2d36" data-alias-scope="paragraph"></span><p>其代表成果多为团队合作，尤其与姚顺雨（Shunyu Yao）、诺亚·希恩（Noah Shinn）、Theodore Sumers、John Yang、Carlos Jimenez等研究者共同完成。各篇论文的署名与贡献说明，呈现了指导、合作和独立工作的分工。</p>
+</div>
+<h2 id="h-b4fea0b5f03" data-heading><span class="anchor-alias" id="s-2" data-alias-for="h-b4fea0b5f03"></span><span class="heading-chinese">二、文本游戏中的语言障碍</span></h2>
+<div class="reading-block" id="p-d3978ce030b"><span class="anchor-alias" id="p-56a07a1d406" data-alias-for="p-d3978ce030b" data-alias-scope="paragraph"></span><p>2015年《Language Understanding for Text-based Games Using Deep Reinforcement Learning》由卡尔蒂克·纳拉西姆汉、Tejas Kulkarni与Barzilay发表，使用游戏奖励联合学习文本状态表示和行动策略。系统以语言描述作为观察条件，并由此推断环境的状态。<a href="https://arxiv.org/abs/1506.08941">原始论文</a></p>
+</div>
+<div class="reading-block" id="p-8bd447b53c3"><p>这里的语言理解具有行动后果。看到房间描述不只需要识别词语，还要决定哪些信息与下一步有关；同一物体在不同位置、持有状态或任务阶段可能具有不同用途。代理若只依赖词频，可能无法把这些关系稳定地组织成决策依据。</p>
+</div>
+<div class="reading-block" id="p-503e881cb4c"><p>文本界面仍要求系统处理状态、目标与行动之间的复杂关系。真实状态可能包含没有直接说明的物体、已经改变的机关或此前行动留下的效果；解析器又可能只接受特定指令表达。失败既可能来自世界模型，也可能来自命令形式，二者需要在实验中区分。</p>
+</div>
+<div class="reading-block" id="p-e7cd8a0e321"><p>这类研究把语义表示的有效性放到任务中检验。表示不是只为了让近义词彼此接近，还要保留能够预测行动结果的差别。一个向量是否“理解”了环境，不能脱离它支持了什么决策来评价。</p>
+</div>
+<h2 id="h-9acc0a1cff6" data-heading><span class="anchor-alias" id="p-3092441cce0" data-alias-for="h-9acc0a1cff6" data-alias-scope="section"></span><span class="anchor-alias" id="s-3" data-alias-for="h-9acc0a1cff6"></span><span class="heading-chinese">三、部分观察与状态记忆</span></h2>
+<div class="reading-block" id="p-ab78588fb0c"><p>文本冒险中的每条描述通常只暴露当前环境的一部分。玩家需要记住走过的地点、已经尝试的行为和物体位置，才能理解此刻看不到的条件。对于代理，语言历史因而不仅是输入记录，也是构造可行动世界模型的材料。</p>
+</div>
+<div class="reading-block" id="p-2c18282facd"><p>如果每一步只根据最新一句话选择动作，系统可能重复搜查、遗忘前置条件或假定自己持有并未取得的物品。把历史加入上下文又会产生新的问题：哪些信息仍然有效，哪些已经因行动改变，哪些只是代理自己的推测。</p>
+</div>
+<div class="reading-block" id="p-33a3069390d"><p>有效记忆分别保存观察、计划与执行结果。拿钥匙的意图、发出的命令与环境确认的持有状态，对应不同的信息。系统通过新的反馈更新这些状态，使历史记录能够支持当前决策。</p>
+</div>
+<div class="reading-block" id="p-51795168ce4"><p>从游戏研究看，这也体现了玩家知识与角色状态的差别。玩家可能知道某个地点的秘密，但角色尚未获得进入条件；AI系统同样可能从预训练中知道解法，却缺少当前资源。评估须说明允许代理使用哪一种知识。</p>
+</div>
+<h2 id="h-174524d0377" data-heading><span class="anchor-alias" id="h-88ef6aa4ec4" data-alias-for="h-174524d0377" data-alias-scope="heading"></span><span class="anchor-alias" id="s-4" data-alias-for="h-174524d0377"></span><span class="heading-chinese">四、h-DQN与时间层级</span></h2>
+<div class="reading-block" id="p-e9d34780547"><span class="anchor-alias" id="p-dc972ea7121" data-alias-for="p-e9d34780547" data-alias-scope="paragraph"></span><p>2016年h-DQN论文将层级动作价值函数与内在目标结合，上层选择目标，下层学习为目标执行原子动作。卡尔蒂克·纳拉西姆汉与Kulkarni、Ardavan Saeedi、Josh Tenenbaum共同署名，实验包含稀疏反馈问题及《Montezuma’s Revenge》。<a href="https://proceedings.neurips.cc/paper_files/paper/2016/hash/f442d33fa06832082290ad8544a8da27-Abstract.html">正式论文</a></p>
+</div>
+<div class="reading-block" id="p-ecbd3a1cd17"><p>层级方法回应的是时间跨度问题。若最终奖励距离当前动作很远，随机探索可能长期无法发现有用序列；中间目标可以组织行为，让短期控制为较长计划服务。目标的选择质量因而与底层动作同样重要。</p>
+</div>
+<div class="reading-block" id="p-7aceffaafb5"><p>这里的目标结构不必依赖自然语言，但它与后来的语言规划具有共同问题：怎样在不同时间尺度上组织行动。以可理解的子目标分解任务，有助于复用经验，也可能因分解错误而限制搜索。</p>
+</div>
+<div class="reading-block" id="p-6ad0bf5f16e"><p>因此，层级并非增加一个规划模块就自动有效。研究还要检查上层目标是否可达、底层策略是否真的完成目标，以及两层更新怎样相互影响。一个漂亮的子目标序列若没有执行证据，仍只是计划。</p>
+</div>
+<h2 id="h-1bb193bf77a" data-heading><span class="anchor-alias" id="s-5" data-alias-for="h-1bb193bf77a"></span><span class="heading-chinese">五、CALM：从巨大动作空间中提出候选</span></h2>
+<div class="reading-block" id="p-4cf41cb64f1"><span class="anchor-alias" id="p-56964a6b7af" data-alias-for="p-4cf41cb64f1" data-alias-scope="paragraph"></span><p>2020年CALM使用人类游玩资料训练上下文行动语言模型，在每个状态提出较紧凑的候选动作，再由强化学习代理排序。论文由姚顺雨、Rohan Rao、Matthew Hausknecht与卡尔蒂克·纳拉西姆汉共同完成，在Jericho文本游戏基准上评估。<a href="https://arxiv.org/abs/2010.02903">CALM原始论文</a></p>
+</div>
+<div class="reading-block" id="p-2efd03c378a"><p>文本指令可以由大量词语组合而成，而其中多数既无效也无用。候选生成利用语言先验减少搜索，使决策模块不必在全部可能字符串中直接探索。它同时需要顾及当前游戏历史，避免只生成语法正确却与情境无关的动作。</p>
+</div>
+<div class="reading-block" id="p-2ae37982004"><p>这一结构揭示了生成与选择的差别。语言模型擅长提出看似合理的可能行动，价值判断则需要考虑长期奖励；高概率命令不必是高价值命令。将两者分工，可以让语言流畅性为决策提供帮助，又不完全主宰决策。</p>
+</div>
+<div class="reading-block" id="p-444e9c70edc"><p>候选集合也有排除风险。若关键但罕见的动作始终未被提出，后续排序无论多准确都无法选中它。评估因此要同时观察候选覆盖和最终回报，并说明代理是否得到了环境提供的合法动作清单。</p>
+</div>
+<h2 id="h-c896793faab" data-heading><span class="anchor-alias" id="h-31838228d2b" data-alias-for="h-c896793faab" data-alias-scope="heading"></span><span class="anchor-alias" id="s-6" data-alias-for="h-c896793faab"></span><span class="heading-chinese">六、XTX与战略探索</span></h2>
+<div class="reading-block" id="p-77c832cf87d"><span class="anchor-alias" id="p-94a4d4e30c6" data-alias-for="p-77c832cf87d" data-alias-scope="paragraph"></span><p>2022年的XTX在一轮游戏中区分利用与探索：先模仿过去有希望的轨迹，返回值得进一步尝试的区域，再切换到探索策略寻找新状态。卡尔蒂克·纳拉西姆汉与Jens Tuyls、Yao和Sham Kakade共同署名。<a href="https://arxiv.org/abs/2201.01251">XTX论文</a></p>
+</div>
+<div class="reading-block" id="p-49f93667475"><p>这个方法处理的是“从哪里开始继续找”的问题。完全重新探索容易耗费大量步骤回到熟悉位置；只重复已有高分路线又会停留在局部成果。将返回与探索安排为不同阶段，可以把既有经验用作新发现的起点。</p>
+</div>
+<div class="reading-block" id="p-ac3d62d18dd"><p>这与人类文本冒险的某些实践相似，但不必据此将算法解释成人类心理的完整模型。研究者选择了特定的记忆、轨迹和切换机制，其价值由任务表现及对照说明。心理类比提供直觉，实验证据才能确定方法有效到什么程度。</p>
+</div>
+<div class="reading-block" id="p-c9f1b9b07b0"><p>对于开放游戏AI，这种思路有助于区分无目的游荡与有组织的探索。代理需要记住哪里仍有未解决问题，并具备返回能力；新颖性本身不足以保证有意义进展。探索策略与世界结构之间的关系，应当进入评价。</p>
+</div>
+<h2 id="h-9b5683efba3" data-heading><span class="anchor-alias" id="p-46cea8b4826" data-alias-for="h-9b5683efba3" data-alias-scope="section"></span><span class="anchor-alias" id="s-7" data-alias-for="h-9b5683efba3"></span><span class="heading-chinese">七、多目标强化学习与偏好变化</span></h2>
+<div class="reading-block" id="p-17b5d565dc4"><span class="anchor-alias" id="p-93d597b3d64" data-alias-for="p-17b5d565dc4" data-alias-scope="paragraph"></span><p>卡尔蒂克·纳拉西姆汉与Runzhe Yang、Xingyuan Sun合作的2019年研究处理多目标强化学习及偏好适应：不同目标的相对重要性变化时，代理需要调整策略，而不只是优化一个固定标量奖励。<a href="https://arxiv.org/abs/1908.08342">原始论文</a></p>
+</div>
+<div class="reading-block" id="p-4635cd3ae8a"><p>游戏中的选择经常包含多个目标，例如取得资源、减少危险、保护同伴或节约时间。若把它们过早固定成一套权重，代理可能只适合一种玩法。偏好变化的研究让目标之间的取舍成为可分析条件。</p>
+</div>
+<div class="reading-block" id="p-776969790dd"><span class="anchor-alias" id="p-44b233cf37e" data-alias-for="p-776969790dd" data-alias-scope="paragraph"></span><p>线性偏好模型通过权重组合目标，适合表示可加和比较的偏好。玩家遵循的不可交换规则、随情节变化的目标，则提出其他表示要求。奖励函数对这些判断的表达方式，决定其适用的行动与评价范围。</p>
+</div>
+<div class="reading-block" id="p-fddc9cedb7f"><p>这条研究与语言代理之间存在明确联系：用户指令往往隐含优先次序，代理需要在行动中遵循。后续对话任务中出现的规则与目标冲突，延续了这个问题，只是表达形式和评价机制发生变化。</p>
+</div>
+<h2 id="h-8d8a06bd2b7" data-heading><span class="anchor-alias" id="h-5706e5af91d" data-alias-for="h-8d8a06bd2b7" data-alias-scope="heading"></span><span class="anchor-alias" id="s-8" data-alias-for="h-8d8a06bd2b7"></span><span class="heading-chinese">八、SILG与跨环境语言落地</span></h2>
+<div class="reading-block" id="p-3426f2bb471"><span class="anchor-alias" id="p-3f470ee6e25" data-alias-for="p-3426f2bb471" data-alias-scope="paragraph"></span><p>SILG于2021年提出，将多种交互语言环境统一到共同接口，包括具有不同规则、实体与部分观察条件的任务。论文由Victor Zhong等与卡尔蒂克·纳拉西姆汉合作，强调单一环境中的方法优势未必迁移到其他环境。<a href="https://arxiv.org/abs/2110.10661">SILG原始论文</a></p>
+</div>
+<div class="reading-block" id="p-833df9b7a2e"><p>语言落地在这里指语言与可观察世界及行动后果之间建立对应。代理既要理解指令中的对象与关系，也要根据环境规则采取有效行动。若每个环境都重新依赖专门技巧，就难以判断模型究竟获得了什么共同能力。</p>
+</div>
+<div class="reading-block" id="p-2501993583f"><p>统一接口能够降低比较成本，却不能消除环境差别。导航、物体操作与复杂冒险在计划长度和信息结构上不同。综合分数需要与各任务结果一起阅读，才能识别某个模型是在普遍改进，还是只在其中一种环境取得优势。</p>
+</div>
+<div class="reading-block" id="p-93d6367d79c"><p>这一基准方向为通用代理提出了更严格的问题：方法是否真正减少了环境专门设计，还是只是把这些设计隐藏在数据处理和接口中。跨环境测试应包括未见规则与实体，而不只更换表面文本。</p>
+</div>
+<h2 id="h-540d3bc4a96" data-heading><span class="anchor-alias" id="p-62de8a209dc" data-alias-for="h-540d3bc4a96" data-alias-scope="section"></span><span class="anchor-alias" id="s-9" data-alias-for="h-540d3bc4a96"></span><span class="heading-chinese">九、生成式预训练与语言表示</span></h2>
+<div class="reading-block" id="p-c0a1fcf82d5"><span class="anchor-alias" id="p-d69cdf8e942" data-alias-for="p-c0a1fcf82d5" data-alias-scope="paragraph"></span><p>卡尔蒂克·纳拉西姆汉是2018年《Improving Language Understanding by Generative Pre-Training》的四位作者之一，与Alec Radford、Tim Salimans和Ilya Sutskever共同署名。论文以语言建模进行无监督预训练，再针对具体理解任务进行监督微调，采用Transformer解码器并通过输入转换适配不同任务。<a href="https://karthiknarasimhan.com/assets/pdf/gpt.pdf">作者提供的原始论文</a></p>
+</div>
+<div class="reading-block" id="p-7e3123494ee"><p>2018年的生成式预训练论文以预训练和任务迁移改进语言理解，为后来GPT系列提供了技术起点。后续系统继续发展训练方式、交互界面和产品结构，使研究方法逐步进入新的任务与使用关系。</p>
+</div>
+<div class="reading-block" id="p-68c877e5859"><span class="anchor-alias" id="p-ce59e7f3664" data-alias-for="p-68c877e5859" data-alias-scope="paragraph"></span><p>语言表示的可迁移用途，将这项工作与早期文本游戏研究联系起来。游戏研究从行动后果取得学习信号，生成式预训练则从大量未标注文本中学习表示。后来的语言代理把这些表示与环境反馈、行动选择和控制流程结合，形成了相互衔接的研究方向。</p>
+</div>
+<h2 id="h-9cd1866d31b" data-heading><span class="anchor-alias" id="p-7bcb153dab9" data-alias-for="h-9cd1866d31b" data-alias-scope="section"></span><span class="anchor-alias" id="s-10" data-alias-for="h-9cd1866d31b"></span><span class="heading-chinese">十、ReAct：推理与行动交错</span></h2>
+<div class="reading-block" id="p-66d5fec49ed"><span class="anchor-alias" id="p-4df45bb64e5" data-alias-for="p-66d5fec49ed" data-alias-scope="paragraph"></span><p>ReAct于2022年公开、2023年形成ICLR正式版本，卡尔蒂克·纳拉西姆汉为共同作者。它让模型交替生成推理性文本与任务动作，通过外部检索或环境反馈更新后续计划。<a href="https://arxiv.org/abs/2210.03629">ReAct原始论文</a></p>
+</div>
+<div class="reading-block" id="p-04d71b1a6b0"><span class="anchor-alias" id="p-00fef8b529f" data-alias-for="p-04d71b1a6b0" data-alias-scope="paragraph"></span><p>其研究范围包括问答、事实核查及ALFWorld、WebShop等交互任务。行动可以取得原先未知的信息，推理则帮助跟踪计划和处理例外。这样，语言生成与外部证据形成循环，减少完全依靠内部猜测连续推进的风险。</p>
+</div>
+<div class="reading-block" id="p-547ea67d782"><p>可见推理轨迹展示系统怎样用语言描述决策。轨迹中的推断需要同环境反馈、实际操作与结果对应，模型内部计算则还涉及其他解释层次。比较这些信息，可以具体评价行动可靠性和解释质量。</p>
+</div>
+<div class="reading-block" id="p-24adb67dc1a"><span class="anchor-alias" id="p-4943d4cddda" data-alias-for="p-24adb67dc1a" data-alias-scope="paragraph"></span><p>ReAct的意义也不在于保证每次长思考都更好。某些动作简单直接，额外文本可能增加成本；复杂任务则需要及时发现失败并修订。研究需要考察推理发生的时机、内容与预算，而不只比较输出长度。</p>
+</div>
+<h2 id="h-10658391d29" data-heading><span class="anchor-alias" id="h-2f01acb9e2f" data-alias-for="h-10658391d29" data-alias-scope="heading"></span><span class="anchor-alias" id="p-53c33d6537d" data-alias-for="h-10658391d29" data-alias-scope="section"></span><span class="anchor-alias" id="s-11" data-alias-for="h-10658391d29"></span><span class="heading-chinese">十一、Tree of Thoughts与搜索</span></h2>
+<div class="reading-block" id="p-e16be2970b9"><span class="anchor-alias" id="p-949e4967c72" data-alias-for="p-e16be2970b9" data-alias-scope="paragraph"></span><p>2023年Tree of Thoughts将中间推理步骤组织为可搜索的分支，通过生成、评价、前瞻或回退探索不同路径。卡尔蒂克·纳拉西姆汉与Yao、Dian Yu、Jeffrey Zhao、Izhak Shafran、Thomas Griffiths、Yuan Cao共同署名，实验包括24点、创意写作和小型填字任务。<a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/271db9922b8d1f4dd7aaef84ed5ac703-Abstract-Conference.html">神经信息处理系统大会（NeurIPS）正式论文</a></p>
+</div>
+<div class="reading-block" id="p-83406eb3612"><p>搜索改变了推理时的资源分配。模型不必把最初一条路径坚持到底，而可以比较候选并在发现问题时回退。这对于早期选择会强烈影响后续空间的任务尤其有意义。</p>
+</div>
+<div class="reading-block" id="p-b0ecaf8405e"><p>评价器因此成为关键。若模型系统性偏爱听起来合理但不可达的状态，增加搜索可能反而重复放大偏差。搜索深度、分支数、评分方式与总调用预算，都影响最终结果，需要与成功率一同报告。</p>
+</div>
+<div class="reading-block" id="p-4df8e63e3bd"><p>内部搜索推演可能的后续状态，运行时行动则会改变实际环境。程序可以回退尚未执行的推理分支；已经发生的行动，尤其是不可逆选择，会成为后续决策必须处理的新条件。</p>
+</div>
+<h2 id="h-19d85449ad7" data-heading><span class="anchor-alias" id="h-fd7d0cd952f" data-alias-for="h-19d85449ad7" data-alias-scope="heading"></span><span class="anchor-alias" id="p-b8909075e3e" data-alias-for="h-19d85449ad7" data-alias-scope="section"></span><span class="anchor-alias" id="p-1de4927f2fb" data-alias-for="h-19d85449ad7" data-alias-scope="section"></span><span class="anchor-alias" id="s-12" data-alias-for="h-19d85449ad7"></span><span class="heading-chinese">十二、Reflexion与语言经验记忆</span></h2>
+<div class="reading-block" id="p-4e50b8d8fff"><span class="anchor-alias" id="p-c19d8ef5466" data-alias-for="p-4e50b8d8fff" data-alias-scope="paragraph"></span><p>Reflexion由诺亚·希恩等于2023年提出，卡尔蒂克·纳拉西姆汉为共同作者。它将失败轨迹与评价信号转化为语言反思，保存在后续尝试可访问的记忆中，研究对象包含ALFWorld、问答与编程任务。方法不依赖每轮更新基础模型权重。<a href="https://arxiv.org/abs/2303.11366v4">论文原文</a></p>
+</div>
+<div class="reading-block" id="p-701f5dd3237"><p>系统区分执行者、评价者与自我反思模块。失败可以由环境信号、启发式或模型评价发现，反思则尝试说明错误来源和下次怎样改变。短期轨迹与跨尝试保存的经验承担不同功能。</p>
+</div>
+<div class="reading-block" id="p-368d94cfafe"><p>语言反思能够指出针对性问题，例如把拿取意图误记为物体已经到手。后续执行提供检验归因的机会，使建议能够被确认、修正或撤销。反思文本与实际反馈的循环，由此决定经验积累的质量。</p>
+</div>
+<div class="reading-block" id="p-9781dff3eb9"><p>Reflexion将语言反馈保存在有限容量的经验记忆中，通过检索影响后续尝试，模型权重保持不变。2023年10月10日的arXiv v4由六人署名，卡尔蒂克·纳拉西姆汉列第五位，单位为普林斯顿大学。</p>
+</div>
+<h2 id="h-d06017535c5" data-heading><span class="anchor-alias" id="h-9f3a3d165d5" data-alias-for="h-d06017535c5" data-alias-scope="heading"></span><span class="anchor-alias" id="s-13" data-alias-for="h-d06017535c5"></span><span class="heading-chinese">十三、CoALA与认知架构</span></h2>
+<div class="reading-block" id="p-c1f0d8c18ef"><span class="anchor-alias" id="p-6d4cd155aa3" data-alias-for="p-c1f0d8c18ef" data-alias-scope="paragraph"></span><p>CoALA于2023年公开、2024年形成机器学习研究汇刊（Transactions on Machine Learning Research）正式稿，作者为Theodore Sumers、Yao、卡尔蒂克·纳拉西姆汉与Griffiths。它借鉴认知科学与符号AI历史，以模块化记忆、内部和外部动作及决策过程组织语言代理研究。<a href="https://arxiv.org/abs/2309.02427">CoALA原始论文</a></p>
+</div>
+<div class="reading-block" id="p-f0499c45572"><p>其贡献主要是概念框架与系统比较，不是一种可以直接替换全部代理的单一算法。它让研究者能够说明模型从哪里读取知识、怎样改变记忆、如何行动，以及决策循环怎样组织。</p>
+</div>
+<div class="reading-block" id="p-82d2a40991e"><p>这样的框架有助于避免按产品名称堆叠分类。两个系统可能使用同一种语言模型，却有完全不同的记忆和控制结构；也可能使用不同模型，却共享相似的行动循环。比较架构能够把性能差异与具体设计联系起来。</p>
+</div>
+<div class="reading-block" id="p-05eb3d0a720"><span class="anchor-alias" id="p-d9348c4a20e" data-alias-for="p-05eb3d0a720" data-alias-scope="paragraph"></span><span class="anchor-alias" id="p-cebdb3227b9" data-alias-for="p-05eb3d0a720" data-alias-scope="paragraph"></span><p>认知架构以“记忆”“反思”等名称组织模块，其计算功能由输入、保存内容、更新条件和可观察的输出确定。模块之间的比较由这些操作机制展开，也使计算实现与人类心理能力之间的关系成为可具体讨论的问题。</p>
+</div>
+<h2 id="h-cbb907f466b" data-heading><span class="anchor-alias" id="h-60bc60ae004" data-alias-for="h-cbb907f466b" data-alias-scope="heading"></span><span class="anchor-alias" id="s-14" data-alias-for="h-cbb907f466b"></span><span class="heading-chinese">十四、WebShop与模拟网站</span></h2>
+<div class="reading-block" id="p-d01e47d9f1d"><span class="anchor-alias" id="p-97877fd7563" data-alias-for="p-d01e47d9f1d" data-alias-scope="paragraph"></span><p>2022年的WebShop以模拟电商网站研究语言指令、信息检索、页面导航与商品选择。卡尔蒂克·纳拉西姆汉与Yao、Howard Chen、John Yang合作，将现实商品资料与可控制的交互任务联系起来。<a href="https://arxiv.org/abs/2207.01206">WebShop论文</a></p>
+</div>
+<div class="reading-block" id="p-baa116ac97a"><p>它延续了文本游戏中的一个问题：代理需要将组合性语言要求转化为一连串选择，且必须在过程中发现信息。页面不是答案列表，搜索词也可能需要根据结果重新组织，动作会改变后续可见状态。</p>
+</div>
+<div class="reading-block" id="p-c2914ca6ffe"><p>模拟购买与真实交易必须分清。基准通过购买动作结束并评价任务。真实网站涉及动态库存、账户、支付和规则，实验环境只是其中部分关系的可重复近似。</p>
+</div>
+<div class="reading-block" id="p-3e759d1aceb"><p>这种测试同时显示，成功不仅取决于词义理解。检索、探索与界面操作会共同影响结果。对游戏AI而言，相似问题出现在商店、任务日志和复杂菜单中：知道目标并不保证能够正确完成界面流程。</p>
+</div>
+<h2 id="h-9aa82533beb" data-heading><span class="anchor-alias" id="h-6900cae268a" data-alias-for="h-9aa82533beb" data-alias-scope="heading"></span><span class="anchor-alias" id="p-f705f170f89" data-alias-for="h-9aa82533beb" data-alias-scope="section"></span><span class="anchor-alias" id="p-f279e644531" data-alias-for="h-9aa82533beb" data-alias-scope="section"></span><span class="anchor-alias" id="s-15" data-alias-for="h-9aa82533beb"></span><span class="heading-chinese">十五、软件工程：SWE-bench与SWE-agent</span></h2>
+<div class="reading-block" id="p-337b3c7d6e7"><span class="anchor-alias" id="p-3e4fa2d15a4" data-alias-for="p-337b3c7d6e7" data-alias-scope="paragraph"></span><p>SWE-bench于2023年公开、发表于ICLR 2024，以真实软件仓库中的问题及修复记录构造评估；SWE-agent于2024年提出，研究专门的代理计算机界面怎样支持导航、编辑与执行。卡尔蒂克·纳拉西姆汉均为共同作者。<a href="https://arxiv.org/abs/2310.06770">SWE-bench</a>，<a href="https://arxiv.org/abs/2405.15793">SWE-agent</a></p>
+</div>
+<div class="reading-block" id="p-c8d4cb0403f"><p>任务基准规定问题与评价条件，代理框架则组织读取上下文、修改代码和使用工具的过程。代码库任务往往涉及多个位置及其相互作用，验证修改后的行为也成为完成任务的一部分。</p>
+</div>
+<div class="reading-block" id="p-43fdca00c83"><p>软件代理可以通过修改工具和项目参与游戏制作。程序测试检查可执行行为，玩法、叙事、资产与平台要求则各有相应的评价过程。将这些环节联系起来，能够说明工具能力怎样进入实际创作。</p>
+</div>
+<div class="reading-block" id="p-9394654b6fd"><p>软件研究强化了贯穿其工作的观点：接口改变能力。代理看到怎样的文件内容、收到什么错误、能够怎样编辑，会影响它的行为。比较模型时应把这些系统条件明确记录，避免将工具设计带来的提升全部归于基础模型。</p>
+</div>
+<h2 id="h-a71e1ed180b" data-heading><span class="anchor-alias" id="h-e5947317d76" data-alias-for="h-a71e1ed180b" data-alias-scope="heading"></span><span class="anchor-alias" id="s-16" data-alias-for="h-a71e1ed180b"></span><span class="heading-chinese">十六、τ-bench与可靠交互</span></h2>
+<div class="reading-block" id="p-5e857366ab0"><span class="anchor-alias" id="p-3fc9424a368" data-alias-for="p-5e857366ab0" data-alias-scope="paragraph"></span><p>2024年 τ-bench模拟用户、代理与工具之间的动态互动，要求代理在领域规则下完成任务，并以最后数据库状态及多次运行的一致性进行评价。卡尔蒂克·纳拉西姆汉与Yao、诺亚·希恩、Pedram Razavi合作。<a href="https://arxiv.org/abs/2406.12045">τ-bench原始论文</a></p>
+</div>
+<div class="reading-block" id="p-4f60ff5fe8b"><p>这里的挑战不只是回答用户问题。用户可能在对话中补充条件，代理需要正确调用工具，同时遵守规则。单次碰巧成功与持续可靠地成功具有不同意义，重复试验因此成为评估的重要部分。</p>
+</div>
+<div class="reading-block" id="p-1d63e27ed2a"><p>这种可靠性问题可以用于思考游戏伙伴与服务角色，但研究目的不同。游戏角色有时应当具有有限知识、动机冲突或性格偏差；业务代理通常需要稳定遵守约束。任务目标、环境与行动条件，决定了行为在各场景中的具体作用。</p>
+</div>
+<div class="reading-block" id="p-0a7202fe744"><p>从方法上说，最终状态比口头宣称更有证据力。代理说已经完成任务，仍需检查对象是否真的改变、是否满足条件。这一点适用于游戏动作、代码修改与工具任务，也是区分表演性语言和有效行动的基础。</p>
+</div>
+<h2 id="h-1c0e4f82fbb" data-heading><span class="anchor-alias" id="p-0a631396c20" data-alias-for="h-1c0e4f82fbb" data-alias-scope="section"></span><span class="anchor-alias" id="s-17" data-alias-for="h-1c0e4f82fbb"></span><span class="heading-chinese">十七、评估中的成本与知识边界</span></h2>
+<div class="reading-block" id="p-630d10d0efc"><p>卡尔蒂克·纳拉西姆汉参与建设了从游戏到网页、软件与对话的一组测试环境，使智能体能力能够在可观察的互动中接受评价。接口、反馈密度与重试机会，共同构成各项基准的测试条件。</p>
+</div>
+<div class="reading-block" id="p-cf329df2571"><span class="anchor-alias" id="p-e70010eefef" data-alias-for="p-cf329df2571" data-alias-scope="paragraph"></span><p>语言模型的预训练资料提供攻略、代码和任务模板等先验，运行时的记忆与检索进一步补充信息。训练测试划分、人工示例、检查器和可见知识，共同构成测试条件，影响任务难度及成功的来源。</p>
+</div>
+<div class="reading-block" id="p-148c8c80c4e"><p>成本关系到实际应用。更多分支、反思轮次和工具调用可以提高成功概率，却会增加时间与资源需求。研究者应同时报告预算与结果，尤其在实时游戏中，等待和反复失败本身就会改变玩家体验。</p>
+</div>
+<div class="reading-block" id="p-53041132eac"><p>这些限制没有取消研究价值，而是使其更可用。明确知道一个方法在哪些条件下有效，开发者才可以选择合适的接口、记忆和验证方式，并为未覆盖的情况安排新的测试。</p>
+</div>
+<h2 id="h-0cf0a41283a" data-heading><span class="anchor-alias" id="p-edc220316ff" data-alias-for="h-0cf0a41283a" data-alias-scope="section"></span><span class="anchor-alias" id="s-18" data-alias-for="h-0cf0a41283a"></span><span class="heading-chinese">十八、游戏研究中的意义</span></h2>
+<div class="reading-block" id="p-f331e44a87f"><p>卡尔蒂克·纳拉西姆汉将文本游戏、语言与行动联系成持续的研究议题。语言能够描述世界、组织行动空间、生成候选、保存经验和调整搜索，环境反馈则用于检验这些用途如何转化为实际行动能力。</p>
+</div>
+<div class="reading-block" id="p-caa77695deb"><span class="anchor-alias" id="p-6e56fca42f8" data-alias-for="p-caa77695deb" data-alias-scope="paragraph"></span><p>对于AI4PG，这些工作可支持可对话角色、任务协助、自动测试和创作工具，但需要增加玩家体验的评价。一个会解决谜题的代理，未必是好的同伴；一个擅长推理的角色，也需要与叙事知识、权限和情节节奏一致。</p>
+</div>
+<div class="reading-block" id="p-dc070dc8c59"><span class="anchor-alias" id="p-d7762b72b3c" data-alias-for="p-dc070dc8c59" data-alias-scope="paragraph"></span><p>语言代理进入游戏后，其作用涉及行动的意义、规则的可理解性、失败反馈和角色知识的范围。玩家能否理解并回应代理，代理的知识与行动怎样符合其在世界中的位置，构成模型能力转化为创作效果的具体关系。</p>
+</div>
+<div class="reading-block" id="p-2e2282f3454"><p>其学术贡献因此既在具体方法，也在一组可持续追问的关系：语言与经验、计划与执行、记忆与反馈、模型与接口。对这些关系作明确区分，才能判断智能代理在游戏及其他环境中究竟完成了什么。</p>
+</div>
+<h2 id="h-0668e6aaec4" data-heading><span class="anchor-alias" id="p-94f0e95e2e8" data-alias-for="h-0668e6aaec4" data-alias-scope="section"></span><span class="anchor-alias" id="p-156e562f4a1" data-alias-for="h-0668e6aaec4" data-alias-scope="section"></span><span class="anchor-alias" id="s-19" data-alias-for="h-0668e6aaec4"></span><span class="heading-chinese">参考文献与原始资料</span></h2>
+<div class="reading-block" id="p-a28abd5206e"><span class="anchor-alias" id="p-15a525b2631" data-alias-for="p-a28abd5206e" data-alias-scope="paragraph"></span><ol>
+<li><p>Narasimhan, Karthik R. “<a href="https://karthiknarasimhan.com/">Karthik R. Narasimhan</a>.” Accessed November 20, 2026.</p>
+</li>
+<li><p>Princeton University. “<a href="https://www.princeton.edu/news/2019/03/06/computer-scientist-narasimhan-discusses-machine-literacy-and-beyond">Computer Scientist Narasimhan Discusses Machine Literacy and Beyond</a>.” March 6, 2019.</p>
+</li>
+<li><p>Radford, Alec, Karthik Narasimhan, Tim Salimans, and Ilya Sutskever. “<a href="https://karthiknarasimhan.com/assets/pdf/gpt.pdf">Improving Language Understanding by Generative Pre-Training</a>.” 2018.</p>
+</li>
+<li><p>Narasimhan, Karthik, Tejas Kulkarni, and Regina Barzilay. “<a href="https://arxiv.org/abs/1506.08941">Language Understanding for Text-based Games Using Deep Reinforcement Learning</a>.” arXiv preprint arXiv:1506.08941, 2015.</p>
+</li>
+<li><p>Kulkarni, Tejas D., Karthik Narasimhan, Ardavan Saeedi, and Josh Tenenbaum. “<a href="https://proceedings.neurips.cc/paper_files/paper/2016/hash/f442d33fa06832082290ad8544a8da27-Abstract.html">Hierarchical Deep Reinforcement Learning: Integrating Temporal Abstraction and Intrinsic Motivation</a>.” <em>Advances in Neural Information Processing Systems</em> 29 (2016).</p>
+</li>
+<li><p>Yao, Shunyu, Rohan Rao, Matthew Hausknecht, and Karthik Narasimhan. “<a href="https://arxiv.org/abs/2010.02903">Keep CALM and Explore: Language Models for Action Generation in Text-based Games</a>.” arXiv preprint arXiv:2010.02903, 2020.</p>
+</li>
+<li><p>Tuyls, Jens, Shunyu Yao, Sham Kakade, and Karthik Narasimhan. “<a href="https://arxiv.org/abs/2201.01251">Multi-Stage Episodic Control for Strategic Exploration in Text Games</a>.” arXiv preprint arXiv:2201.01251, 2022.</p>
+</li>
+<li><p>Yang, Runzhe, Xingyuan Sun, and Karthik Narasimhan. “<a href="https://arxiv.org/abs/1908.08342">A Generalized Algorithm for Multi-Objective Reinforcement Learning and Policy Adaptation</a>.” arXiv preprint arXiv:1908.08342, 2019.</p>
+</li>
+<li><p>Zhong, Victor, Austin W. Hanjie, Sida I. Wang, Karthik Narasimhan, and Luke Zettlemoyer. “<a href="https://arxiv.org/abs/2110.10661">SILG: The Multi-environment Symbolic Interactive Language Grounding Benchmark</a>.” arXiv preprint arXiv:2110.10661, 2021.</p>
+</li>
+<li><p>Yao, Shunyu, Jeffrey Zhao, Dian Yu, et al. “<a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>.” arXiv preprint arXiv:2210.03629, 2022.</p>
+</li>
+<li><p>Yao, Shunyu, Dian Yu, Jeffrey Zhao, et al. “<a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/271db9922b8d1f4dd7aaef84ed5ac703-Abstract-Conference.html">Tree of Thoughts: Deliberate Problem Solving with Large Language Models</a>.” <em>Advances in Neural Information Processing Systems</em> 36 (2023): 11809–11822.</p>
+</li>
+<li><p>Shinn, Noah, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, and Shunyu Yao. “<a href="../../entry/4338098d6bcc23/">Reflexion: Language Agents with Verbal Reinforcement Learning</a>.” arXiv:2303.11366v4, 2023. <a href="https://doi.org/10.48550/arXiv.2303.11366">https://doi.org/10.48550/arXiv.2303.11366</a>.</p>
+</li>
+<li><p>Sumers, Theodore R., Shunyu Yao, Karthik Narasimhan, and Thomas L. Griffiths. “<a href="https://arxiv.org/abs/2309.02427">Cognitive Architectures for Language Agents</a>.” <em>arXiv</em> (2023). <a href="https://doi.org/10.48550/arXiv.2309.02427">https://doi.org/10.48550/arXiv.2309.02427</a>.</p>
+</li>
+<li><p>Yao, Shunyu, Howard Chen, John Yang, and Karthik Narasimhan. “<a href="https://arxiv.org/abs/2207.01206">WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents</a>.” arXiv preprint arXiv:2207.01206, 2022.</p>
+</li>
+<li><p>Jimenez, Carlos E., John Yang, Alexander Wettig, et al. “<a href="https://arxiv.org/abs/2310.06770">SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</a>.” arXiv preprint arXiv:2310.06770, 2023.</p>
+</li>
+<li><p>Yang, John, Carlos E. Jimenez, Alexander Wettig, et al. “<a href="https://arxiv.org/abs/2405.15793">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering</a>.” arXiv preprint arXiv:2405.15793, 2024.</p>
+</li>
+<li><p>Yao, Shunyu, Noah Shinn, Pedram Razavi, and Karthik Narasimhan. “<a href="https://arxiv.org/abs/2406.12045">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a>.” arXiv preprint arXiv:2406.12045, 2024.</p>
+</li>
+</ol>
+</div></article><section class="related graph-section" id="related" data-heading><h2>关系图谱</h2><div class="local-library-graph" data-library-graph data-graph-root="6788a7245712ec"></div></section></main></div><footer class="archive-footer"><p><a href="mailto:ivanhughyifanhu@gmail.com">ivanhughyifanhu@gmail.com</a><span aria-hidden="true"> · </span><a href="https://ivanyifanhu.github.io/" target="_blank" rel="noopener noreferrer">个人网页</a></p><p><a class="archive-license" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="license noopener noreferrer"><img src="../../assets/cc-by-nc-4.0.png" alt="CC BY-NC 4.0" width="80" height="15">馆方原创内容：CC BY-NC 4.0</a><span>；第三方内容依原许可，其他权利由各权利人保留 · All other rights reserved.</span></p></footer></body></html>

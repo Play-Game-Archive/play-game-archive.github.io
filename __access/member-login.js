@@ -44,10 +44,13 @@
     });
   }
 
+  function destination() {
+    return returnTo(new URL(location.href).searchParams.get('return') || '/');
+  }
   async function begin() {
     const verifier = random(), state = random();
     const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
-    sessionStorage.setItem(stateKey, JSON.stringify({ state, verifier, date: Date.now(), returnTo: returnTo(location.href) }));
+    sessionStorage.setItem(stateKey, JSON.stringify({ state, verifier, date: Date.now(), returnTo: destination() }));
     const url = new URL('https://github.com/login/oauth/authorize');
     url.search = new URLSearchParams({ client_id: client, redirect_uri: callback, state,
       code_challenge: base64url(new Uint8Array(bytes)), code_challenge_method: 'S256',
@@ -77,10 +80,11 @@
   const whenReady = location.pathname === callbackPath && location.search ? redeem() :
     activate().then(() => window.PlayGameMember.session()).then(session => {
       if (session) {
-        const target = returnTo(location.href);
+        const target = destination();
         if (target === location.href) location.reload();
         else location.replace(target);
       } else {
+        if(!location.pathname.startsWith('/__access/')){location.reload();return;}
         status.textContent = '';
         button.disabled = false;
       }

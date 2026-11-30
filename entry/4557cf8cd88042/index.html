@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="site-root" content="../../"><meta name="archive-notes" content="github-member"><meta name="archive-reading" content="preview"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob:; connect-src &#39;self&#39; https://api.github.com; frame-src &#39;self&#39; blob:; base-uri &#39;none&#39;; object-src &#39;none&#39;; form-action &#39;self&#39;"><meta name="description" content="一咒皆解（One Spell Fits All）（简称OSFA，本文译作“一咒皆解”）是汤姆·图切克（Tom Tucek）、克谢尼娅·哈尔希娜（Kseniia Harshina）、乔治娅·萨马里塔基（Georgia Samaritaki）和迪皮卡·拉杰什（Dipika Rajesh）在2024年制作的游戏原型。玩家扮演一位女巫，面对同时来访、各有难题的村民，需要输入一种可以解决所有问题的物品，只施一次召唤。游戏先选定隐藏的答案关键词，再让语言模型反向生成与该答案相容的请求，玩家则从这些请求中推断共同解。"><title>One Spell Fits All · 玩/游戏资料馆</title><link rel="icon" href="/__access/favicon.ico?v=dark-20261123a" sizes="any"><link rel="icon" href="/__access/app-icon-32.png?v=dark-20261123a" sizes="32x32" type="image/png"><link rel="icon" href="/__access/app-icon.svg?v=dark-20261123a" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/__access/app-icon-180.png?v=dark-20261123a"><link rel="manifest" href="/__access/site.webmanifest?v=dark-20261123a"><meta name="theme-color" content="#252d38"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="玩/游戏资料馆"><link rel="preload" href="../../assets/brand-en.svg" as="image"><link rel="stylesheet" href="../../assets/style.css"><script src="../../assets/catalog.js" defer></script><script src="../../assets/app.js" defer></script><script src="../../assets/image-viewer.js" defer></script><script src="../../assets/graph.js" defer></script><script src="/__access/member-session.js" defer></script><script src="/__access/member-protect.js" defer></script><script src="/__access/reader-access.js" defer></script><script src="../../assets/account.js" defer></script><script src="../../assets/browser-export.js" defer></script><script src="../../assets/reader-selection.js" defer></script><script src="../../assets/notes.js" defer></script><script src="../../assets/export.js" defer></script></head><body class="reader-body"><header class="site-header"><a class="wordmark" href="../../" aria-label="玩/游戏资料馆首页"><svg class="brand-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#252d38"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"><rect x="16" y="15.5" width="14" height="33" rx=".7"/><rect x="34" y="15.5" width="14" height="33" rx=".7"/></g></svg><span class="brand-words"><img class="brand-zh" src="../../assets/brand-zh.svg" alt="玩/游戏资料馆" width="188" height="36"><img class="brand-en brand-fixed" src="../../assets/brand-en.svg" alt="Play/Game Archive" width="188" height="20"></span></a><div class="header-search-area"><form class="header-search" action="../../search/" role="search"><label class="sr-only" for="header-query">搜索馆藏</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="header-query" name="q" type="search" placeholder="搜索" autocomplete="off"><button type="submit" aria-label="搜索">↵</button></form><div class="header-tools" role="group" aria-label="笔记与导出"><button data-archive-account>登入</button><button data-open-notes data-note-global>笔记</button><button data-export data-export-global>导出</button></div></div><nav aria-label="栏目"><a href="../../articles/" >文章</a><a href="../../books/" >书目</a><a href="../../works/" aria-current="page">作品产品</a><a href="../../archives/" >档案卡片</a><a href="../../concepts/" >索引标签</a><a href="../../courses/" >参考资料</a></nav></header><div class="reading-shell" data-entry="4557cf8cd88042"><aside class="reading-toc" aria-label="阅读目录"><div class="toc-top"><a class="back-link" href="../../works/?view=all">← 作品产品</a><button class="mobile-toc-button" aria-expanded="false">目录 ▾</button></div><div class="reading-progress"><span>阅读进度</span><output id="progress-percent">0%</output><div class="progress-track"><span id="progress-bar"></span></div></div><nav class="toc-list"><ul class="toc-tree"><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#entry-intro" data-toc="entry-intro">简介</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-1a0135fb5ac" data-toc="h-1a0135fb5ac">一次召唤为何形成谜题</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-bbd550cd2f4" data-toc="h-bbd550cd2f4">先有答案，再生成问题</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-7aebbe45f3c" data-toc="h-7aebbe45f3c">三种模型承担三种责任</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-8bb67ae332e" data-toc="h-8bb67ae332e">判分为什么成为核心矛盾</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-9aad2b3916a" data-toc="h-9aad2b3916a">村民是请求的承载者，还是自主人物</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-e3395f6caee" data-toc="h-e3395f6caee">像素美术与召唤的表演</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-29a3f65e481" data-toc="h-29a3f65e481">本地运行的实际含义</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-396b6f98910" data-toc="h-396b6f98910">创作背景、版本与证据范围</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-1c61a915b13" data-toc="h-1c61a915b13">展示反馈能说明什么</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-7aef0d9a1a3" data-toc="h-7aef0d9a1a3">创造力评价与能源问题</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-61e6a953c8f" data-toc="h-61e6a953c8f">隐藏答案与可见请求之间的契约</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-60838c100a9" data-toc="h-60838c100a9">轮次增长如何改变思考</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#h-d3c631d8626" data-toc="h-d3c631d8626">访问链接与参考资料</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#related" data-toc="related">关系图谱</a></div></li></ul></nav></aside><main class="reading-main"><header class="entry-header has-cover" id="entry-title"><figure class="entry-media kind-artwork"><img src="../../assets/display/4ebd3e00d96f3d361ca0b86e.webp" alt="作者仓库2024-07-18提交原截图，与2025正式论文图2像素完全一致" width="1600" height="888"><figcaption>作者仓库2024-07-18提交原截图，与2025正式论文图2像素完全一致</figcaption></figure><div><a class="entry-kicker" href="../../works/">作品产品</a><p class="entry-original " lang="en">One Spell Fits All</p><h1>一咒皆解</h1><p class="citation">Tom Tucek 汤姆·图切克 / Kseniia Harshina 克谢尼娅·哈尔希娜 / Georgia Samaritaki 乔治娅·萨马里塔基 / Dipika Rajesh 迪皮卡·拉杰什 · 2024</p></div></header><div class="reading-toolbar"><span></span><div class="reader-actions"><button data-open-notes>笔记</button><button data-export data-export-entry>导出</button><button data-font="minus" aria-label="缩小字号">A−</button><button data-font="plus" aria-label="放大字号">A+</button></div></div><article class="reading-body" id="reading-body"><section class="entry-summary editorial-intro" id="entry-intro" data-heading><h2>简介</h2><p>一咒皆解（One Spell Fits All）（简称OSFA，本文译作“一咒皆解”）是汤姆·图切克（Tom Tucek）、克谢尼娅·哈尔希娜（Kseniia Harshina）、乔治娅·萨马里塔基（Georgia Samaritaki）和迪皮卡·拉杰什（Dipika Rajesh）在2024年制作的游戏原型。玩家扮演一位女巫，面对同时来访、各有难题的村民，需要输入一种可以解决所有问题的物品，只施一次召唤。游戏先选定隐藏的答案关键词，再让语言模型反向生成与该答案相容的请求，玩家则从这些请求中推断共同解。</p>
+<p>原型把本地语言模型、语义相似度判断和图像生成连接成一个回合：问题由Mistral生成，答案通过MiniLM嵌入比较，召唤物由扩散模型绘成像素风格图像。它以一个小而清楚的规则检验AI原生设计：生成内容直接构成玩家需要解决的挑战，而输入、判分、视觉反馈之间的差异又不断影响玩家对公平与创造力的理解。</p>
+<p></p>
+<p>汤姆·图切克、克谢尼娅·哈尔希娜、乔治娅·萨马里塔基、迪皮卡·拉杰什，论文图2，CC BY 4.0；采用作者仓库同画面的原尺寸PNG。画面中的女巫、召唤物等包含原作采用的生成式素材，这是作者游戏的真实画面。</p>
+<div class="entry-citations"><p>Tom Tucek et al., <em><a href="../../entry/4557cf8cd88042/">One Spell Fits All</a></em> (2024), video game.</p>
+<p>Tucek, Tom, Kseniia Harshina, Georgia Samaritaki, and Dipika Rajesh. <em><a href="../../entry/4557cf8cd88042/">One Spell Fits All</a></em>. 2024. Video game.</p>
+</div></section><h2 id="h-1a0135fb5ac" data-heading><span class="anchor-alias" id="s-1" data-alias-for="h-1a0135fb5ac"></span><span class="heading-chinese">一次召唤为何形成谜题</span></h2>
+<div class="reading-block" id="p-46732e061ea"><p>OSFA把多个要求压缩到一个回答之中。单个村民的问题可能容易解决，多个村民同时出现时，玩家就需要寻找一种具有多重用途的对象。题名中的“一咒”规定了行动资源：不能为每个人分别施法，而要以同一个物品满足所有需求。谜题的重点因此是发现问题之间的共同结构。</p>
+</div>
+<div class="reading-block" id="p-a310f48d1c0"><p>这种设计与为不同NPC逐条完成委托不同。玩家需要把多个自然语言请求放在一起读，比较它们对物品功能、材质或用途的暗示，再提出能够覆盖这些条件的解。若每次只按最显眼的一条线索回答，就可能忽略另一个村民；村民越多，需要同时维持的条件也越多。</p>
+</div>
+<div class="reading-block" id="p-32d50a3b49b"><p>游戏以回合推进。每回合出现一组新的村民与请求，玩家输入物品，观看召唤和村民反馈，然后进入下一轮。成功使分数变化，也影响随后来访的人数。难度由多项请求的组合产生，而不必预先写死一长串关卡。这让语言生成直接进入挑战结构，而不只是为固定谜底换几种装饰性描述。[1，第1–2页]</p>
+</div>
+<figure class="book-illustration"><p><a class="original-image-link" href="../../assets/illustrations/114162f3fabfa099d2c4.png" ><img src="../../assets/illustrations/114162f3fabfa099d2c4.png" alt="One Spell Fits All中两名村民的请求" width="1771" height="983" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+</figure>
+<div class="reading-block" id="p-a857883628d"><span class="anchor-alias" id="p-268433403fc" data-alias-for="p-a857883628d" data-alias-scope="paragraph"></span><p>汤姆·图切克等，论文图1，CC BY 4.0；采用作者仓库同画面PNG。左侧请求是捕捉许多小鱼作晚餐，右侧是收集大树掉落的苹果；输入框中的“basket”意为“篮子”。</p>
+</div>
+<h2 id="h-bbd550cd2f4" data-heading><span class="anchor-alias" id="s-2" data-alias-for="h-bbd550cd2f4"></span><span class="heading-chinese">先有答案，再生成问题</span></h2>
+<div class="reading-block" id="p-83d3c9b11cc"><p>系统并不是先任意生成几个难题，再祈望存在共同解。它从预设答案列表中选出一个关键词，把答案交给语言模型，请其生成能够由这个物品解决的若干问题。玩家看见的是问题，关键词则被隐藏。这种反向生成给每回合设置一个作者可追踪的中心。</p>
+</div>
+<div class="reading-block" id="p-32b96ba2ec7"><p>一个设计上的好处是，系统至少有一个预期答案，可以据此组织判分。若只自由生成不相关的要求，玩家可能面对根本无解的一组任务。反向过程把问题空间约束在某个物品周围，减少生成器与解谜目标完全脱离的机会，也使同一关键词能够在多次游玩中产生不同表述。</p>
+</div>
+<div class="reading-block" id="p-bda38799c71"><p>语言模型有时会写出模糊、重复或与答案关系牵强的请求。系统通过输入约束提高问题与答案的相容性，回合设计还要检验答案能否满足请求、玩家是否获得足够线索。问题的合理性与可推断性，共同决定猜解过程是否成立。</p>
+</div>
+<div class="reading-block" id="p-a7449baa247"><span class="anchor-alias" id="p-85944852d33" data-alias-for="p-a7449baa247" data-alias-scope="paragraph"></span><p>反向生成还改变了解谜者的思考方式。玩家既可以从功能推理共同对象，也可能逐渐猜测生成器常用的关联方式。前者是在解决村民的处境，后者是在逆向理解语言模型和答案库。两种方法可以并存；当词语联想比情境推理更有用时，作品的挑战便更接近寻找隐藏词。[1，第1–3页]</p>
+</div>
+<h2 id="h-7aebbe45f3c" data-heading><span class="anchor-alias" id="s-3" data-alias-for="h-7aebbe45f3c"></span><span class="heading-chinese">三种模型承担三种责任</span></h2>
+<div class="reading-block" id="p-544b1646810"><p>论文所述实现使用Mistral-7B-Instruct，通过LLM for Unity集成到Unity游戏中。它负责根据关键词生成村民的问题。这个环节决定玩家面对什么内容，但不单独承担最终图像生成或全部判分任务。把所有功能概括成“一个大模型主持游戏”，会掩盖各模块不同的能力和失误来源。</p>
+</div>
+<div class="reading-block" id="p-3cffcb17d83"><p>玩家输入以后，all-MiniLM-L6-v2把输入和预期答案转换成可比较的表示，系统据语义相似度判断是否足够接近。MiniLM在这里是文本表示与比较模型，不是另一个负责讲故事的主持人。它能够把一些不同措辞拉近，却没有因此获得一个完备的物品功能和现实因果模型。</p>
+</div>
+<div class="reading-block" id="p-9daafa4394a"><p>视觉模块以扩散模型和自定义ComfyUI工作流生成像素风格的召唤物。它将玩家的词语转为可见对象，使一次回答具有表演性：玩家不只收到数字，还看到自己“召唤”出了什么。图像质量、语义匹配与游戏得分则可能各自表现不同，漂亮或贴切的图像不自动说明答案满足所有请求。</p>
+</div>
+<div class="reading-block" id="p-69ce5f015c1"><p>这些模块在架构上可以分别更换。设计者可以保留反向出题循环，比较不同语言模型生成问题的质量，也可以只更换判分方法或视觉生成器。模块化使原型具有实验价值，因为问题、评价与展示可以被分别检查，而不必把整个系统的表现都归因于单一模型。[1，第2–3页；2]</p>
+</div>
+<h2 id="h-8bb67ae332e" data-heading><span class="anchor-alias" id="p-a0fe10e2b70" data-alias-for="h-8bb67ae332e" data-alias-scope="section"></span><span class="anchor-alias" id="s-4" data-alias-for="h-8bb67ae332e"></span><span class="heading-chinese">判分为什么成为核心矛盾</span></h2>
+<div class="reading-block" id="p-35802b2a21d"><p>OSFA给玩家一个自由文本框，邀请其提出创造性物品；当前实现的主要评价标准，却是它与隐藏关键词是否足够相似。两者并非天然一致。一个物品可能在语义空间中与预期答案很近，却无法处理某条实际请求；另一个物品可能用途恰当，但因为词语关联不同而被拒绝。</p>
+</div>
+<div class="reading-block" id="p-a99e626cc2a"><p>这使“猜中答案”与“提出有效替代解”之间出现张力。对于固定谜底的谜题，系统可以要求特定答案；对于声称接受创造性解法的玩法，玩家会期待系统判断功能是否成立。OSFA恰好让这条边界变得可见：输入界面的开放程度，可以远大于评价机制实际承认的空间。</p>
+</div>
+<div class="reading-block" id="p-39f85bd9fa9"><p>有玩家认为自己的解法合适，却未获系统承认。作者因此提出改善拒绝时的反馈，并尝试让语言模型逐项评价回答。这一观察呈现了玩家对解题情境的理解与系统语义判定之间的差异，也说明反馈方式如何影响规则的可理解性。</p>
+</div>
+<div class="reading-block" id="p-33b0f27de56"><span class="anchor-alias" id="p-5f2ac99e994" data-alias-for="p-33b0f27de56" data-alias-scope="paragraph"></span><p>当前实现将所有村民的问题一并评价。论文把逐村民判断及部分正确的反馈列为后续方向；流程图中的逐人表达，呈现了这一设计设想。现行的集体判定与更细致的裁判机制，因而分别对应实现状态与开发目标。[1，第2–3页]</p>
+</div>
+<h2 id="h-9aad2b3916a" data-heading><span class="anchor-alias" id="s-5" data-alias-for="h-9aad2b3916a"></span><span class="heading-chinese">村民是请求的承载者，还是自主人物</span></h2>
+<div class="reading-block" id="p-1533a7d3f60"><p>村民为抽象问题提供了角色和场景。他们来到小屋、说出需求、等待召唤，并通过满意或不满意的反馈表现结果。多个身体同时站在房间里，使“一个回答必须服务多人”的约束具象化，玩家能够直接看见自己同时面对多少对象。</p>
+</div>
+<div class="reading-block" id="p-7902921e8b7"><p>论文没有证明每个村民具备独立长期目标、完整社会关系或持续人生记忆。就公开描述而言，他们主要承载这一轮的问题和评价反馈。把他们称作NPC是准确的，把他们描述成能够自主生活的通用智能体则超出了来源。角色外观和自然语言请求，可以在没有完整个体模拟的情况下形成有效的解谜情境。</p>
+</div>
+<div class="reading-block" id="p-e10f0261f2e"><span class="anchor-alias" id="p-fe8df1afbf3" data-alias-for="p-e10f0261f2e" data-alias-scope="paragraph"></span><p>这种克制的角色结构有助于突出核心动作。玩家不必先经营复杂关系或理解一整个城镇，只需比较当下要求，再承担一次回答的结果。其代价是角色差异较多来自生成的请求、外观和反馈，长期叙事发展并非当前原型的主要证据范围。OSFA应当按一个特定的生成式谜题设计评价。[1]</p>
+</div>
+<h2 id="h-e3395f6caee" data-heading><span class="anchor-alias" id="s-6" data-alias-for="h-e3395f6caee"></span><span class="heading-chinese">像素美术与召唤的表演</span></h2>
+<div class="reading-block" id="p-a2dcbdc78c3"><p>游戏用女巫小屋、柜台、魔法阵和村民队列建立一个紧凑的表演空间。输入框位于画面右侧，召唤结果在房间中出现，并留在此前召唤物的展示区域。文字决定即将看见什么，图像又把一次词语选择转化成可观看、可议论的对象。</p>
+</div>
+<div class="reading-block" id="p-80229f7a76a"><p>像素风格也承担统一素材的作用。论文和仓库说明，作品使用了免费素材与生成式美术的混合，包括女巫图像；菜单主题曲及背景音乐也使用生成工具制作。这里既有制作前生成的资源，也有运行时根据玩家输入形成的图像，两者在游玩中的职责不同。预制女巫帮助建立风格，即时召唤物则直接回应本回合行动。</p>
+</div>
+<div class="reading-block" id="p-9bd16cc7554"><p>生成物能成为集体观看的焦点，即使答案失败，意外图像也可能提供新的乐趣。不过，审美奖励与规则奖励分离时，玩家会面临双重反馈：画面似乎成功实现了自己想要的物品，村民却仍不满意。作品的趣味和困惑都可能发生在这个间隙，界面需要帮助玩家理解究竟是哪一层没有满足条件。[1，第2–3页；2]</p>
+</div>
+<h2 id="h-29a3f65e481" data-heading><span class="anchor-alias" id="s-7" data-alias-for="h-29a3f65e481"></span><span class="heading-chinese">本地运行的实际含义</span></h2>
+<div class="reading-block" id="p-911ea5b37d7"><p>OSFA把语言、表示与图像模型放在玩家本机运行，构成其技术定位的重要部分。作者仓库的旧jam说明提供Windows原型与ComfyUI的运行步骤，列出Unity版本及所用工具。模型和环境准备完成后，核心循环不必依靠每回合调用远端商业API。</p>
+</div>
+<div class="reading-block" id="p-2e701d60dcf"><p>本地架构能够减少对外部服务可用性的依赖，并使实验者更容易控制模型版本和观察组件。它还让生成速度、显存、内存及处理器能力直接成为玩家体验的条件。论文承认硬件差异仍可能造成等待；“本地”并不保证所有电脑都能即时完成三种模型的处理。</p>
+</div>
+<div class="reading-block" id="p-b28fece05e9"><span class="anchor-alias" id="p-7ac4a0c9184" data-alias-for="p-b28fece05e9" data-alias-scope="paragraph"></span><p>本地处理游戏请求，为减少第三方数据传输提供了架构条件。可重现运行还涉及Unity工程、模型权重、依赖、素材与工作流，各项资源具有相应的取得及再分发条件。程序代码与这些资源共同构成原型的运行环境。[1，第2–3页；2]</p>
+</div>
+<h2 id="h-396b6f98910" data-heading><span class="anchor-alias" id="p-4314e80fe01" data-alias-for="h-396b6f98910" data-alias-scope="section"></span><span class="anchor-alias" id="s-8" data-alias-for="h-396b6f98910"></span><span class="heading-chinese">创作背景、版本与证据范围</span></h2>
+<div class="reading-block" id="p-22da176d875"><p>作者把原型放在AI and Games夏校的game jam背景中，并在论文中报告现场展示和第二名的结果。仓库也明确提到受到《1001 Nights》的启发：生成模型不只辅助制作素材，而是进入玩家每次行动的核心后果。OSFA将这种方向收束为一道多请求、单答案的解谜规则，形成自己的具体玩法。</p>
+</div>
+<div class="reading-block" id="p-de0e559f988"><p>作品年份与论文出版年份不同。2024年的原型及EXAG ’24工作坊活动，随后见于2025年编成的CEUR论文集。游戏制作于2024年，相关论文发表于其后。相反，仓库的2024年提交、机构2024年11月的论文接受公告及工作坊标识共同说明了原型的时间范围。</p>
+</div>
+<div class="reading-block" id="p-86642edf342"><p>作者公开的代码仓库标为OSFA v2，保留了游戏创作活动时期的README说明；论文则记录了研究展示中的系统与体验。仓库和论文采用相同的两张游戏画面，展示了咒语输入与场景反馈的关系。代码、说明文档和论文分别保存了作品持续迭代的不同侧面。[1][2][3]</p>
+</div>
+<h2 id="h-1c61a915b13" data-heading><span class="anchor-alias" id="s-9" data-alias-for="h-1c61a915b13"></span><span class="heading-chinese">展示反馈能说明什么</span></h2>
+<div class="reading-block" id="p-2326987e0f9"><p>论文报告，现场有十余人同时围观或参与讨论，观众会一起猜答案、影响操作者决定，在村民满意时欢呼，并特别喜欢生成图像。这说明原型能够支持集体猜谜和共同观看。一个人的输入框不妨碍多个人围绕线索协商，图像揭晓又给合作过程提供共同节拍。</p>
+</div>
+<div class="reading-block" id="p-01d919ea9a5"><p>这不是十余名被试分别完成同一套标准任务的受控实验。论文没有提供足以支持广泛结论的完整样本设计、长期行为记录或模型比较。现场反响证明的是一次具体展示中出现了这些互动，不是所有玩家都会满意，更不是已经证明其创造力或可持续性优于别的设计。</p>
+</div>
+<div class="reading-block" id="p-f0981d8f8c5"><p>作者提出的研究方向包括专家可用性检查、访谈与问卷，以及比较知道和不知道AI素材来源时的体验。这样的计划具有价值，但仍应保留为待开展的工作。作品目前最清楚的贡献，是把可提出问题和能收集反馈的游戏环境实际做了出来。[1，第3–4页]</p>
+</div>
+<h2 id="h-7aef0d9a1a3" data-heading><span class="anchor-alias" id="p-dd500ce3ea7" data-alias-for="h-7aef0d9a1a3" data-alias-scope="section"></span><span class="anchor-alias" id="s-10" data-alias-for="h-7aef0d9a1a3"></span><span class="heading-chinese">创造力评价与能源问题</span></h2>
+<div class="reading-block" id="p-0a85dffd03e"><p>OSFA为生成创造力提供了多维研究对象：新颖性涉及问题是否带来新的用途，多样性涉及不同要求之间的差异，一致性涉及问题与答案是否相容，适应性则涉及模型怎样回应回合情境。论文将这些维度提出为后续比较的研究方向。</p>
+</div>
+<div class="reading-block" id="p-ac8661c0cf1"><p>评价还需要把模型的创造与玩家的创造分开。模型提出多样问题，可能帮助玩家看到物品的新用途；判分过窄，又可能压制真正的替代答案。一个强调创造力的游戏，除了生成器需要变化，裁判也需要承认与解释哪些新方案有效。这项要求直接来自当前循环内部的张力。</p>
+</div>
+<div class="reading-block" id="p-dba4f005fd3"><p>可持续性涉及系统运行中的实际能量成本。本地较小模型可能减少网络传输和部分服务开销，但总能耗还取决于硬件效率、等待时间、图像生成次数、并发和内容质量。论文第4页提出比较本地机器、云端服务器及网络传输的能量成本，并同时考虑质量与延迟。这种比较可以进一步检验仓库所提出的环保目标。</p>
+</div>
+<div class="reading-block" id="p-7bbaf6224e9"><p>OSFA因此提供的是一项边界明确的设计实验：先保证一个可追踪的目标，再用生成内容扩大问题表现，以多模型合作形成可玩的循环。它最值得研究的地方，正是出题、判分与视觉反馈未必对齐的时刻。玩家是否觉得自己确实解决了问题，取决于这三层怎样相互支持，而不只取决于生成内容是否丰富。[1，第3–4页]</p>
+</div>
+<h2 id="h-61e6a953c8f" data-heading><span class="anchor-alias" id="s-11" data-alias-for="h-61e6a953c8f"></span><span class="heading-chinese">隐藏答案与可见请求之间的契约</span></h2>
+<div class="reading-block" id="p-e700f7cac96"><p>OSFA的谜题有两种可能的理解方式。其一是猜词：每组请求指向一个预设词，玩家需要识别它；其二是开放解题：只要一种物品真能满足所有人，就应该成立。前一种契约容易用关键词相似度实现，后一种则需要判断多个具体条件。玩家在同一个输入框中，可能自然期待第二种契约。</p>
+</div>
+<div class="reading-block" id="p-1af0ac7052b"><span class="anchor-alias" id="p-76c200b2610" data-alias-for="p-1af0ac7052b" data-alias-scope="paragraph"></span><span class="anchor-alias" id="p-f5cd9142c40" data-alias-for="p-1af0ac7052b" data-alias-scope="paragraph"></span><p>猜词玩法通过反馈逐渐揭示答案的类别与尺度；容许替代解的玩法，则通过具体请求的满足情况解释结果。拒绝理由也能成为下一轮推理的线索。原型提出的逐村民评价，正是为了把总体失败细分为可辨认的问题。</p>
+</div>
+<div class="reading-block" id="p-2ca9017189a"><p>还应把出题质量与判分质量分别观察。一组请求表述清楚、用途多样，可能是语言模型生成的成功；玩家给出另一种合理对象却被拒绝，则是评价环节的限制。若只看最终成功率，很难知道玩家究竟难在理解问题、寻找共同解，还是跨过语义阈值。小规模游戏因此也可以暴露复杂生成系统的责任分配。[1]</p>
+</div>
+<h2 id="h-60838c100a9" data-heading><span class="anchor-alias" id="s-12" data-alias-for="h-60838c100a9"></span><span class="heading-chinese">轮次增长如何改变思考</span></h2>
+<div class="reading-block" id="p-8c4e9c17ebd"><span class="anchor-alias" id="p-cf9094c4b08" data-alias-for="p-8c4e9c17ebd" data-alias-scope="paragraph"></span><p>增加村民并不只是把题目字数变长。两个请求可能已经把答案范围收得很窄，新增请求反而帮助确认；也可能加入一个看似不相容的用途，使玩家重新理解先前线索。难度取决于请求之间的信息关系。生成器若只反复改写同一需求，多一个村民未必增加实质挑战。</p>
+</div>
+<div class="reading-block" id="p-ffb239c4081"><p>这使原型具备一个明确的后续研究对象：比较同一答案生成的各组请求，检查它们提供的是重复信息、互补线索还是相互冲突的条件。这样的检查既能服务解谜设计，也能把“多样内容”落实到实际用途。论文尚未完成这类系统比较，但它的循环已经提供了可收集、可对照的具体单位。[1，第3–4页]</p>
+</div>
+<h2 id="h-d3c631d8626" data-heading><span class="anchor-alias" id="p-2af90d0ceb9" data-alias-for="h-d3c631d8626" data-alias-scope="section"></span><span class="anchor-alias" id="p-6119ea002d4" data-alias-for="h-d3c631d8626" data-alias-scope="section"></span><span class="anchor-alias" id="s-13" data-alias-for="h-d3c631d8626"></span><span class="heading-chinese">访问链接与参考资料</span></h2>
+<div class="reading-block" id="p-37a01821eb1"><ol>
+<li>汤姆·图切克、克谢尼娅·哈尔希娜、乔治娅·萨马里塔基、迪皮卡·拉杰什，〈一咒皆解：作为人工智能创造力与可持续设计研究工具的生成式人工智能游戏（One Spell Fits All: A Generative AI Game as a Tool for Research in AI Creativity and Sustainable Design）〉，EXAG ’24，收入CEUR Workshop Proceedings，Vol.3926，2025，paper11，5页。第1–3页为设计、实现与展示反馈，第3–4页提出后续研究。<a href="https://ceur-ws.org/Vol-3926/paper11.pdf">CEUR原论文</a>。</li>
+<li>四位创作者，<a href="https://github.com/YenR/OneSpellFitsAll">YenR/OneSpellFitsAll官方作者仓库</a>。项目提交cbc9c2a31d7dfab66e2d83c5bc06e11cee3617c9保留了早期jam说明、核心循环与原作截图。仓库将这一版本标为OSFA v2。</li>
+<li>University of Klagenfurt ITEC，2024-11-06，〈Workshop Paper Accepted: 一咒皆解…〉，列作者及EXAG ’24活动日期。<a href="https://itec.aau.at/workshop-paper-accepted-one-spell-fits-all-a-generative-ai-game-as-a-tool-for-research-in-ai-creativity-and-sustainable-design/">机构原始公告</a>。</li>
+<li><a href="https://github.com/undreamai/LLMUnity">LLM for Unity作者仓库</a>；<a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">all-MiniLM-L6-v2模型卡</a>。两者分别对应集成与文本表示工具，具体原型使用方式以论文和作品仓库为准。</li>
+</ol>
+</div></article><section class="related graph-section" id="related" data-heading><h2>关系图谱</h2><div class="local-library-graph" data-library-graph data-graph-root="4557cf8cd88042"></div></section></main></div><footer class="archive-footer"><p><a href="mailto:ivanhughyifanhu@gmail.com">ivanhughyifanhu@gmail.com</a><span aria-hidden="true"> · </span><a href="https://ivanyifanhu.github.io/" target="_blank" rel="noopener noreferrer">个人网页</a></p><p><a class="archive-license" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="license noopener noreferrer"><img src="../../assets/cc-by-nc-4.0.png" alt="CC BY-NC 4.0" width="80" height="15">馆方原创内容：CC BY-NC 4.0</a><span>；第三方内容依原许可，其他权利由各权利人保留 · All other rights reserved.</span></p></footer></body></html>
