@@ -1,0 +1,650 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="site-root" content="../../"><meta name="archive-notes" content="github-member"><meta name="archive-reading" content="preview"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob:; connect-src &#39;self&#39; https://api.github.com; frame-src &#39;self&#39; blob:; base-uri &#39;none&#39;; object-src &#39;none&#39;; form-action &#39;self&#39;"><meta name="description" content="《游戏分析导论》（Introduction to Game Analysis）由克拉拉·费尔南德斯-瓦拉（Clara Fernández-Vara）撰写，2015 年由劳特里奇出版社（Routledge，泰勒与弗朗西斯集团旗下）出版第 1 版。作者是纽约大学（New York University）游戏中心的艺术副教授，长期从事叙事游戏、互动叙事与游戏分析研究。本书把文本分析与细读的人文学科传统引入电子游戏研究，主张游戏既是可被“阅读”的文本，又是只有在游玩中才会生成意义的系统：分析者因此既要像研究者那样考察游戏的历史、技术与社会语境，也要像玩家那样亲身经历游戏的规则、空间、虚构世界与体验。"><title>游戏分析导论 · 玩/游戏资料馆</title><link rel="icon" href="/__access/favicon.ico?v=dark-20261123a" sizes="any"><link rel="icon" href="/__access/app-icon-32.png?v=dark-20261123a" sizes="32x32" type="image/png"><link rel="icon" href="/__access/app-icon.svg?v=dark-20261123a" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="/__access/app-icon-180.png?v=dark-20261123a"><link rel="manifest" href="/__access/site.webmanifest?v=dark-20261123a"><meta name="theme-color" content="#252d38"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="玩/游戏资料馆"><link rel="preload" href="../../assets/brand-en.svg" as="image"><link rel="stylesheet" href="../../assets/style.css"><script src="../../assets/catalog.js" defer></script><script src="../../assets/app.js" defer></script><script src="../../assets/image-viewer.js" defer></script><script src="../../assets/graph.js" defer></script><script src="/__access/member-session.js" defer></script><script src="/__access/member-protect.js" defer></script><script src="/__access/reader-access.js" defer></script><script src="../../assets/account.js" defer></script><script src="../../assets/browser-export.js" defer></script><script src="../../assets/reader-selection.js" defer></script><script src="../../assets/notes.js" defer></script><script src="../../assets/export.js" defer></script></head><body class="reader-body"><header class="site-header"><a class="wordmark" href="../../" aria-label="玩/游戏资料馆首页"><svg class="brand-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#252d38"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"><rect x="16" y="15.5" width="14" height="33" rx=".7"/><rect x="34" y="15.5" width="14" height="33" rx=".7"/></g></svg><span class="brand-words"><img class="brand-zh" src="../../assets/brand-zh.svg" alt="玩/游戏资料馆" width="188" height="36"><img class="brand-en brand-fixed" src="../../assets/brand-en.svg" alt="Play/Game Archive" width="188" height="20"></span></a><div class="header-search-area"><form class="header-search" action="../../search/" role="search"><label class="sr-only" for="header-query">搜索馆藏</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="header-query" name="q" type="search" placeholder="搜索" autocomplete="off"><button type="submit" aria-label="搜索">↵</button></form><div class="header-tools" role="group" aria-label="笔记与导出"><button data-archive-account>登入</button><button data-open-notes data-note-global>笔记</button><button data-export data-export-global>导出</button></div></div><nav aria-label="栏目"><a href="../../articles/" >文章</a><a href="../../books/" aria-current="page">书目</a><a href="../../works/" >作品产品</a><a href="../../archives/" >档案卡片</a><a href="../../concepts/" >索引标签</a><a href="../../courses/" >参考资料</a></nav></header><div class="reading-shell" data-entry="d522230dffed58"><aside class="reading-toc" aria-label="阅读目录"><div class="toc-top"><a class="back-link" href="../../books/?view=all">← 书目</a><button class="mobile-toc-button" aria-expanded="false">目录 ▾</button></div><div class="reading-progress"><span>预览进度</span><output id="progress-percent">0%</output><div class="progress-track"><span id="progress-bar"></span></div></div><nav class="toc-list"><ul class="toc-tree"><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#entry-intro" data-toc="entry-intro">简介</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00002" data-toc="u-d522230dffed-final-00002">游戏分析导论</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00007" data-toc="u-d522230dffed-final-00007">游戏分析导论</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00020" data-toc="u-d522230dffed-final-00020">目录</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00194" data-toc="u-d522230dffed-final-00194">插图目录</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00202" data-toc="u-d522230dffed-final-00202">致谢</a></div></li><li class="toc-node depth-2"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00214" aria-label="展开或收起第一章：游戏分析的缘由与理据"><span>▸</span></button><a href="#u-d522230dffed-final-00214" data-toc="u-d522230dffed-final-00214">第一章：游戏分析的缘由与理据</a></div><ul id="tree-u-d522230dffed-final-00214" class="toc-children" hidden><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00233" data-toc="u-d522230dffed-final-00233">游戏何以成为文本？</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00252" data-toc="u-d522230dffed-final-00252">什么是文本分析？</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00256" data-toc="u-d522230dffed-final-00256">面向所有人的游戏分析</a></div></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00273" aria-label="展开或收起游戏分析的构成要素与研究领域"><span>▸</span></button><a href="#u-d522230dffed-final-00273" data-toc="u-d522230dffed-final-00273">游戏分析的构成要素与研究领域</a></div><ul id="tree-u-d522230dffed-final-00273" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00279" data-toc="u-d522230dffed-final-00279">语境</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00284" data-toc="u-d522230dffed-final-00284">游戏概览</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00292" data-toc="u-d522230dffed-final-00292">形式层面</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00307" data-toc="u-d522230dffed-final-00307">界定研究领域与目标读者</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00317" data-toc="u-d522230dffed-final-00317">我们准备好了吗？</a></div></li></ul></li><li class="toc-node depth-2"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00320" aria-label="展开或收起第二章：准备进行分析"><span>▸</span></button><a href="#u-d522230dffed-final-00320" data-toc="u-d522230dffed-final-00320">第二章：准备进行分析</a></div><ul id="tree-u-d522230dffed-final-00320" class="toc-children" hidden><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00330" data-toc="u-d522230dffed-final-00330">资料来源的水准决定分析的质量</a></div></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00338" aria-label="展开或收起批判性地游玩游戏"><span>▸</span></button><a href="#u-d522230dffed-final-00338" data-toc="u-d522230dffed-final-00338">批判性地游玩游戏</a></div><ul id="tree-u-d522230dffed-final-00338" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00345" data-toc="u-d522230dffed-final-00345">“完成”意味着什么？</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00349" data-toc="u-d522230dffed-final-00349">交互性与批判距离</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00357" data-toc="u-d522230dffed-final-00357">练习：你是哪类玩家？</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00396" data-toc="u-d522230dffed-final-00396">攻略与作弊</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00405" data-toc="u-d522230dffed-final-00405">收集关于游戏的信息</a></div></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00415" aria-label="展开或收起可用参考资源概览"><span>▸</span></button><a href="#u-d522230dffed-final-00415" data-toc="u-d522230dffed-final-00415">可用参考资源概览</a></div><ul id="tree-u-d522230dffed-final-00415" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00417" data-toc="u-d522230dffed-final-00417">游戏包装盒与说明书</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00425" data-toc="u-d522230dffed-final-00425">游戏评论</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00428" data-toc="u-d522230dffed-final-00428">学术文章</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00430" data-toc="u-d522230dffed-final-00430">新闻稿与广告</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00432" data-toc="u-d522230dffed-final-00432">报刊文章</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00435" data-toc="u-d522230dffed-final-00435">开发者日记与讲座</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00442" data-toc="u-d522230dffed-final-00442">开发复盘</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00446" data-toc="u-d522230dffed-final-00446">借助既有理论理解游戏</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00453" data-toc="u-d522230dffed-final-00453">获取游戏与交代资料来源</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00470" data-toc="u-d522230dffed-final-00470">二手资料</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00478" data-toc="u-d522230dffed-final-00478">玩家数据</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00483" data-toc="u-d522230dffed-final-00483">分析虚拟世界的准备工作</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00496" data-toc="u-d522230dffed-final-00496">剧透问题</a></div></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00504" aria-label="展开或收起一切在于准备"><span>▸</span></button><a href="#u-d522230dffed-final-00504" data-toc="u-d522230dffed-final-00504">一切在于准备</a></div><ul id="tree-u-d522230dffed-final-00504" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00507" data-toc="u-d522230dffed-final-00507">如何准备分析游戏：分步指南</a></div></li></ul></li></ul></li><li class="toc-node depth-2"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00534" aria-label="展开或收起第三章：分析领域一：语境"><span>▸</span></button><a href="#u-d522230dffed-final-00534" data-toc="u-d522230dffed-final-00534">第三章：分析领域一：语境</a></div><ul id="tree-u-d522230dffed-final-00534" class="toc-children" hidden><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00546" data-toc="u-d522230dffed-final-00546">语境有助于理解游戏</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00554" data-toc="u-d522230dffed-final-00554">什么构成语境？</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00559" data-toc="u-d522230dffed-final-00559">语境：构成要素</a></div></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00569" aria-label="展开或收起游戏内部的语境"><span>▸</span></button><a href="#u-d522230dffed-final-00569" data-toc="u-d522230dffed-final-00569">游戏内部的语境</a></div><ul id="tree-u-d522230dffed-final-00569" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00586" data-toc="u-d522230dffed-final-00586">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00588" data-toc="u-d522230dffed-final-00588">练习：绘制游戏玩法结构图</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00635" aria-label="展开或收起制作团队"><span>▸</span></button><a href="#u-d522230dffed-final-00635" data-toc="u-d522230dffed-final-00635">制作团队</a></div><ul id="tree-u-d522230dffed-final-00635" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00655" data-toc="u-d522230dffed-final-00655">延伸阅读</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00658" aria-label="展开或收起游戏类型"><span>▸</span></button><a href="#u-d522230dffed-final-00658" data-toc="u-d522230dffed-final-00658">游戏类型</a></div><ul id="tree-u-d522230dffed-final-00658" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00677" data-toc="u-d522230dffed-final-00677">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00680" data-toc="u-d522230dffed-final-00680">练习：类型史</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00684" aria-label="展开或收起技术语境"><span>▸</span></button><a href="#u-d522230dffed-final-00684" data-toc="u-d522230dffed-final-00684">技术语境</a></div><ul id="tree-u-d522230dffed-final-00684" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00702" data-toc="u-d522230dffed-final-00702">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00707" data-toc="u-d522230dffed-final-00707">练习：平台比较</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00709" aria-label="展开或收起社会历史语境"><span>▸</span></button><a href="#u-d522230dffed-final-00709" data-toc="u-d522230dffed-final-00709">社会历史语境</a></div><ul id="tree-u-d522230dffed-final-00709" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00719" data-toc="u-d522230dffed-final-00719">延伸阅读</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00724" aria-label="展开或收起经济语境"><span>▸</span></button><a href="#u-d522230dffed-final-00724" data-toc="u-d522230dffed-final-00724">经济语境</a></div><ul id="tree-u-d522230dffed-final-00724" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00733" data-toc="u-d522230dffed-final-00733">延伸阅读</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00736" aria-label="展开或收起受众"><span>▸</span></button><a href="#u-d522230dffed-final-00736" data-toc="u-d522230dffed-final-00736">受众</a></div><ul id="tree-u-d522230dffed-final-00736" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00751" data-toc="u-d522230dffed-final-00751">练习：什么使一款游戏变得“硬核”？</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00762" aria-label="展开或收起与其他媒介的关系"><span>▸</span></button><a href="#u-d522230dffed-final-00762" data-toc="u-d522230dffed-final-00762">与其他媒介的关系</a></div><ul id="tree-u-d522230dffed-final-00762" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00783" data-toc="u-d522230dffed-final-00783">延伸阅读</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00785" data-toc="u-d522230dffed-final-00785">小结</a></div></li></ul></li><li class="toc-node depth-2"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00787" aria-label="展开或收起第四章：分析领域二：游戏概览"><span>▸</span></button><a href="#u-d522230dffed-final-00787" data-toc="u-d522230dffed-final-00787">第四章：分析领域二：游戏概览</a></div><ul id="tree-u-d522230dffed-final-00787" class="toc-children" hidden><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00795" data-toc="u-d522230dffed-final-00795">游戏概览：构成要素</a></div></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00805" aria-label="展开或收起玩家人数"><span>▸</span></button><a href="#u-d522230dffed-final-00805" data-toc="u-d522230dffed-final-00805">玩家人数</a></div><ul id="tree-u-d522230dffed-final-00805" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00809" data-toc="u-d522230dffed-final-00809">单人对游戏</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00814" data-toc="u-d522230dffed-final-00814">多名玩家对抗游戏</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00816" data-toc="u-d522230dffed-final-00816">玩家对抗玩家</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00819" data-toc="u-d522230dffed-final-00819">多方竞争</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00821" data-toc="u-d522230dffed-final-00821">团队竞争</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00823" data-toc="u-d522230dffed-final-00823">单方竞争</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00826" data-toc="u-d522230dffed-final-00826">合作游玩</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00847" data-toc="u-d522230dffed-final-00847">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00851" data-toc="u-d522230dffed-final-00851">练习：这款游戏可供多少名玩家游玩？</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00854" aria-label="展开或收起游戏的规则与目标／游戏模式"><span>▸</span></button><a href="#u-d522230dffed-final-00854" data-toc="u-d522230dffed-final-00854">游戏的规则与目标／游戏模式</a></div><ul id="tree-u-d522230dffed-final-00854" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00878" data-toc="u-d522230dffed-final-00878">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00882" data-toc="u-d522230dffed-final-00882">练习：把握游戏玩法的核心要义</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00884" aria-label="展开或收起游戏机制"><span>▸</span></button><a href="#u-d522230dffed-final-00884" data-toc="u-d522230dffed-final-00884">游戏机制</a></div><ul id="tree-u-d522230dffed-final-00884" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00900" data-toc="u-d522230dffed-final-00900">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00903" data-toc="u-d522230dffed-final-00903">练习：清点动词</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00906" aria-label="展开或收起游戏空间"><span>▸</span></button><a href="#u-d522230dffed-final-00906" data-toc="u-d522230dffed-final-00906">游戏空间</a></div><ul id="tree-u-d522230dffed-final-00906" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00940" data-toc="u-d522230dffed-final-00940">延伸阅读</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00946" aria-label="展开或收起游戏的虚构世界"><span>▸</span></button><a href="#u-d522230dffed-final-00946" data-toc="u-d522230dffed-final-00946">游戏的虚构世界</a></div><ul id="tree-u-d522230dffed-final-00946" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00959" data-toc="u-d522230dffed-final-00959">延伸阅读</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00961" aria-label="展开或收起故事"><span>▸</span></button><a href="#u-d522230dffed-final-00961" data-toc="u-d522230dffed-final-00961">故事</a></div><ul id="tree-u-d522230dffed-final-00961" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00983" data-toc="u-d522230dffed-final-00983">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00986" data-toc="u-d522230dffed-final-00986">练习：是什么让一款游戏成为故事驱动型游戏？</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-00989" aria-label="展开或收起游戏玩法体验"><span>▸</span></button><a href="#u-d522230dffed-final-00989" data-toc="u-d522230dffed-final-00989">游戏玩法体验</a></div><ul id="tree-u-d522230dffed-final-00989" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-00999" data-toc="u-d522230dffed-final-00999">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01003" data-toc="u-d522230dffed-final-01003">练习：观察玩家</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01007" aria-label="展开或收起游戏社群"><span>▸</span></button><a href="#u-d522230dffed-final-01007" data-toc="u-d522230dffed-final-01007">游戏社群</a></div><ul id="tree-u-d522230dffed-final-01007" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01019" data-toc="u-d522230dffed-final-01019">延伸阅读</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01024" data-toc="u-d522230dffed-final-01024">小结</a></div></li></ul></li><li class="toc-node depth-2"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01027" aria-label="展开或收起第五章：分析领域之三：形式要素"><span>▸</span></button><a href="#u-d522230dffed-final-01027" data-toc="u-d522230dffed-final-01027">第五章：分析领域之三：形式要素</a></div><ul id="tree-u-d522230dffed-final-01027" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01042" data-toc="u-d522230dffed-final-01042">练习：从糟糕的游戏中学习</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01054" data-toc="u-d522230dffed-final-01054">形式要素：构建模块</a></div></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01071" aria-label="展开或收起世界规则"><span>▸</span></button><a href="#u-d522230dffed-final-01071" data-toc="u-d522230dffed-final-01071">世界规则</a></div><ul id="tree-u-d522230dffed-final-01071" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01079" data-toc="u-d522230dffed-final-01079">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01084" data-toc="u-d522230dffed-final-01084">练习：将动词与虚构世界相匹配</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01091" aria-label="展开或收起叙事内规则与叙事外规则"><span>▸</span></button><a href="#u-d522230dffed-final-01091" data-toc="u-d522230dffed-final-01091">叙事内规则与叙事外规则</a></div><ul id="tree-u-d522230dffed-final-01091" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01106" data-toc="u-d522230dffed-final-01106">延伸阅读</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01108" aria-label="展开或收起游戏存档"><span>▸</span></button><a href="#u-d522230dffed-final-01108" data-toc="u-d522230dffed-final-01108">游戏存档</a></div><ul id="tree-u-d522230dffed-final-01108" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01117" data-toc="u-d522230dffed-final-01117">延伸阅读</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01121" aria-label="展开或收起规则与虚构世界的关系"><span>▸</span></button><a href="#u-d522230dffed-final-01121" data-toc="u-d522230dffed-final-01121">规则与虚构世界的关系</a></div><ul id="tree-u-d522230dffed-final-01121" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01139" data-toc="u-d522230dffed-final-01139">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01142" data-toc="u-d522230dffed-final-01142">练习：模拟与表征</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01145" aria-label="展开或收起价值观与程序修辞"><span>▸</span></button><a href="#u-d522230dffed-final-01145" data-toc="u-d522230dffed-final-01145">价值观与程序修辞</a></div><ul id="tree-u-d522230dffed-final-01145" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01159" data-toc="u-d522230dffed-final-01159">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01165" data-toc="u-d522230dffed-final-01165">练习：严肃游戏</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01177" aria-label="展开或收起程序性内容与硬编码内容"><span>▸</span></button><a href="#u-d522230dffed-final-01177" data-toc="u-d522230dffed-final-01177">程序性内容与硬编码内容</a></div><ul id="tree-u-d522230dffed-final-01177" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01188" data-toc="u-d522230dffed-final-01188">延伸阅读</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01190" aria-label="展开或收起游戏动态"><span>▸</span></button><a href="#u-d522230dffed-final-01190" data-toc="u-d522230dffed-final-01190">游戏动态</a></div><ul id="tree-u-d522230dffed-final-01190" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01206" data-toc="u-d522230dffed-final-01206">延伸阅读</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01208" aria-label="展开或收起玩家与游戏之间的鸿沟：中介"><span>▸</span></button><a href="#u-d522230dffed-final-01208" data-toc="u-d522230dffed-final-01208">玩家与游戏之间的鸿沟：中介</a></div><ul id="tree-u-d522230dffed-final-01208" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01224" data-toc="u-d522230dffed-final-01224">延伸阅读</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01228" aria-label="展开或收起控制方案与外设"><span>▸</span></button><a href="#u-d522230dffed-final-01228" data-toc="u-d522230dffed-final-01228">控制方案与外设</a></div><ul id="tree-u-d522230dffed-final-01228" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01244" data-toc="u-d522230dffed-final-01244">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01246" data-toc="u-d522230dffed-final-01246">练习：操控有多“直观”？</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01248" aria-label="展开或收起难度等级／游戏平衡"><span>▸</span></button><a href="#u-d522230dffed-final-01248" data-toc="u-d522230dffed-final-01248">难度等级／游戏平衡</a></div><ul id="tree-u-d522230dffed-final-01248" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01270" data-toc="u-d522230dffed-final-01270">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01275" data-toc="u-d522230dffed-final-01275">练习：困难的游戏同样有趣</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01278" aria-label="展开或收起表现（视觉设计、声音设计与音乐）"><span>▸</span></button><a href="#u-d522230dffed-final-01278" data-toc="u-d522230dffed-final-01278">表现（视觉设计、声音设计与音乐）</a></div><ul id="tree-u-d522230dffed-final-01278" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01290" data-toc="u-d522230dffed-final-01290">延伸阅读</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01293" aria-label="展开或收起规则驱动型游戏与目标驱动型游戏"><span>▸</span></button><a href="#u-d522230dffed-final-01293" data-toc="u-d522230dffed-final-01293">规则驱动型游戏与目标驱动型游戏</a></div><ul id="tree-u-d522230dffed-final-01293" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01312" data-toc="u-d522230dffed-final-01312">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01315" data-toc="u-d522230dffed-final-01315">练习：目标结构</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01341" aria-label="展开或收起关卡与关卡设计"><span>▸</span></button><a href="#u-d522230dffed-final-01341" data-toc="u-d522230dffed-final-01341">关卡与关卡设计</a></div><ul id="tree-u-d522230dffed-final-01341" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01367" data-toc="u-d522230dffed-final-01367">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01371" data-toc="u-d522230dffed-final-01371">练习：无字教程</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01375" aria-label="展开或收起选择设计"><span>▸</span></button><a href="#u-d522230dffed-final-01375" data-toc="u-d522230dffed-final-01375">选择设计</a></div><ul id="tree-u-d522230dffed-final-01375" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01398" data-toc="u-d522230dffed-final-01398">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01400" data-toc="u-d522230dffed-final-01400">练习：审视道德选择</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01405" aria-label="展开或收起作弊码／破解／模组／程序漏洞"><span>▸</span></button><a href="#u-d522230dffed-final-01405" data-toc="u-d522230dffed-final-01405">作弊码／破解／模组／程序漏洞</a></div><ul id="tree-u-d522230dffed-final-01405" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01427" data-toc="u-d522230dffed-final-01427">延伸阅读</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01430" data-toc="u-d522230dffed-final-01430">练习：粉丝重制版</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01435" data-toc="u-d522230dffed-final-01435">小结</a></div></li></ul></li><li class="toc-node depth-2"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01440" aria-label="展开或收起第六章：撰写分析"><span>▸</span></button><a href="#u-d522230dffed-final-01440" data-toc="u-d522230dffed-final-01440">第六章：撰写分析</a></div><ul id="tree-u-d522230dffed-final-01440" class="toc-children" hidden><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01460" aria-label="展开或收起分析类型：概览"><span>▸</span></button><a href="#u-d522230dffed-final-01460" data-toc="u-d522230dffed-final-01460">分析类型：概览</a></div><ul id="tree-u-d522230dffed-final-01460" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01470" data-toc="u-d522230dffed-final-01470">练习：剖析分析文本</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01499" data-toc="u-d522230dffed-final-01499">游戏概要：核心部分</a></div></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01516" aria-label="展开或收起新闻评论"><span>▸</span></button><a href="#u-d522230dffed-final-01516" data-toc="u-d522230dffed-final-01516">新闻评论</a></div><ul id="tree-u-d522230dffed-final-01516" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01552" data-toc="u-d522230dffed-final-01552">练习：撰写一篇复古评论</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01554" data-toc="u-d522230dffed-final-01554">模仿糟糕的写作</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01561" aria-label="展开或收起历史分析"><span>▸</span></button><a href="#u-d522230dffed-final-01561" data-toc="u-d522230dffed-final-01561">历史分析</a></div><ul id="tree-u-d522230dffed-final-01561" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01595" data-toc="u-d522230dffed-final-01595">练习：关键游戏</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01600" data-toc="u-d522230dffed-final-01600">游戏社群</a></div></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01612" aria-label="展开或收起定量与定性"><span>▸</span></button><a href="#u-d522230dffed-final-01612" data-toc="u-d522230dffed-final-01612">定量与定性</a></div><ul id="tree-u-d522230dffed-final-01612" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01614" data-toc="u-d522230dffed-final-01614">定量分析</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01620" data-toc="u-d522230dffed-final-01620">定性分析</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01626" aria-label="展开或收起虚拟世界的问题"><span>▸</span></button><a href="#u-d522230dffed-final-01626" data-toc="u-d522230dffed-final-01626">虚拟世界的问题</a></div><ul id="tree-u-d522230dffed-final-01626" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01640" data-toc="u-d522230dffed-final-01640">练习：网络游戏中的专家玩家</a></div></li><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01650" data-toc="u-d522230dffed-final-01650">细读</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01657" aria-label="展开或收起理论例证"><span>▸</span></button><a href="#u-d522230dffed-final-01657" data-toc="u-d522230dffed-final-01657">理论例证</a></div><ul id="tree-u-d522230dffed-final-01657" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01683" data-toc="u-d522230dffed-final-01683">界定你的术语</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01701" data-toc="u-d522230dffed-final-01701">阐释性分析</a></div></li><li class="toc-node depth-3"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01718" aria-label="展开或收起个人叙述"><span>▸</span></button><a href="#u-d522230dffed-final-01718" data-toc="u-d522230dffed-final-01718">个人叙述</a></div><ul id="tree-u-d522230dffed-final-01718" class="toc-children" hidden><li class="toc-node depth-4"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01738" data-toc="u-d522230dffed-final-01738">练习：重写分析</a></div></li></ul></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01741" data-toc="u-d522230dffed-final-01741">融会贯通</a></div></li></ul></li><li class="toc-node depth-2"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01749" aria-label="展开或收起第七章：收尾工作"><span>▸</span></button><a href="#u-d522230dffed-final-01749" data-toc="u-d522230dffed-final-01749">第七章：收尾工作</a></div><ul id="tree-u-d522230dffed-final-01749" class="toc-children" hidden><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01753" data-toc="u-d522230dffed-final-01753">重写的艺术</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01756" data-toc="u-d522230dffed-final-01756">纳入资料来源</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01772" data-toc="u-d522230dffed-final-01772">下一步该做什么？</a></div></li></ul></li><li class="toc-node depth-2"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01775" aria-label="展开或收起附录 I：分析示例"><span>▸</span></button><a href="#u-d522230dffed-final-01775" data-toc="u-d522230dffed-final-01775">附录 I：分析示例</a></div><ul id="tree-u-d522230dffed-final-01775" class="toc-children" hidden><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01779" data-toc="u-d522230dffed-final-01779">分析示例 1：新闻式评论</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01789" data-toc="u-d522230dffed-final-01789">分析示例 2：历史分析</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01808" data-toc="u-d522230dffed-final-01808">分析示例 3：以游戏作为例证阐释理论</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01839" data-toc="u-d522230dffed-final-01839">分析示例 4：个人记述</a></div></li></ul></li><li class="toc-node depth-2"><div class="toc-row"><button class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="tree-u-d522230dffed-final-01854" aria-label="展开或收起附录 II：其他已发表游戏分析清单"><span>▸</span></button><a href="#u-d522230dffed-final-01854" data-toc="u-d522230dffed-final-01854">附录 II：其他已发表游戏分析清单</a></div><ul id="tree-u-d522230dffed-final-01854" class="toc-children" hidden><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01860" data-toc="u-d522230dffed-final-01860">单款游戏分析</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01878" data-toc="u-d522230dffed-final-01878">游戏分析文集</a></div></li><li class="toc-node depth-3"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01884" data-toc="u-d522230dffed-final-01884">游戏社群分析</a></div></li></ul></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01889" data-toc="u-d522230dffed-final-01889">术语表</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-01948" data-toc="u-d522230dffed-final-01948">游戏目录</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#u-d522230dffed-final-02152" data-toc="u-d522230dffed-final-02152">索引</a></div></li><li class="toc-node depth-2"><div class="toc-row"><span class="toc-leaf"></span><a href="#related" data-toc="related">关系图谱</a></div></li></ul></nav></aside><main class="reading-main"><header class="entry-header has-cover" id="entry-title"><figure class="entry-media kind-cover"><img src="../../assets/display/a25654d6ec5a4f8a2673f6be.webp" alt="《游戏分析导论》（Introduction to Game Analysis, 1st ed., Routledge, 2015）英文原版封面（提取自所供原生数字 PDF 首页，900×1350 PNG）。" width="900" height="1350"></figure><div><a class="entry-kicker" href="../../books/">书目</a><p class="entry-original " lang="en">Introduction to Game Analysis</p><h1>游戏分析导论</h1><p class="citation">Clara Fernández-Vara 克拉拉·费尔南德斯-瓦拉 · 2015 · 2026汉译</p></div></header><div class="reading-toolbar"><div class="language-switch" role="group" aria-label="阅读语言"><button data-language="both" aria-pressed="true">对照</button><button data-language="zh" aria-pressed="false">汉译</button><button data-language="original" aria-pressed="false">原文</button></div><div class="reader-actions"><button data-open-notes>笔记</button><button data-export data-export-entry>导出</button><button data-font="minus" aria-label="缩小字号">A−</button><button data-font="plus" aria-label="放大字号">A+</button></div></div><article class="reading-body" id="reading-body"><section class="entry-summary editorial-intro textual-foreign" id="entry-intro" data-heading><h2>简介</h2><p>《游戏分析导论》（<em>Introduction to Game Analysis</em>）由克拉拉·费尔南德斯-瓦拉（Clara Fernández-Vara）撰写，2015 年由劳特里奇出版社（Routledge，泰勒与弗朗西斯集团旗下）出版第 1 版。作者是纽约大学（New York University）游戏中心的艺术副教授，长期从事叙事游戏、互动叙事与游戏分析研究。本书把文本分析与细读的人文学科传统引入电子游戏研究，主张游戏既是可被“阅读”的文本，又是只有在游玩中才会生成意义的系统：分析者因此既要像研究者那样考察游戏的历史、技术与社会语境，也要像玩家那样亲身经历游戏的规则、空间、虚构世界与体验。</p>
+<p>全书分为七章与两个附录。第一章讨论游戏何以成为文本、什么是文本分析，以及分析的构成要素与研究领域；第二章讲授分析前的准备，包括批判性游玩、资料来源与引用、玩家数据、虚拟世界与剧透问题，并以分步指南收束；第三至第五章依次展开语境、游戏概览与形式要素三大分析领域，涵盖生产团队、游戏类型、技术与社会历史语境、玩家人数、规则与目标、机制、空间、故事、社群、模拟与程序修辞、关卡与选择设计、难度与平衡等议题；第六章与第七章转向写作，辨析新闻式评论、历史分析、理论例证、阐释性分析与个人叙述等分析类型，并谈及改写与资料引用。附录一收录四篇分析示例，附录二开列已发表的单款游戏、游戏文集与游戏社群分析；书末附术语表、游戏目录与索引。贯穿各章的 25 个练习框与 4 个文本框，使本书兼具教材与方法手册的性质，案例遍及《生化奇兵》《魔兽世界》《吃豆人》《塞尔达传说》乃至《地产大亨》等数字与非数字游戏。</p>
+<p>本馆藏全文据 2015 年劳特里奇第 1 版原生 PDF（289 个 PDF 页，ISBN 见页首元数据，区别于 2019 年第 2 版与 2024 年第 3 版）完整校勘与逐项译审，保留封面、全部前置页（罗马页 i–xiv，含内容简介、作者简介、版权页、目录、插图目录与致谢）、七章正文、两个附录（阿拉伯页 1–274）与书末术语表（58 条）、游戏目录（202 条）及索引（738 条）；正文以原文与汉译逐条对照呈现，保留 286 处真实原版行内换页标记，241 条章末尾注按原编号紧随所引段落，7 幅正文插图连同图题与图示文字转录一并收录，练习框与文本框以起止标记完整保留。</p>
+</section><h2 id="u-d522230dffed-final-00002" data-heading><span class="anchor-alias" id="s-1" data-alias-for="u-d522230dffed-final-00002"></span><span class="heading-original" lang="en">Introduction to Game Analysis
+
+</span><span class="heading-chinese">游戏分析导论
+
+</span></h2>
+<div class="bilingual-pair" id="u-d522230dffed-final-00003"><div class="original" lang="en"><p>Game analysis allows us to understand games better, providing insight into the player–game relationship, the construction of the game, and its socio-cultural relevance. As the field of game studies grows, videogame writing is evolving from the mere evaluation of gameplay, graphics, sound, and replayablity to more reflective writing that manages to convey the complexity of a game and the way it is played in a cultural context.</p>
+</div><div class="translation" lang="zh"><p>游戏分析使我们能够更好地理解游戏，深入洞察玩家与游戏之间的关系、游戏的建构方式及其社会文化关联。随着游戏研究领域的发展，电子游戏写作正从单纯评估游戏玩法、画面、音效和可重玩性，演变为更具反思性的写作，能够传达游戏的复杂性及其在文化语境中被游玩的方式。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00004"><div class="original" lang="en"><p><em>Introduction to Game Analysis</em> serves as an accessible guide to analyzing games using strategies borrowed from textual analysis. Clara Fernández-Vara’s concise primer provides instruction on the basic building blocks of game analysis—examination of context, content and reception, and formal qualities—as well as the vocabulary necessary for talking about videogames’ distinguishing characteristics. Examples are drawn from a range of games, both digital and non-digital—from <em>Bioshock</em> and <em>World of Warcraft</em> to Monopoly—and the book provides a variety of exercises and sample analyses, as well as a comprehensive glossary and ludography.</p>
+</div><div class="translation" lang="zh"><p>《游戏分析导论》是一本通俗易懂的指南，介绍如何运用借鉴自文本分析的策略来分析游戏。克拉拉·费尔南德斯-瓦拉（Clara Fernández-Vara）的这本简明入门书系统讲授了游戏分析的基本构成要素——即对语境、内容与接受以及形式特质的考察——并提供了讨论电子游戏独特特征所需的专业词汇。全书案例涵盖各类数字与非数字游戏——从《生化奇兵》（<em>Bioshock</em>）、《魔兽世界》（<em>World of Warcraft</em>）到《大富翁》（Monopoly）——同时包含多样的练习与分析范例，并附有详尽的术语表与游戏目录。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00005"><div class="original" lang="en"><p><strong>Clara Fernández-Vara</strong> is Associate Arts Professor at the Game Center, New York University. She teaches courses on videogame theory and game narrative, and works as a freelance game designer and writer. As a researcher, her main interest is in exploring the integration of stories and gameplay, as well as developing theoretical frameworks to understand games better.</p>
+</div><div class="translation" lang="zh"><p><strong>克拉拉·费尔南德斯-瓦拉</strong>（Clara Fernández-Vara）现任纽约大学游戏中心（Game Center, New York University）艺术副教授。她讲授电子游戏理论与游戏叙事课程，同时作为自由职业者从事游戏设计与写作工作。作为一名研究者，她的主要研究兴趣在于探索故事与游戏玩法的融合，以及构建理论框架以更好地理解游戏。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00006"><div class="original" lang="en"><p><span class="page-mark" title="原书第ii页">ii</span> This page intentionally left blank</p>
+</div><div class="translation" lang="zh"><p><span class="page-mark" title="原书第ii页">ii</span> 本页特意留白</p>
+</div></div>
+<h2 id="u-d522230dffed-final-00007" data-heading><span class="anchor-alias" id="s-2" data-alias-for="u-d522230dffed-final-00007"></span><span class="heading-original" lang="en"><span class="page-mark" title="原书第iii页">iii</span> Introduction to Game Analysis
+
+</span><span class="heading-chinese"><span class="page-mark" title="原书第iii页">iii</span> 游戏分析导论
+
+</span></h2>
+<div class="bilingual-pair" id="u-d522230dffed-final-00008"><div class="original" lang="en"><p>Clara Fernández-Vara</p>
+</div><div class="translation" lang="zh"><p>克拉拉·费尔南德斯-瓦拉</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00009"><div class="original" lang="en"><p><span class="page-mark" title="原书第iv页">iv</span> First published 2015 by Routledge 711 Third Avenue, New York, NY 10017</p>
+</div><div class="translation" lang="zh"><p><span class="page-mark" title="原书第iv页">iv</span> 2015 年由劳特里奇出版社（Routledge）首次出版，地址：711 Third Avenue, New York, NY 10017</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00010"><div class="original" lang="en"><p>and by Routledge 2 Park Square, Milton Park, Abingdon, Oxon OX14 4RN</p>
+</div><div class="translation" lang="zh"><p>并由劳特里奇出版社（Routledge）出版，地址：2 Park Square, Milton Park, Abingdon, Oxon OX14 4RN</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00011"><div class="original" lang="en"><p><em>Routledge is an imprint of the Taylor &amp; Francis Group, an informa business</em></p>
+</div><div class="translation" lang="zh"><p><em>劳特里奇出版社（Routledge）是泰勒与弗朗西斯集团（Taylor &amp; Francis Group，Informa 旗下企业）的出版品牌</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00012"><div class="original" lang="en"><p>© 2015 Taylor &amp; Francis</p>
+</div><div class="translation" lang="zh"><p>© 2015 Taylor &amp; Francis</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00013"><div class="original" lang="en"><p>The right of Clara Fernández-Vara to be identified as author of this work has been asserted by her in accordance with sections 77 and 78 of the Copyright, Designs and Patents Act 1988.</p>
+</div><div class="translation" lang="zh"><p>依据《1988 年版权、设计与专利法》（Copyright, Designs and Patents Act 1988）第 77 条和第 78 条，克拉拉·费尔南德斯-瓦拉（Clara Fernández-Vara）已声明其作为本书作者的署名权。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00014"><div class="original" lang="en"><p>All rights reserved. No part of this book may be reprinted or reproduced or utilized in any form or by any electronic, mechanical, or other means, now known or hereafter invented, including photocopying and recording, or in any information storage or retrieval system, without permission in writing from the publishers.</p>
+</div><div class="translation" lang="zh"><p>保留所有权利。未经出版方书面许可，不得以任何形式或任何已知或今后发明的电子、机械或其他手段（包括影印与录制），或在任何信息存储或检索系统中，翻印、复制或使用本书的任何部分。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00015"><div class="original" lang="en"><p><em>Trademark notice:</em> Product or corporate names may be trademarks or registered trademarks, and are used only for identification and explanation without intent to infringe.</p>
+</div><div class="translation" lang="zh"><p><em>商标声明：</em> 产品或企业名称可能为商标或注册商标，本书提及仅作识别与说明之用，无意侵权。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00016"><div class="original" lang="en"><p><em>Library of Congress Cataloging-in-Publication Data</em></p>
+</div><div class="translation" lang="zh"><p><em>美国国会图书馆在版编目数据</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00017"><div class="original" lang="en"><p>Fernández-Vara, Clara. Introduction to game analysis / Clara Fernández-Vara. pages cm 1. Video games—Evaluation. 2. Video games—Design. 3. Video games—Psychological aspects. 4. Video games—Social aspects. I. Title. GV1469.15.F46 2014 794.8′1536—dc23 2014003657</p>
+</div><div class="translation" lang="zh"><p>Fernández-Vara, Clara. 《游戏分析导论》（<em>Introduction to game analysis</em>）/ 克拉拉·费尔南德斯-瓦拉（Clara Fernández-Vara）. 页数 厘米. 1. 电子游戏——评估。2. 电子游戏——设计。3. 电子游戏——心理学层面。4. 电子游戏——社会层面。I. 书名。GV1469.15.F46 2014 794.8′1536—dc23 2014003657</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00018"><div class="original" lang="en"><p>ISBN: 978-0-415-70326-0 (hbk) ISBN: 978-0-415-70327-7 (pbk) ISBN: 978-0-203-79477-7 (ebk)</p>
+</div><div class="translation" lang="zh"><p>ISBN：978-0-415-70326-0（精装） ISBN：978-0-415-70327-7（平装） ISBN：978-0-203-79477-7（电子书）</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00019"><div class="original" lang="en"><p>Typeset in Warnock Pro by Apex CoVantage, LLC</p>
+</div><div class="translation" lang="zh"><p>由 Apex CoVantage, LLC 采用 Warnock Pro 字体排版</p>
+</div></div>
+<h2 id="u-d522230dffed-final-00020" data-heading><span class="anchor-alias" id="s-3" data-alias-for="u-d522230dffed-final-00020"></span><span class="heading-original" lang="en"><span class="page-mark" title="原书第v页">v</span> Contents
+
+</span><span class="heading-chinese"><span class="page-mark" title="原书第v页">v</span> 目录
+
+</span></h2>
+<div class="bilingual-pair" id="u-d522230dffed-final-00021"><div class="original" lang="en"><p><em>List of Figures xi</em></p>
+</div><div class="translation" lang="zh"><p><em>插图目录 xi</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00022"><div class="original" lang="en"><p><em>Acknowledgments xii</em></p>
+</div><div class="translation" lang="zh"><p><em>致谢 xii</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00023"><div class="original" lang="en"><p>1 The Whys and Wherefores of Game Analysis 1</p>
+</div><div class="translation" lang="zh"><p>1 游戏分析的缘由与目的 1</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00024"><div class="original" lang="en"><p>How Are Games Texts? 5</p>
+</div><div class="translation" lang="zh"><p>游戏何以成为文本？ 5</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00025"><div class="original" lang="en"><p>What Is Textual Analysis? 8</p>
+</div><div class="translation" lang="zh"><p>什么是文本分析？ 8</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00026"><div class="original" lang="en"><p>Game Analysis for All 9</p>
+</div><div class="translation" lang="zh"><p>面向所有人的游戏分析 9</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00027"><div class="original" lang="en"><p>The Building Blocks and Areas of Study of Game Analysis 13</p>
+</div><div class="translation" lang="zh"><p>游戏分析的构成要素与研究领域 13</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00028"><div class="original" lang="en"><p><em>The Context 14</em></p>
+</div><div class="translation" lang="zh"><p><em>语境 14</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00029"><div class="original" lang="en"><p><em>Game Overview 14</em></p>
+</div><div class="translation" lang="zh"><p><em>游戏概览 14</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00030"><div class="original" lang="en"><p><em>Formal Aspects 15</em></p>
+</div><div class="translation" lang="zh"><p><em>形式层面 15</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00031"><div class="original" lang="en"><p>Defining the Area of Study and Our Audience 17</p>
+</div><div class="translation" lang="zh"><p>界定研究领域与目标读者 17</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00032"><div class="original" lang="en"><p>Are We Ready? 19</p>
+</div><div class="translation" lang="zh"><p>我们准备好了吗？ 19</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00033"><div class="original" lang="en"><p>2 Preparing for the Analysis 23</p>
+</div><div class="translation" lang="zh"><p>2 为分析做准备 23</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00034"><div class="original" lang="en"><p>Your Analysis Is as Good as Your Sources 24</p>
+</div><div class="translation" lang="zh"><p>分析的质量取决于资料来源 24</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00035"><div class="original" lang="en"><p>Playing the Game Critically 26</p>
+</div><div class="translation" lang="zh"><p>批判性地游玩游戏 26</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00036"><div class="original" lang="en"><p><em>What Does “Finished” Mean? 27</em></p>
+</div><div class="translation" lang="zh"><p><em>“玩完”意味着什么？ 27</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00037"><div class="original" lang="en"><p><em>Interactivity and Critical Distance 28</em></p>
+</div><div class="translation" lang="zh"><p><em>互动性与批判性距离 28</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00038"><div class="original" lang="en"><p>Exercise: What Type of Player Are You? 29</p>
+</div><div class="translation" lang="zh"><p>练习：你是哪种类型的玩家？ 29</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00039"><div class="original" lang="en"><p>Walkthroughs and Cheats 30</p>
+</div><div class="translation" lang="zh"><p>攻略与作弊 30</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00040"><div class="original" lang="en"><p>Gathering Information About the Game 32</p>
+</div><div class="translation" lang="zh"><p>收集关于游戏的信息 32</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00041"><div class="original" lang="en"><p>Overview of Possible Resources 35</p>
+</div><div class="translation" lang="zh"><p>可用资料来源概览 35</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00042"><div class="original" lang="en"><p><em>Game Box and Manual 35</em></p>
+</div><div class="translation" lang="zh"><p><em>游戏包装盒与说明书 35</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00043"><div class="original" lang="en"><p><em>Game Reviews 37</em></p>
+</div><div class="translation" lang="zh"><p><em>游戏评测 37</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00044"><div class="original" lang="en"><p><em>Academic Articles 37</em></p>
+</div><div class="translation" lang="zh"><p><em>学术论文 37</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00045"><div class="original" lang="en"><p><em>Press Releases and Advertisements 37</em></p>
+</div><div class="translation" lang="zh"><p><em>新闻稿与广告 37</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00046"><div class="original" lang="en"><p><em>Newspaper Articles 38</em></p>
+</div><div class="translation" lang="zh"><p><em>报刊文章 38</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00047"><div class="original" lang="en"><p><span class="page-mark" title="原书第vi页">vi</span> <em>Developer Diaries and Talks 38</em></p>
+</div><div class="translation" lang="zh"><p><span class="page-mark" title="原书第vi页">vi</span> <em>开发者日志与演讲 38</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00048"><div class="original" lang="en"><p><em>Postmortems 39</em></p>
+</div><div class="translation" lang="zh"><p><em>开发复盘 39</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00049"><div class="original" lang="en"><p><em>Resorting to Pre-existing Theories to</em> <em>Understand Games 40</em></p>
+</div><div class="translation" lang="zh"><p><em>借助既有理论理解游戏 40</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00050"><div class="original" lang="en"><p>Access to the Game and Accounting for Your Sources 40</p>
+</div><div class="translation" lang="zh"><p>获取游戏与说明资料来源 40</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00051"><div class="original" lang="en"><p>Secondary Sources 44</p>
+</div><div class="translation" lang="zh"><p>二手资料 44</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00052"><div class="original" lang="en"><p>Player Data 46</p>
+</div><div class="translation" lang="zh"><p>玩家数据 46</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00053"><div class="original" lang="en"><p>Preparing to Analyze Virtual Worlds 46</p>
+</div><div class="translation" lang="zh"><p>准备分析虚拟世界 46</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00054"><div class="original" lang="en"><p>The Problem with Spoilers 48</p>
+</div><div class="translation" lang="zh"><p>剧透问题 48</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00055"><div class="original" lang="en"><p>The Readiness Is All 49</p>
+</div><div class="translation" lang="zh"><p>准备即是一切 49</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00056"><div class="original" lang="en"><p>Text box: Walkthrough on How to Prepare to Analyze a Game 50</p>
+</div><div class="translation" lang="zh"><p>文本框：游戏分析准备攻略 50</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00057"><div class="original" lang="en"><p>3 Areas of Analysis 1: Context 55</p>
+</div><div class="translation" lang="zh"><p>3 分析领域一：语境 55</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00058"><div class="original" lang="en"><p>Context Helps Understand the Game 57</p>
+</div><div class="translation" lang="zh"><p>语境有助于理解游戏 57</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00059"><div class="original" lang="en"><p>What Counts as Context? 58</p>
+</div><div class="translation" lang="zh"><p>什么属于语境？ 58</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00060"><div class="original" lang="en"><p>Context: The Building Blocks 59</p>
+</div><div class="translation" lang="zh"><p>语境：构成要素 59</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00061"><div class="original" lang="en"><p>Context Inside the Game 60</p>
+</div><div class="translation" lang="zh"><p>游戏内部的语境 60</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00062"><div class="original" lang="en"><p><em>Further Reading 61</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 61</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00063"><div class="original" lang="en"><p>Exercise: Mapping Gameplay 62</p>
+</div><div class="translation" lang="zh"><p>练习：绘制游戏玩法图谱 62</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00064"><div class="original" lang="en"><p>Production Team 64</p>
+</div><div class="translation" lang="zh"><p>制作团队 64</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00065"><div class="original" lang="en"><p><em>Further Reading 67</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 67</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00066"><div class="original" lang="en"><p>Game Genre 67</p>
+</div><div class="translation" lang="zh"><p>游戏类型 67</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00067"><div class="original" lang="en"><p><em>Further Reading 70</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 70</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00068"><div class="original" lang="en"><p>Exercise: Genre History 70</p>
+</div><div class="translation" lang="zh"><p>练习：类型史 70</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00069"><div class="original" lang="en"><p>Technological Context 70</p>
+</div><div class="translation" lang="zh"><p>技术语境 70</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00070"><div class="original" lang="en"><p><em>Further Reading 74</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 74</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00071"><div class="original" lang="en"><p>Exercise: Platform Comparison 74</p>
+</div><div class="translation" lang="zh"><p>练习：平台比较 74</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00072"><div class="original" lang="en"><p>Socio-historical Context 74</p>
+</div><div class="translation" lang="zh"><p>社会历史语境 74</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00073"><div class="original" lang="en"><p><em>Further Reading 75</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 75</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00074"><div class="original" lang="en"><p>Economic Context 76</p>
+</div><div class="translation" lang="zh"><p>经济语境 76</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00075"><div class="original" lang="en"><p><em>Further Reading 77</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 77</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00076"><div class="original" lang="en"><p>Audience 77</p>
+</div><div class="translation" lang="zh"><p>受众 77</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00077"><div class="original" lang="en"><p>Exercise: What Makes a Game Hardcore? 79</p>
+</div><div class="translation" lang="zh"><p>练习：是什么让一款游戏成为硬核游戏？ 79</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00078"><div class="original" lang="en"><p>Relations to Other Media 80</p>
+</div><div class="translation" lang="zh"><p>与其他媒介的关系 80</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00079"><div class="original" lang="en"><p><em>Further Reading 83</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 83</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00080"><div class="original" lang="en"><p>To Sum Up 83</p>
+</div><div class="translation" lang="zh"><p>小结 83</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00081"><div class="original" lang="en"><p><span class="page-mark" title="原书第vii页">vii</span> 4 Areas of Analysis 2: Game Overview 86</p>
+</div><div class="translation" lang="zh"><p><span class="page-mark" title="原书第vii页">vii</span> 4 分析领域二：游戏概览 86</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00082"><div class="original" lang="en"><p>Game Overview: Building Blocks 87</p>
+</div><div class="translation" lang="zh"><p>游戏概览：构成要素 87</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00083"><div class="original" lang="en"><p>Number of Players 88</p>
+</div><div class="translation" lang="zh"><p>玩家数量 88</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00084"><div class="original" lang="en"><p><em>Single Player vs. Game 88</em></p>
+</div><div class="translation" lang="zh"><p><em>单人对抗游戏 88</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00085"><div class="original" lang="en"><p><em>Multiple Players vs. Game 89</em></p>
+</div><div class="translation" lang="zh"><p><em>多人对抗游戏 89</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00086"><div class="original" lang="en"><p><em>Player vs. Player 89</em></p>
+</div><div class="translation" lang="zh"><p><em>玩家对抗玩家 89</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00087"><div class="original" lang="en"><p><em>Multilateral Competition 89</em></p>
+</div><div class="translation" lang="zh"><p><em>多边竞争 89</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00088"><div class="original" lang="en"><p><em>Team Competition 90</em></p>
+</div><div class="translation" lang="zh"><p><em>团队竞争 90</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00089"><div class="original" lang="en"><p><em>Unilateral Competition 90</em></p>
+</div><div class="translation" lang="zh"><p><em>单边竞争 90</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00090"><div class="original" lang="en"><p><em>Cooperative Play 90</em></p>
+</div><div class="translation" lang="zh"><p><em>合作游玩 90</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00091"><div class="original" lang="en"><p><em>Further Reading 93</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 93</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00092"><div class="original" lang="en"><p>Exercise: How Many Players Can Play This Game? 93</p>
+</div><div class="translation" lang="zh"><p>练习：这款游戏可以有多少名玩家游玩？ 93</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00093"><div class="original" lang="en"><p>Rules and Goals of the Game/Game Modes 94</p>
+</div><div class="translation" lang="zh"><p>游戏的规则与目标／游戏模式 94</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00094"><div class="original" lang="en"><p><em>Further Reading 97</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 97</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00095"><div class="original" lang="en"><p>Exercise: Getting to the Core of How to Play a Game 97</p>
+</div><div class="translation" lang="zh"><p>练习：把握游戏玩法的核心 97</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00096"><div class="original" lang="en"><p>Game Mechanics 97</p>
+</div><div class="translation" lang="zh"><p>游戏机制 97</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00097"><div class="original" lang="en"><p><em>Further Reading 99</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 99</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00098"><div class="original" lang="en"><p>Exercise: Counting the Verbs 99</p>
+</div><div class="translation" lang="zh"><p>练习：清点动词 99</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00099"><div class="original" lang="en"><p>Spaces of the Game 100</p>
+</div><div class="translation" lang="zh"><p>游戏的空间 100</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00100"><div class="original" lang="en"><p><em>Further Reading 104</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 104</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00101"><div class="original" lang="en"><p>Fictional World of the Game 104</p>
+</div><div class="translation" lang="zh"><p>游戏的虚构世界 104</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00102"><div class="original" lang="en"><p><em>Further Reading 106</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 106</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00103"><div class="original" lang="en"><p>Story 106</p>
+</div><div class="translation" lang="zh"><p>故事 106</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00104"><div class="original" lang="en"><p><em>Further Reading 109</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 109</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00105"><div class="original" lang="en"><p>Exercise: What Makes a Game Story-driven? 109</p>
+</div><div class="translation" lang="zh"><p>练习：是什么让一款游戏成为故事驱动型游戏？ 109</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00106"><div class="original" lang="en"><p>Gameplay Experience 109</p>
+</div><div class="translation" lang="zh"><p>游戏玩法体验 109</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00107"><div class="original" lang="en"><p><em>Further Reading 111</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 111</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00108"><div class="original" lang="en"><p>Exercise: Player-watching 111</p>
+</div><div class="translation" lang="zh"><p>练习：观察玩家 111</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00109"><div class="original" lang="en"><p>Game Communities 111</p>
+</div><div class="translation" lang="zh"><p>游戏社群 111</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00110"><div class="original" lang="en"><p><em>Further Reading 113</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 113</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00111"><div class="original" lang="en"><p>To Sum Up 113</p>
+</div><div class="translation" lang="zh"><p>小结 113</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00112"><div class="original" lang="en"><p>5 Areas of Analysis 3: Formal Elements 117</p>
+</div><div class="translation" lang="zh"><p>5 分析领域三：形式要素 117</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00113"><div class="original" lang="en"><p>Exercise: Learning from Bad Games 121</p>
+</div><div class="translation" lang="zh"><p>练习：向糟糕的游戏学习 121</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00114"><div class="original" lang="en"><p>Formal Elements: Building Blocks 122</p>
+</div><div class="translation" lang="zh"><p>形式要素：构成要素 122</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00115"><div class="original" lang="en"><p>Rules of the World 122</p>
+</div><div class="translation" lang="zh"><p>世界的规则 122</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00116"><div class="original" lang="en"><p><span class="page-mark" title="原书第viii页">viii</span> <em>Further Reading 123</em></p>
+</div><div class="translation" lang="zh"><p><span class="page-mark" title="原书第viii页">viii</span> <em>延伸阅读 123</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00117"><div class="original" lang="en"><p>Exercise: Matching the Verbs with the Fictional World 124</p>
+</div><div class="translation" lang="zh"><p>练习：将动词与虚构世界相匹配 124</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00118"><div class="original" lang="en"><p>Diegetic vs. Extradiegetic Rules 125</p>
+</div><div class="translation" lang="zh"><p>叙事内规则与叙事外规则 125</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00119"><div class="original" lang="en"><p><em>Further Reading 126</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 126</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00120"><div class="original" lang="en"><p>Save Games 126</p>
+</div><div class="translation" lang="zh"><p>游戏存档 126</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00121"><div class="original" lang="en"><p><em>Further Reading 127</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 127</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00122"><div class="original" lang="en"><p>Relationship between Rules and the Fictional World 128</p>
+</div><div class="translation" lang="zh"><p>规则与虚构世界的关系 128</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00123"><div class="original" lang="en"><p><em>Further Reading 130</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 130</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00124"><div class="original" lang="en"><p>Exercise: Simulation vs. Representation 130</p>
+</div><div class="translation" lang="zh"><p>练习：模拟与表征 130</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00125"><div class="original" lang="en"><p>Values and Procedural Rhetoric 131</p>
+</div><div class="translation" lang="zh"><p>价值观与程序修辞 131</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00126"><div class="original" lang="en"><p><em>Further Reading 133</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 133</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00127"><div class="original" lang="en"><p>Exercise: Serious Games 133</p>
+</div><div class="translation" lang="zh"><p>练习：严肃游戏 133</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00128"><div class="original" lang="en"><p>Procedural Content vs. Hard-coded Content 134</p>
+</div><div class="translation" lang="zh"><p>程序生成内容与硬编码内容 134</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00129"><div class="original" lang="en"><p><em>Further Reading 136</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 136</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00130"><div class="original" lang="en"><p>Game Dynamics 136</p>
+</div><div class="translation" lang="zh"><p>游戏动态 136</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00131"><div class="original" lang="en"><p><em>Further Reading 139</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 139</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00132"><div class="original" lang="en"><p>The Gap between the Player and the Game: Mediation 139</p>
+</div><div class="translation" lang="zh"><p>玩家与游戏之间的间隙：中介作用 139</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00133"><div class="original" lang="en"><p><em>Further Reading 142</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 142</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00134"><div class="original" lang="en"><p>Control Schemes and Peripherals 142</p>
+</div><div class="translation" lang="zh"><p>操控方案与外设 142</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00135"><div class="original" lang="en"><p><em>Further Reading 144</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 144</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00136"><div class="original" lang="en"><p>Exercise: How “Intuitive” Are the Controls? 144</p>
+</div><div class="translation" lang="zh"><p>练习：操控究竟有多“直观”？ 144</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00137"><div class="original" lang="en"><p>Difficulty Levels/Game Balance 145</p>
+</div><div class="translation" lang="zh"><p>难度等级／游戏平衡 145</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00138"><div class="original" lang="en"><p><em>Further Reading 148</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 148</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00139"><div class="original" lang="en"><p>Exercise: Hard Games Are Fun Too 148</p>
+</div><div class="translation" lang="zh"><p>练习：高难度游戏同样好玩 148</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00140"><div class="original" lang="en"><p>Representation (Visual Design, Sound Design, and Music) 149</p>
+</div><div class="translation" lang="zh"><p>表征（视觉设计、音效设计与音乐） 149</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00141"><div class="original" lang="en"><p><em>Further Reading 151</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 151</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00142"><div class="original" lang="en"><p>Rule-driven vs. Goal-driven Games 151</p>
+</div><div class="translation" lang="zh"><p>规则驱动型游戏与目标驱动型游戏 151</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00143"><div class="original" lang="en"><p><em>Further Reading 154</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 154</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00144"><div class="original" lang="en"><p>Exercise: Goal Structure 154</p>
+</div><div class="translation" lang="zh"><p>练习：目标结构 154</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00145"><div class="original" lang="en"><p>Levels and Level Design 155</p>
+</div><div class="translation" lang="zh"><p>关卡与关卡设计 155</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00146"><div class="original" lang="en"><p><em>Further Reading 160</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 160</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00147"><div class="original" lang="en"><p>Exercise: Wordless Tutorials 160</p>
+</div><div class="translation" lang="zh"><p>练习：无文字教程 160</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00148"><div class="original" lang="en"><p>Choice Design 161</p>
+</div><div class="translation" lang="zh"><p>选择设计 161</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00149"><div class="original" lang="en"><p><em>Further Reading 163</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 163</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00150"><div class="original" lang="en"><p>Exercise: Examining Moral Choices 163</p>
+</div><div class="translation" lang="zh"><p>练习：审视道德选择 163</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00151"><div class="original" lang="en"><p>Cheats/Hacks/Mods/Bugs 164</p>
+</div><div class="translation" lang="zh"><p>作弊码／破解／模组／程序漏洞 164</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00152"><div class="original" lang="en"><p><em>Further Reading 167</em></p>
+</div><div class="translation" lang="zh"><p><em>延伸阅读 167</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00153"><div class="original" lang="en"><p>Exercise: Fan Remakes 167</p>
+</div><div class="translation" lang="zh"><p>练习：粉丝重制版 167</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00154"><div class="original" lang="en"><p>To Sum Up 168</p>
+</div><div class="translation" lang="zh"><p>小结 168</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00155"><div class="original" lang="en"><p><span class="page-mark" title="原书第ix页">ix</span> 6 Writing the Analysis 173</p>
+</div><div class="translation" lang="zh"><p><span class="page-mark" title="原书第ix页">ix</span> 6 撰写分析 173</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00156"><div class="original" lang="en"><p>Types of Analyses: Overview 177</p>
+</div><div class="translation" lang="zh"><p>分析类型：概览 177</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00157"><div class="original" lang="en"><p>Exercise: Analyzing the Analysis 178</p>
+</div><div class="translation" lang="zh"><p>练习：剖析分析文本 178</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00158"><div class="original" lang="en"><p>Game Summary: The Key Section 179</p>
+</div><div class="translation" lang="zh"><p>游戏概要：核心部分 179</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00159"><div class="original" lang="en"><p>Journalistic Review 181</p>
+</div><div class="translation" lang="zh"><p>新闻式评测 181</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00160"><div class="original" lang="en"><p>Exercise: Write a Retro Review 187</p>
+</div><div class="translation" lang="zh"><p>练习：撰写一篇复古评测 187</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00161"><div class="original" lang="en"><p>Text box: Imitating Bad Writing 187</p>
+</div><div class="translation" lang="zh"><p>文本框：模仿糟糕的写作 187</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00162"><div class="original" lang="en"><p>Historical Analysis 188</p>
+</div><div class="translation" lang="zh"><p>历史分析 188</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00163"><div class="original" lang="en"><p>Exercise: Key Games 193</p>
+</div><div class="translation" lang="zh"><p>练习：关键游戏 193</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00164"><div class="original" lang="en"><p>Game Communities 193</p>
+</div><div class="translation" lang="zh"><p>游戏社群 193</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00165"><div class="original" lang="en"><p>Quantitative vs. Qualitative 195</p>
+</div><div class="translation" lang="zh"><p>定量与定性 195</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00166"><div class="original" lang="en"><p><em>Quantitative Analysis 195</em></p>
+</div><div class="translation" lang="zh"><p><em>定量分析 195</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00167"><div class="original" lang="en"><p><em>Qualitative Analysis 196</em></p>
+</div><div class="translation" lang="zh"><p><em>定性分析 196</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00168"><div class="original" lang="en"><p>The Issue with Virtual Worlds 197</p>
+</div><div class="translation" lang="zh"><p>虚拟世界的相关问题 197</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00169"><div class="original" lang="en"><p>Exercise: Expert Players in Online Games 199</p>
+</div><div class="translation" lang="zh"><p>练习：网络游戏中的资深玩家 199</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00170"><div class="original" lang="en"><p>Text box: Close Reading 200</p>
+</div><div class="translation" lang="zh"><p>文本框：细读 200</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00171"><div class="original" lang="en"><p>Illustration of a Theory 201</p>
+</div><div class="translation" lang="zh"><p>理论例证 201</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00172"><div class="original" lang="en"><p>Text box: Defining Your Terms 205</p>
+</div><div class="translation" lang="zh"><p>文本框：界定你的术语 205</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00173"><div class="original" lang="en"><p>Interpretative Analysis 207</p>
+</div><div class="translation" lang="zh"><p>阐释性分析 207</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00174"><div class="original" lang="en"><p>Personal Account 210</p>
+</div><div class="translation" lang="zh"><p>个人记述 210</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00175"><div class="original" lang="en"><p>Exercise: Rewrite the Analysis 215</p>
+</div><div class="translation" lang="zh"><p>练习：改写分析文章 215</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00176"><div class="original" lang="en"><p>Putting It All Together 215</p>
+</div><div class="translation" lang="zh"><p>整合汇总 215</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00177"><div class="original" lang="en"><p>7 Wrapping Things Up 222</p>
+</div><div class="translation" lang="zh"><p>7 收尾与总结 222</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00178"><div class="original" lang="en"><p>The Art of the Rewrite 223</p>
+</div><div class="translation" lang="zh"><p>改写的艺术 223</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00179"><div class="original" lang="en"><p>Including Your Sources 223</p>
+</div><div class="translation" lang="zh"><p>纳入参考资料 223</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00180"><div class="original" lang="en"><p>What Next? 226</p>
+</div><div class="translation" lang="zh"><p>下一步是什么？ 226</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00181"><div class="original" lang="en"><p><em>Appendix I: Sample Analyses 227</em></p>
+</div><div class="translation" lang="zh"><p><em>附录一：分析范例 227</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00182"><div class="original" lang="en"><p>Sample Analysis 1: Journalistic Review 227</p>
+</div><div class="translation" lang="zh"><p>分析范例 1：新闻式评测 227</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00183"><div class="original" lang="en"><p>Sample Analysis 2: Historical Analysis 229</p>
+</div><div class="translation" lang="zh"><p>分析范例 2：历史分析 229</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00184"><div class="original" lang="en"><p>Sample Analysis 3: Games as Examples to Illustrate</p>
+</div><div class="translation" lang="zh"><p>分析范例 3：以游戏为例阐释</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00185"><div class="original" lang="en"><p>a Theory 233</p>
+</div><div class="translation" lang="zh"><p>某一理论 233</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00186"><div class="original" lang="en"><p>Sample Analysis 4: Personal Account 238</p>
+</div><div class="translation" lang="zh"><p>分析范例 4：个人记述 238</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00187"><div class="original" lang="en"><p><span class="page-mark" title="原书第x页">x</span> <em>Appendix II: List of Other Published Analyses 243</em></p>
+</div><div class="translation" lang="zh"><p><span class="page-mark" title="原书第x页">x</span> <em>附录二：其他已发表分析清单 243</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00188"><div class="original" lang="en"><p>Analyses of Individual Games 243</p>
+</div><div class="translation" lang="zh"><p>单款游戏分析 243</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00189"><div class="original" lang="en"><p>Collections of Game Analyses 244</p>
+</div><div class="translation" lang="zh"><p>游戏分析文集 244</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00190"><div class="original" lang="en"><p>Analyses of Game Communities 245</p>
+</div><div class="translation" lang="zh"><p>游戏社群分析 245</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00191"><div class="original" lang="en"><p><em>Glossary 246</em></p>
+</div><div class="translation" lang="zh"><p><em>术语表 246</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00192"><div class="original" lang="en"><p><em>Ludography 253</em></p>
+</div><div class="translation" lang="zh"><p><em>游戏目录 253</em></p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00193"><div class="original" lang="en"><p><em>Index 264</em></p>
+</div><div class="translation" lang="zh"><p><em>索引 264</em></p>
+</div></div>
+<h2 id="u-d522230dffed-final-00194" data-heading><span class="anchor-alias" id="s-4" data-alias-for="u-d522230dffed-final-00194"></span><span class="heading-original" lang="en"><span class="page-mark" title="原书第xi页">xi</span> Figures
+
+</span><span class="heading-chinese"><span class="page-mark" title="原书第xi页">xi</span> 插图目录
+
+</span></h2>
+<div class="bilingual-pair" id="u-d522230dffed-final-00195"><div class="original" lang="en"><p>2.1 Comparison between the covers for the game <em>Ico</em> (2001). 36</p>
+</div><div class="translation" lang="zh"><p>2.1 游戏《ICO》（<em>Ico</em>，2001）不同封面的比较。 36</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00196"><div class="original" lang="en"><p>2.2 <em>Knight Lore</em> (1984), developed for the MSX, running on an emulator for OSX. 43</p>
+</div><div class="translation" lang="zh"><p>2.2 为 MSX 开发的《骑士传说》（<em>Knight Lore</em>，1984），运行于 OSX 模拟器上。 43</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00197"><div class="original" lang="en"><p>2.3 Comparison between the original version of <em>Pac-Man</em> (1981) and its Atari 2600 port (1981). 44</p>
+</div><div class="translation" lang="zh"><p>2.3 原版《吃豆人》（<em>Pac-Man</em>，1981）与其雅达利 2600（Atari 2600）移植版（1981）的比较。 44</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00198"><div class="original" lang="en"><p>4.1 Different multiplayer configurations. 89</p>
+</div><div class="translation" lang="zh"><p>4.1 不同的多人游戏配置方式。 89</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00199"><div class="original" lang="en"><p>4.2 In <em>Galaxian</em>, the player controls the ship at the bottom, while the ships move sideways and then flow down the screen. 102</p>
+</div><div class="translation" lang="zh"><p>4.2 在《小蜜蜂》（<em>Galaxian</em>）中，玩家控制屏幕底部的飞船，而敌方飞船先横向移动，随后向下俯冲。 102</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00200"><div class="original" lang="en"><p>5.1 The overlap between the rules and the fictional world is the simulation; the more overlap there is between rules and world, the more nuanced the simulation will be. 129</p>
+</div><div class="translation" lang="zh"><p>5.1 规则与虚构世界的重叠部分即为模拟；规则与世界重叠越多，模拟就越精细。 129</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00201"><div class="original" lang="en"><p>5.2 Illustration of the zone of flow finds a balance between the skill required and the difficulty of the challenge. 147</p>
+</div><div class="translation" lang="zh"><p>5.2 心流区间（zone of flow）示意图：在所需技能与挑战难度之间取得平衡。 147</p>
+</div></div>
+<h2 id="u-d522230dffed-final-00202" data-heading><span class="anchor-alias" id="s-5" data-alias-for="u-d522230dffed-final-00202"></span><span class="heading-original" lang="en"><span class="page-mark" title="原书第xii页">xii</span> Acknowledgments
+
+</span><span class="heading-chinese"><span class="page-mark" title="原书第xii页">xii</span> 致谢
+
+</span></h2>
+<div class="bilingual-pair" id="u-d522230dffed-final-00203"><div class="original" lang="en"><p>This book started as a class handout for undergraduate students, whose goal was to provide some guidelines for analyzing games as part of their assignment. I kept expanding the handout until it was actually longer than the assignment students had to write, when I realized that I had a lot to say about the topic.</p>
+</div><div class="translation" lang="zh"><p>本书最初是一份面向本科生的课堂讲义，旨在为他们提供作业中开展游戏分析的若干指南。我不断扩充这份讲义，直到它的篇幅实际上超过了学生需要撰写的作业本身，那时我才意识到自己对这一话题还有许多话要说。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00204"><div class="original" lang="en"><p>First of all, thanks to my students over the years who have written game analyses, from whom I have learned the most in order to write this book.</p>
+</div><div class="translation" lang="zh"><p>首先，感谢多年来撰写游戏分析的历届学生们——为撰写本书，我从他们身上收获最多。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00205"><div class="original" lang="en"><p>Thanks to Mia Consalvo, who was the first to suggest that I should turn the handout into a book, and has provided a lot of support and feedback throughout the whole process of production.</p>
+</div><div class="translation" lang="zh"><p>感谢米娅·康萨尔沃（Mia Consalvo），她最早建议我将这份讲义扩写成书，并在整个写作与出版过程中给予了大量支持与反馈。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00206"><div class="original" lang="en"><p>The concept of this book and a good deal of its writing took place while I was a researcher at the Singapore-MIT GAMBIT Game Lab. My colleagues there, as well as collaborators and visiting scholars, provided much of the support and feedback that kept this book going: Doris Rusch, Geoffrey Long, Jason Begy, Konstantin Mitgutsch, Todd Harper, Abraham Stein, Pilar Lacasa, Jaroslav Svelch, David Finkel, William Uricchio, Philip Tan, Chor Guan Teo, and the rest of the GAMBIT staff and participants in our weekly research meeting.</p>
+</div><div class="translation" lang="zh"><p>本书的构想及相当一部分写作，是在我担任新加坡—麻省理工学院 GAMBIT 游戏实验室（Singapore-MIT GAMBIT Game Lab）研究员期间完成的。那里的同事、合作者及访问学者提供了诸多支持与反馈，使本书得以持续推进：多丽丝·鲁施（Doris Rusch）、杰弗里·朗（Geoffrey Long）、杰森·贝吉（Jason Begy）、康斯坦丁·米特古奇（Konstantin Mitgutsch）、托德·哈珀（Todd Harper）、亚伯拉罕·斯坦（Abraham Stein）、皮拉尔·拉卡萨（Pilar Lacasa）、雅罗斯拉夫·什韦尔赫（Jaroslav Svelch）、戴维·芬克尔（David Finkel）、威廉·乌里基奥（William Uricchio）、Philip Tan、Chor Guan Teo，以及 GAMBIT 实验室的其余工作人员与我们每周研究例会的参与者。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00207"><div class="original" lang="en"><p>Many thanks as well to Nick Montfort, who lent me a space to continue researching at The Trope Tank in MIT, and provided constant inspiration and challenges that have found their way into the book.</p>
+</div><div class="translation" lang="zh"><p>同样非常感谢尼克·蒙特福特（Nick Montfort），他在麻省理工学院的 Trope Tank 实验室（The Trope Tank）为我提供了继续开展研究的空间，并不断给予我启发与思想碰撞，这些内容最终都融入了本书之中。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00208"><div class="original" lang="en"><p>Thanks to all who provided resources and feedback as the manuscript was taking final shape: Jesper Juul, Mikael Jakobsson, Brendan Keogh, Chris Dahlen, Mattie Brice, Joel Goodwin, Nina Huntenman, T.L. Taylor, and the anonymous reviewers of the proposal.</p>
+</div><div class="translation" lang="zh"><p>感谢所有在书稿最终成型阶段提供资料与反馈的同仁：耶斯珀·尤尔（Jesper Juul）、米凯尔·雅各布松（Mikael Jakobsson）、布伦丹·基奥（Brendan Keogh）、克里斯·达伦（Chris Dahlen）、马蒂·布赖斯（Mattie Brice）、乔尔·古德温（Joel Goodwin）、妮娜·亨特曼（Nina Huntenman）、T.L. 泰勒（T.L. Taylor），以及本书选题计划书的匿名评审专家。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00209"><div class="original" lang="en"><p>My editor Erica Wetter and Simon Jacobs, editorial assistant, have been supportive and patient, and always had ideas and solutions whenever I was stuck. To both, many thanks.</p>
+</div><div class="translation" lang="zh"><p>我的编辑埃丽卡·韦特（Erica Wetter）与编辑助理西蒙·雅各布斯（Simon Jacobs）一直给予我大力支持与充分耐心，每当我陷入写作瓶颈时，他们总能提出思路与解决办法。谨向二位致以诚挚谢意。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00210"><div class="original" lang="en"><p>The inspiration from this book comes from many years of writing literary analyses, which helped me come up with my own model to analyze media as texts. Thanks to my literature professors through the years, especially: mi padre, Jesús Fernández Montes y el otro Jesús en el Instituto Parla III, Robert Shepherd, Manuel Aguirre, and Philip Sutton, whose handouts on how to analyze a theatrical performance were the model I used for the original guide.</p>
+</div><div class="translation" lang="zh"><p>本书的灵感源于我多年来撰写文学分析的经历，这些积累帮助我形成了将媒介作为文本加以分析的自有模型。感谢多年来教导过我的各位文学师长，特别是：我的父亲赫苏斯·费尔南德斯·蒙特斯（Jesús Fernández Montes）以及帕尔拉第三中学（Instituto Parla III）的另一位赫苏斯，罗伯特·谢泼德（Robert Shepherd）、曼努埃尔·阿吉雷（Manuel Aguirre），以及菲利普·萨顿（Philip Sutton）——他关于如何分析戏剧演出的讲义正是我最初编写这份指南时所参照的范本。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00211"><div class="original" lang="en"><p>And of course this book would not be here without the unfailing support of my husband Matt, who is my living encyclopedia of games and gives me cuddles so I can keep going.</p>
+</div><div class="translation" lang="zh"><p>当然，如果没有我丈夫马特（Matt）始终如一的支持，这本书也不会问世；他是我的“游戏活百科”，还时常用拥抱给我打气，让我能够坚持下去。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00212"><div class="original" lang="en"><p><span class="page-mark" title="原书第xiii页">xiii</span> To all of them goes my gratitude. The faults in this work are my own.</p>
+</div><div class="translation" lang="zh"><p><span class="page-mark" title="原书第xiii页">xiii</span> 谨向以上诸位致以诚挚谢意。本书中若有疏漏之处，概由我本人负责。</p>
+</div></div>
+<div class="bilingual-pair" id="u-d522230dffed-final-00213"><div class="original" lang="en"><p><span class="page-mark" title="原书第xiv页">xiv</span> This page intentionally left blank</p>
+</div><div class="translation" lang="zh"><p><span class="page-mark" title="原书第xiv页">xiv</span> 本页特意留白</p>
+</div></div>
+<section class="reading-access-gate" id="member-reading" data-reading-gate data-login-anchor="u-d522230dffed-final-00214" aria-labelledby="member-reading-title"><div class="reading-access-fade" aria-hidden="true"><span></span><span></span><span></span></div><div class="reading-access-message"><h2 id="member-reading-title">登入，继续完整阅读</h2><p>登录后可阅读正文、保存高亮批注及导出。</p><button type="button" data-login-reading>登入阅读</button></div></section></article><section class="related graph-section" id="related" data-heading><h2>关系图谱</h2><div class="local-library-graph" data-library-graph data-graph-root="d522230dffed58"></div></section></main></div><footer class="archive-footer"><p><a href="mailto:ivanhughyifanhu@gmail.com">ivanhughyifanhu@gmail.com</a><span aria-hidden="true"> · </span><a href="https://ivanyifanhu.github.io/" target="_blank" rel="noopener noreferrer">个人网页</a></p><p><a class="archive-license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer"><img src="../../assets/cc-by-nc-sa-4.0.png" alt="CC BY-NC-SA 4.0" width="80" height="28">馆方原创内容：CC BY-NC-SA 4.0</a><span>；第三方内容依原许可，其他权利由各权利人保留 · All other rights reserved.</span></p></footer></body></html>
