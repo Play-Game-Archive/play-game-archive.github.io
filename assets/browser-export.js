@@ -130,6 +130,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
       if(node.nodeType!==Node.ELEMENT_NODE)return '';
       const tag=node.localName;
       if(node.classList.contains('page-mark'))return node.textContent;if(node.classList.contains('source-continuation'))return [...node.childNodes].map(md).join('');
+      if(node.classList.contains('image-page-spread'))return '\n\n'+node.outerHTML+'\n\n';
       if(tag==='img')return '!['+plain(node.alt||'')+']('+node.src+')';
       if(tag==='pre'){
         const raw=node.textContent,fence='`'.repeat(Math.max(3,...(raw.match(/`+/g)||[]).map(v=>v.length+1))),language=node.querySelector('code')?.className.match(/(?:^|\s)language-([^\s]+)/)?.[1]||'text';
@@ -157,7 +158,8 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
       if(tag==='li'){
         const list=node.parentElement,ordered=list?.localName==='ol',siblings=[...list.children].filter(n=>n.localName==='li'),hiddenMarker=node.style.listStyleType==='none'||list.style.listStyleType==='none';
         const prefix=hiddenMarker?'':ordered?((Number(list.getAttribute('start'))||1)+siblings.indexOf(node))+'. ':'- ',lines=text.trim().split('\n');
-        return '\n'+prefix+lines[0]+lines.slice(1).map(line=>'\n'+(line?'    '+line:'')).join('');
+        const before=node.hasAttribute('data-page-before-item')?lines[0].match(/^(\[turn to page [^\]]+\])/):null;if(before)lines[0]=lines[0].slice(before[1].length);
+        return '\n'+(before?before[1]:'')+prefix+lines[0]+lines.slice(1).map(line=>'\n'+(line?'    '+line:'')).join('');
       }
       if(tag==='ul'||tag==='ol')return '\n'+anchor(node)+text+'\n';
       if(tag==='br')return '  \n';
