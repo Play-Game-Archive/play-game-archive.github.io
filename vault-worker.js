@@ -4,7 +4,7 @@ const api = 'https://api.github.com/';
 const owner = 'Play-Game-Archive';
 const ownerId = 358516810;
 const repo = 'repos/' + owner + '/play-game-archive-notes';
-const revision = '46ef119dda4e43fd72db82069bf2348b8a4f2e0a';
+const revision = '570e99adc53d262b053e00343bdacca218c13c0e';
 const oauthKeyPath = 'contents/reading-envelope.json?ref=owner-access';
 const publicFiles = new Set([
   '/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png',
@@ -247,6 +247,21 @@ async function loadEncrypted(object, active) {
   encryptedRequests.set(object, pending);
   return pending;
 }
+async function readVaultPayload(active, [object, , , chunks]) {
+  async function readPart(id) {
+    if (!/^[0-9a-f]{64}$/.test(id)) throw new Error('资料馆分块索引无效。');
+    const encrypted = await loadEncrypted(id, active);
+    return decryptExact(active.key, encrypted, id, 'blobs/' + id.slice(0, 2) + '/' + id + '.bin', active.token);
+  }
+  if (chunks === undefined) return readPart(object);
+  if (!Array.isArray(chunks) || !chunks.length) throw new Error('资料馆分块索引无效。');
+  const parts = [];
+  for (const id of chunks) parts.push(await readPart(id));
+  const data = await new Blob(parts).arrayBuffer();
+  const verified = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)), b => b.toString(16).padStart(2, '0')).join('');
+  if (verified !== object) throw new Error('资料馆文件完整性校验失败。');
+  return data;
+}
 async function openFile(active, path, change) {
   if (!manifestPromise) manifestPromise = manifest(active).catch(error => { manifestPromise = null; throw error; });
   const files = await manifestPromise;
@@ -257,8 +272,7 @@ async function openFile(active, path, change) {
   let body = clearFiles.get(object);
   if (body) { clearFiles.delete(object); clearFiles.set(object, body); }
   else {
-    const bytes = await loadEncrypted(object, active);
-    const clear = await decryptExact(active.key, bytes, object, 'blobs/' + object.slice(0, 2) + '/' + object + '.bin', active.token);
+    const clear = await readVaultPayload(active, record);
     body = compressed ? await inflate(clear) : clear;
     if (change !== generation || (await session()) !== active) return null;
     // Large search indexes are not retained alongside long reading pages.

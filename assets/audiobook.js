@@ -51,6 +51,7 @@
       <label>个人 API 密钥<input type="password" autocomplete="off" data-tts-api-key placeholder="仅在当前播放页使用"></label>
       <label>AI 声音<select data-tts-api-voice><option value="alloy">Alloy</option><option value="ash">Ash</option><option value="coral">Coral</option><option value="echo">Echo</option><option value="fable">Fable</option><option value="onyx" selected>Onyx · 浑厚</option><option value="nova">Nova</option><option value="sage">Sage</option><option value="shimmer">Shimmer</option><option value="marin">Marin</option><option value="cedar">Cedar · 温润</option></select></label>
       <label data-tts-local-field>普通话声色<select data-tts-local-voice><option value="52">沉稳 · 低声线</option><option value="88">温和 · 中声线</option><option value="33">明亮 · 高声线</option></select></label>
+      <label>起播方式<select data-tts-buffer><option value="live">首段生成即播放</option><option value="buffered">先缓冲约半分钟</option><option value="complete">所选范围备好再播放 · 适合锁屏</option></select></label>
       <label>一次准备范围<select data-tts-scope><option value="1000">从此处起约 1,000 字</option><option value="3000">当前处起约 3,000 字符</option><option value="12000">当前处起约 12,000 字符</option><option value="chapter">本章剩余全文</option></select></label>
       <p data-tts-estimate></p><label class="audiobook-consent"><input type="checkbox" data-tts-consent> 我确认只发送以上范围至个人 API，了解会产生费用</label>
       <button type="button" data-tts-prepare>合成并播放</button><button type="button" data-tts-cancel-track hidden>取消准备</button>
@@ -449,6 +450,8 @@
     field('external-info').hidden = engine!=='track';
     field('local-field').hidden = engine!=='local';
     field('local-voice').value = voicePrefs.localMandarin || '52';
+    field('buffer').value=voicePrefs.startBuffer || (matchMedia('(pointer: coarse)').matches?'buffered':'live');
+    field('buffer').disabled=!!preparing;
     if(engine==='local' && !track && !preparing) field('play').textContent='播放';
     if(preparing && !track) field('play').textContent='准备中';
     field('prepare').disabled=!!preparing||!account||mode==='playing';
@@ -795,6 +798,7 @@
     halt('idle',undefined,false);releaseTrack();field('consent').checked=false;
     const controller=new AbortController(),signal=controller.signal,ticket=actorEpoch,actor=account,voice=local?Number(field('local-voice').value):field('api-voice').value;
     let voiceWorker;
+    const startBuffer=field('buffer').value;
     const parts=[],timeline=[];let next=0,done=0,total=0,count=0,seconds=0,format='';
     preparing=controller;render(local?'正在载入普通话语音包并生成第一句…':'正在生成开头的声音…');
     const liveSession=()=>sameActor(ticket,actor)&&engine!=='native'&&groupIndex===plan.groupIndex;
@@ -834,13 +838,15 @@
             const a=plan.list[count];timeline.push({unitIndex:a.unitIndex,start:a.start,end:a.end,time:seconds,duration:parts[count].duration});
             seconds+=parts[count].duration;count++;
           }
-          if(!track&&count)swap(true);
+          const firstReady=startBuffer==='live' || count===plan.list.length || (startBuffer==='buffered' && seconds>=30*rate);
+          if(!track&&count&&firstReady)swap(true);
           else if(track?.autoContinue&&count>track.count)swap();
           else if(track&&track.duration-audio.currentTime<4 && seconds-track.duration>=12)swap();
-          field('track-status').textContent='已生成 '+done+' / '+plan.list.length+' 句';
+          field('track-status').textContent='已生成 '+done+' / '+plan.list.length+' 段';
+          if(!track)field('status').textContent=(startBuffer==='complete'?'正在准备所选范围，完成后开始播放':'正在缓冲朗读')+' · '+done+' / '+plan.list.length+' 段';
         }
       }));
-      check();swap();
+      check();swap(!track);
       field('track-status').textContent='连续音轨已就绪 · '+Math.floor(seconds/60)+'分'+Math.floor(seconds%60)+'秒';
       render(mode==='playing'?'可以锁屏继续收听。':'点击播放后可锁屏收听。');
     }catch(e){
@@ -1020,6 +1026,7 @@
     halt('idle',undefined,false);releaseTrack();voicePrefs.localMandarin=newVoice;save(true,true);flushCloud();
     render('已选择普通话声色。');if(playing)prepareTrack();
   });
+  field('buffer').addEventListener('change',()=>{voicePrefs.startBuffer=field('buffer').value;save(true,true);flushCloud();});
   field('scope').addEventListener('change',()=>{field('consent').checked=false;updateEstimate();});
   field('prepare').addEventListener('click',prepareTrack);
   field('cancel-track').addEventListener('click',()=>{preparing?.abort();});
