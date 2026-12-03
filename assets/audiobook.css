@@ -100,3 +100,8 @@ body:has(.audiobook-panel:not([hidden]):not(.audiobook-mini)){overflow:hidden}
 .audiobook-mini .audiobook-controls button{min-height:38px}
 @media (max-width:650px){.audiobook-panel:not(.audiobook-mini){padding-top:max(.8rem,env(safe-area-inset-top));gap:.3rem}.audiobook-art{height:clamp(60px,18vh,132px)}.audiobook-lyric{margin-top:1.1rem}}
 @media (prefers-reduced-motion:reduce){.audiobook-panel *{scroll-behavior:auto}}
+.audiobook-art:not([hidden]){--cover-height:clamp(85px,21vh,185px);display:flex;justify-content:center;align-items:center;height:var(--cover-height);min-height:0}
+.audiobook-art img{width:auto;height:var(--cover-height);max-height:var(--cover-height);min-height:0;max-width:85%;object-fit:contain}
+.audiobook-mini [data-tts-minimize]{display:inline-block}
+.audiobook-trigger.audiobook-onair::after{content:"";position:absolute;width:.5rem;height:.5rem;border-radius:100%;background:#4b7966;top:.2rem;right:.2rem}
+@media(max-width:650px){.audiobook-art:not([hidden]){--cover-height:clamp(60px,18vh,132px)}}

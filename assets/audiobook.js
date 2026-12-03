@@ -58,7 +58,7 @@
     </section>
     <div class="audiobook-position" data-tts-position></div>
     <div class="audiobook-controls" role="group" aria-label="朗读控制">
-      <button type="button" data-tts-prev>上一段</button><button type="button" data-tts-play>播放</button><button type="button" data-tts-next>下一段</button>
+      <button type="button" data-tts-prev>上一句</button><button type="button" data-tts-play>播放</button><button type="button" data-tts-next>下一句</button>
       <button type="button" data-tts-start>本章开头</button><button type="button" data-tts-restore>上次位置</button><button type="button" data-tts-next-chapter>下一章</button>
       <button type="button" data-tts-stop>停止</button><button type="button" data-tts-locate>定位原文</button>
     </div>
@@ -304,9 +304,18 @@
     let maps=chapterMaps.get(group);
     if(!maps){maps={};chapterMaps.set(group,maps);}
     if(!maps[language]){
-      const from=[];let length=0;
-      for(const u of group.units){from.push(length);length+=textOf(u,language).length;}
-      maps[language]={from,length};
+      const from=[],stops=[];let length=0;
+      for(const u of group.units){
+        const text=textOf(u,language);from.push(length);
+        let start=0;while(start<text.length){
+          while(start<text.length&&/\s/u.test(text[start]))start++;
+          if(start>=text.length)break;
+          const bounds=sentenceAt(text,start,unitLang(u));
+          stops.push(length+bounds.start);start=Math.max(start+1,bounds.end);
+        }
+        length+=text.length;
+      }
+      maps[language]={from,length,stops};
     }
     return maps[language];
   }
@@ -315,7 +324,12 @@
     if(!map)return;
     const value=Math.min(map.length,endReached?map.length:(map.from[unitIndex]||0)+offset);
     bar.max=String(map.length);if(document.activeElement!==bar||!bar.matches(':active'))bar.value=String(value);
-    bar.disabled=!map.length;const percent=map.length?Math.round(100*value/map.length):0;
+    bar.disabled=!map.length;
+    const bounds=currentUnit()?sentenceAt(textOf(currentUnit(),language),offset,unitLang(currentUnit())):{start:0};
+    const start=(map.from[unitIndex]||0)+bounds.start;
+    field('prev').disabled=!(map.stops?.length&&start>map.stops[0]);
+    field('next').disabled=!(map.stops?.length&&start<map.stops.at(-1));
+    const percent=map.length?Math.round(100*value/map.length):0;
     field('percent').textContent=percent+'%';bar.setAttribute('aria-valuetext','本章 '+percent+'%');
   }
   function seekChapter(raw){
@@ -410,7 +424,7 @@
     select.value=chosen.voiceURI;
   }
   function render(message) {
-    if(message!==undefined) lastMessage=message;
+    if(message!==undefined) lastMessage=message;button.classList.toggle('audiobook-onair',mode==='playing');
     field('chapter').value=currentGroup()?.id || '';
     field('language').value=language;
     if (!chineseOriginal) field('language').options[1].disabled=!languageHasText(currentGroup(),'zh');
@@ -424,15 +438,14 @@
     }else field('lyric').replaceChildren();
     chapterProgress();
     field('position').textContent=g ? `${g.part ? g.part+' / ' : ''}${g.label} · 第 ${unitIndex+1} / ${g.units.length} 段`+(endReached?' · 已读至章末':'') : '没有可朗读段落。';
-    ['play','start','locate','stop','prev','next','restore','next-chapter'].forEach(key => field(key).disabled=!(account&&g));
+    ['play','start','locate','stop','restore','next-chapter'].forEach(key => field(key).disabled=!(account&&g));
     field('play').disabled=!g||!account||(engine==='native'?(!supported||!selectedVoice()):!track);
     field('voice').closest('label').hidden=engine==='track';
     field('track-settings').hidden=engine!=='track';
     field('engine').value=engine;
     field('prepare').disabled=!!preparing||!account||mode==='playing';
     field('cancel-track').hidden=!preparing;
-    field('prev').disabled=!g||unitIndex<=0;
-    field('next').disabled=!g||unitIndex>=g.units.length-1;
+    
     field('next-chapter').disabled=!g||groupIndex>=groups.length-1;
     field('restore').disabled=!previous;
     field('stop').disabled=mode === 'idle' && !live;
@@ -443,10 +456,15 @@
     field('clear').disabled=cloud.loading||cloud.busy||(!previous&&!cloud.version);
   }
   // Retain a DOM range, not a rewritten paragraph, so existing page/anchor IDs remain intact.
+  const sentenceCache=new Map();
   function sentenceAt(text,at,lang) {
-    let segments;
+    const cacheKey=lang+"\u0000"+text;let segments=sentenceCache.get(cacheKey);
+    if(!segments){
     try {segments=Array.from(new Intl.Segmenter(lang||'en',{granularity:'sentence'}).segment(text),x=>[x.index,x.index+x.segment.length]);}
     catch {segments=[];let start=0;for(const m of text.matchAll(/[。！？.!?]+[”’」』")）]*/gu)){segments.push([start,m.index+m[0].length]);start=m.index+m[0].length;}if(start<text.length)segments.push([start,text.length]);}
+    if(sentenceCache.size>=64)sentenceCache.delete(sentenceCache.keys().next().value);
+    sentenceCache.set(cacheKey,segments);
+    }
     let [start,end]=segments.find(([a,b])=>at>=a&&at<b)||segments.at(-1)||[0,text.length];
     while(start<end&&/\s/u.test(text[start]))start++;
     while(end>start&&/\s/u.test(text[end-1]))end--;
@@ -615,25 +633,18 @@
     if(!languageHasText(currentGroup(),language))language='original';
     refreshVoices();save(true);render('已选择章节，点击播放起读。');field('consent').checked=false;updateEstimate();
   }
-  function moveUnit(increment) {
-    const g=currentGroup(), next=unitIndex+increment;
-    if(!g||next<0||next>=g.units.length)return;
-    const playing=mode==='playing';
-    halt(playing?'idle':'paused',undefined,false);
-    unitIndex=next;offset=0;endReached=false;
-    if(engine==='track'){
-      const destination=track?.timeline.find(x=>x.unitIndex===next);
-      if(destination){audio.currentTime=destination.time;updateAudioPosition();if(playing)play();}
-      else{releaseTrack();render('已移到所选段落；请准备此处的锁屏音轨。');}
-      save(true);return;
-    }
-    save(true);
-    if(playing)play();else render('已移至所选段落。');
+  function stepSentence(delta){
+    const map=timelineFor(currentGroup());if(!map?.stops.length)return;
+    const at=(map.from[unitIndex]||0)+offset;
+    let lo=0,hi=map.stops.length-1;
+    while(lo<hi){const m=Math.ceil((lo+hi)/2);if(map.stops[m]<=at)lo=m;else hi=m-1;}
+    const target=map.stops[lo+delta];
+    if(target!==undefined)seekChapter(target);
   }
   function resetAccount(message='') {
     // Save under the prior account before clearing; leave no readable text in panel.
     halt('idle',message,true,false);releaseTrack();actorEpoch++;
-    account=null;groups=[];previous=null;voicePrefs={};positioned=false;offset=0;unitIndex=0;groupIndex=0;endReached=false;
+    sentenceCache.clear();account=null;groups=[];previous=null;voicePrefs={};positioned=false;offset=0;unitIndex=0;groupIndex=0;endReached=false;
     engine='native';field('api-key').value='';field('consent').checked=false;field('chapter').replaceChildren();
     field('position').textContent='';
     field('status').textContent=message;field('sync').textContent='';field('use-cloud').hidden=true;
@@ -652,8 +663,8 @@
   function minimizePanel(mini,updateAddress=true) {
     if(updateAddress)setPlayerAddress(!mini);
     panel.classList.toggle('audiobook-mini',mini);
-    field('minimize').textContent=mini?'播放页':'回到原文';
-    field('minimize').setAttribute('aria-label',mini?'打开播放页':'回到阅读视图，继续听书');
+    field('minimize').textContent=mini?'收起':'回到原文';
+    field('minimize').setAttribute('aria-label',mini?'收为圆形听书按钮':'回到阅读视图，继续听书');
     if(mini){settings.open=false;backToPlayer.focus({preventScroll:true});}else field('minimize').focus({preventScroll:true});
     field('minimize').setAttribute('aria-expanded',String(!mini));
     if(highlightRange)requestAnimationFrame(()=>followSentence(true));
@@ -918,8 +929,8 @@
     if(playing)play();else render('已设置语速。');
   });
   field('play').addEventListener('click',play);
-  field('prev').addEventListener('click',()=>moveUnit(-1));
-  field('next').addEventListener('click',()=>moveUnit(1));
+  field('prev').addEventListener('click',()=>stepSentence(-1));
+  field('next').addEventListener('click',()=>stepSentence(1));
   field('start').addEventListener('click',()=>{const wasPlaying=mode==='playing';setGroup(groupIndex);if(wasPlaying)play();});
   field('restore').addEventListener('click',()=>{
     halt('idle',undefined,false);
@@ -940,7 +951,11 @@
   field('next-chapter').addEventListener('click',()=>{if(groupIndex<groups.length-1){setGroup(groupIndex+1);if(engine==='native')play();else render('已选择下一章，请准备此章的锁屏音轨。');}});
   field('stop').addEventListener('click',()=>halt('idle','已停止，保留当前位置。'));
   field('locate').addEventListener('click',()=>{minimizePanel(true);const el=currentUnit()?.el;if(highlightRange)followSentence(true);else if(el)window.LibraryReader?.reveal?.(el);});
-  field('minimize').addEventListener('click',()=>minimizePanel(!panel.classList.contains('audiobook-mini')));
+  field('minimize').addEventListener('click',()=>{
+    if(!panel.classList.contains('audiobook-mini')){minimizePanel(true);return;}
+    panel.hidden=true;button.hidden=false;button.setAttribute('aria-expanded','false');button.focus({preventScroll:true});
+    if(highlightRange)followSentence(true);
+  });
   field('follow').addEventListener('change',()=>{if(!field('follow').checked)clearHighlight();else if(currentUnit()){const text=textOf(currentUnit(),language);showSentence(currentUnit(),text,offset,unitLang(currentUnit()));followSentence(true);}});
   field('engine').addEventListener('change',e=>{const next=e.target.value;halt('idle',undefined,false);releaseTrack();engine=next;render(next==='track'?'先确认本次范围和费用，再准备锁屏音轨。':'已切回本机实时朗读。');updateEstimate();});
   field('scope').addEventListener('change',()=>{field('consent').checked=false;updateEstimate();});
