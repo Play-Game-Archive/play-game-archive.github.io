@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://play-game-archive-login-f0ca64.netlify.app; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://play-game-archive-login-f0ca64.netlify.app https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <link rel="icon" href="/__access/favicon.ico?v=dark-20261123a" sizes="any">
   <link rel="icon" href="/__access/app-icon-32.png?v=dark-20261123a" sizes="32x32" type="image/png">
   <link rel="icon" href="/__access/app-icon.svg?v=dark-20261123a" sizes="any" type="image/svg+xml">
@@ -25,6 +25,13 @@
     <div class="github-login">
       <button type="button" data-github-login disabled>使用 GitHub 登入</button>
       <p role="status" aria-live="polite">正在连接…</p>
+      <details class="personal-login"><summary>使用自己的 GitHub 私人仓库登入</summary>
+        <p>已有的 GitHub 授权可使用上方快捷登入。若尚无馆藏授权，可登入个人 GitHub 私库同步研究、记忆、阅读笔记及播放记录。个人登入不自动取得受限全文许可。</p>
+        <form data-personal-login><label>GitHub 用户名<input name="username" autocomplete="username" maxlength="39" required spellcheck="false"></label><label>细粒度访问令牌<input name="token" type="password" autocomplete="current-password" maxlength="266" required></label>
+        <p><a href="https://github.com/new?name=play-game-archive-notes&amp;visibility=private" target="_blank" rel="noopener noreferrer">创建私人仓库 ↗</a> · 请选 Private、仓库名 play-game-archive-notes，并初始化 README。<a href="https://github.com/settings/personal-access-tokens/new?name=Play%2FGame%20Archive%20Notes&amp;contents=write" target="_blank" rel="noopener noreferrer">创建访问令牌 ↗</a> · 只授予这个仓库 Contents 读写权限。</p>
+        <button type="submit">使用个人 GitHub 私库登入</button><p data-personal-status aria-live="polite"></p></form>
+        <p>记录直接存入自己的私库；资料馆不保存你的 GitHub 或 AI API 凭据。其他账户不能查看你的个人记录。</p>
+      </details>
     </div>
   </main>
 </body>

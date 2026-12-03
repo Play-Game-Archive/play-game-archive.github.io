@@ -269,3 +269,40 @@ html[data-language=zh] .reading-body .bilingual-pair:has(>.original img.source-i
 @media(max-width:650px){:root{--footer-h:64px}.archive-footer{font-size:10px;padding:8px 12px 12px}.archive-footer p+p{max-width:650px}.reading-access-fade{height:140px}.reading-body .reading-access-message h2{font-size:20px}.reading-access-message p{font-size:13px}}
 
 .reading-access-gate::before{content:"";position:absolute;top:-90px;left:0;right:0;height:90px;background:linear-gradient(transparent,var(--paper));pointer-events:none}
+
+/* Header action grid */
+.header-search-area .header-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(2.8em, 1fr));
+  grid-template-rows: repeat(2, 1fr);
+  align-items: stretch;
+  gap: 0 .45em;
+  /* The two wordmarks have 56 units of height per 188 of width and a 2 px gap. */
+  height: max(var(--brand-icon), calc(var(--brand-words) * .29787234 + 2px));
+}
+.header-tools > button, .header-tools > a {
+  display: grid;
+  place-items: center;
+  padding: 0 .12em;
+  margin: 0;
+  line-height: 1;
+  text-decoration: none;
+}
+.header-tools .header-librarian { color: #59508a; font-weight: 600; }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .header-librarian > span {
+    background: linear-gradient(100deg,#9e385a 2%,#9a5109 24%,#287544 46%,#156d89 64%,#544492 83%,#974079 99%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.header-librarian:hover > span, .header-librarian[aria-current="page"] > span {
+  text-decoration: underline;
+  text-decoration-color: #796893;
+  text-underline-offset: .24em;
+}
+.header-tools > :focus-visible { outline: 2px solid #685989; outline-offset: 1px; }
+@media (forced-colors: active) {
+  .header-librarian > span { background: none; color: LinkText; }
+}

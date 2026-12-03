@@ -19,3 +19,5 @@ a{color:#394474;text-underline-offset:3px}
 @media(max-height:500px) and (orientation:landscape){body{padding:16px 20px}main{padding:22px 32px 18px}.login-brand{gap:14px;margin-bottom:22px}.login-brand .login-icon{width:48px;height:48px}.login-wordmark{width:min(100%,174px)}}
 
 .github-login button{display:block;width:100%}.github-login [role=status]{margin-top:12px}
+
+.personal-login{border-top:1px solid #d9dde5;margin-top:20px;padding-top:16px;font-size:.9rem;line-height:1.55}.personal-login summary{cursor:pointer;font-weight:600;color:#394474}.personal-login label{display:block;margin:12px 0;color:#252d38}.personal-login input{display:block;width:100%;box-sizing:border-box;border:1px solid #cdd3df;border-radius:6px;padding:10px;margin-top:4px;font-size:1rem}.personal-login p{font-size:.88rem;color:#626a7d;margin:10px 0}.personal-login button{margin-top:10px}

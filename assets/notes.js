@@ -26,6 +26,7 @@ function anchorTextScope(root,anchor,wholeSection=false){
  const contains=node=>range.intersectsNode(node);contains.range=range;return contains;
 }
 const account=window.LibraryAccount;
+const localEdition=document.querySelector('meta[name="archive-reading"]')?.content==='local';
 let noteStore=null;
 function makeStore(userId=''){
  const suffix=userId?':account:'+userId:'',backupKey='markdang-note-backup'+suffix,memory=new Map();
@@ -33,7 +34,7 @@ function makeStore(userId=''){
  const dbPromise=new Promise(resolve=>{try{const r=indexedDB.open('markdang-library-notes'+suffix,1);r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains('notes')){const store=db.createObjectStore('notes',{keyPath:'id'});store.createIndex('entryId','entryId');}};r.onsuccess=()=>resolve(r.result);r.onerror=()=>resolve(null);r.onblocked=()=>resolve(null);}catch{resolve(null);}});
  return {memory,dbPromise,backupKey};
 }
-if(!account)noteStore=makeStore();
+if(!account||localEdition)noteStore=makeStore();
 async function dbRead(store=noteStore){
  if(!store)return [];
  const {memory,dbPromise}=store,db=await dbPromise;
@@ -51,7 +52,7 @@ async function dbPut(note,store=noteStore){
  try{localStorage.setItem(backupKey,JSON.stringify([...memory.values()]));durable=true;}catch{}
  return durable;
 }
-const requireAccount=()=>!account||account.require('登入后即可保存和查看自己的笔记。');
+const requireAccount=()=>localEdition||!account||account.require('登入后即可保存和查看自己的笔记。');
 let notes=[],placements=new Map(),selection=null,editing=null,relink=null,scope=entryId?'page':'all',syncText='';
 const panel=document.createElement('aside');panel.className='notes-panel';panel.hidden=true;panel.setAttribute('aria-label','本页笔记');panel.innerHTML='<div class="notes-panel-head"><h2>高亮批注</h2><button data-note-close aria-label="关闭笔记">×</button></div><div class="notes-editor" hidden><blockquote></blockquote><textarea aria-label="批注内容" placeholder="补充批注（可留空）…"></textarea><div class="note-color-choices"><button data-note-color="yellow" aria-label="黄色高亮"></button><button data-note-color="blue" aria-label="蓝色高亮"></button><button data-note-color="rose" aria-label="粉色高亮"></button></div><div class="note-editor-actions"><button data-note-save>保存</button><button data-note-cancel>取消</button></div></div><div class="notes-list"></div><output class="notes-sync" aria-live="polite"></output>';document.body.append(panel);
 const editor=panel.querySelector('.notes-editor'),input=editor.querySelector('textarea'),list=panel.querySelector('.notes-list'),status=panel.querySelector('output');let color='yellow';
@@ -60,7 +61,7 @@ function panelLayout(change){if(window.LibraryReader?.preserveLayout)window.Libr
 function openPanel(){if(!requireAccount())return;if(!entryId&&!editing){location.href=new URL('notes/',ROOT).href;return;}if(panel.hidden)panelLayout(()=>{panel.hidden=false;document.body.classList.add('notes-open');});renderList();}
 function clearRelink(){relink=null;toolbar.querySelector('[data-note-link]').hidden=true;}
 function closePanel(){if(!panel.hidden)panelLayout(()=>{panel.hidden=true;document.body.classList.remove('notes-open');});clearRelink();}
-function renderList(){if(relink&&!notes.some(n=>n.id===relink&&!n.deleted&&n.entryId===entryId))clearRelink();const shown=notes.filter(n=>!n.deleted&&n.entryId===(entryId||editing?.entryId));list.innerHTML=shown.length?shown.sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(n=>{const p=placements.get(n.id);return `<article class="note-card" data-note-card="${esc(n.id)}"><button class="note-entry-link" data-note-jump="${esc(n.id)}">${esc(BY.get(n.entryId)?.chinese||BY.get(n.entryId)?.original||n.entryTitle||'原条目笔记')}</button><button class="note-quote note-unified-passage" data-note-jump="${esc(n.id)}" aria-label="跳转到高亮位置">${esc(n.quote)}</button>${n.body?.trim()?`<strong>Ivan:</strong><p>${esc(n.body).replace(/\n/g,'<br>')}</p>`:''}<time>${esc(timestamp(n.createdAt))}</time>${n.entryId===entryId&&p?.mode==='unresolved'?'<span class="note-position-state">原文位置待重新关联 · 笔记已保留</span>':n.entryId===entryId&&p?.mode==='paragraph'?'<span class="note-position-state">已定位到原段落 · 摘录文字有变化</span>':n.entryId===entryId&&p?.mode==='section'?'<span class="note-position-state">已定位到相应章节 · 原摘录已保留</span>':''}<div class="note-actions">${n.deleted?`<button data-note-restore="${esc(n.id)}">还原</button>`:`<button data-note-edit="${esc(n.id)}">编辑</button><button data-note-relink="${esc(n.id)}">重新关联</button><button data-note-delete="${esc(n.id)}">移到废纸篓</button>`}${n.conflict?`<button data-note-copy="${esc(n.id)}">另存副本</button>`:''}</div></article>`;}).join(''):'<p class="notes-empty">暂无笔记</p>';status.textContent=syncText;panel.querySelectorAll('[data-note-scope]').forEach(b=>{b.hidden=b.dataset.noteScope==='page'&&!entryId;b.setAttribute('aria-pressed',String(scope===b.dataset.noteScope));});}
+function renderList(){if(relink&&!notes.some(n=>n.id===relink&&!n.deleted&&n.entryId===entryId))clearRelink();const shown=notes.filter(n=>!n.deleted&&n.entryId===(entryId||editing?.entryId));list.innerHTML=shown.length?shown.sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(n=>{const p=placements.get(n.id);return `<article class="note-card" data-note-card="${esc(n.id)}"><button class="note-entry-link" data-note-jump="${esc(n.id)}">${esc(BY.get(n.entryId)?.chinese||BY.get(n.entryId)?.original||n.entryTitle||'原条目笔记')}</button><button class="note-quote note-unified-passage" data-note-jump="${esc(n.id)}" aria-label="跳转到高亮位置">${esc(n.quote)}</button>${n.body?.trim()?`<strong>${esc(n.author||account?.current?.username||"我")}:</strong><p>${esc(n.body).replace(/\n/g,'<br>')}</p>`:''}<time>${esc(timestamp(n.createdAt))}</time>${n.entryId===entryId&&p?.mode==='unresolved'?'<span class="note-position-state">原文位置待重新关联 · 笔记已保留</span>':n.entryId===entryId&&p?.mode==='paragraph'?'<span class="note-position-state">已定位到原段落 · 摘录文字有变化</span>':n.entryId===entryId&&p?.mode==='section'?'<span class="note-position-state">已定位到相应章节 · 原摘录已保留</span>':''}<div class="note-actions">${n.deleted?`<button data-note-restore="${esc(n.id)}">还原</button>`:`<button data-note-edit="${esc(n.id)}">编辑</button><button data-note-relink="${esc(n.id)}">重新关联</button><button data-note-delete="${esc(n.id)}">移到废纸篓</button>`}${n.conflict?`<button data-note-copy="${esc(n.id)}">另存副本</button>`:''}</div></article>`;}).join(''):'<p class="notes-empty">暂无笔记</p>';status.textContent=syncText;panel.querySelectorAll('[data-note-scope]').forEach(b=>{b.hidden=b.dataset.noteScope==='page'&&!entryId;b.setAttribute('aria-pressed',String(scope===b.dataset.noteScope));});}
 
 const allNotesPage=document.querySelector('.all-notes-page'),allNotesResults=document.querySelector('#all-notes-results');
 let globalNoteScope='all',globalNoteFilter='',globalRender=0;
@@ -96,7 +97,7 @@ function renderGlobal(){
  const q=globalNoteFilter.trim().toLocaleLowerCase(),shown=notes.filter(n=>(globalNoteScope==='trash'?n.deleted:!n.deleted)&&(!q||[n.quote,n.body,n.entryTitle,BY.get(n.entryId)?.original,BY.get(n.entryId)?.chinese].join(' ').toLocaleLowerCase().includes(q)));
  const groups=new Map();for(const n of shown.sort((a,b)=>b.createdAt.localeCompare(a.createdAt))){if(!groups.has(n.entryId))groups.set(n.entryId,[]);groups.get(n.entryId).push(n);}
  allNotesPage.querySelector('[data-all-notes-count]').textContent=shown.length+'条';
- allNotesResults.innerHTML=[...groups].map(([id,items])=>{const row=BY.get(id),name=row?([row.original,row.chinese].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(' ')||row.title):items[0].entryTitle||'原条目笔记';return `<details class="search-result-group notebook-group" data-note-entry="${esc(id)}" ${opened.get(id)===false?'':'open'}><summary><span class="search-disclosure" aria-hidden="true">▸</span>${row?.cover?`<img class="search-result-image" src="${new URL(row.displayCover||row.cover,ROOT).href}" alt="" loading="lazy" width="88" height="88">`:''}<span class="search-result-heading"><span class="search-result-title">${esc(name)}</span></span><span class="search-match-count">${items.length}条</span></summary><div class="notebook-notes">${items.map(n=>`<article class="notebook-note" data-global-note="${esc(n.id)}"><button class="notebook-passage" data-note-jump="${esc(n.id)}">${quoteHTML(n)}</button>${n.body?.trim()?`<div class="notebook-comment"><strong>Ivan:</strong><p>${esc(n.body).replace(/\n/g,'<br>')}</p></div>`:''}<time>${esc(timestamp(n.createdAt))}</time>${noteActions(n)}</article>`).join('')}</div></details>`;}).join('')||'<p class="notes-empty">'+(q?'没有找到笔记':globalNoteScope==='trash'?'废纸篓为空':'暂无笔记')+'</p>';
+ allNotesResults.innerHTML=[...groups].map(([id,items])=>{const row=BY.get(id),name=row?([row.original,row.chinese].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(' ')||row.title):items[0].entryTitle||'原条目笔记';return `<details class="search-result-group notebook-group" data-note-entry="${esc(id)}" ${opened.get(id)===false?'':'open'}><summary><span class="search-disclosure" aria-hidden="true">▸</span>${row?.cover?`<img class="search-result-image" src="${new URL(row.displayCover||row.cover,ROOT).href}" alt="" loading="lazy" width="88" height="88">`:''}<span class="search-result-heading"><span class="search-result-title">${esc(name)}</span></span><span class="search-match-count">${items.length}条</span></summary><div class="notebook-notes">${items.map(n=>`<article class="notebook-note" data-global-note="${esc(n.id)}"><button class="notebook-passage" data-note-jump="${esc(n.id)}">${quoteHTML(n)}</button>${n.body?.trim()?`<div class="notebook-comment"><strong>${esc(n.author||account?.current?.username||"我")}:</strong><p>${esc(n.body).replace(/\n/g,'<br>')}</p></div>`:''}<time>${esc(timestamp(n.createdAt))}</time>${noteActions(n)}</article>`).join('')}</div></details>`;}).join('')||'<p class="notes-empty">'+(q?'没有找到笔记':globalNoteScope==='trash'?'废纸篓为空':'暂无笔记')+'</p>';
  allNotesPage.querySelector('.notes-global-sync').textContent=syncText;
  for(const n of shown)originalContext(n).then(text=>{if(token!==globalRender||!text)return;const button=allNotesResults.querySelector(`[data-global-note="${CSS.escape(n.id)}"] .notebook-passage`);if(button)button.innerHTML=quoteHTML(n,text);});
 }
@@ -107,7 +108,7 @@ async function refresh(store=noteStore){
  notes=items;applyNotes();renderList();renderGlobal();
 }
 async function noteRequest(value){
- if(account)return account.request('api/notes',value);
+ if(account&&(!localEdition||account.current))return account.request('api/notes',value);
  const response=await fetch(new URL('api/notes',ROOT),value===undefined?undefined:{
   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)
  });
@@ -127,7 +128,7 @@ async function syncLatest(id,store){
   const value=await noteRequest({note,expectedVersion:note.version||null,delete:!!note.deleted}),current=store.memory.get(id);
   if(current===note)await dbPut({...value,dirty:false},store);
   else if(current?.dirty)await dbPut({...current,version:Math.max(current.version||0,value.version||0),createdAt:value.createdAt||current.createdAt},store);
-  if(store===noteStore){syncText=account?'已保存到当前账户':'已保存在本机';await refresh(store);}return true;
+  if(store===noteStore){syncText=account?.current?'已保存到当前账户':'已保存在本机';await refresh(store);}return true;
  }catch(error){
   if(error.status===409){const latest=store.memory.get(id)||note;await dbPut({...latest,conflict:true},store);if(store===noteStore){syncText='此笔记有另一版本，当前草稿已保留，可另存副本。';await refresh(store);}}
   else if(store===noteStore){syncText=account?'同步暂时中断，重新连接后重试。':'本机同步暂时中断。';renderList();}return false;
@@ -136,7 +137,7 @@ async function syncLatest(id,store){
 async function save(value){
  if(!requireAccount())return false;
  if(value.deleted&&value.id===relink)clearRelink();
- const store=noteStore,previous=store?.memory.get(value.id),note={...value,version:previous?.version??value.version??0,createdAt:previous?.createdAt||value.createdAt,author:'Ivan',updatedAt:new Date().toISOString(),dirty:true};
+ const store=noteStore,previous=store?.memory.get(value.id),note={...value,version:previous?.version??value.version??0,createdAt:previous?.createdAt||value.createdAt,author:account?.current?.canReadPrivate?'Ivan':account?.current?.username||'Ivan',updatedAt:new Date().toISOString(),dirty:true};
  const local=await dbPut(note,store);await refresh(store);
  const server=await sync(note,store);
  if(!local&&!server&&store===noteStore){
@@ -193,7 +194,7 @@ function capture(){
  if(relink&&!notes.some(n=>n.id===relink&&!n.deleted&&n.entryId===entryId))clearRelink();toolbar.querySelector('[data-note-link]').hidden=!relink;
  const rect=range.getBoundingClientRect();toolbar.hidden=false;const width=toolbar.getBoundingClientRect().width||170;toolbar.style.left=Math.max(10,Math.min(innerWidth-width-10,rect.left))+'px';toolbar.style.top=Math.max(10,rect.top-45)+'px';
 }
-function newNote(){const now=new Date().toISOString();return{...selection,id:crypto.randomUUID(),author:'Ivan',body:'',color,createdAt:now,updatedAt:now,version:0,deleted:false};}
+function newNote(){const now=new Date().toISOString();return{...selection,id:crypto.randomUUID(),author:account?.current?.canReadPrivate?'Ivan':account?.current?.username||'Ivan',body:'',color,createdAt:now,updatedAt:now,version:0,deleted:false};}
 function edit(note){if(!requireAccount())return;clearRelink();editing=note;openPanel();editor.hidden=false;editor.querySelector('blockquote').textContent=note.quote;input.value=note.body||'';color=note.color||'yellow';input.focus({preventScroll:true});}
 toolbar.querySelector('[data-note-annotate]').addEventListener('click',async()=>{
  if(!selection||!requireAccount())return;
@@ -245,9 +246,9 @@ document.addEventListener('click',e=>{const trigger=e.target.closest('[data-open
 let captureFrame=0;function scheduleCapture(){if(captureFrame)return;captureFrame=requestAnimationFrame(()=>{captureFrame=0;capture();});}document.addEventListener('pointerup',e=>{if(!e.target.closest('.notes-panel,.selection-notes-tools,button,input,textarea'))capture();});document.addEventListener('keyup',scheduleCapture);document.addEventListener('selectionchange',scheduleCapture);document.addEventListener('keydown',e=>{if(e.key==='Escape'){clearRelink();toolbar.hidden=true;}});addEventListener('scroll',()=>{toolbar.hidden=true;},{passive:true});addEventListener('online',()=>pull());document.addEventListener('visibilitychange',()=>{if(account?.current&&!document.hidden)pull();});
 window.LibraryNotes={locate,fold,all:async()=>{await ready;await accountLoad;return(await dbRead()).filter(n=>!n.deleted);},open:openPanel,placements:()=>placements};
 function switchAccount(user){
- noteStore=user?makeStore(user.id):null;notes=[];editing=null;selection=null;relink=null;syncText='';
+ noteStore=user?makeStore(user.id):localEdition?makeStore():null;notes=[];editing=null;selection=null;relink=null;syncText='';
  input.value='';editor.hidden=true;toolbar.hidden=true;closePanel();applyNotes();renderList();renderGlobal();
- if(user){const store=noteStore;return refresh(store).then(()=>pull(store));}
+ if(noteStore){const store=noteStore;return refresh(store).then(()=>pull(store));}
  return Promise.resolve();
 }
 let accountLoad=Promise.resolve();
@@ -255,7 +256,7 @@ if(account){
  account.onChange(user=>{accountLoad=switchAccount(user);});
  if(account.current)accountLoad=switchAccount(account.current);
 }
-const ready=(account?account.ready.then(()=>accountLoad):refresh().then(()=>pull())).then(()=>{
+const ready=(account?account.ready.then(()=>localEdition&&!account.current?switchAccount(null):accountLoad):refresh().then(()=>pull())).then(()=>{
  const target=new URLSearchParams(location.search).get('note');
  if(target){const n=notes.find(n=>n.id===target);if(n)setTimeout(()=>jump(n),250);}
 }).catch(()=>{status.textContent='浏览器笔记存储暂时不可用。';});
