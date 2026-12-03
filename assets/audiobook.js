@@ -37,9 +37,9 @@
   panel.hidden = true;
   panel.setAttribute('aria-labelledby','audiobook-heading');
   panel.innerHTML = `<header class="audiobook-header"><h2 id="audiobook-heading">有声书</h2><div><button type="button" data-tts-minimize aria-label="收起或展开有声书" aria-expanded="true">收起</button><button type="button" data-tts-close aria-label="关闭有声书">×</button></div></header>
-    <p class="audiobook-local">手机锁屏收听可选连续音轨。系统朗读使用设备上的声音。</p>
+    <p class="audiobook-local">普通话音轨在设备上生成。初次播放约需下载 51 MB 语音包。</p>
     <div class="audiobook-fields">
-      <label class="audiobook-chapter-field">播放方式<select data-tts-engine><option value="native">系统实时朗读（零上传）</option><option value="track">锁屏音轨（个人 OpenAI API）</option></select></label>
+      <label class="audiobook-chapter-field">播放方式<select data-tts-engine><option value="local">本机普通话 · 锁屏音轨</option><option value="native">系统实时朗读</option><option value="track">锁屏音轨（个人 OpenAI API）</option></select></label>
       <label class="audiobook-chapter-field">章节<select data-tts-chapter></select></label>
       <label>语言<select data-tts-language><option value="original">原文</option><option value="zh">汉译</option></select></label>
       <label>语速<select data-tts-rate><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
@@ -47,9 +47,10 @@
     </div>
     <label class="audiobook-follow"><input type="checkbox" data-tts-follow checked> 跟随并高亮当前句</label>
     <section class="audiobook-track" data-tts-track-settings hidden>
-      <p>所选文字将发送至 OpenAI 合成语音，费用计入您的 API 账号。音轨保存在当前播放页内存中。</p>
+      <p data-tts-external-info>所选文字将发送至 OpenAI 合成语音，费用计入您的 API 账号。音轨保存在当前播放页内存中。</p>
       <label>个人 API 密钥<input type="password" autocomplete="off" data-tts-api-key placeholder="仅在当前播放页使用"></label>
       <label>AI 声音<select data-tts-api-voice><option value="alloy">Alloy</option><option value="ash">Ash</option><option value="coral">Coral</option><option value="echo">Echo</option><option value="fable">Fable</option><option value="onyx" selected>Onyx · 浑厚</option><option value="nova">Nova</option><option value="sage">Sage</option><option value="shimmer">Shimmer</option><option value="marin">Marin</option><option value="cedar">Cedar · 温润</option></select></label>
+      <label data-tts-local-field>普通话声色<select data-tts-local-voice><option value="52">沉稳 · 低声线</option><option value="88">温和 · 中声线</option><option value="33">明亮 · 高声线</option></select></label>
       <label>一次准备范围<select data-tts-scope><option value="1000">从此处起约 1,000 字</option><option value="3000">当前处起约 3,000 字符</option><option value="12000">当前处起约 12,000 字符</option><option value="chapter">本章剩余全文</option></select></label>
       <p data-tts-estimate></p><label class="audiobook-consent"><input type="checkbox" data-tts-consent> 我确认只发送以上范围至个人 API，了解会产生费用</label>
       <button type="button" data-tts-prepare>合成并播放</button><button type="button" data-tts-cancel-track hidden>取消准备</button>
@@ -338,12 +339,12 @@
     while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(map.from[mid]<=at)lo=mid;else hi=mid-1;}
     const unit=g.units[lo],text=textOf(unit,language),start=sentenceAt(text,at-map.from[lo],unitLang(unit)).start;
     const running=mode==='playing';
-    if(engine==='track'&&track){
+    if(engine!=='native'&&track){
       const seg=track.timeline.find(x=>x.unitIndex===lo && x.start<=start && start<x.end);
       if(seg){setMediaPosition(seg.time);return;}
     }
     halt('idle',undefined,false,false);releaseTrack();unitIndex=lo;offset=start;endReached=false;positioned=true;
-    showSentence(unit,text,start,unitLang(unit));save(true);render(engine==='track'?'已定位。可从这句合成锁屏音轨。':'已定位到所选句。');
+    showSentence(unit,text,start,unitLang(unit));save(true);render(engine!=='native'?'已定位。可从这句合成锁屏音轨。':'已定位到所选句。');
     if(running&&engine==='native')play();
   }
   function currentGroup() { return groups[groupIndex]; }
@@ -439,10 +440,17 @@
     chapterProgress();
     field('position').textContent=g ? `${g.part ? g.part+' / ' : ''}${g.label} · 第 ${unitIndex+1} / ${g.units.length} 段`+(endReached?' · 已读至章末':'') : '没有可朗读段落。';
     ['play','start','locate','stop','restore','next-chapter'].forEach(key => field(key).disabled=!(account&&g));
-    field('play').disabled=!g||!account||(engine==='native'?(!supported||!selectedVoice()):!track);
-    field('voice').closest('label').hidden=engine==='track';
-    field('track-settings').hidden=engine!=='track';
+    field('play').disabled=!g||!account||(engine==='native'?(!supported||!selectedVoice()):(engine==='local' ? (!canReadMandarin()||(!track&&!!preparing)) : !track));
+    field('voice').closest('label').hidden=engine!=='native';
+    field('track-settings').hidden=engine==='native';
     field('engine').value=engine;
+    field('engine').querySelector('[value="local"]').disabled = !canReadMandarin();
+    for (const control of ['api-key','api-voice','consent']) field(control).closest('label').hidden = engine!=='track';
+    field('external-info').hidden = engine!=='track';
+    field('local-field').hidden = engine!=='local';
+    field('local-voice').value = voicePrefs.localMandarin || '52';
+    if(engine==='local' && !track && !preparing) field('play').textContent='播放';
+    if(preparing && !track) field('play').textContent='准备中';
     field('prepare').disabled=!!preparing||!account||mode==='playing';
     field('cancel-track').hidden=!preparing;
     
@@ -452,7 +460,7 @@
     let status=lastMessage;
     if (engine==='native' && !supported) status='此浏览器不支持系统朗读。请尝试支持 Speech Synthesis 的浏览器。';
     else if (engine==='native' && !selectedVoice() && g) status='没有检测到该语言可在本机处理的系统声音。请先在系统辅助功能/语音设置中安装本机声音；不会使用在线声音。';
-    field('status').textContent=status||'选择声音后点击播放。';
+    field('status').textContent=status||(engine==='local'?'普通话在本机生成，首次播放约需下载 51 MB。':'选择声音后点击播放。');
     field('clear').disabled=cloud.loading||cloud.busy||(!previous&&!cloud.version);
   }
   // Retain a DOM range, not a rewritten paragraph, so existing page/anchor IDs remain intact.
@@ -619,7 +627,7 @@
   }
   function play() {
     if (availableAccount()!==account || !account || !currentGroup()) return;
-    if(engine==='track'){playTrack();return;}
+    if(engine!=='native'){if(engine==='local'&&!track)prepareTrack();else playTrack();return;}
     if(!supported)return;
     if (mode==='playing') return halt('paused','已暂停；继续时从最近的朗读位置起读。');
     if (!selectedVoice()) return render('请安装或选择本机的系统声音。');
@@ -681,7 +689,11 @@
         while(at<text.length&&/\s/u.test(text[at]))at++;
         if(at>=text.length)break;
         const sentence=sentenceAt(text,at,lang);
-        const end=Math.min(text.length,Math.max(at+1,sentence.end),at+4000,at+(limit-used));
+        let end=Math.min(text.length,Math.max(at+1,sentence.end),at+(engine==='local'?(list.length?60:18):4000),at+(limit-used));
+        if(engine==='local'&&end<sentence.end){
+          const stops=Array.from(text.slice(at,end).matchAll(/[，、；：,;:]/gu));
+          const natural=stops.at(-1)?.index;if(natural>=6)end=at+natural+1;
+        }
         // Avoid cutting a Unicode surrogate pair.
         const safeEnd=end<text.length&&/^[\uDC00-\uDFFF]$/.test(text[end])?end-1:end;
         if(safeEnd<=at)return {list,used,complete:false,endUnit:ui,endOffset:at,groupIndex:gi};
@@ -694,10 +706,13 @@
     const last=group.units[group.units.length-1];
     return {list,used,complete:true,endUnit:group.units.length-1,endOffset:textOf(last,language).length,groupIndex:gi};
   }
+  function canReadMandarin() {
+    return language==='zh' || baseLang(originalLang)==='zh';
+  }
   function updateEstimate() {
-    if(engine!=='track'||!account||!currentGroup())return;
+    if(engine==='native'||!account||!currentGroup())return;
     const plan=trackPlan();
-    field('estimate').textContent=plan.used?'本次选中 '+plan.used.toLocaleString()+' 字符、'+plan.list.length+' 条逐句请求。'+(plan.complete?'覆盖本章余下内容。':'只覆盖所选范围，结束时需解锁再准备。'):'当前位置没有可准备的内容。';
+    field('estimate').textContent=plan.used?'本次选中 '+plan.used.toLocaleString()+' 字符、'+plan.list.length+' 段语音。'+(plan.complete?'覆盖本章余下内容。':'只覆盖所选范围，结束时需解锁再准备。'):'当前位置没有可准备的内容。';
   }
   function audioError(message) {field('track-status').textContent=message;render(message);}
   // Count MPEG Layer III audio frames rather than estimating time from the download size.
@@ -732,23 +747,65 @@
     if(pos>blockStart)blocks.push(data.subarray(blockStart,pos));
     return {blob:new Blob(blocks,{type:'audio/mpeg'}),duration,signature};
   }
+  function waveFile(clips) {
+    const bytes=clips.reduce((n,clip)=>n+clip.size,0),header=new ArrayBuffer(44),view=new DataView(header);
+    const text=(offset,word)=>{for(let i=0;i<word.length;i++)view.setUint8(offset+i,word.charCodeAt(i));};
+    text(0,'RIFF');view.setUint32(4,36+bytes,true);text(8,'WAVE');text(12,'fmt ');
+    view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
+    view.setUint32(24,8000,true);view.setUint32(28,16000,true);view.setUint16(32,2,true);view.setUint16(34,16,true);
+    text(36,'data');view.setUint32(40,bytes,true);
+    return new Blob([header,...clips],{type:'audio/wav'});
+  }
+  function openMandarinWorker(signal) {
+    const site=document.querySelector('meta[name="site-root"]').content;
+    const worker=new Worker(new URL(site+'assets/mandarin-v1/speech-worker.js',document.baseURI));
+    let pending,serial=0;
+    const stop=()=>{worker.terminate();if(pending){pending.reject(new DOMException('已停止','AbortError'));pending=null;}};
+    signal.addEventListener('abort',stop,{once:true});
+    worker.onmessage=({data})=>{
+      if(!pending||data.id!==pending.id)return;
+      const task=pending;pending=null;
+      if(data.error)task.reject(Error(data.error));
+      else if(data.pcm?.byteLength)task.resolve({blob:new Blob([data.pcm]),signature:'pcm16/8000',duration:data.pcm.byteLength/16000});
+      else task.reject(Error('本机语音包没有生成声音。'));
+    };
+    worker.onerror=()=>{if(pending){pending.reject(Error('本机语音启动失败，可切换系统朗读。'));pending=null;}};
+    return {
+      speak:(text,voice)=>new Promise((resolve,reject)=>{
+        if(signal.aborted)return reject(new DOMException('已停止','AbortError'));
+        pending={id:++serial,resolve,reject};worker.postMessage({id:serial,text,voice});
+      }),
+      close:()=>{signal.removeEventListener('abort',stop);stop();}
+    };
+  }
+  async function externalSpeech(text,voice,token,signal) {
+          const response=await fetch('https://api.openai.com/v1/audio/speech',{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal,
+            headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+            body:JSON.stringify({model:'gpt-4o-mini-tts',voice,input:text,instructions:'Read verbatim in the language of the text. Use a steady, warm and resonant audiobook voice with natural pauses.',response_format:'mp3'})});
+          if(!response.ok)throw Error(({401:'个人 API 密钥无效。',403:'此账号没有语音模型权限。',429:'语音额度或请求频率受限。'})[response.status]||'语音提供方返回 '+response.status);
+          const bytes=await response.arrayBuffer();
+          return readSpeechMP3(bytes);
+  }
   async function prepareTrack() {
-    if(engine!=='track'||preparing||availableAccount()!==account||!account)return;
-    const token=field('api-key').value.trim();
-    if(!token||!field('consent').checked){audioError('输入个人 API 密钥，并确认本次朗读范围和费用。');return;}
+    if(engine==='native'||preparing||availableAccount()!==account||!account)return;
+    const local=engine==='local',token=local?'':field('api-key').value.trim();
+    if(local&&!canReadMandarin()){audioError('本机语音包适用于普通话，请切换到中文或选择系统朗读。');return;}
+    if(!local&&(!token||!field('consent').checked)){audioError('输入个人 API 密钥，并确认本次朗读范围和费用。');return;}
     const plan=trackPlan();if(!plan.list.length){audioError('这里已到章末。');return;}
     halt('idle',undefined,false);releaseTrack();field('consent').checked=false;
-    const controller=new AbortController(),signal=controller.signal,ticket=actorEpoch,actor=account,voice=field('api-voice').value;
+    const controller=new AbortController(),signal=controller.signal,ticket=actorEpoch,actor=account,voice=local?Number(field('local-voice').value):field('api-voice').value;
+    let voiceWorker;
     const parts=[],timeline=[];let next=0,done=0,total=0,count=0,seconds=0,format='';
-    preparing=controller;render('正在生成开头的声音…');
-    const liveSession=()=>sameActor(ticket,actor)&&engine==='track'&&groupIndex===plan.groupIndex;
+    preparing=controller;render(local?'正在载入普通话语音包并生成第一句…':'正在生成开头的声音…');
+    const liveSession=()=>sameActor(ticket,actor)&&engine!=='native'&&groupIndex===plan.groupIndex;
     const check=()=>{if(signal.aborted||!liveSession())throw new DOMException('停止','AbortError');};
     const swap=(first=false)=>{
       if(!count || (!first && track?.count===count))return;
       const old=track,oldTime=old ? Math.min(old.duration,Number(audio.currentTime)||0) : 0;
       const resume=first || mode==='playing' || old?.autoContinue;
       const last=plan.list[count-1];
-      const url=URL.createObjectURL(new Blob(parts.slice(0,count).map(x=>x.blob),{type:'audio/mpeg'}));
+      const clips=parts.slice(0,count).map(x=>x.blob);
+      const url=URL.createObjectURL(local?waveFile(clips):new Blob(clips,{type:'audio/mpeg'}));
       track={url,timeline:timeline.slice(),count,duration:seconds,groupIndex,complete:count===plan.list.length&&plan.complete,
         endUnit:last.unitIndex,endOffset:last.end,pending:count<plan.list.length,extend:()=>swap(),autoContinue:false};
       const active=track;
@@ -763,15 +820,12 @@
       if(audio.readyState>=1)start();else audio.addEventListener('loadedmetadata',start,{once:true});
     };
     try{
-      await Promise.all(Array.from({length:Math.min(3,plan.list.length)},async()=>{
+      if(local) voiceWorker=openMandarinWorker(signal);
+      await Promise.all(Array.from({length:local?1:Math.min(3,plan.list.length)},async()=>{
         while(next<plan.list.length){
           check();const i=next++,part=plan.list[i];
-          const response=await fetch('https://api.openai.com/v1/audio/speech',{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal,
-            headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
-            body:JSON.stringify({model:'gpt-4o-mini-tts',voice,input:part.text,instructions:'Read verbatim in the language of the text. Use a steady, warm and resonant audiobook voice with natural pauses.',response_format:'mp3'})});
-          check();if(!response.ok)throw Error(({401:'个人 API 密钥无效。',403:'此账号没有语音模型权限。',429:'语音额度或请求频率受限。'})[response.status]||'语音提供方返回 '+response.status);
-          const bytes=await response.arrayBuffer();check();
-          const encoded=readSpeechMP3(bytes);
+          const encoded=local ? await voiceWorker.speak(part.text,voice) : await externalSpeech(part.text,voice,token,signal);
+          check();
           if(format&&format!==encoded.signature)throw Error('音频格式发生变化，请重新选择声音。');
           format=encoded.signature;total+=encoded.blob.size;
           if(total>96*1024*1024)throw Error('本次音轨已达手机内存限额，可从当前位置继续。');
@@ -782,6 +836,7 @@
           }
           if(!track&&count)swap(true);
           else if(track?.autoContinue&&count>track.count)swap();
+          else if(track&&track.duration-audio.currentTime<4 && seconds-track.duration>=12)swap();
           field('track-status').textContent='已生成 '+done+' / '+plan.list.length+' 句';
         }
       }));
@@ -794,7 +849,7 @@
         if(track){if(e.name!=='AbortError')swap();track.pending=false;track.autoContinue=false;}
         audioError(e.name==='AbortError'?'已取消后续合成。':'合成中断。'+(e.message||'连接失败。'));
       }
-    }finally{if(preparing===controller){preparing=null;render();updateEstimate();}}
+    }finally{voiceWorker?.close();if(preparing===controller){preparing=null;render();updateEstimate();}}
   }
   function releaseTrack() {
     if(preparing){preparing.abort();preparing=null;}
@@ -809,7 +864,7 @@
       try{navigator.mediaSession.playbackState='none';navigator.mediaSession.metadata=null;navigator.mediaSession.setPositionState();}catch{}
       for(const command of ['play','pause','stop','seekbackward','seekforward','seekto','previoustrack','nexttrack'])try{navigator.mediaSession.setActionHandler(command,null);}catch{}
     }
-    if(engine==='track')updateEstimate();
+    if(engine!=='native')updateEstimate();
   }
   function audioSegment(time) {
     if(!track?.timeline.length)return null;
@@ -851,7 +906,7 @@
     }catch{}
   }
   function playTrack() {
-    if(engine!=='track'||!track||!sameActor(actorEpoch,account)){render('请先准备当前范围的锁屏音轨。');return;}
+    if(engine==='native'||!track||!sameActor(actorEpoch,account)){render('请先准备当前范围的锁屏音轨。');return;}
     if(mode==='playing'){halt('paused','已暂停锁屏音轨；点击继续。');return;}
     if(audio.ended){render('本次音轨已结束，请准备下一段。');return;}
     installMediaSession();audio.playbackRate=rate;mode='playing';positioned=true;updateMediaSession('playing');render('正播放已准备的连续音轨。');
@@ -888,7 +943,8 @@
       else login();
       return;
     }
-    if(account!==eligible || !groups.length) {
+    const firstOpen=account!==eligible || !groups.length;
+    if(firstOpen) {
       if(account) resetAccount();
       account=eligible;groups=collect();groupIndex=groupFromReader();unitIndex=0;offset=0;mode='idle';endReached=false;positioned=false;
       const local=read(account);previous=local?remotePosition({...local,id:entryId}):null;initCloud();
@@ -905,6 +961,7 @@
       const current=groupFromReader();
       if(current!==groupIndex) { groupIndex=current;unitIndex=0;offset=0;endReached=false;positioned=false;if(!languageHasText(currentGroup(),language))language='original'; }
     }
+    if(firstOpen&&canReadMandarin()){engine='local';field('scope').value='chapter';}
     refreshVoices();render();panel.hidden=false;minimizePanel(false);updateEstimate();
     button.hidden=true;button.setAttribute('aria-expanded','true');field('play').focus({preventScroll:true});loadCloud();
   }
@@ -916,7 +973,7 @@
   field('language').addEventListener('change',e=>{
     const lang=e.target.value;
     halt('idle',undefined,false);
-    releaseTrack();language=lang;offset=0;endReached=false;refreshVoices();save(true,true);flushCloud();render('已切换语言，从当前段落开头播放。');field('consent').checked=false;updateEstimate();
+    releaseTrack();language=lang;if(engine==='local'&&!canReadMandarin())engine='native';offset=0;endReached=false;refreshVoices();save(true,true);flushCloud();render('已切换语言，从当前段落开头播放。');field('consent').checked=false;updateEstimate();
   });
   field('voice').addEventListener('change',e=>{
     const playing=mode==='playing';
@@ -957,7 +1014,12 @@
     if(highlightRange)followSentence(true);
   });
   field('follow').addEventListener('change',()=>{if(!field('follow').checked)clearHighlight();else if(currentUnit()){const text=textOf(currentUnit(),language);showSentence(currentUnit(),text,offset,unitLang(currentUnit()));followSentence(true);}});
-  field('engine').addEventListener('change',e=>{const next=e.target.value;halt('idle',undefined,false);releaseTrack();engine=next;render(next==='track'?'先确认本次范围和费用，再准备锁屏音轨。':'已切回本机实时朗读。');updateEstimate();});
+  field('engine').addEventListener('change',e=>{const next=e.target.value;halt('idle',undefined,false);releaseTrack();engine=next;field('scope').value=next==='local'?'chapter':'1000';render(next==='local'?'普通话在本机合成。初次播放约需下载 51 MB 语音包。':next==='track'?'先确认本次范围和费用，再准备锁屏音轨。':'已切回本机实时朗读。');updateEstimate();});
+  field('local-voice').addEventListener('change',e=>{
+    const newVoice=e.target.value,playing=mode==='playing';
+    halt('idle',undefined,false);releaseTrack();voicePrefs.localMandarin=newVoice;save(true,true);flushCloud();
+    render('已选择普通话声色。');if(playing)prepareTrack();
+  });
   field('scope').addEventListener('change',()=>{field('consent').checked=false;updateEstimate();});
   field('prepare').addEventListener('click',prepareTrack);
   field('cancel-track').addEventListener('click',()=>{preparing?.abort();});

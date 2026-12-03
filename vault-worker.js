@@ -4,7 +4,7 @@ const api = 'https://api.github.com/';
 const owner = 'Play-Game-Archive';
 const ownerId = 358516810;
 const repo = 'repos/' + owner + '/play-game-archive-notes';
-const revision = 'd95fbfe1ce10f68ab8b151c60166b1ab80d1137e';
+const revision = '46ef119dda4e43fd72db82069bf2348b8a4f2e0a';
 const oauthKeyPath = 'contents/reading-envelope.json?ref=owner-access';
 const publicFiles = new Set([
   '/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png',
@@ -319,6 +319,8 @@ async function handle(event, url) {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin || event.request.method !== 'GET' || publicFiles.has(url.pathname)) return;
+  // Same public speech weights for all readers. No account data is stored in this directory.
+  if(url.pathname.startsWith('/assets/mandarin-v1/'))return;
   // Shared UI and public cover art are identical across both reading editions.
   if (/^\/assets\/(?:[^/]+\.(?:js|css)|(?:fonts|display|graph)\/)/.test(url.pathname) &&
       !['/assets/catalog.js','/assets/search-index.json'].includes(url.pathname)) return;
