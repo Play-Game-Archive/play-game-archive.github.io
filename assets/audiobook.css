@@ -28,33 +28,33 @@ body:has(.audiobook-panel:not([hidden]):not(.audiobook-mini)){overflow:hidden}
 .audiobook-chapter-progress{display:grid;grid-template-columns:1fr auto;gap:.05rem;align-items:center;font-size:.8rem;color:var(--muted,#657084)}
 .audiobook-chapter-progress label{grid-column:1}
 .audiobook-chapter-progress input{grid-column:1/-1;width:100%;margin:0;min-height:35px;accent-color:var(--accent,#65519a);cursor:pointer}
-.audiobook-clock{grid-column:1/-1;text-align:center;font-variant-numeric:tabular-nums;font-size:.76rem}
+
 .audiobook-controls{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:.6rem;align-items:center;text-align:center}
 .audiobook-controls button{white-space:normal;padding:.3rem .25rem}
 .audiobook-controls [data-tts-play]{background:var(--ink,#262c37);color:var(--paper,#fff);border-radius:3rem;font-weight:650;min-height:48px}
-.audiobook-quick{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.35rem;border-block:1px solid var(--line,#d9dce5);padding:.2rem 0;align-items:center}
+.audiobook-quick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem;border-block:1px solid var(--line,#d9dce5);padding:.2rem 0;align-items:center}
 .audiobook-quick label{display:flex;align-items:center;gap:.35rem;min-width:0;font-size:.75rem;color:var(--muted,#657084)}
 .audiobook-quick select{max-width:100%;min-width:0;color:var(--ink,#202735);font-size:.85rem}
 .audiobook-quick .audiobook-chapter-field select{width:100%;text-overflow:ellipsis}
-.audiobook-quick-voice{padding:0 .45rem;font-size:.82rem!important;white-space:nowrap}
+
 .audiobook-position{display:none}
 .audiobook-status{margin:0;text-align:center;font-size:.78rem;color:var(--muted,#657084);min-height:1.25rem;overflow-wrap:anywhere}
-.audiobook-settings{padding:.2rem 0 .7rem;border-bottom:1px solid var(--line,#d9dce5)}
-.audiobook-settings>summary{cursor:pointer;font-size:.85rem;font-weight:600;padding:.45rem 0}
-.audiobook-settings .audiobook-local{font-size:.78rem;color:var(--muted,#657084)}
-.audiobook-fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.audiobook-fields label,.audiobook-track label:not(.audiobook-consent){display:grid;gap:.2rem;min-width:0;font-size:.82rem}
-.audiobook-fields select,.audiobook-track select,.audiobook-track input[type=password]{box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--line,#d9dce5);border-radius:.4rem;background:var(--paper,#fff);padding:.35rem .5rem}
-.audiobook-chapter-field,.audiobook-voice-field{grid-column:1/-1}
-.audiobook-follow,.audiobook-consent{display:flex;align-items:center;gap:.4rem;margin:.7rem 0;font-size:.82rem}
-.audiobook-track{padding:.6rem;background:#eef0f7;border-radius:.5rem;color:var(--ink,#202735)}
-.audiobook-track p,.audiobook-sync p{font-size:.78rem;margin:.4rem 0}
-.audiobook-track label:not(.audiobook-consent){margin:.35rem 0}
-.audiobook-track input[type=range]{width:100%}
-.audiobook-track button,.audiobook-sync button{padding:0 .5rem;margin:.2rem .2rem 0 0;border:1px solid var(--line,#d9dce5);background:var(--paper,#fff);font-size:.8rem}
-.audiobook-sync{margin-top:.5rem;border-top:1px solid var(--line,#d9dce5);padding-top:.5rem}
-.audiobook-extra{margin-top:.5rem;grid-template-columns:repeat(3,1fr);gap:.2rem;border-top:1px solid var(--line,#d9dce5)}
-.audiobook-extra button{font-size:.82rem}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .audiobook-panel.audiobook-mini{
   z-index:70;inset:auto max(.85rem,env(safe-area-inset-right)) max(.85rem,env(safe-area-inset-bottom)) auto;
   width:min(25rem,calc(100vw - 1.7rem));height:auto;max-height:none;padding:.65rem .8rem;gap:.25rem;overflow:visible;
@@ -70,7 +70,7 @@ body:has(.audiobook-panel:not([hidden]):not(.audiobook-mini)){overflow:hidden}
 .audiobook-mini-info strong,.audiobook-mini-info span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .audiobook-mini-info strong{font-size:.84rem}
 .audiobook-mini-info span{font-size:.72rem;color:var(--muted,#657084)}
-.audiobook-mini .audiobook-now,.audiobook-mini .audiobook-chapter-progress,.audiobook-mini .audiobook-settings,.audiobook-mini .audiobook-quick{display:none}
+.audiobook-mini .audiobook-now,.audiobook-mini .audiobook-chapter-progress,.audiobook-mini .audiobook-bottom,.audiobook-mini .audiobook-quick{display:none}
 .audiobook-mini .audiobook-controls{grid-column:2;display:flex;gap:.12rem}
 .audiobook-mini .audiobook-controls button{font-size:.74rem;min-height:40px;padding:.3rem .5rem;white-space:nowrap}
 .audiobook-mini .audiobook-controls [data-tts-play]{min-width:3rem}
@@ -90,7 +90,7 @@ body:has(.lib-dialog[open]) :is(.audiobook-trigger,.audiobook-panel){visibility:
   .audiobook-trigger{right:max(.8rem,env(safe-area-inset-right));bottom:max(4.7rem,calc(env(safe-area-inset-bottom) + .9rem));width:3.2rem;height:3.2rem}
   .audiobook-mini{bottom:max(.6rem,env(safe-area-inset-bottom))}
   body:has(.audiobook-panel.audiobook-mini:not([hidden])) .reading-shell{padding-bottom:150px}
-  .audiobook-track input[type=password],.audiobook-settings select{font-size:16px}
+  .audiobook-bottom select{font-size:16px}
 }
 @media(max-height:680px){.audiobook-art{--cover-height:88px}.audiobook-now{padding:.2rem 0}.audiobook-lyric{margin-top:.75rem;max-height:27vh}}
 @media(prefers-reduced-motion:reduce){.audiobook-panel *{scroll-behavior:auto}}
@@ -107,3 +107,12 @@ body:has(.lib-dialog[open]) :is(.audiobook-trigger,.audiobook-panel){visibility:
 html:has(.audiobook-trigger[data-dock=left]),html:has(.audiobook-trigger[data-dock=right]){overflow-x:clip}
 .audiobook-quick .audiobook-chapter-field{grid-column:auto}
 .audiobook-quick label{white-space:nowrap}
+.audiobook-bottom{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;padding:.15rem 0 .1rem}
+.audiobook-bottom label{display:grid;gap:.35rem;min-width:0;font-size:.78rem;color:var(--muted,#657084)}
+.audiobook-bottom select{min-width:0;width:100%;border:1px solid var(--line,#d9dce5);border-radius:.45rem;background:var(--paper,#fafbfd);padding:0 .65rem;color:var(--ink,#202735);font-size:.9rem}
+.audiobook-mini .audiobook-bottom{display:none}
+
+.audiobook-trigger[data-dock=right]{width:60%;width:calc(3rem * .6);border-radius:999px 0 0 999px;border-right:0}
+.audiobook-trigger[data-dock=left]{width:calc(3rem * .6);border-radius:0 999px 999px 0;border-left:0}
+.audiobook-trigger[data-dock=right]>span,.audiobook-trigger[data-dock=left]>span{transform:none}
+@media(max-width:650px){.audiobook-trigger[data-dock=right],.audiobook-trigger[data-dock=left]{width:calc(3.2rem * .6)}}

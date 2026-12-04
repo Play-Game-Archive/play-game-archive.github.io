@@ -6,11 +6,10 @@
   const entries = new Map((window.LIBRARY_DATA || []).map(row => [row.id, row]));
   const api = window.LibraryLibrarianProvider;
   let panel, content, sidebar, status, settings, sheet, user, tab = 'research';
-  let threads = [], memories = [], active = '', config, job, epoch = 0, draft = '', mode = '问答';
+  let threads = [], memories = [], active = '', config, job, epoch = 0, draft = '', mode = '对话', modelRequest;
   const modePrompts = {
-    问答:'直接回答问题，交代依据和材料能够支持的范围。',
-    研究:'作为研究助手，明确研究问题，并列阅读原著、比较论证及反例。区分作者原意、检索所见和你的推论，列出尚需查证处。',
-    论文:'依据读者要求撰写连贯的学术论文草稿。包括研究问题、核心论点、分节论证和结语。引证具体段落，区分原文与推论；不足以支持之处标为待核，不虚构参考文献。'
+    对话:'直接回答问题，交代依据和材料能够支持的范围。',
+    工作:'按读者的任务形成研究成果。研究问题可作跨书对读、比较论证和反例分析。要求论文时形成有研究问题、核心论点、分节论证和结语的草稿。引证具体段落，区分原文与推论，不虚构参考文献。'
   };
   const node = (tag, text, cls) => {
     const el = document.createElement(tag);
@@ -36,7 +35,7 @@
     const b = node('button', label, cls); b.type = 'button';
     b.addEventListener('click', () => Promise.resolve().then(fn).catch(report)); return b;
   };
-  const field = (label, el) => { const wrap=node('label',undefined,'lib-field');wrap.append(node('span',label),el);return wrap; };
+  const field = (label, el) => { el.setAttribute('aria-label',label);const wrap=node('label',undefined,'lib-field');wrap.append(node('span',label),el);return wrap; };
   function input(type, placeholder='', value='') {
     const el=node('input');el.type=type;el.value=value;el.placeholder=placeholder;
     if(type==='password')el.autocomplete='off';return el;
@@ -45,7 +44,6 @@
     const el=node('select'); for(const [value,text] of options){const opt=node('option',text);opt.value=value;el.append(opt);}
     el.value=selected;return el;
   }
-  const accountKey = () => 'github-'+String(user.id).replace(/^github-/,'');
   async function all(action,payload={}) {
     const out=[],seen=new Set(); let after='';
     do {
@@ -64,7 +62,7 @@
     settings=node('dialog',undefined,'lib-settings');settings.setAttribute('aria-label','对话设置');
     const close=button('关闭',()=>settings.close(),'lib-close');
     sheet=node('div',undefined,'lib-sheet');settings.append(close,sheet);
-    settings.addEventListener('close',()=>{tab='research';});
+    settings.addEventListener('close',()=>{modelRequest?.abort();sheet.replaceChildren();tab='research';});
     status=node('p',undefined,'lib-status');status.setAttribute('role','status');
     page.append(heading,panel,status,settings);
   }
@@ -73,6 +71,7 @@
     return window.LibraryAccess?.login?window.LibraryAccess.login({action:'librarian'}):window.LibraryLibrarianStore?.login?.('登入后使用馆员。');
   }
   function resetAccount() {
+    modelRequest?.abort();mode='对话';
     if(settings.open)settings.close();sheet.replaceChildren();epoch++;job?.abort();job=null;config=null;threads=[];memories=[];active='';draft='';user=null;
     sidebar.replaceChildren();content.replaceChildren();status.textContent='';panel.hidden=true;
   }
@@ -94,6 +93,7 @@
       if(epoch!==ticket)return;
       if(!user||user.id!==acc.id){config=null;active='';tab='research';}
       user=acc;
+      try { localStorage.removeItem('play-game-archive:librarian:key:v1:github-'+String(acc.id).replace(/^github-/,'')); } catch {}
       try{const key='pga-librarian-pending-input',pending=JSON.parse(sessionStorage.getItem(key));sessionStorage.removeItem(key);if(pending&&Date.now()-pending.time<15*60000)draft=String(pending.text||'').slice(0,10000);}catch{}
       const [current,remembered]=await Promise.all([all('research.list'),all('memory.list')]);
       if(epoch!==ticket)return;threads=current;memories=remembered;active=threads.some(x=>x.id===active)?active:(threads[0]?.id||'');
@@ -117,26 +117,44 @@
     if(settings.open)drawSheet();
   }
   function drawAPI(content){
-    content.append(node('h2','模型与 API'),node('p','发送问题时，所选服务商会收到本题、相关研究记忆和检出的馆藏摘录，并按你的 API 账号计费。研究对话与个人记忆同步到自己的 GitHub 私有仓库。密钥只在你的设备上使用。'));
-    const saved=api.profiles(accountKey()),defaults=config||saved;
-    const svc=select(Object.entries(api.providers).map(([k,v])=>[k,v.name]),defaults.provider||'openai');
-    const model=input('text','模型名称',defaults.model||api.providers[svc.value].model);
-    svc.onchange=()=>{model.value=api.providers[svc.value].model;};
-    const token=input('password','粘贴此服务商的 API 密钥'),pass=input('password','至少 10 个字符'),persist=input('checkbox');
-    pass.disabled=true;persist.onchange=()=>{pass.disabled=!persist.checked;};
-    const choice=node('label',undefined,'lib-check');choice.append(persist,document.createTextNode('在本机加密保存密钥'));
-    content.append(field('服务商',svc),field('模型',model),field('API 密钥',token),choice,field('本机解锁口令',pass));
-    content.append(button('使用此 API',async()=>{
-      const guard=identityGuard(),value={provider:svc.value,model:model.value.trim(),token:token.value.trim()};
-      if(!value.model||!value.token)throw Error('请填写模型与密钥。');
-      if(persist.checked)await api.remember(accountKey(),value.provider,value.model,value.token,pass.value);
-      guard();config=value;token.value='';pass.value='';navigate('research');notify('已连接个人 API。');
-    },'lib-primary'));
-    if(saved.cipher){
-      const unlock=input('password','输入本机解锁口令');
-      content.append(field('解锁上次保存的密钥',unlock),button('解锁',async()=>{const guard=identityGuard(),next=await api.unlock(accountKey(),unlock.value);guard();config=next;unlock.value='';navigate('research');notify('已解锁个人 API。');}),
-        button('移除此设备上的密钥',()=>{api.forget(accountKey());config=null;draw();notify('已移除本机密钥。');}));
-    }else if(config) content.append(button('断开本次连接',()=>{config=null;draw();notify('已断开本次连接。');}));
+    modelRequest?.abort();
+    content.append(node('h2','连接模型'));
+    const service=select(Object.entries(api.providers).map(([id,p])=>[id,p.name]),config?.provider||'openai');
+    const token=input('password','此服务商的 API 密钥',config?.token||'');
+    const model=node('select'), feedback=node('p',undefined,'lib-api-status');
+    feedback.setAttribute('role','status');
+    let available=[],loadedKey='',loadedService='';
+    const confirm=button('使用模型',()=>{
+      if(!user || !loadedKey || loadedKey!==token.value.trim() || loadedService!==service.value || !available.some(row=>row.id===model.value))return;
+      config={provider:loadedService,model:model.value,token:loadedKey};
+      navigate('research');notify('已连接 '+config.model+'。');
+    },'lib-primary');
+    const retry=button('重新获取模型',load,'lib-retry');retry.hidden=true;
+    function resetModels(){
+      modelRequest?.abort();available=[];loadedKey='';loadedService='';confirm.disabled=true;retry.hidden=true;
+      const option=node('option','输入密钥后获取模型');option.value='';model.replaceChildren(option);model.disabled=true;feedback.textContent='';
+    }
+    async function load(){
+      resetModels();
+      const key=token.value.trim(),provider=service.value;if(!key)return;
+      const controller=modelRequest=new AbortController(),guard=identityGuard();
+      feedback.textContent='正在获取模型…';
+      try {
+        const list=await api.listModels(provider,key,controller.signal);
+        guard();if(controller.signal.aborted||!content.contains(model))return;
+        available=list;loadedKey=key;loadedService=provider;
+        model.replaceChildren(...list.map(row=>{const opt=node('option',row.label);opt.value=row.id;return opt;}));
+        if(config?.provider===provider&&list.some(row=>row.id===config.model))model.value=config.model;
+        model.disabled=false;confirm.disabled=false;feedback.textContent='';
+      }catch(e){
+        if(controller.signal.aborted||!content.contains(model))return;
+        feedback.textContent=e?.message||'未能获取模型。';retry.hidden=false;
+      }
+    }
+    service.onchange=()=>{token.value='';resetModels();token.focus();};
+    token.oninput=resetModels;token.onchange=load;
+    content.append(field('服务商',service),field('API 密钥',token),field('模型',model),node('small','密钥仅供本页使用。提问时，相关馆藏摘录和个人记忆会发送给所选服务商。','lib-api-note'),feedback,retry,confirm);
+    resetModels();if(token.value)load();
   }
   function drawMemory(content){
     content.append(node('h3','个人记忆'),node('p','在这里保存研究方向、用语和写作偏好。馆员也会在回答时参考本账号的相关历史对话。'));
@@ -191,21 +209,27 @@
     const heading=node('div',undefined,'lib-thread-head');
     if(thread)heading.append(node('h2',thread.title));
     content.append(heading);
-    if(!thread)history.append(node('h2','想查什么馆藏？','lib-empty'));
+    const modes=node('div',undefined,'lib-modes');modes.setAttribute('role','group');modes.setAttribute('aria-label','馆员模式');
+    for(const choice of Object.keys(modePrompts)){
+      const option=button(choice,()=>{mode=choice;for(const b of modes.children)b.setAttribute('aria-pressed',String(b===option));});
+      option.setAttribute('aria-pressed',String(mode===choice));option.disabled=!!job;modes.append(option);
+    }
+    if(!thread){const welcome=node('div',undefined,'lib-welcome');welcome.append(node('h2','想查什么馆藏？','lib-empty'),modes);history.append(welcome);}
+    else heading.append(modes);
     (thread?.messages||[]).forEach(m=>history.append(renderMessage(m)));content.append(history);
     const form=node('form',undefined,'lib-compose'),q=node('textarea');q.rows=2;q.maxLength=10000;q.placeholder='给馆员发消息';q.setAttribute('aria-label','研究问题');q.value=draft;q.oninput=()=>{draft=q.value;};
-    const tools=node('div',undefined,'lib-compose-tools'),type=select(Object.keys(modePrompts).map(m=>[m,m]),mode);
-    type.disabled=!!job;type.setAttribute('aria-label','工作方式');type.onchange=()=>{mode=type.value;};
+    const tools=node('div',undefined,'lib-compose-tools');
     const model=button(config?config.model+' ⌄':'选择模型 ⌄',()=>navigate('api'),'lib-model');model.setAttribute('aria-label','选择模型与 API');model.disabled=!!job;
-    const more=node('details',undefined,'lib-options'),label=node('summary','···');label.setAttribute('aria-label','更多对话选项');
-    const actions=node('div',undefined,'lib-options-menu');actions.append(button('个人记忆',()=>{more.open=false;navigate('memory');}));
-    if(thread){actions.append(button('导出研究稿',()=>{more.open=false;exportThread(thread);}),button('删除对话',async()=>{
-      if(job||!confirm('从个人历史中删除这段对话？'))return;
-      await request('research.delete',{id:thread.id,expectedVersion:thread.version});threads=threads.filter(x=>x.id!==thread.id);active='';draw();
-    }));}
-    more.append(label,actions);
+    const memory=button('个人记忆',()=>navigate('memory'),'lib-personal-memory');memory.disabled=!!job;
+    if(thread){
+      const menu=node('details',undefined,'lib-thread-options'),summary=node('summary','⋯');summary.setAttribute('aria-label','管理此对话');menu.append(summary);
+      const actions=node('div',undefined,'lib-thread-actions');actions.append(button('导出研究稿',()=>{menu.open=false;exportThread(thread);}),button('删除对话',async()=>{
+        if(job||!confirm('从个人历史中删除这段对话？'))return;
+        await request('research.delete',{id:thread.id,expectedVersion:thread.version});threads=threads.filter(x=>x.id!==thread.id);active='';draw();
+      }));menu.append(actions);heading.append(menu);
+    }
     const send=node('button',user?'发送':'登入','lib-primary');send.type='submit';send.disabled=!!job;send.setAttribute('aria-label',user?'发送':'用 GitHub 登入');
-    tools.append(more,type,model);if(job)tools.append(button('停止',()=>job?.abort()));else tools.append(send);
+    tools.append(memory,model);if(job)tools.append(button('停止',()=>job?.abort()));else tools.append(send);
     form.append(q,tools);form.onsubmit=ev=>{ev.preventDefault();if(!user){signIn();return;}run(q.value.trim()).catch(report);};
     q.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&ev.keyCode!==229&&matchMedia('(hover:hover) and (pointer:fine)').matches){ev.preventDefault();if(!job)form.requestSubmit();}};
     content.append(form);
@@ -287,7 +311,7 @@
       }catch(e){still(); if(!(e instanceof SyntaxError))throw e;}
       if(!Array.isArray(phrases))phrases=[];
       phrases=[...new Set([...phrases.filter(x=>typeof x==='string'&&x.length>=2&&x.length<=100),...question.match(/[\p{Script=Han}]{2,12}|[\p{L}\d-]{3,}/gu)||[]])].slice(0,6);
-      const deep=jobMode!=='问答';
+      const deep=jobMode==='工作';
       notify('正在检索全馆…');const evidence=await findEvidence(phrases,preferredEntries(phrases,question),signal,deep);still();
       let sources=evidence.results.filter(h=>citeAnchor(h)).map(h=>({entry:h.entry,anchor:h.anchor,section:h.section||'',text:h.text.slice(0,1150)}));
       const coverage=evidence.coverage,excerpts=sources.map((s,i)=>({number:'S'+(i+1),title:evidenceTitle(s),passage:s.text}));let evidenceForModel=excerpts;

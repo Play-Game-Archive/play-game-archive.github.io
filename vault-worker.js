@@ -3,8 +3,9 @@
 const api = 'https://api.github.com/';
 const owner = 'Play-Game-Archive';
 const ownerId = 358516810;
+const authorizedAccounts = new Map([[ownerId, owner] ]);
 const repo = 'repos/' + owner + '/play-game-archive-notes';
-const revision = 'd71ac46386d0e2907579312d1a7c295819d4cf5f';
+const revision = '1bfbe7ab63f1b97b7e2246eb865a2c2d1e223a28';
 const oauthKeyPath = 'contents/reading-envelope.json?ref=owner-access';
 const publicFiles = new Set([
   '/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png',
@@ -19,6 +20,7 @@ const forcedHeaders = {
   'Referrer-Policy': 'no-referrer'
 };
 const pagePolicy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src 'self' blob:; base-uri 'none'; object-src 'none'; frame-ancestors 'self'";
+const librarianPagePolicy = pagePolicy.replace("connect-src 'self' https://api.github.com", "connect-src 'self' https://api.github.com https://api.openai.com https://api.deepseek.com https://generativelanguage.googleapis.com https://api.anthropic.com https://open.bigmodel.cn https://dashscope.aliyuncs.com https://api.moonshot.cn");
 const database = new Promise((resolve, reject) => {
   const request = indexedDB.open('play-game-archive-github-oauth', 1);
   request.onupgradeneeded = () => request.result.createObjectStore('session');
@@ -47,7 +49,10 @@ async function session() {
     const stored = await db('get');
     if (before === generation && state === undefined) state = stored || null;
   }
-  if (state && state.expires <= Date.now()) await forget();
+  if (state) {
+    const id = state.id ?? (state.username === owner ? ownerId : null);
+    if (state.expires <= Date.now() || !authorizedAccounts.has(id) || authorizedAccounts.get(id) !== state.username) await forget();
+  }
   return state;
 }
 async function forget() {
@@ -172,11 +177,11 @@ async function signIn(token, expiresIn, unlock) {
   }
   const before = generation;
   const profile = await github('user', token);
-  if (profile.id !== ownerId || profile.login !== owner) throw new Error('此 GitHub 账号没有资料馆访问权限。');
+  if (!authorizedAccounts.has(profile.id) || authorizedAccounts.get(profile.id) !== profile.login) throw new Error('此 GitHub 账号没有资料馆访问权限。');
   const repository = await github(repo, token);
   if (!repository.private || repository.owner?.id !== ownerId) throw new Error('私有资料馆仓库不可用。');
   const key = await readingKey(token, unlock);
-  const next = { username: owner, token, key, expires: Date.now() + expiresIn * 1000 };
+  const next = { id: profile.id, username: profile.login, token, key, expires: Date.now() + expiresIn * 1000 };
   const files = await manifest(next);
   if (generation !== before) throw new Error('会话已变化，请重新登入。');
   await db('put', next);
@@ -198,7 +203,7 @@ async function receive(message) {
     }
     case 'account': {
       const active = await session();
-      return active ? { username: active.username, token: active.token, id: ownerId } : null;
+      return active ? { username: active.username, token: active.token, id: active.id ?? ownerId } : null;
     }
     case 'logout':
       await forget();
@@ -287,7 +292,7 @@ async function openFile(active, path, change) {
   if (change !== generation || (await session()) !== active) return null;
   return new Response(body, {
     headers: { ...forcedHeaders, 'Content-Type': type,
-      ...(type.startsWith('text/html') ? { 'Content-Security-Policy': pagePolicy } : {}) }
+      ...(type.startsWith('text/html') ? { 'Content-Security-Policy': path==='librarian/index.html' ? librarianPagePolicy : pagePolicy } : {}) }
   });
 }
 

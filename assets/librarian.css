@@ -40,10 +40,21 @@
 .lib-compose-tools .lib-model{margin-left:auto;max-width:43%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .librarian-page .lib-primary{color:white;background:var(--lib-accent);border-radius:11px;font-weight:550}
 .librarian-page .lib-primary:hover{background:#413665}
-.lib-options{position:relative}
-.lib-options>summary{list-style:none;display:block;font-weight:700}.lib-options>summary::-webkit-details-marker{display:none}
-.lib-options-menu{position:absolute;z-index:5;bottom:calc(100% + 6px);left:0;min-width:115px;background:#fff;border:1px solid var(--lib-line);border-radius:11px;padding:5px;box-shadow:0 4px 18px #20283912}
-.lib-options-menu button{display:block;width:100%;text-align:left}
+ .lib-history:has(.lib-welcome){display:grid;place-items:center}
+.lib-welcome{display:grid;justify-items:center;gap:1.05rem}
+.lib-modes{display:inline-flex;gap:2px;padding:3px;background:#eeedf3;border-radius:999px;justify-self:center}
+.lib-modes button{min-width:4.1rem;padding:.35rem .9rem;border-radius:999px;color:#636473}
+.lib-modes button[aria-pressed=true]{background:white;color:#3e3655;box-shadow:0 1px 3px #28202e24}
+.lib-thread-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.lib-thread-head h2{flex:1}
+.lib-thread-head .lib-modes button{min-width:0;padding:.25rem .55rem;font-size:.8rem}
+.lib-thread-options{position:relative}.lib-thread-options>summary{padding:.18rem .5rem;list-style:none}.lib-thread-options>summary::-webkit-details-marker{display:none}
+.lib-thread-actions{position:absolute;z-index:5;top:100%;right:0;min-width:7rem;padding:.3rem;border:1px solid var(--lib-line);border-radius:9px;background:white;box-shadow:0 4px 16px #20283912}
+.lib-thread-actions button{display:block;width:100%;text-align:left}
+.lib-personal-memory{font-weight:650!important;color:#70508c}
+@supports (background-clip:text){.librarian-page .lib-personal-memory,.librarian-page .lib-personal-memory:hover{background:linear-gradient(105deg,#a64659,#986019,#35764a,#327487,#605296,#8a4581);background-clip:text;color:transparent}}
+@media(forced-colors:active){.librarian-page .lib-personal-memory{color:ButtonText;background:none}}
+.lib-api-note{display:block;color:#626977;line-height:1.45;margin:.5rem 0 .8rem}.lib-api-status:empty{display:none}.lib-sheet .lib-retry[hidden]{display:none}
 .lib-settings{width:min(440px,calc(100% - 26px));max-height:80dvh;overflow:auto;padding:22px;box-sizing:border-box;border:1px solid var(--lib-line);border-radius:15px;color:inherit;background:#fafbfd}
 .lib-settings::backdrop{background:#25293d55}
 .lib-settings h2,.lib-settings h3{margin:.35em 0;font-size:1.25rem}

@@ -32,7 +32,6 @@
   let saved;try{saved=JSON.parse(sessionStorage.getItem(key)||'null');}catch{}
   const active=!!window.LibraryAccount?.current;
   if(edition==='member'&&active)try{sessionStorage.removeItem(retryKey);}catch{}
-  if(edition==='preview'&&active&&!window.LibraryAccount.current.canReadPrivate&&preview){const gate=document.querySelector('[data-reading-gate]');if(gate){const p=gate.querySelector('p'),button=gate.querySelector('[data-login-reading]');if(p)p.textContent='个人 GitHub 私库已登入；此全文需要既有馆藏授权。';if(button)button.textContent='已有馆藏授权？GitHub 登入';}}
   if(edition==='preview'&&active&&window.LibraryAccount.current.canReadPrivate){
    let prior;try{prior=JSON.parse(sessionStorage.getItem(retryKey)||'null');}catch{}
    if(prior?.url===location.href&&Date.now()-prior.date<15000){

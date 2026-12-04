@@ -2,31 +2,13 @@
   'use strict';
   const button = document.querySelector('[data-archive-account]');
   if (!button) return;
-  const member = document.querySelector('meta[name="archive-notes"]')?.content === 'github-member';
   const api = 'https://api.github.com/';
   const repository = 'play-game-archive-notes';
-  const key = 'play-game-archive:github-session';
-  const fineGrained = /^github_pat_[A-Za-z0-9_]{40,255}$/;
+  // Forget credentials left by the retired personal-token sign-in.
+  try { sessionStorage.removeItem('play-game-archive:github-session'); } catch {}
   const listeners = new Set();
   let session = null, generation = 0;
   const OWNER_ID=358516810,channel=typeof BroadcastChannel==='function'?new BroadcastChannel('play-game-archive-personal-account-v1'):null;
-
-  const dialog = document.createElement('dialog');
-  dialog.className = 'archive-account-dialog';
-  dialog.innerHTML = `<form class="archive-account-form">
-    <header><h2>登入</h2><button type="button" data-account-close aria-label="关闭">×</button></header>
-    <p class="account-intent" hidden></p>
-    <label>GitHub 用户名<input name="username" autocomplete="username" required maxlength="39" spellcheck="false"></label>
-    <label>个人 GitHub 访问令牌<input name="token" type="password" autocomplete="current-password" required maxlength="266"></label>
-    <p class="account-hint"><a href="https://github.com/settings/personal-access-tokens/new?name=Play%2FGame%20Archive%20Notes&amp;contents=write" target="_blank" rel="noopener noreferrer">创建个人 GitHub 令牌 ↗</a> · 仅选自己的私有仓库 play-game-archive-notes，授予 Contents 读写权限。 <a href="https://github.com/new?name=play-game-archive-notes&amp;visibility=private" target="_blank" rel="noopener noreferrer">创建个人私库 ↗</a>。研究、记忆、笔记与播放进度只同步到你自己的仓库。</p>
-    <button class="account-submit" type="submit">登入</button>
-    <p class="account-status" role="status"></p>
-  </form>`;
-  document.body.append(dialog);
-  const form = dialog.querySelector('form');
-  const status = form.querySelector('.account-status');
-  const intent = form.querySelector('.account-intent');
-  const submit = form.querySelector('.account-submit');
 
   function failure(status, message) {
     return Object.assign(new Error(message), { status });
@@ -46,31 +28,12 @@
     return response.json();
   }
 
-  async function verify(username, token) {
-    if (!fineGrained.test(token)) throw new Error('请输入 GitHub 的细粒度访问令牌。');
-    if (!/^[A-Za-z0-9-]{1,39}$/.test(username)) throw new Error('请输入 GitHub 用户名。');
-    const user = await github('user', token);
-    if (user.login.toLowerCase() !== username.toLowerCase()) throw new Error('访问令牌属于另一个 GitHub 用户。');
-    const path = 'repos/' + encodeURIComponent(user.login) + '/' + repository;
-    const repo = await github(path, token);
-    if (!repo.private || repo.owner.id !== user.id || repo.archived || repo.disabled) {
-      throw new Error('请使用当前账号下可读写的私有笔记仓库。');
-    }
-    const active = { account: { id:'github-'+user.id,githubId:String(user.id),username:user.login,role:'member',canReadPrivate:false }, userId:user.id, token, path, oauth:false };
-    await readNotebook(active);
-    return active;
-  }
-
   function change(next) {
     const previous=session?.account||null;
     session?.controller?.abort();
     if(next)next.controller=new AbortController();
     session = next;
     generation++;
-    try {
-      if (next&&!next.oauth) sessionStorage.setItem(key, JSON.stringify({username:next.account.username,token:next.token}));
-      else sessionStorage.removeItem(key);
-    } catch {}
     button.textContent = next ? '登出' : '登入';
     button.classList.toggle('is-signed-in', !!next);
     button.title = next?.account.username || '';
@@ -79,12 +42,10 @@
   }
 
   function open(message = '') {
-    if(member&&window.LibraryAccess){window.LibraryAccess.login({message});return;}
-    form.elements.token.value = '';
-    status.textContent = '';
-    intent.textContent = message;
-    intent.hidden = !message;
-    if (!dialog.open) dialog.showModal();
+    if (window.LibraryAccess) { window.LibraryAccess.login({message}); return; }
+    const target = new URL('/__access/login.html', location.origin);
+    target.searchParams.set('return', location.pathname + location.search + location.hash);
+    location.assign(target);
   }
 
   function encode(value) {
@@ -148,52 +109,43 @@
     } catch (error) {
       if (error.status === 401 && session === active) {
         change(null);
-        if(active.oauth&&window.PlayGameMember)await window.PlayGameMember.logout();
+        await window.PlayGameMember?.logout();
       }
       throw error;
     }
   }
 
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    submit.disabled = true;
-    status.textContent = '正在连接 GitHub…';
-    const before = generation;
-    try {
-      const verified = await verify(form.elements.username.value.trim(), form.elements.token.value.trim());
-      if (generation !== before || !dialog.open) return;
-      change(verified);
-      dialog.close();
-    } catch (error) {
-      status.textContent = error.message || 'GitHub 暂时无法连接，请重试。';
-    } finally {
-      submit.disabled = false;
-    }
-  });
-  form.querySelector('[data-account-close]').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => { form.elements.token.value = ''; generation++; });
   button.addEventListener('click', async () => {
-    if(member)await window.LibraryAccount.ready.catch(()=>{});
-    if (member && !session) { open(); return; }
-    if(session){const active=session;window.LibraryReader?.persist?.();change(null);channel?.postMessage({type:'logout',id:String(active.userId)});if(active.oauth&&window.PlayGameMember){button.disabled=true;await window.PlayGameMember.logout().catch(()=>{});button.disabled=false;}}
-    else open();
+    await window.LibraryAccount.ready.catch(() => {});
+    if (!session) { open(); return; }
+    if (!window.confirm('确认登出玩/游戏资料馆？')) return;
+    button.disabled = true;
+    const active = session;
+    try {
+      window.LibraryReader?.persist?.();
+      await window.PlayGameMember.logout();
+      if (session === active) change(null);
+      channel?.postMessage({type:'logout', id:String(active.userId)});
+    } catch {
+      await restore();
+      if (session) window.alert('暂时无法登出，请重试。');
+    } finally {
+      button.disabled = false;
+    }
   });
 
   async function restore() {
-    if(member&&window.PlayGameMember){
-      const before=generation,profile=await window.PlayGameMember.account().catch(()=>null);
-      if(before!==generation)return;
-      if(profile){change({account:{id:'github-'+profile.id,githubId:String(profile.id),username:profile.username,role:'member',canReadPrivate:true},userId:profile.id,token:profile.token,path:'repos/'+encodeURIComponent(profile.username)+'/'+repository,oauth:true});return;}
+    const before = generation;
+    const profile = await window.PlayGameMember?.account().catch(() => null);
+    if (before !== generation) return;
+    if (!profile || !Number.isSafeInteger(profile.id) || !profile.username || !profile.token) {
+      if (session) change(null);
+      return;
     }
-    try {
-      const stored = JSON.parse(sessionStorage.getItem(key) || 'null');
-      if (!stored) return;
-      const before = generation;
-      const verified = await verify(stored.username, stored.token);
-      if (generation === before && !dialog.open) change(verified);
-    } catch (error) {
-      if (error.status === 401) change(null);
-    }
+    change({
+      account:{id:'github-'+profile.id, githubId:String(profile.id), username:profile.username, role:'member', canReadPrivate:true},
+      userId:profile.id, token:profile.token, path:'repos/'+encodeURIComponent(profile.username)+'/'+repository
+    });
   }
 
   // Each GitHub account writes only its own verified private repository. Current values
@@ -303,7 +255,7 @@
   }
 
   channel?.addEventListener('message',event=>{if(event.data?.type==='logout'&&String(session?.userId)===event.data.id)change(null);});
-  navigator.serviceWorker?.addEventListener('message',event=>{if(event.data?.type==='private-logout'&&session?.oauth)change(null);});
+  navigator.serviceWorker?.addEventListener('message',event=>{if(event.data?.type==='private-logout'&&session)change(null);});
   window.addEventListener('pagehide',()=>session?.controller?.abort());
   window.addEventListener('pageshow',e=>{if(e.persisted&&session){session.controller=new AbortController();restore().catch(()=>change(null));}});
   window.LibraryAccount = {
@@ -314,5 +266,5 @@
     request,
     ready: restore()
   };
-  window.LibraryLibrarianStore={ready:window.LibraryAccount.ready,request:async(action,payload={})=>{const active=session;try{return await libraryRequest(action,payload);}catch(error){if(error.status===401&&session===active&&active){change(null);if(active.oauth)await window.PlayGameMember?.logout().catch(()=>{});}throw error;}},login:(message="请登入 GitHub 后同步个人记录。")=>open(message)};
+  window.LibraryLibrarianStore={ready:window.LibraryAccount.ready,request:async(action,payload={})=>{const active=session;try{return await libraryRequest(action,payload);}catch(error){if(error.status===401&&session===active&&active){change(null);await window.PlayGameMember?.logout().catch(()=>{});}throw error;}},login:(message="请登入 GitHub 后同步个人记录。")=>open(message)};
 })();
