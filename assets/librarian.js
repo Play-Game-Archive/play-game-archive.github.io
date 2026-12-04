@@ -70,7 +70,7 @@
   }
   function signIn(){
     if(draft)try{sessionStorage.setItem('pga-librarian-pending-input',JSON.stringify({text:draft,time:Date.now()}));}catch{}
-    return window.LibraryLibrarianStore?.login?window.LibraryLibrarianStore.login():window.LibraryAccess?.login({action:'librarian'});
+    return window.LibraryAccess?.login?window.LibraryAccess.login({action:'librarian'}):window.LibraryLibrarianStore?.login?.('登入后使用馆员。');
   }
   function resetAccount() {
     if(settings.open)settings.close();sheet.replaceChildren();epoch++;job?.abort();job=null;config=null;threads=[];memories=[];active='';draft='';user=null;
@@ -89,7 +89,7 @@
   async function open() {
     const ticket=++epoch;panel.hidden=true;notify('正在读取个人研究室…');
     try{
-      let acc=await request('session.get');if(!acc){if(epoch===ticket){user=null;panel.hidden=false;notify('');draw();}return;}acc=acc.account||acc;
+      let acc=await Promise.race([request('session.get'),new Promise(resolve=>setTimeout(()=>resolve(null),1800))]);if(!acc){if(epoch===ticket){user=null;panel.hidden=false;notify('');draw();}return;}acc=acc.account||acc;
       if(!/^(?:github-)?[1-9]\d{0,19}$/.test(acc.id))throw Error('请登入自己的 GitHub 账号。');
       if(epoch!==ticket)return;
       if(!user||user.id!==acc.id){config=null;active='';tab='research';}
@@ -108,6 +108,11 @@
   }
   function draw(){
     sidebar.replaceChildren();content.replaceChildren();panel.classList.toggle('lib-guest',!user);
+    if(!user){
+      const gate=node('div',undefined,'lib-login-gate');
+      gate.append(node('p','登入后使用馆员。'),button('登入',signIn,'lib-primary'));
+      content.append(gate);return;
+    }
     drawResearch();
     if(settings.open)drawSheet();
   }
@@ -332,5 +337,5 @@
     finally{profile.token='';if(job===controller){job=null;if(epoch===ticket&&page.isConnected)draw();}}
   }
   makePanel();
-  Promise.resolve(window.LibraryLibrarianStore?.ready).then(open).catch(report);
+  open().catch(report);
 })();

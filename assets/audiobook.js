@@ -18,7 +18,7 @@
     if (edition === 'member' && !document.body.hidden && !body.querySelector('[data-reading-gate]')) {
       return window.LibraryAccount?.current?.id || null;
     }
-    if (edition === 'preview' && !document.body.hidden) return window.LibraryAccount?.current?.id || 'preview-guest';
+    if (edition === 'preview' && !document.body.hidden) return window.LibraryAccount?.current?.id || null;
     return null;
   };
   const baseLang = lang => String(lang || '').toLowerCase().split(/[-_]/)[0];
@@ -27,7 +27,7 @@
   const button = document.createElement('button');
   button.type = 'button';
   button.dataset.audiobook = '';
-  button.textContent = '听';button.className='audiobook-trigger';button.setAttribute('aria-label','打开有声书');
+  const triggerGlyph=document.createElement('span');triggerGlyph.textContent='听';button.append(triggerGlyph);button.className='audiobook-trigger';button.setAttribute('aria-label','打开听书，可拖动贴边');
   button.setAttribute('aria-controls','audiobook-panel');
   button.setAttribute('aria-expanded','false');
   document.body.append(button);
@@ -36,7 +36,7 @@
   panel.id = 'audiobook-panel';
   panel.hidden = true;
   panel.setAttribute('aria-labelledby','audiobook-heading');
-  panel.innerHTML = `<header class="audiobook-header"><h2 id="audiobook-heading">有声书</h2><div><button type="button" data-tts-minimize aria-label="收起或展开有声书" aria-expanded="true">收起</button><button type="button" data-tts-close aria-label="关闭有声书">×</button></div></header>
+  panel.innerHTML = `<header class="audiobook-header"><h2 id="audiobook-heading">听</h2><div><button type="button" data-tts-minimize aria-label="收起或展开有声书" aria-expanded="true">收起</button><button type="button" data-tts-close aria-label="关闭有声书">×</button></div></header>
     <p class="audiobook-local">普通话音轨在设备上生成。初次播放约需下载 51 MB 语音包。</p>
     <div class="audiobook-fields">
       <label class="audiobook-chapter-field">播放方式<select data-tts-engine><option value="local">本机普通话 · 锁屏音轨</option><option value="native">系统实时朗读</option><option value="track">锁屏音轨（个人 OpenAI API）</option></select></label>
@@ -52,7 +52,7 @@
       <label>AI 声音<select data-tts-api-voice><option value="alloy">Alloy</option><option value="ash">Ash</option><option value="coral">Coral</option><option value="echo">Echo</option><option value="fable">Fable</option><option value="onyx" selected>Onyx · 浑厚</option><option value="nova">Nova</option><option value="sage">Sage</option><option value="shimmer">Shimmer</option><option value="marin">Marin</option><option value="cedar">Cedar · 温润</option></select></label>
       <label data-tts-local-field>普通话声色<select data-tts-local-voice><option value="52">沉稳 · 低声线</option><option value="88">温和 · 中声线</option><option value="33">明亮 · 高声线</option></select></label>
       <label>起播方式<select data-tts-buffer><option value="live">首段生成即播放</option><option value="buffered">先缓冲约半分钟</option><option value="complete">整段备好再播放 · 锁屏连续听</option></select></label>
-      <label>一次准备范围<select data-tts-scope><option value="1000">从此处起约 1,000 字</option><option value="3000">当前处起约 3,000 字符</option><option value="12000">当前处起约 12,000 字符</option><option value="chapter">本章剩余全文</option></select></label>
+      <label>一次准备范围<select data-tts-scope><option value="1000">从此处起约 1,000 字</option><option value="3000">当前处起约 3,000 字符</option><option value="12000">当前处起约 12,000 字符</option><option value="chapter">本章全文（本机）／剩余全文（API）</option></select></label>
       <p data-tts-estimate></p><label class="audiobook-consent"><input type="checkbox" data-tts-consent> 我确认只发送以上范围至个人 API，了解会产生费用</label>
       <button type="button" data-tts-prepare>合成并播放</button><button type="button" data-tts-cancel-track hidden>取消准备</button>
       <p data-tts-track-status role="status"></p>
@@ -82,10 +82,30 @@
   const progress=document.createElement('div');progress.className='audiobook-chapter-progress';
   progress.innerHTML='<label for="tts-chapter-progress">本章进度</label><output data-tts-percent>0%</output><input id="tts-chapter-progress" type="range" min="0" max="1" value="0" step="1" data-tts-chapter-progress>';
   const settings=document.createElement('details');settings.className='audiobook-settings';
-  const summary=document.createElement('summary');summary.textContent='章节、声音与倍速';settings.append(summary);
+  const summary=document.createElement('summary');summary.textContent='更多播放设置';settings.append(summary);
   for(const node of panel.querySelectorAll('.audiobook-local,.audiobook-fields,.audiobook-follow,.audiobook-track,.audiobook-sync'))settings.append(node);
   const controls=panel.querySelector('.audiobook-controls');
-  controls.before(hero,progress);panel.append(settings);
+  panel.append(settings);
+  const quick=document.createElement('div');quick.className='audiobook-quick';
+  for(const key of ['chapter','rate'])quick.append(field(key).closest('label'));
+  const voiceButton=document.createElement('button');voiceButton.type='button';voiceButton.className='audiobook-quick-voice';voiceButton.setAttribute('aria-label','选择朗读声音');voiceButton.addEventListener('click',()=>{settings.open=true;settings.scrollIntoView({block:'nearest'});(engine==='native'?field('voice'):engine==='local'?field('local-voice'):field('api-voice')).focus({preventScroll:true});});quick.append(voiceButton);
+  const extras=document.createElement('div');extras.className='audiobook-controls audiobook-extra';
+  for(const key of ['start','restore','next-chapter','stop','locate'])extras.append(field(key));settings.append(extras);
+  const miniInfo=document.createElement('div');miniInfo.className='audiobook-mini-info';
+  miniInfo.innerHTML='<strong></strong><span></span>';
+  miniInfo.firstElementChild.textContent=title;
+  panel.querySelector('.audiobook-header').after(miniInfo);
+  const clock=document.createElement('output');clock.className='audiobook-clock';clock.setAttribute('aria-label','实际音轨时间');progress.append(clock);
+  controls.before(hero,progress);controls.after(quick);
+  function clockText(value) {
+    const n=Math.max(0,Math.floor(value||0));
+    return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+  }
+  function updateClock() {
+    // The right value is an actual, complete chapter duration, never a partial buffer.
+    clock.textContent=track?.fullChapter?(clockText(audio.currentTime)+' / '+(track.complete?clockText(track.duration):'--:--')):'';
+    clock.hidden=!track?.fullChapter;
+  }
   field('chapter-progress').addEventListener('change',e=>seekChapter(e.target.value));
   field('chapter-progress').addEventListener('input',e=>{field('percent').textContent=Math.round(100*Number(e.target.value)/Math.max(1,Number(e.target.max)))+'%';});
   const backToPlayer=document.createElement('button');backToPlayer.type='button';backToPlayer.className='audiobook-return';backToPlayer.textContent='播放页';backToPlayer.setAttribute('aria-label','展开听书播放页');backToPlayer.addEventListener('click',()=>minimizePanel(false));panel.querySelector('.audiobook-header>div').prepend(backToPlayer);
@@ -104,7 +124,7 @@
   let voicePrefs = {}, rate = 1, language = chineseOriginal ? 'original' : 'zh';
   let previous = null, mode = 'idle', generation = 0, live = null, mark = null;
   let lastMessage = '', lastSaved = 0, endReached = false, positioned = false;
-  let engine='native',track=null,preparing=null,suppressPause=false,highlightRange=null,highlightKey='',highlightRects=[];
+  let engine='native',track=null,preparing=null,suppressPause=false,gestureWarmUrl='',highlightRange=null,highlightKey='',highlightRects=[];
   let actorEpoch=0, revision=0, cloud={version:0,dirty:false,deleted:false,ready:false,busy:false,loading:false,conflict:false,wanted:false,remote:null};
   const cloudKey=id=>storageKey(id)+':sync';
   const cloudAvailable=()=>account&&account!=='local'&&account!=='preview-guest'&&availableAccount()===account&&window.LibraryLibrarianStore?.request;
@@ -133,6 +153,8 @@
     if(!record||record.deleted||record.id!==entryId||!/^[-\w.:%]{1,200}$/.test(record.chapterId||'')||!/^[-\w.:%]{1,200}$/.test(record.unitId||''))return null;
     const voices={};
     for(const name of ['original','zh'])if(typeof record.voices?.[name]==='string'&&record.voices[name].length<=400)voices[name]=record.voices[name];
+    if(['52','88','33'].includes(record.voices?.localMandarin))voices.localMandarin=record.voices.localMandarin;
+    if(['live','buffered','complete'].includes(record.voices?.startBuffer))voices.startBuffer=record.voices.startBuffer;
     return {version:1,contentHash:typeof record.contentHash==='string'&&/^[a-f0-9]{0,128}$/i.test(record.contentHash)?record.contentHash:'',
       chapterId:record.chapterId,unitId:record.unitId,offset:Number.isSafeInteger(record.offset)&&record.offset>=0?record.offset:0,
       language:record.language==='zh'?'zh':'original',rate:[.75,.9,1,1.15,1.3,1.5,1.75,2].includes(record.rate)?record.rate:1,
@@ -150,7 +172,7 @@
     previous=remotePosition(record);cloud.version=Number.isSafeInteger(record?.version)?record.version:0;
     cloud.dirty=false;cloud.deleted=false;cloud.conflict=false;cloud.remote=record||null;revision++;
     if(previous){
-      rate=previous.rate;voicePrefs={...previous.voices};
+      rate=previous.rate;voicePrefs={...voicePrefs,...previous.voices};
       if(explicit||previous.chapterId===currentGroup()?.id)positionFrom(previous);
       else {
         positioned=false;
@@ -333,6 +355,8 @@
     field('next').disabled=!(map.stops?.length&&start<map.stops.at(-1));
     const percent=map.length?Math.round(100*value/map.length):0;
     field('percent').textContent=percent+'%';bar.setAttribute('aria-valuetext','本章 '+percent+'%');
+    miniInfo.lastElementChild.textContent=(currentGroup()?.label||'')+' · '+percent+'%';
+    bar.style.setProperty('--played',percent+'%');updateClock();
   }
   function seekChapter(raw){
     const g=currentGroup(),map=timelineFor(g);if(!g||!map?.length)return;
@@ -346,7 +370,7 @@
     }
     halt('idle',undefined,false,false);releaseTrack();unitIndex=lo;offset=start;endReached=false;positioned=true;
     showSentence(unit,text,start,unitLang(unit));save(true);render(engine!=='native'?'已定位。可从这句合成锁屏音轨。':'已定位到所选句。');
-    if(running&&engine==='native')play();
+    if(running&&(engine==='native'||engine==='local'))play();
   }
   function currentGroup() { return groups[groupIndex]; }
   function currentUnit() { return currentGroup()?.units[unitIndex]; }
@@ -431,7 +455,7 @@
     field('language').value=language;
     if (!chineseOriginal) field('language').options[1].disabled=!languageHasText(currentGroup(),'zh');
     field('rate').value=String(rate);
-    field('play').textContent=mode==='playing'?'暂停':mode==='paused'?'继续':'播放';
+    field('play').textContent=mode==='playing'?'暂停':mode==='paused'?'继续':'播放';field('play').removeAttribute('aria-label');
     const g=currentGroup();
     hero.querySelector('.audiobook-chapter-name').textContent=g?.label||'';
     if(g&&currentUnit()){
@@ -453,17 +477,21 @@
     field('buffer').value=voicePrefs.startBuffer || ((matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 1)?'complete':'live');
     field('buffer').disabled=!!preparing;
     if(engine==='local' && !track && !preparing) field('play').textContent='播放';
-    if(preparing && !track) field('play').textContent='准备中';
+    if(preparing && (!track||track.autoContinue)){field('play').disabled=false;field('play').textContent='准备中';field('play').setAttribute('aria-label','取消准备语音');}
+    voiceButton.textContent=engine==='local'?(field('local-voice').selectedOptions[0]?.textContent.split(' · ')[0]||'声音'):engine==='native'?'声音':'AI声音';
+    updateClock();
     field('prepare').disabled=!!preparing||!account||mode==='playing';
     field('cancel-track').hidden=!preparing;
     
     field('next-chapter').disabled=!g||groupIndex>=groups.length-1;
     field('restore').disabled=!previous;
-    field('stop').disabled=mode === 'idle' && !live;
+    field('stop').disabled=mode === 'idle' && !live && !preparing;
     let status=lastMessage;
     if (engine==='native' && !supported) status='此浏览器不支持系统朗读。请尝试支持 Speech Synthesis 的浏览器。';
     else if (engine==='native' && !selectedVoice() && g) status='没有检测到该语言可在本机处理的系统声音。请先在系统辅助功能/语音设置中安装本机声音；不会使用在线声音。';
-    field('status').textContent=status||(engine==='local'?'普通话在本机生成，首次播放约需下载 51 MB。':'选择声音后点击播放。');
+    const routine=/^(?:已选择章节|正播放已准备|可以锁屏|点击播放后|已设置语速|已选择本机声音|已选择普通话声色|正在本机实时朗读|正在衔接|正在载入|正在生成开头|音轨已暂停|已暂停[；锁屏]|已定位|已恢复上次朗读|已停止[，。])/;
+    field('status').textContent=status&&!routine.test(status)?status:'';
+
     field('clear').disabled=cloud.loading||cloud.busy||(!previous&&!cloud.version);
   }
   // Retain a DOM range, not a rewritten paragraph, so existing page/anchor IDs remain intact.
@@ -630,7 +658,10 @@
   }
   function play() {
     if (availableAccount()!==account || !account || !currentGroup()) return;
-    if(engine!=='native'){if(engine==='local'&&!track)prepareTrack();else playTrack();return;}
+    if(engine!=='native'){
+      if(preparing&&(!track||track.autoContinue)){preparing.abort();return;}
+      if(engine==='local'&&!track)prepareTrack();else playTrack();return;
+    }
     if(!supported)return;
     if (mode==='playing') return halt('paused','已暂停；继续时从最近的朗读位置起读。');
     if (!selectedVoice()) return render('请安装或选择本机的系统声音。');
@@ -655,7 +686,7 @@
   function resetAccount(message='') {
     // Save under the prior account before clearing; leave no readable text in panel.
     halt('idle',message,true,false);releaseTrack();actorEpoch++;
-    sentenceCache.clear();account=null;groups=[];previous=null;voicePrefs={};positioned=false;offset=0;unitIndex=0;groupIndex=0;endReached=false;
+    sentenceCache.clear();clearSpeechCache();account=null;groups=[];previous=null;voicePrefs={};positioned=false;offset=0;unitIndex=0;groupIndex=0;endReached=false;
     engine='native';field('api-key').value='';field('consent').checked=false;field('chapter').replaceChildren();
     field('position').textContent='';
     field('status').textContent=message;field('sync').textContent='';field('use-cloud').hidden=true;
@@ -684,7 +715,10 @@
     const limit=field('scope').value==='chapter' ? Infinity : Math.max(1,Math.min(12000,Number(field('scope').value)||1000));
     const list=[];let used=0,gi=groupIndex,ui=unitIndex,start=offset,group=currentGroup();
     if(!group)return {list,used,complete:false,endUnit:0,endOffset:0,groupIndex:gi};
-    if(endReached){ui=0;start=0;}
+    const requestedUnit=endReached?0:ui,requestedOffset=endReached?0:start;
+    const fullChapter=engine==='local'&&field('scope').value==='chapter';
+    if(endReached||fullChapter){ui=0;start=0;}
+    const fullTimeline=fullChapter||(ui===0&&start===0&&field('scope').value==='chapter');
     for(;ui<group.units.length;ui++,start=0){
       const unit=group.units[ui],text=textOf(unit,language),lang=unitLang(unit);
       let at=Math.max(0,Math.min(start,text.length));
@@ -703,11 +737,11 @@
         const part=text.slice(at,safeEnd);
         if(part.trim()){list.push({unitIndex:ui,start:at,end:safeEnd,sentenceStart:sentence.start,sentenceEnd:sentence.end,text:part,lang});used+=part.length;}
         at=safeEnd;
-        if(used>=limit)return {list,used,complete:ui===group.units.length-1&&at>=text.length,endUnit:ui,endOffset:at,groupIndex:gi};
+        if(used>=limit)return {list,used,complete:ui===group.units.length-1&&at>=text.length,endUnit:ui,endOffset:at,groupIndex:gi,fullChapter:false,requestedUnit,requestedOffset};
       }
     }
     const last=group.units[group.units.length-1];
-    return {list,used,complete:true,endUnit:group.units.length-1,endOffset:textOf(last,language).length,groupIndex:gi};
+    return {list,used,complete:true,endUnit:group.units.length-1,endOffset:textOf(last,language).length,groupIndex:gi,fullChapter:fullTimeline,requestedUnit,requestedOffset};
   }
   function canReadMandarin() {
     return language==='zh' || baseLang(originalLang)==='zh';
@@ -715,7 +749,7 @@
   function updateEstimate() {
     if(engine==='native'||!account||!currentGroup())return;
     const plan=trackPlan();
-    field('estimate').textContent=plan.used?'本次选中 '+plan.used.toLocaleString()+' 字符、'+plan.list.length+' 段语音。'+(plan.complete?'覆盖本章余下内容。':'只覆盖所选范围，结束时需解锁再准备。'):'当前位置没有可准备的内容。';
+    field('estimate').textContent=plan.used?'本次选中 '+plan.used.toLocaleString()+' 字符、'+plan.list.length+' 段语音。'+(plan.fullChapter?'覆盖全章，可按章节时间轴定位。':plan.complete?'覆盖本章余下内容。':'只覆盖所选范围，结束时需解锁再准备。'):'当前位置没有可准备的内容。';
   }
   function audioError(message) {field('track-status').textContent=message;render(message);}
   // Count MPEG Layer III audio frames rather than estimating time from the download size.
@@ -759,6 +793,22 @@
     text(36,'data');view.setUint32(40,bytes,true);
     return new Blob([header,...clips],{type:'audio/wav'});
   }
+  // Replaying or revisiting a chapter can reuse its locally generated sentences in RAM.
+  // The cache is scoped to this page and cleared on account changes.
+  const speechCache=new Map();let speechCacheBytes=0;
+  function clearSpeechCache(){speechCache.clear();speechCacheBytes=0;}
+  function recentSpeech(key){
+    const hit=speechCache.get(key);
+    if(hit){speechCache.delete(key);speechCache.set(key,hit);}
+    return hit;
+  }
+  function rememberSpeech(key,value){
+    if(value.blob.size>16*1024*1024)return;
+    while(speechCacheBytes+value.blob.size>16*1024*1024&&speechCache.size){
+      const [old,clip]=speechCache.entries().next().value;speechCache.delete(old);speechCacheBytes-=clip.blob.size;
+    }
+    if(!speechCache.has(key)){speechCache.set(key,value);speechCacheBytes+=value.blob.size;}
+  }
   function openMandarinWorker(signal) {
     const site=document.querySelector('meta[name="site-root"]').content;
     const worker=new Worker(new URL(site+'assets/mandarin-v1/speech-worker.js',document.baseURI));
@@ -789,13 +839,21 @@
           const bytes=await response.arrayBuffer();
           return readSpeechMP3(bytes);
   }
+  function warmAudioFromGesture(){
+    if(!navigator.userActivation?.isActive||audio.src)return;
+    gestureWarmUrl=URL.createObjectURL(waveFile([new Blob([new Uint8Array(1600)])]));
+    audio.src=gestureWarmUrl;audio.play().catch(()=>{});
+  }
+  function releaseWarmAudio(){
+    if(gestureWarmUrl){URL.revokeObjectURL(gestureWarmUrl);gestureWarmUrl='';}
+  }
   async function prepareTrack() {
     if(engine==='native'||preparing||availableAccount()!==account||!account)return;
     const local=engine==='local',token=local?'':field('api-key').value.trim();
     if(local&&!canReadMandarin()){audioError('本机语音包适用于普通话，请切换到中文或选择系统朗读。');return;}
     if(!local&&(!token||!field('consent').checked)){audioError('输入个人 API 密钥，并确认本次朗读范围和费用。');return;}
     const plan=trackPlan();if(!plan.list.length){audioError('这里已到章末。');return;}
-    halt('idle',undefined,false);releaseTrack();field('consent').checked=false;
+    halt('idle',undefined,false);releaseTrack();warmAudioFromGesture();field('consent').checked=false;
     const controller=new AbortController(),signal=controller.signal,ticket=actorEpoch,actor=account,voice=local?Number(field('local-voice').value):field('api-voice').value;
     let voiceWorker;
     const startBuffer=field('buffer').value;
@@ -803,17 +861,23 @@
     preparing=controller;render(local?'正在载入普通话语音包并生成第一句…':'正在生成开头的声音…');
     const liveSession=()=>sameActor(ticket,actor)&&engine!=='native'&&groupIndex===plan.groupIndex;
     const check=()=>{if(signal.aborted||!liveSession())throw new DOMException('停止','AbortError');};
+    function requestedTime(){
+      if(!plan.fullChapter)return 0;
+      const segment=timeline.find(s=>s.unitIndex===plan.requestedUnit&&s.start<=plan.requestedOffset&&s.end>plan.requestedOffset)
+        || timeline.find(s=>s.unitIndex>plan.requestedUnit || s.unitIndex===plan.requestedUnit&&s.start>=plan.requestedOffset);
+      return segment?segment.time+Math.max(0,Math.min(1,(plan.requestedOffset-segment.start)/(segment.end-segment.start)))*segment.duration:null;
+    }
     const swap=(first=false)=>{
       if(!count || (!first && track?.count===count))return;
-      const old=track,oldTime=old ? Math.min(old.duration,Number(audio.currentTime)||0) : 0;
+      const old=track,oldTime=old ? Math.min(old.duration,Number(audio.currentTime)||0) : (requestedTime()||0);
       const resume=first || mode==='playing' || old?.autoContinue;
       const last=plan.list[count-1];
       const clips=parts.slice(0,count).map(x=>x.blob);
       const url=URL.createObjectURL(local?waveFile(clips):new Blob(clips,{type:'audio/mpeg'}));
-      track={url,timeline:timeline.slice(),count,duration:seconds,groupIndex,complete:count===plan.list.length&&plan.complete,
+      track={url,timeline:timeline.slice(),count,duration:seconds,groupIndex,fullChapter:Boolean(plan.fullChapter),complete:count===plan.list.length&&plan.complete,
         endUnit:last.unitIndex,endOffset:last.end,pending:count<plan.list.length,extend:()=>swap(),autoContinue:false};
       const active=track;
-      suppressPause=true;audio.pause();audio.src=url;audio.load();audio.playbackRate=rate;suppressPause=false;
+      suppressPause=true;audio.pause();audio.src=url;releaseWarmAudio();audio.load();audio.playbackRate=rate;suppressPause=false;
       if(old)URL.revokeObjectURL(old.url);
       field('seek').disabled=false;field('seek').max=String(seconds);field('seek').value=String(oldTime);
       const start=()=>{
@@ -824,11 +888,18 @@
       if(audio.readyState>=1)start();else audio.addEventListener('loadedmetadata',start,{once:true});
     };
     try{
-      if(local) voiceWorker=openMandarinWorker(signal);
       await Promise.all(Array.from({length:local?1:Math.min(3,plan.list.length)},async()=>{
         while(next<plan.list.length){
           check();const i=next++,part=plan.list[i];
-          const encoded=local ? await voiceWorker.speak(part.text,voice) : await externalSpeech(part.text,voice,token,signal);
+          let encoded;
+          if(local){
+            const key=String(voice)+'\u0000'+part.text;
+            encoded=recentSpeech(key);
+            if(!encoded){
+              voiceWorker ||= openMandarinWorker(signal);
+              encoded=await voiceWorker.speak(part.text,voice);check();rememberSpeech(key,encoded);
+            }
+          }else encoded=await externalSpeech(part.text,voice,token,signal);
           check();
           if(format&&format!==encoded.signature)throw Error('音频格式发生变化，请重新选择声音。');
           format=encoded.signature;total+=encoded.blob.size;
@@ -839,11 +910,11 @@
             seconds+=parts[count].duration;count++;
           }
           const firstReady=startBuffer==='live' || count===plan.list.length || (startBuffer==='buffered' && seconds>=30*rate);
-          if(!track&&count&&firstReady)swap(true);
+          if(!track&&count&&firstReady&&(requestedTime()!==null||count===plan.list.length))swap(true);
           else if(track?.autoContinue&&count>track.count)swap();
           else if(track&&track.duration-audio.currentTime<4 && seconds-track.duration>=12)swap();
           field('track-status').textContent='已生成 '+done+' / '+plan.list.length+' 段';
-          if(!track)field('status').textContent=(startBuffer==='complete'?'正在准备锁屏音轨，备好后自动播放':'正在缓冲朗读')+' · '+done+' / '+plan.list.length+' 段';
+          if(!track){field('play').textContent='准备 '+Math.round(done/plan.list.length*100)+'%';field('play').setAttribute('aria-label','取消准备语音');}
         }
       }));
       check();swap(!track);
@@ -855,7 +926,7 @@
         if(track){if(e.name!=='AbortError')swap();track.pending=false;track.autoContinue=false;}
         audioError(e.name==='AbortError'?'已取消后续合成。':'合成中断。'+(e.message||'连接失败。'));
       }
-    }finally{voiceWorker?.close();if(preparing===controller){preparing=null;render();updateEstimate();}}
+    }finally{voiceWorker?.close();if(preparing===controller){preparing=null;if(!track&&gestureWarmUrl){audio.pause();audio.removeAttribute('src');audio.load();releaseWarmAudio();}render();updateEstimate();}}
   }
   function releaseTrack() {
     if(preparing){preparing.abort();preparing=null;}
@@ -863,6 +934,7 @@
       const old=track;track=null;suppressPause=true;
       audio.pause();audio.removeAttribute('src');audio.load();suppressPause=false;URL.revokeObjectURL(old.url);
     }
+    if(gestureWarmUrl){audio.pause();audio.removeAttribute('src');audio.load();releaseWarmAudio();}
     const seek=field('seek');seek.disabled=true;seek.max='0';seek.value='0';
     field('track-status').textContent='';
     try{if(navigator.audioSession?.type==='playback')navigator.audioSession.type='auto';}catch{}
@@ -937,15 +1009,14 @@
   audio.addEventListener('pause',()=>{if(track&&!suppressPause&&mode==='playing'&&audio.paused&&!audio.ended&&audio.readyState>=2){mode='paused';updateAudioPosition(true);flushCloud();updateMediaSession('paused');render('音轨已暂停。');}});
   audio.addEventListener('error',()=>{if(track){releaseTrack();render('浏览器无法读取这段音轨，请重新准备或使用本机实时朗读。');}});
   function login() {
-    const gate=body.querySelector('[data-reading-gate]');
-    if(edition==='preview' && gate?.querySelector('[data-login-reading]')) { gate.querySelector('[data-login-reading]').click(); return; }
-    if(window.LibraryAccess?.login) { window.LibraryAccess.login({message:'登入会员以使用有声书。'});return; }
-    window.LibraryAccount?.open?.('登入会员以使用有声书。');
+    setPlayerAddress(true);
+    if(window.LibraryAccess?.login){window.LibraryAccess.login({action:'listen',message:'登入后使用听书。'});return;}
+    window.LibraryAccount?.open?.('登入后使用听书。');
   }
   function open() {
     const eligible=availableAccount();
     if(!eligible) {
-      if(window.LibraryAccount?.ready) Promise.resolve(window.LibraryAccount.ready).then(()=>{if(availableAccount())open();else login();},login);
+      if(window.LibraryAccount?.ready) Promise.race([Promise.resolve(window.LibraryAccount.ready),new Promise(resolve=>setTimeout(resolve,1800))]).then(()=>{if(availableAccount())open();else login();},login);
       else login();
       return;
     }
@@ -968,11 +1039,70 @@
       if(current!==groupIndex) { groupIndex=current;unitIndex=0;offset=0;endReached=false;positioned=false;if(!languageHasText(currentGroup(),language))language='original'; }
     }
     if(firstOpen&&canReadMandarin()){engine='local';field('scope').value='chapter';}
+    if(firstOpen&&!positioned){
+      const anchorId=window.LibraryReader?.capture?.()?.id,anchor=anchorId&&document.getElementById(anchorId);
+      const visibleIndex=anchor?currentGroup()?.units.findIndex(u=>isInside(u.el,anchor)||isInside(anchor,u.el)):-1;
+      if(visibleIndex>=0)unitIndex=visibleIndex;
+    }
     refreshVoices();render();panel.hidden=false;minimizePanel(false);updateEstimate();
     button.hidden=true;button.setAttribute('aria-expanded','true');field('play').focus({preventScroll:true});loadCloud();
   }
-  function close() { setPlayerAddress(false);halt('idle','已停止。');releaseTrack();panel.hidden=true;button.hidden=false;button.setAttribute('aria-expanded','false');button.focus({preventScroll:true}); }
-  button.addEventListener('click',()=>panel.hidden?open():minimizePanel(!panel.classList.contains('audiobook-mini')));
+  function close() { setPlayerAddress(false);halt('idle','已停止。');releaseTrack();panel.hidden=true;button.hidden=false;button.setAttribute('aria-expanded','false');restoreButton();button.focus({preventScroll:true}); }
+  // Keep the position independent of reading progress and account data.
+  const buttonPositionKey='play-game-archive:listen-button:v1';
+  let buttonPosition,drag=null,ignoreClick=false;
+  try{const saved=JSON.parse(localStorage.getItem(buttonPositionKey)||'null');if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)&&['','left','right'].includes(saved.dock))buttonPosition=saved;}catch{}
+  function viewportBounds(){
+    return {width:document.documentElement.clientWidth,height:window.innerHeight};
+  }
+  function placeButton(x,y,dock='',savePosition=false){
+    const {width,height}=viewportBounds(),size=button.offsetWidth||52;
+    const inset=8,visible=Math.round(size*.60);
+    const top=Math.min(Math.max(inset,y),Math.max(inset,height-size-inset));
+    const left=dock==='left'?visible-size:dock==='right'?width-visible:Math.min(Math.max(inset,x),Math.max(inset,width-size-inset));
+    button.style.left=left+'px';button.style.top=top+'px';button.style.right='auto';button.style.bottom='auto';
+    button.dataset.dock=dock;buttonPosition={x:left/Math.max(1,width-size),y:top/Math.max(1,height-size),dock};
+    button.setAttribute('aria-label',dock?'听书，已贴边；点击或向内拖动展开':'打开听书，可拖动贴边');
+    if(savePosition)try{localStorage.setItem(buttonPositionKey,JSON.stringify(buttonPosition));}catch{}
+  }
+  function restoreButton(){
+    if(!buttonPosition||button.hidden)return;
+    const {width,height}=viewportBounds(),size=button.offsetWidth||52;
+    placeButton(buttonPosition.x*(width-size),buttonPosition.y*(height-size),buttonPosition.dock);
+  }
+  button.addEventListener('pointerdown',e=>{
+    if(e.button!==0||!e.isPrimary)return;
+    const b=button.getBoundingClientRect();
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:e.clientX-b.left,dy:e.clientY-b.top,moved:false};
+    ignoreClick=false;
+    button.setPointerCapture(e.pointerId);
+  });
+  button.addEventListener('pointermove',e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+    drag.moved=true;button.classList.add('audiobook-dragging');
+    const {width}=viewportBounds(),size=button.offsetWidth,x=e.clientX-drag.dx;
+    const dock=x<2?'left':x+size>width-2?'right':'';
+    placeButton(x,e.clientY-drag.dy,dock);
+  });
+  function endDrag(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    if(drag.moved){
+      const {width}=viewportBounds(),b=button.getBoundingClientRect();
+      const dock=b.left<18?'left':b.right>width-18?'right':'';
+      placeButton(b.left,b.top,dock,true);ignoreClick=true;
+    }
+    drag=null;button.classList.remove('audiobook-dragging');
+  }
+  button.addEventListener('pointerup',endDrag);button.addEventListener('pointercancel',endDrag);
+  button.addEventListener('click',()=>{
+    if(ignoreClick){ignoreClick=false;return;}
+    if(button.dataset.dock){const b=button.getBoundingClientRect(),{width}=viewportBounds();
+      placeButton(button.dataset.dock==='left'?10:width-b.width-10,b.top,'',true);return;}
+    if(panel.hidden)open();else minimizePanel(!panel.classList.contains('audiobook-mini'));
+  });
+  addEventListener('resize',restoreButton);
+  requestAnimationFrame(restoreButton);
   field('close').addEventListener('click',close);
   panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();if(panel.classList.contains('audiobook-mini'))close();else minimizePanel(true);}});
   field('chapter').addEventListener('change',e=>setGroup(groups.findIndex(g=>g.id===e.target.value)));
@@ -1006,17 +1136,18 @@
   });
   field('clear').addEventListener('click',()=>{
     if(!account||!confirm('清除本书已保存的朗读位置及声音偏好？'))return;
+    clearSpeechCache();
     halt('idle',undefined,false);
     releaseTrack();previous=null;positioned=false;offset=0;unitIndex=0;endReached=false;rate=1;voicePrefs={};selectInitialLanguage();
     revision++;cloud.dirty=true;cloud.deleted=true;writeLocal();
     refreshVoices();render('已清除本机续读及偏好。');flushCloud();
   });
-  field('next-chapter').addEventListener('click',()=>{if(groupIndex<groups.length-1){setGroup(groupIndex+1);if(engine==='native')play();else render('已选择下一章，请准备此章的锁屏音轨。');}});
-  field('stop').addEventListener('click',()=>halt('idle','已停止，保留当前位置。'));
+  field('next-chapter').addEventListener('click',()=>{if(groupIndex<groups.length-1){setGroup(groupIndex+1);if(engine!=='track')play();else render('已选择下一章，请准备此章的锁屏音轨。');}});
+  field('stop').addEventListener('click',()=>{halt('idle','已停止，保留当前位置。');releaseTrack();render();});
   field('locate').addEventListener('click',()=>{minimizePanel(true);const el=currentUnit()?.el;if(highlightRange)followSentence(true);else if(el)window.LibraryReader?.reveal?.(el);});
   field('minimize').addEventListener('click',()=>{
     if(!panel.classList.contains('audiobook-mini')){minimizePanel(true);return;}
-    panel.hidden=true;button.hidden=false;button.setAttribute('aria-expanded','false');button.focus({preventScroll:true});
+    panel.hidden=true;button.hidden=false;button.setAttribute('aria-expanded','false');restoreButton();button.focus({preventScroll:true});
     if(highlightRange)followSentence(true);
   });
   field('follow').addEventListener('change',()=>{if(!field('follow').checked)clearHighlight();else if(currentUnit()){const text=textOf(currentUnit(),language);showSentence(currentUnit(),text,offset,unitLang(currentUnit()));followSentence(true);}});
@@ -1041,13 +1172,15 @@
     const target=e.target.closest?.('a[href],[data-archive-account]');
     if(!account||!target)return;
     if(target.matches('[data-archive-account]')) { if(account!=='local')resetAccount('已停止朗读。');return; }
-    if(!target.hasAttribute('download') && target.getAttribute('href') && !target.getAttribute('href').startsWith('javascript:')){halt('idle','已停止朗读。');releaseTrack();}
+    if(target.hasAttribute('download')||!target.getAttribute('href')||target.getAttribute('href').startsWith('javascript:'))return;
+    if(target.hash&&target.origin===location.origin&&target.pathname===location.pathname)return;
+    halt('idle','已停止朗读。');releaseTrack();
   },true);
   addEventListener('popstate',()=>{
     if(new URL(location.href).searchParams.get('listen')==='1'){if(!account||panel.hidden)open();else minimizePanel(false,false);}
     else if(account&&!panel.hidden){minimizePanel(true,false);}
   });
-  for(const event of ['pagehide','hashchange']) addEventListener(event,()=>{if(account){halt('idle','已停止朗读。');releaseTrack();}});
+  addEventListener('pagehide',()=>{if(account){halt('idle','已停止朗读。');releaseTrack();}});
   // Protect against a session invalidation which hides member content without immediately dispatching account events.
   if(edition==='member') new MutationObserver(()=>{if(account && availableAccount()!==account)resetAccount('阅读权限已变更，朗读停止。');}).observe(document.body,{attributes:true,attributeFilter:['hidden']});
   if(new URL(location.href).searchParams.get('listen')==='1'){
