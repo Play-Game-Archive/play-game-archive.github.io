@@ -10,18 +10,18 @@
 </div>
 <div class="reading-block" id="p-6a7c8d233a1"><p><strong>贯穿全程的地图。</strong> Meng Luo等人的综述《AI for Games in the Foundation Model Era》把基础模型在游戏中的用途分为六类角色——游玩与行动、玩家与游戏建模、设计、构建与维护、运行时生成与适配、测试与评估——并对每一类追问三个问题：游戏或工作流给定了什么结构，哪些能力与制品可以迁移和复用，已有证据支持哪些论断。它适合作为本课十个单元的总览：学完前几个单元后读第3章，学完程序化内容生成后读第5章，学完评价问题后读第8至9章。读的时候留意作者怎样把“在一款游戏里表现好”与“能力可迁移”区分开。</p>
 </div>
-<h2 id="h-cd61eb26eff" data-heading><span class="anchor-alias" id="p-9da938179a8" data-alias-for="h-cd61eb26eff" data-alias-scope="section"></span><span class="anchor-alias" id="s-2" data-alias-for="h-cd61eb26eff"></span><span class="heading-chinese">前置概念：读懂系统图需要的最小工具</span></h2>
-<div class="reading-block" id="p-33ce8eab691"><p><strong>状态、观察与信念。</strong> 状态描述环境中的情况，观察是智能体当前取得的信息，信念则是系统依据已有信息作出的判断。墙后是否有钥匙可以属于环境状态，而角色尚未看见它。完整对象清单、坐标与视觉画面分别提供不同的信息条件，也规定不同的任务形式。</p>
+<h2 id="h-cd61eb26eff" data-heading><span class="anchor-alias" id="p-3100be1304d" data-alias-for="h-cd61eb26eff" data-alias-scope="section"></span><span class="anchor-alias" id="p-a90078d04ae" data-alias-for="h-cd61eb26eff" data-alias-scope="section"></span><span class="anchor-alias" id="p-9da938179a8" data-alias-for="h-cd61eb26eff" data-alias-scope="section"></span><span class="anchor-alias" id="s-2" data-alias-for="h-cd61eb26eff"></span><span class="heading-chinese">前置概念：读懂系统图需要的最小工具</span></h2>
+<div class="reading-block" id="p-9a86b4aa7ff"><p>**状态、观察与信念。**状态描述环境中的情况，观察是智能体当前取得的信息，信念则是系统依据已有信息作出的判断。墙后是否有钥匙可以属于环境状态，而角色尚未看见它。完整对象清单、坐标与视觉画面分别提供不同的信息条件，也规定不同的任务形式。</p>
 </div>
-<div class="reading-block" id="p-3100be1304d"><span class="anchor-alias" id="p-a90078d04ae" data-alias-for="p-3100be1304d" data-alias-scope="paragraph"></span><p><strong>行动、策略与计划。</strong> 行动是某一步可执行的改变；策略把观察或状态关联到行动选择；计划则通常表达为达成目标的一系列动作及其条件。“先找木材再制作工具”给出目标次序，工具接口、动作粒度与环境条件进一步决定它如何落实为可执行过程。</p>
+<div class="reading-block" id="p-deeda218f80"><p>**行动、策略与计划。**行动是某一步可执行的改变；策略把观察或状态关联到行动选择；计划则通常表达为达成目标的一系列动作及其条件。“先找木材再制作工具”给出目标次序，工具接口、动作粒度与环境条件进一步决定它如何落实为可执行过程。</p>
 </div>
-<div class="reading-block" id="p-917155b0a53"><p><strong>奖励、评价与目标。</strong> 奖励是学习系统得到的数值反馈，评价指标用于研究者比较系统，目标规定当前希望达成的状态。三者可以不同：系统为探索新物品获得奖励，论文按任务成功率排名，玩家却希望得到有意思的故事。讨论“优化得更好”之前，要说明被优化的对象。</p>
+<div class="reading-block" id="p-75b677ca5a6"><p>**奖励、评价与目标。**奖励是学习系统得到的数值反馈，评价指标用于研究者比较系统，目标规定当前希望达成的状态。三者可以不同：系统为探索新物品获得奖励，论文按任务成功率排名，玩家却希望得到有意思的故事。讨论“优化得更好”之前，要说明被优化的对象。</p>
 </div>
-<div class="reading-block" id="p-147f205f758"><p><strong>训练与推断时适应。</strong> 训练通常改变模型参数；推断时适应也可以通过上下文、检索内容、程序库或外部状态发生。参数不变的系统仍能利用新经验，但经验保存到哪里、保留多久、怎样影响行动，都需要单独说明。Reflexion与Voyager是理解这一区分的具体材料。</p>
+<div class="reading-block" id="p-918aab4eb90"><p>**训练与推断时适应。**训练通常改变模型参数；推断时适应也可以通过上下文、检索内容、程序库或外部状态发生。参数不变的系统仍能利用新经验，但经验保存到哪里、保留多久、怎样影响行动，都需要单独说明。Reflexion与Voyager是理解这一区分的具体材料。</p>
 </div>
-<div class="reading-block" id="p-f7677d9b2ea"><p><strong>泛化、迁移与开放性。</strong> 泛化涉及未见条件下的表现；迁移考察已有能力怎样帮助新任务；开放式系统还试图持续产生新问题或新能力。不断运行并不保证不断发现有价值的新问题。开放性需要说明变化空间、资源边界和新颖性的判断方式。</p>
+<div class="reading-block" id="p-22efae3be7d"><p>**泛化、迁移与开放性。**泛化涉及未见条件下的表现；迁移考察已有能力怎样帮助新任务；开放式系统还试图持续产生新问题或新能力。不断运行并不保证不断发现有价值的新问题。开放性需要说明变化空间、资源边界和新颖性的判断方式。</p>
 </div>
-<div class="reading-block" id="p-5343b0bb1a3"><p><strong>可解释文本与因果解释。</strong> 系统输出“我失败是因为没有工具”，可以帮助人检查过程，但这段文字本身不是失败原因的独立证据。必须回到环境状态、执行记录与对照条件，确认工具是否确实缺失，以及提供工具后行动是否改变。课程始终把流畅叙述与可验证的机制分开。</p>
+<div class="reading-block" id="p-90ce0f93e36"><p>**可解释文本与因果解释。**系统输出“我失败是因为没有工具”，可以帮助人检查过程，但这段文字本身不是失败原因的独立证据。必须回到环境状态、执行记录与对照条件，确认工具是否确实缺失，以及提供工具后行动是否改变。课程始终把流畅叙述与可验证的机制分开。</p>
 </div>
 <h2 id="h-9daa3d1565e" data-heading><span class="anchor-alias" id="s-3" data-alias-for="h-9daa3d1565e"></span><span class="heading-chinese">数学与操作准备：让符号对应一次具体行动</span></h2>
 <div class="reading-block" id="p-91d532d0dc3"><p>本课程需要读懂条件、概率、有限求和与函数的输入输出；前六单元可以通过纸面状态图和原论文继续学习。若希望复现实验，再补齐Python、命令行和版本管理。编程经验帮助检查接口，目标与证据的理解则贯穿整个学习过程。第一次阅读论文，可先画流程与整理环境设定，再返回公式；每个符号都应当能指向系统里的一个量。</p>
@@ -212,12 +212,12 @@
 </div>
 <div class="reading-block" id="p-6d377a7d00d"><span class="anchor-alias" id="p-b3b93bcdf72" data-alias-for="p-6d377a7d00d" data-alias-scope="paragraph"></span><p><a href="../../entry/8081f99c490ec6/">棋盘游戏的遗传编程解释研究</a>以极小化极大智能体产生状态—行动对，再用遗传编程学习局部特征，借决策树组织筛选结果。比较井字棋的1000→21与四子棋的2000→379，分析程序压缩怎样改变可读性。阅读表2时分别记录程序含义、语言释义、激活情况与棋盘状态，并进一步区分案例分析、忠实性检查与参与者理解研究各自回答的问题。</p>
 </div>
-<h2 id="h-9e382a4c936" data-heading><span class="anchor-alias" id="s-14" data-alias-for="h-9e382a4c936"></span><span class="heading-chinese">三条并行的作品与原型路径</span></h2>
-<div class="reading-block" id="p-59158ae0dc7"><p><strong>逻辑与策略路径。</strong> 从卡罗尔的棋盘进入小型迷宫与井字棋，保持状态、动作和终止条件明确。比较改变表示、搜索深度和反馈方式所产生的差异。即使不编写程序，也可以用纸面状态表重建一次决策，检验某个自然语言解释是否对应实际推理。这个路径适合建立形式化直觉。</p>
+<h2 id="h-9e382a4c936" data-heading><span class="anchor-alias" id="p-03d3cc2c86b" data-alias-for="h-9e382a4c936" data-alias-scope="section"></span><span class="anchor-alias" id="p-cb480b5f916" data-alias-for="h-9e382a4c936" data-alias-scope="section"></span><span class="anchor-alias" id="s-14" data-alias-for="h-9e382a4c936"></span><span class="heading-chinese">三条并行的作品与原型路径</span></h2>
+<div class="reading-block" id="p-14cc34c593d"><p>**逻辑与策略路径。**从卡罗尔的棋盘进入小型迷宫与井字棋，保持状态、动作和终止条件明确。比较改变表示、搜索深度和反馈方式所产生的差异。即使不编写程序，也可以用纸面状态表重建一次决策，检验某个自然语言解释是否对应实际推理。这个路径适合建立形式化直觉。</p>
 </div>
-<div class="reading-block" id="p-29b3210d787"><p><strong>叙事与角色路径。</strong> 从《Façade》的表达界面和人物回应进入纸面短场景，再对照Generative Agents的记忆与计划。分析对象是角色行动如何保持可理解、怎样响应玩家、何处改变持续状态。人物台词可以很丰富，但如果所有行动都回到同一结果，需要如实描述表达与状态之间的距离。</p>
+<div class="reading-block" id="p-c9be1f079f7"><p>**叙事与角色路径。**从《Façade》的表达界面和人物回应进入纸面短场景，再对照Generative Agents的记忆与计划。分析对象是角色行动如何保持可理解、怎样响应玩家、何处改变持续状态。人物台词可以很丰富，但如果所有行动都回到同一结果，需要如实描述表达与状态之间的距离。</p>
 </div>
-<div class="reading-block" id="p-03d3cc2c86b"><span class="anchor-alias" id="p-cb480b5f916" data-alias-for="p-03d3cc2c86b" data-alias-scope="paragraph"></span><p><strong>探索与共同创作路径。</strong> 以《我的世界》及Voyager材料为中心，将目标、技能和环境变化画成图。进一步参考PCG教材，思考作者和智能体怎样共享生成与筛选权。系统方案要注明接口和所用版本；原型设计提案列出预期效果与相应的验证办法。</p>
+<div class="reading-block" id="p-ae2ab30b5e2"><p>**探索与共同创作路径。**以《我的世界》及Voyager材料为中心，将目标、技能和环境变化画成图。进一步参考PCG教材，思考作者和智能体怎样共享生成与筛选权。系统方案要注明接口和所用版本；原型设计提案列出预期效果与相应的验证办法。</p>
 </div>
 <h2 id="h-7355540f9ad" data-heading><span class="anchor-alias" id="p-65c9f6e55f9" data-alias-for="h-7355540f9ad" data-alias-scope="section"></span><span class="anchor-alias" id="p-6aa84cad3ab" data-alias-for="h-7355540f9ad" data-alias-scope="section"></span><span class="anchor-alias" id="p-1eb09711b9a" data-alias-for="h-7355540f9ad" data-alias-scope="section"></span><span class="anchor-alias" id="s-15" data-alias-for="h-7355540f9ad"></span><span class="heading-chinese">作品、环境与系统对照表</span></h2>
 <div class="reading-block" id="p-840c72be54b"><table>
