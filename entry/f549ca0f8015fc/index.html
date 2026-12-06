@@ -22,7 +22,7 @@
 <div class="reading-block" id="p-5773d140ae3"><p>对人的研究也说明安全界面是社会技术问题。普通参与者能够使用自然语言接近复杂系统，攻击和防御都不能假定只有了解模型梯度的专业人员才会参与。具体的参与者构成、任务和当时模型仍限制结论，不可推断所有人、所有语言或所有未来系统都同样容易受到影响。</p>
 </div>
 <h2 id="h-2de3544f6e4" data-heading><span class="anchor-alias" id="p-4909981dce6" data-alias-for="h-2de3544f6e4" data-alias-scope="section"></span><span class="anchor-alias" id="p-8a5d1da3bc0" data-alias-for="h-2de3544f6e4" data-alias-scope="section"></span><span class="anchor-alias" id="s-4" data-alias-for="h-2de3544f6e4"></span><span class="heading-chinese">四、AutoDAN-Turbo：攻击策略也能够积累</span></h2>
-<div class="reading-block" id="p-ac41395f94c"><p>AutoDAN-Turbo 2024年公开，形成ICLR 2025论文，肖超玮为合作作者。它把自动红队组织为能够探索和积累策略的智能体，研究如何利用不同尝试的经验。<a href="https://arxiv.org/abs/2410.05295">AutoDAN-Turbo原始论文</a>。</p>
+<div class="reading-block" id="p-a1583f79c31"><p>AutoDAN-Turbo2024年公开，形成ICLR2025论文，肖超玮为合作作者。它把自动红队组织为能够探索和积累策略的智能体，研究如何利用不同尝试的经验。<a href="https://arxiv.org/abs/2410.05295">AutoDAN-Turbo原始论文</a>。</p>
 </div>
 <div class="reading-block" id="p-4d0f3ab42f5"><p>这使安全评测面临动态对手：系统在公开测试集上表现良好之后，测试者仍可能发展新策略。固定输入集便于复现，却可能逐渐变成训练目标本身；自适应评测能够补充这种不足，但也需要公开预算与评价协议，防止只选择最好看的尝试。</p>
 </div>
@@ -56,8 +56,8 @@
 </div>
 <div class="reading-block" id="p-713f5422ae4"><span class="anchor-alias" id="p-3621aaf7783" data-alias-for="p-713f5422ae4" data-alias-scope="paragraph"></span><p>防御成绩须同时报告正常任务效用、受攻击任务效用、攻击成功率和开销。降低攻击成功率的代价可能是更多拒绝、更多调用或更慢完成。DRIFT的实验提供了这些维度的比较框架，其具体比例仍只属于对应模型与基准，不是所有部署场景的保证。</p>
 </div>
-<h2 id="h-92920f802e4" data-heading><span class="anchor-alias" id="p-6a565fcc587" data-alias-for="h-92920f802e4" data-alias-scope="section"></span><span class="anchor-alias" id="s-9" data-alias-for="h-92920f802e4"></span><span class="heading-chinese">九、TrustLLM：可信程度由多个维度组成</span></h2>
-<div class="reading-block" id="p-7d7dde39628"><span class="anchor-alias" id="p-345b95425c0" data-alias-for="p-7d7dde39628" data-alias-scope="paragraph"></span><p>ICML 2024的立场论文TrustLLM由大型跨机构团队合作，肖超玮是共同作者。研究提出多维可信原则，并在真实性、安全、公平、鲁棒性、隐私和机器伦理等方向组织评测。它也讨论能力、可信程度与过度拒绝的关系。<a href="https://proceedings.mlr.press/v235/huang24x.html">正式论文</a>。</p>
+<h2 id="h-92920f802e4" data-heading><span class="anchor-alias" id="p-6a565fcc587" data-alias-for="h-92920f802e4" data-alias-scope="section"></span><span class="anchor-alias" id="p-7d7dde39628" data-alias-for="h-92920f802e4" data-alias-scope="section"></span><span class="anchor-alias" id="p-345b95425c0" data-alias-for="h-92920f802e4" data-alias-scope="section"></span><span class="anchor-alias" id="s-9" data-alias-for="h-92920f802e4"></span><span class="heading-chinese">九、TrustLLM：可信程度由多个维度组成</span></h2>
+<div class="reading-block" id="p-33d18090c87"><p>ICML2024的立场论文TrustLLM由大型跨机构团队合作，肖超玮是共同作者。研究提出多维可信原则，并在真实性、安全、公平、鲁棒性、隐私和机器伦理等方向组织评测。它也讨论能力、可信程度与过度拒绝的关系。<a href="https://proceedings.mlr.press/v235/huang24x.html">正式论文</a>。</p>
 </div>
 <div class="reading-block" id="p-fecffce959d"><p>这种框架有助于防止用一个指标替代全部判断。事实准确的系统仍可能泄漏隐私；擅长拒绝危险请求的模型，也可能在正常任务中频繁误判；自适应对手会主动寻找常规测试尚未覆盖的弱点。不同维度之间存在取舍，需要具体测量。</p>
 </div>

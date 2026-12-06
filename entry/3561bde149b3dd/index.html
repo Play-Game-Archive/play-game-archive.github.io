@@ -12,7 +12,7 @@
 </div>
 <div class="reading-block" id="p-ca2551abbff"><p>Recast项目文档将其起点追溯到Mikko Mononen在2009年的开发，随后形成开放的导航工具集。Recast负责从几何生成网格，Detour负责加载、路径与空间查询，另有分块缓存和人群运动模块。这种分工说明开源项目提供的是多层工具，而不只是一个“寻路算法”。<a href="https://raw.githubusercontent.com/recastnavigation/recastnavigation/main/Docs/_1_Introduction.md">Recast项目介绍</a></p>
 </div>
-<div class="reading-block" id="p-0a025584b73"><p>游戏引擎进一步把构建参数、区域节点和运行时查询带入编辑器。Godot 4.4的官方说明把二维导航多边形、三维导航网格与生成步骤分别交代，并强调导航独立于渲染和物理。编辑器里的便利操作使导航更易接入，也要求开发者理解生成后的数据何时才与场景一致。<a href="https://docs.godotengine.org/en/4.4/tutorials/navigation/navigation_using_navigationmeshes.html">Godot 4.4导航文档</a></p>
+<div class="reading-block" id="p-38c8dc825f0"><p>游戏引擎进一步把构建参数、区域节点和运行时查询带入编辑器。Godot4.4的官方说明把二维导航多边形、三维导航网格与生成步骤分别交代，并强调导航独立于渲染和物理。编辑器里的便利操作使导航更易接入，也要求开发者理解生成后的数据何时才与场景一致。<a href="https://docs.godotengine.org/en/4.4/tutorials/navigation/navigation_using_navigationmeshes.html">Godot4.4导航文档</a></p>
 </div>
 <h2 id="h-18dd9d49c69" data-heading><span class="anchor-alias" id="s-3" data-alias-for="h-18dd9d49c69"></span><span class="heading-chinese">从场景几何到可走表面</span></h2>
 <div class="reading-block" id="p-17abcc3da53"><p>自动构建通常先取得输入几何，例如简化碰撞体或选定的渲染网格。Recast采用体素化流程，将三角形栅格化为高度场，标出可能站立的表面，再过滤低净空、台阶和边缘等不符合要求的位置。体素化让相交、重叠或不够整洁的几何也能以统一过程处理。</p>
@@ -53,7 +53,7 @@
 <h2 id="h-872893ec8d0" data-heading><span class="anchor-alias" id="s-7" data-alias-for="h-872893ec8d0"></span><span class="heading-chinese">分块、动态变化与同步</span></h2>
 <div class="reading-block" id="p-c65b7309218"><p>大型世界可以把网格分为块，按需构建、加载和替换。这样局部变化不必重建整张地图，也便于控制内存。分块边缘却必须对齐；若每块独立收缩身体半径，边界可能出现缝隙。Godot文档以构建范围和边框参数说明怎样保留邻块几何再裁出一致边界。</p>
 </div>
-<div class="reading-block" id="p-df54922a3b0"><p>运行时重建包含输入解析、生成和导航区域更新等步骤。后台生成仍需协调场景树和渲染数据在主线程上的读取。Godot 4.4特别指出，场景几何解析可能导致帧率问题，并建议重用简化输入或预先保存的几何数据。优化时需要区分这些阶段。</p>
+<div class="reading-block" id="p-0ffc345a7ed"><p>运行时重建包含输入解析、生成和导航区域更新等步骤。后台生成仍需协调场景树和渲染数据在主线程上的读取。Godot4.4特别指出，场景几何解析可能导致帧率问题，并建议重用简化输入或预先保存的几何数据。优化时需要区分这些阶段。</p>
 </div>
 <div class="reading-block" id="p-8cee6ccb381"><p>动态门、桥与建筑会改变可达关系。短期移动单位可以交给局部规避，持续存在的阻挡则可能需要更新网格、连接或成本。让大型移动障碍仅参与局部避让，可能造成路径始终穿过无法绕开的区域；反过来，为每个短暂路人重建网格，也会浪费预算。</p>
 </div>

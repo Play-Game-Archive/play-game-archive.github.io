@@ -15,12 +15,12 @@
 </div>
 <div class="reading-block" id="p-3ebc35f0b49"><span class="anchor-alias" id="p-bc6cac3a948" data-alias-for="p-3ebc35f0b49" data-alias-scope="paragraph"></span><p>VIMA的范围仍由基准决定。桌面仿真中的对象、动作和专家轨迹，提供了较清晰的学习条件；真实世界的遮挡、接触误差、传感器变化与任务歧义则更复杂。这项研究通过统一表达与可检验框架，考察机器人在相应任务中的语言泛化。</p>
 </div>
-<h2 id="h-b658cd96eab" data-heading><span class="anchor-alias" id="p-6c777a7bc97" data-alias-for="h-b658cd96eab" data-alias-scope="section"></span><span class="anchor-alias" id="s-3" data-alias-for="h-b658cd96eab"></span><span class="heading-chinese">三、游戏环境与跨回合经验</span></h2>
+<h2 id="h-b658cd96eab" data-heading><span class="anchor-alias" id="p-a97ac4ea4e2" data-alias-for="h-b658cd96eab" data-alias-scope="section"></span><span class="anchor-alias" id="p-2747330f1df" data-alias-for="h-b658cd96eab" data-alias-scope="section"></span><span class="anchor-alias" id="p-6c777a7bc97" data-alias-for="h-b658cd96eab" data-alias-scope="section"></span><span class="anchor-alias" id="s-3" data-alias-for="h-b658cd96eab"></span><span class="heading-chinese">三、游戏环境与跨回合经验</span></h2>
 <div class="reading-block" id="p-5fddd41383b"><span class="anchor-alias" id="p-489d1df3548" data-alias-for="p-5fddd41383b" data-alias-scope="paragraph"></span><p>Jiang参与MineDojo与Voyager。前者把<a href="../../entry/129654463248d7/">《我的世界（Minecraft）》</a>环境、任务和互联网材料组织成开放式智能体研究资源；后者用大语言模型生成程序，通过<a href="../../entry/d5ceb82f3e94b6/">自动课程（Automatic curriculum）</a>、迭代反馈与<a href="../../entry/157ce1b13eda53/">技能库（Skill library）</a>积累能力。Voyager于2023年公开预印本，2024年正式发表于<a href="../../entry/38bf1eb0549ada/">《机器学习研究汇刊（Transactions on Machine Learning Research）》</a>。<a href="https://minedojo.org/">MineDojo原始项目</a>、<a href="https://voyager.minedojo.org/">Voyager原作者项目</a>。</p>
 </div>
 <div class="reading-block" id="p-e709caa2e5d"><p>游戏中的行动改变持续存在的世界，失败与资源获取又形成明确反馈，为这类研究提供了环境。系统通过生成代码调用程序化动作接口，可读状态与游戏规则共同决定了它能够学习和执行哪些行为。</p>
 </div>
-<div class="reading-block" id="p-a97ac4ea4e2"><span class="anchor-alias" id="p-2747330f1df" data-alias-for="p-a97ac4ea4e2" data-alias-scope="paragraph"></span><p>Jiang与Lucy Xiaoyang Shi共同第一作者的Cross-Episodic Curriculum，发表于神经信息处理系统大会（NeurIPS） 2023。它将多个回合的经验按能力进步或任务难度组织为序列，让Transformer在当前行动之外访问先前回合。训练资料可以体现策略改善，也可以来自水平不同的人类示范。<a href="https://cec-agent.github.io/">CEC原作者项目</a>。</p>
+<div class="reading-block" id="p-cd2d45e6f0e"><p>Jiang与Lucy Xiaoyang Shi共同第一作者的Cross-Episodic Curriculum，发表于神经信息处理系统大会（NeurIPS）2023。它将多个回合的经验按能力进步或任务难度组织为序列，让Transformer在当前行动之外访问先前回合。训练资料可以体现策略改善，也可以来自水平不同的人类示范。<a href="https://cec-agent.github.io/">CEC原作者项目</a>。</p>
 </div>
 <div class="reading-block" id="p-272d3b9d5ec"><span class="anchor-alias" id="p-740a1a56185" data-alias-for="p-272d3b9d5ec" data-alias-scope="paragraph"></span><p>这一方法把经验组织本身当作学习信号。把轨迹打散为彼此独立的样本，可能丢掉“怎样从较差执行走向较好执行”的关系；跨回合注意力则尝试利用这种变化。项目在DeepMind Lab与RoboMimic中分别研究离散决策和连续操作，说明方法不限于单一种动作空间。</p>
 </div>

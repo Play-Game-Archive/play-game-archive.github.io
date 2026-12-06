@@ -21,22 +21,22 @@
 </div>
 <div class="reading-block" id="p-bc87aeb2494"><span class="anchor-alias" id="p-9d98b4580e0" data-alias-for="p-bc87aeb2494" data-alias-scope="paragraph"></span><span class="anchor-alias" id="p-3e6c0589060" data-alias-for="p-bc87aeb2494" data-alias-scope="paragraph"></span><p>冻结环境让算法在稳定条件下比较，动态环境则呈现适应变化的能力。两类实验以不同方式组织软件版本、任务与信息，分别回应稳定评价和持续适应的问题。这种实验基础设施也是范林熙多项研究相互联系的部分。</p>
 </div>
-<h2 id="h-e0e59fbc037" data-heading><span class="anchor-alias" id="h-85811c7e59f" data-alias-for="h-e0e59fbc037" data-alias-scope="heading"></span><span class="anchor-alias" id="s-4" data-alias-for="h-e0e59fbc037"></span><span class="heading-chinese">四、SURREAL与大规模学习系统</span></h2>
-<div class="reading-block" id="p-c719dba9261"><span class="anchor-alias" id="p-55a0da7b47c" data-alias-for="p-c719dba9261" data-alias-scope="paragraph"></span><p>SURREAL于CoRL 2018发表，提供可扩展的分布式强化学习框架及机器人操作基准。它把学习算法、并行环境与研究复现联系起来，Fan列于共同作者前列；正式出版署名还包括朱玉可等合作者。<a href="https://proceedings.mlr.press/v87/fan18a.html">SURREAL正式论文</a></p>
+<h2 id="h-e0e59fbc037" data-heading><span class="anchor-alias" id="p-c719dba9261" data-alias-for="h-e0e59fbc037" data-alias-scope="section"></span><span class="anchor-alias" id="p-55a0da7b47c" data-alias-for="h-e0e59fbc037" data-alias-scope="section"></span><span class="anchor-alias" id="h-85811c7e59f" data-alias-for="h-e0e59fbc037" data-alias-scope="heading"></span><span class="anchor-alias" id="s-4" data-alias-for="h-e0e59fbc037"></span><span class="heading-chinese">四、SURREAL与大规模学习系统</span></h2>
+<div class="reading-block" id="p-4a713ced3ee"><p>SURREAL于CoRL2018发表，提供可扩展的分布式强化学习框架及机器人操作基准。它把学习算法、并行环境与研究复现联系起来，Fan列于共同作者前列；正式出版署名还包括朱玉可等合作者。<a href="https://proceedings.mlr.press/v87/fan18a.html">SURREAL正式论文</a></p>
 </div>
 <div class="reading-block" id="p-9f840b77634"><p>这类工作容易在以模型为中心的历史中被忽视。强化学习效果可能受到数据收集速度、训练实现、随机性与环境配置的显著影响。基础设施使研究者能够在较一致的条件下运行不同方法，并扩大经验取得的规模。</p>
 </div>
 <div class="reading-block" id="p-eb1d3517b82"><p>不过，扩大规模不自动解决任务选择和泛化。如果并行系统只是反复经历狭窄场景，代理仍可能只学会狭窄策略。系统工作与算法工作需要共同评价：前者解释经验如何获得，后者解释经验怎样转化为行为。增加吞吐量与提高样本效率也应分别报告。</p>
 </div>
-<h2 id="h-88dcd7548b3" data-heading><span class="anchor-alias" id="s-5" data-alias-for="h-88dcd7548b3"></span><span class="heading-chinese">五、SECANT：控制与视觉稳健性</span></h2>
-<div class="reading-block" id="p-b99cb800412"><span class="anchor-alias" id="p-118b40ceb67" data-alias-for="p-b99cb800412" data-alias-scope="paragraph"></span><p>Fan为首位作者的SECANT于ICML 2021发表，通过先训练专家策略、再在更强视觉增强下进行克隆的阶段设计，分离部分策略优化与稳健表示学习问题。研究考察的是视觉变化下的零样本泛化。<a href="https://drjimfan.github.io/secant-site/">SECANT项目</a></p>
+<h2 id="h-88dcd7548b3" data-heading><span class="anchor-alias" id="p-b99cb800412" data-alias-for="h-88dcd7548b3" data-alias-scope="section"></span><span class="anchor-alias" id="p-118b40ceb67" data-alias-for="h-88dcd7548b3" data-alias-scope="section"></span><span class="anchor-alias" id="s-5" data-alias-for="h-88dcd7548b3"></span><span class="heading-chinese">五、SECANT：控制与视觉稳健性</span></h2>
+<div class="reading-block" id="p-a6bff4f34a2"><p>Fan为首位作者的SECANT于ICML2021发表，通过先训练专家策略、再在更强视觉增强下进行克隆的阶段设计，分离部分策略优化与稳健表示学习问题。研究考察的是视觉变化下的零样本泛化。<a href="https://drjimfan.github.io/secant-site/">SECANT项目</a></p>
 </div>
 <div class="reading-block" id="p-068de27ce90"><p>视觉代理可能过度依赖任务无关细节，例如背景、纹理或光照。这样的策略可以在原环境取得高奖励，却在外观变化后失效。研究稳健性需要系统改变无关因素，同时检查动作所需的关键关系是否仍然被保留。</p>
 </div>
 <div class="reading-block" id="p-d436949962f"><p>对游戏而言，这使皮肤、材质和场景变化成为有意义的测试条件。代理在熟悉地图中成功，并不充分说明它能在视觉风格不同的关卡行动。当规则与动力学也发生变化时，迁移测试进一步涉及行为条件的改变。</p>
 </div>
-<h2 id="h-8a1968bbc9b" data-heading><span class="anchor-alias" id="h-432ba4439b3" data-alias-for="h-8a1968bbc9b" data-alias-scope="heading"></span><span class="anchor-alias" id="s-6" data-alias-for="h-8a1968bbc9b"></span><span class="heading-chinese">六、跨身体控制与MetaMorph</span></h2>
-<div class="reading-block" id="p-3125f05efa6"><span class="anchor-alias" id="p-2505556d7d2" data-alias-for="p-3125f05efa6" data-alias-scope="paragraph"></span><p>Fan参与的MetaMorph于ICLR 2022发表，以Transformer研究模块化机器人设计空间中的通用控制器。其主要问题是不同身体构型之间如何共享控制知识。<a href="https://arxiv.org/abs/2203.11931">原始论文</a></p>
+<h2 id="h-8a1968bbc9b" data-heading><span class="anchor-alias" id="p-3125f05efa6" data-alias-for="h-8a1968bbc9b" data-alias-scope="section"></span><span class="anchor-alias" id="p-2505556d7d2" data-alias-for="h-8a1968bbc9b" data-alias-scope="section"></span><span class="anchor-alias" id="h-432ba4439b3" data-alias-for="h-8a1968bbc9b" data-alias-scope="heading"></span><span class="anchor-alias" id="s-6" data-alias-for="h-8a1968bbc9b"></span><span class="heading-chinese">六、跨身体控制与MetaMorph</span></h2>
+<div class="reading-block" id="p-89405be7e8e"><p>Fan参与的MetaMorph于ICLR2022发表，以Transformer研究模块化机器人设计空间中的通用控制器。其主要问题是不同身体构型之间如何共享控制知识。<a href="https://arxiv.org/abs/2203.11931">原始论文</a></p>
 </div>
 <div class="reading-block" id="p-20ced90ad63"><p>身体结构影响动作的意义。相同控制信号在不同关节、比例与连接方式下可能产生不同后果；一个策略若不了解自身构型，就难以稳定复用。因而，跨身体泛化要求把形态本身纳入可学习的条件。</p>
 </div>
@@ -49,8 +49,8 @@
 </div>
 <div class="reading-block" id="p-59bd0ebdd00"><p>由此可以区分三种关系：用语言表达任务，用语言模型初始化策略，以及在运行时调用语言模型规划。它们可能同时出现，也可能分别使用。讨论“语言模型代理”时如果不说明这些位置，就会把不同训练成本、动作能力和失败来源混在一起。</p>
 </div>
-<h2 id="h-5f859e7be63" data-heading><span class="anchor-alias" id="h-3dc1ad22865" data-alias-for="h-5f859e7be63" data-alias-scope="heading"></span><span class="anchor-alias" id="p-ac75b32880c" data-alias-for="h-5f859e7be63" data-alias-scope="section"></span><span class="anchor-alias" id="s-8" data-alias-for="h-5f859e7be63"></span><span class="heading-chinese">八、MineDojo与开放任务空间</span></h2>
-<div class="reading-block" id="p-34f45a67c35"><span class="anchor-alias" id="p-e35995666a0" data-alias-for="p-34f45a67c35" data-alias-scope="paragraph"></span><p>MineDojo于2022年提出，以我的世界为开放式具身研究环境，整合任务、仿真接口和互联网知识。Fan为论文首位作者，团队工作获得神经信息处理系统大会（NeurIPS） 2022 Outstanding Paper Award；获奖由本人及NVIDIA官方资料共同确认。<a href="https://minedojo.org/">MineDojo</a></p>
+<h2 id="h-5f859e7be63" data-heading><span class="anchor-alias" id="p-34f45a67c35" data-alias-for="h-5f859e7be63" data-alias-scope="section"></span><span class="anchor-alias" id="p-e35995666a0" data-alias-for="h-5f859e7be63" data-alias-scope="section"></span><span class="anchor-alias" id="h-3dc1ad22865" data-alias-for="h-5f859e7be63" data-alias-scope="heading"></span><span class="anchor-alias" id="p-ac75b32880c" data-alias-for="h-5f859e7be63" data-alias-scope="section"></span><span class="anchor-alias" id="s-8" data-alias-for="h-5f859e7be63"></span><span class="heading-chinese">八、MineDojo与开放任务空间</span></h2>
+<div class="reading-block" id="p-6b0dbf39eee"><p>MineDojo于2022年提出，以我的世界为开放式具身研究环境，整合任务、仿真接口和互联网知识。Fan为论文首位作者，团队工作获得神经信息处理系统大会（NeurIPS）2022 Outstanding Paper Award；获奖由本人及NVIDIA官方资料共同确认。<a href="https://minedojo.org/">MineDojo</a></p>
 </div>
 <div class="reading-block" id="p-eb29836e067"><p>开放任务环境使资源取得、建筑、工具制作和地形探索相互组合。代理需要处理前置条件、重新选择目标并保存技能。过程记录由此能够呈现能力怎样持续扩展，以及新任务怎样利用已有经验。</p>
 </div>

@@ -21,7 +21,7 @@
 </div>
 <div class="reading-block" id="p-69ed379c2dc"><p>图中的边还可以表示跳跃、开门、乘梯或切换交通工具。这些连接带有方向、时间与前提，单向落差不能自动反向攀回。若动作消耗资源或改变世界，就可能需要扩大状态表示。仅按地面坐标建图，未必足以表达带钥匙、体力和任务条件的路线问题。</p>
 </div>
-<div class="reading-block" id="p-83414d37178"><p>无论哪种表示，图都是世界的抽象。搜索只认识被编码的节点与连接。Godot的导航文档明确区分导航网格与渲染、物理碰撞：场景中出现一个墙体模型，并不会自动让现有导航数据中的通道消失。导航表示与真实场景需要通过生成和更新流程保持一致。<a href="https://docs.godotengine.org/en/4.4/tutorials/navigation/navigation_using_navigationmeshes.html">Godot 4.4导航网格文档</a></p>
+<div class="reading-block" id="p-f319894b17e"><p>无论哪种表示，图都是世界的抽象。搜索只认识被编码的节点与连接。Godot的导航文档明确区分导航网格与渲染、物理碰撞：场景中出现一个墙体模型，并不会自动让现有导航数据中的通道消失。导航表示与真实场景需要通过生成和更新流程保持一致。<a href="https://docs.godotengine.org/en/4.4/tutorials/navigation/navigation_using_navigationmeshes.html">Godot4.4导航网格文档</a></p>
 </div>
 <h2 id="h-18f7e95c4ed" data-heading><span class="anchor-alias" id="s-4" data-alias-for="h-18f7e95c4ed"></span><span class="heading-chinese">一次可追踪的路线选择</span></h2>
 <div class="reading-block" id="p-6376958512b"><p>构造一张教学图：起点到甲的费用为三，甲到目标为三；起点到乙为二，乙到丙为一，丙到目标为二。所有费用非负，连接按列出的方向使用。两条路线分别花六与五，搜索目标是在这张图中选择累计费用较低的一条，不涉及角色连续运动的细节。</p>
@@ -37,7 +37,7 @@
 </div>
 <div class="reading-block" id="p-0594a47cd82"><p>路径跟随将下一个路点变成期望速度或转向。角色具有加速度、转弯能力和到达阈值，可能无法瞬间朝新方向移动。到路点多近时切换下一点，也会影响表现：阈值过小可能造成越过后回头，阈值过大则可能在转角提前切换并碰到墙体。</p>
 </div>
-<div class="reading-block" id="p-c3ceef8e1c1"><p>Godot 4.4把路径查询、路径跟随和规避汇入可选的NavigationAgent辅助节点，同时说明角色运动仍由使用者脚本完成。导航返回下一位置，并不自动移动角色。文档列出的常见问题包括频繁重查引起前后摆动，以及高速移动跳过路点距离检查后发生回溯。<a href="https://docs.godotengine.org/en/4.4/tutorials/navigation/navigation_using_navigationagents.html">Godot 4.4 NavigationAgents文档</a></p>
+<div class="reading-block" id="p-62f3208f76f"><p>Godot4.4把路径查询、路径跟随和规避汇入可选的NavigationAgent辅助节点，同时说明角色运动仍由使用者脚本完成。导航返回下一位置，并不自动移动角色。文档列出的常见问题包括频繁重查引起前后摆动，以及高速移动跳过路点距离检查后发生回溯。<a href="https://docs.godotengine.org/en/4.4/tutorials/navigation/navigation_using_navigationagents.html">Godot 4.4 NavigationAgents文档</a></p>
 </div>
 <div class="reading-block" id="p-db75b2a8032"><p>局部避让负责应对移动单位等短期障碍，它根据附近运动调整速度。路线规划则解决墙、房间和通道等更大尺度的可达关系。避让不能靠不断往旁边挤就穿过封闭房间，路线也不能保证两个同时进入窄门的角色彼此不堵。两层需要交换状态并有清楚的失败恢复策略。</p>
 </div>

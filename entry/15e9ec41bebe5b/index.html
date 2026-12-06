@@ -26,8 +26,8 @@
 </div>
 <div class="reading-block" id="p-d4070461803"><p>函数空间的表述也给分辨率迁移提供了理论目标。模型在函数空间中规定可学习映射，实际执行则通过网格采样完成。参数共享使同一映射可以在不同分辨率上求值；采样方式、边界处理与训练分布，共同影响离散输出的误差。近似性质、样本效率和训练收敛分别刻画模型的表达、学习与求解过程。</p>
 </div>
-<h2 id="h-dbb031bbdd4" data-heading><span class="anchor-alias" id="p-71e54d3fa35" data-alias-for="h-dbb031bbdd4" data-alias-scope="section"></span><span class="anchor-alias" id="s-5" data-alias-for="h-dbb031bbdd4"></span><span class="heading-chinese">五、傅里叶神经算子与跨尺度计算</span></h2>
-<div class="reading-block" id="p-808ac4ac7d9"><span class="anchor-alias" id="p-4c0d2cc8132" data-alias-for="p-808ac4ac7d9" data-alias-scope="paragraph"></span><p>Zongyi Li等人与阿尼玛·阿南德库马尔合作的Fourier Neural Operator（FNO）于2020年公开，形成ICLR 2021论文。它在傅里叶空间参数化积分核，借助频域运算处理全局空间关系，原始实验包括Burgers方程、Darcy流和Navier–Stokes系统。<a href="https://arxiv.org/abs/2010.08895">FNO原始论文</a>。</p>
+<h2 id="h-dbb031bbdd4" data-heading><span class="anchor-alias" id="p-71e54d3fa35" data-alias-for="h-dbb031bbdd4" data-alias-scope="section"></span><span class="anchor-alias" id="p-808ac4ac7d9" data-alias-for="h-dbb031bbdd4" data-alias-scope="section"></span><span class="anchor-alias" id="p-4c0d2cc8132" data-alias-for="h-dbb031bbdd4" data-alias-scope="section"></span><span class="anchor-alias" id="s-5" data-alias-for="h-dbb031bbdd4"></span><span class="heading-chinese">五、傅里叶神经算子与跨尺度计算</span></h2>
+<div class="reading-block" id="p-0922ce7addc"><p>Zongyi Li等人与阿尼玛·阿南德库马尔合作的Fourier Neural Operator（FNO）于2020年公开，形成ICLR2021论文。它在傅里叶空间参数化积分核，借助频域运算处理全局空间关系，原始实验包括Burgers方程、Darcy流和Navier–Stokes系统。<a href="https://arxiv.org/abs/2010.08895">FNO原始论文</a>。</p>
 </div>
 <div class="reading-block" id="p-8c20620cb62"><p>其直观意义是让远处位置能够通过全局变换联系，而不必单靠局部邻域层层传递。不同频率承载不同尺度的变化，保留哪些模式、如何处理高频细节，都会影响近似。论文展示了超出训练网格分辨率的预测实验，成为科学机器学习中的代表方法之一。</p>
 </div>
