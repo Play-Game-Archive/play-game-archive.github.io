@@ -40,8 +40,8 @@
     <div class="audiobook-mini-info"><strong></strong><span></span></div>
     <div class="audiobook-now"><div class="audiobook-art"><img alt="" hidden></div><p class="audiobook-book"></p><p class="audiobook-chapter-name"></p><p class="audiobook-lyric" data-tts-lyric></p></div>
     <div class="audiobook-chapter-progress"><label for="tts-chapter-progress">本章进度</label><output data-tts-percent>0%</output><input id="tts-chapter-progress" type="range" min="0" max="1" value="0" step="1" data-tts-chapter-progress></div>
-    <div class="audiobook-controls" role="group" aria-label="朗读控制"><button type="button" data-tts-prev>上一句</button><button type="button" data-tts-play>播放</button><button type="button" data-tts-next>下一句</button></div>
-    <div class="audiobook-quick"><label class="audiobook-chapter-field">章节<select data-tts-chapter></select></label><label>语速<select data-tts-rate><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label></div>
+    <div class="audiobook-controls" role="group" aria-label="朗读控制"><button type="button" data-tts-prev>上一句</button><button type="button" data-tts-back15 aria-label="后退15秒">−15秒</button><button type="button" data-tts-play>播放</button><button type="button" data-tts-fwd15 aria-label="前进15秒">+15秒</button><button type="button" data-tts-next>下一句</button></div>
+    <div class="audiobook-quick"><label class="audiobook-chapter-field">章节<select data-tts-chapter></select></label><label>语速<select data-tts-rate><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label><label>定时关闭<select data-tts-timer><option value="0">关闭</option><option value="chapter">本章结束</option><option value="10">10分钟</option><option value="20">20分钟</option><option value="30">30分钟</option><option value="60">60分钟</option></select></label></div>
     <div class="audiobook-bottom"><label>朗读内容<select data-tts-language><option value="original">原文</option><option value="zh">汉译</option></select></label><label>声音<select data-tts-voice></select></div>
     <p class="audiobook-status" data-tts-status role="status" aria-live="polite"></p>`;
   document.body.append(panel);
@@ -79,12 +79,13 @@
   }
   // 性别只按系统声音的公开名称认定（Apple、Microsoft、Google 各自的说明），不认识的名字不标性别。
   const maleVoice=/\b(?:Daniel|Alex|Fred|George|Arthur|Tom|Aaron|Oliver|Lee|Jorge|Diego|Juan|Carlos|Thomas|Nicolas|Pierre|Henri|Jürgen|Markus|Hans|Yannick|Otoya|Takumi|Hattori|Yunxi|Yunyang|Li-mu|Limu|Rocko|Eddy|Yuri|Damien|Finn|Gordon|Rishi|Martin|Luciano|Luca|Federico|Xander|Claude|Reed|Declan|Shane|Stefan|Helmut|Kangkang|Danny|Felipe|Pavel|Mikhail|Paul|Mathieu|Frank|Raul|Pablo|Andres|Lucas|Dmitry|Nathan|Noah|Ethan|Evan|Jacques|Cem)\b|男声|男性|云希|云扬|云健|云泽|李沐|李牧|小宇|小明|小刚|男音/i;
-  const femaleVoice=/\b(?:Samantha|Karen|Moira|Tessa|Serena|Victoria|Susan|Fiona|Zira|Ava|Allison|Am[eé]lie|Audrey|Aur[eé]lie|Flo|Anna|Petra|Vicki|Yuna|Mei-Jia|Meijia|Ting-Ting|Tingting|Kyoko|O-ren|Mizuki|Nanami|Milena|M[oó]nica|Paulina|Luciana|Alice|Martha|Sara|Carmit|Ella|Zoe|Catherine|Katya|Hedda|Hanna|Hortense|Julie|Helena|Laura|Sabina|Sinji|Shelley|Lilian|Lili|Joana|Duda|Huihui|Yaoyao|Hanhan|Yating|Tracy|Claire|Ellen|Saskia|Katja|Marlene|C[eé]line|Nathalie|Marie|Elisa|Chiara|Fabiana|Leonor|Elvira|Isidora|Marisol|Rosa|Svetlana|Irina|Sora|Lekha|Yelda|Alva|Elsa|婷婷|美佳|辛姬|晓晓|晓伊|晓秋|慧慧|姚瑶|女音)\b/i;
+  const femaleVoice=/\b(?:Samantha|Karen|Moira|Tessa|Serena|Victoria|Susan|Fiona|Zira|Ava|Allison|Am[eé]lie|Audrey|Aur[eé]lie|Flo|Anna|Petra|Vicki|Yuna|Mei-Jia|Meijia|Ting-Ting|Tingting|美嘉|Kyoko|O-ren|Mizuki|Nanami|Milena|M[oó]nica|Paulina|Luciana|Alice|Martha|Sara|Carmit|Ella|Zoe|Catherine|Katya|Hedda|Hanna|Hortense|Julie|Helena|Laura|Sabina|Sinji|Shelley|Lilian|Lili|Joana|Duda|Huihui|Yaoyao|Hanhan|Yating|Tracy|Claire|Ellen|Saskia|Katja|Marlene|C[eé]line|Nathalie|Marie|Elisa|Chiara|Fabiana|Leonor|Elvira|Isidora|Marisol|Rosa|Svetlana|Irina|Sora|Lekha|Yelda|Alva|Elsa|婷婷|美佳|辛姬|晓晓|晓伊|晓秋|慧慧|姚瑶|女音)\b/i;
   // 系统自带的演示腔、机器人腔声音：不作默认，除非这种语言在 本机 只有它们。
   const noveltyVoice=/^(?:Eddy|Flo|Reed|Rocko|Grandma|Grandpa|Jester|Wisp|Chipper|Bahh|Boing|Bubbles|Cellos|Organ|Trinoids|Whisper|Zarvox|Good News|Bad News|Bing|Superstar|Albert|Junior|Ralph|Kathy|Bells|Wobble|Fred)\b/i;
   // 各语言的地区优先顺序；原文所属地区（如英式英语原著）排最前。
   const LOCALE_ORDER={zh:['cn','sg','hk','tw','mo','hant'],en:['us','gb','au','ie','in','za','ca'],nl:['nl','be'],fr:['fr','ca'],pt:['br','pt'],es:['es','mx'],de:['de','at','ch'],it:['it','ch'],ar:['sa','ae','eg'],ko:['kr'],ja:['jp']};
-  function voiceGender(v){const n=normalizedVoiceName(v.name);if(maleVoice.test(n))return 'male';if(femaleVoice.test(n))return 'female';return '';}
+  const chineseMale=/男声|男性|云希|云扬|云健|云泽|李沐|李牧|小宇|小明|小刚/u,chineseFemale=/婷婷|美嘉|美佳|辛姬|晓晓|晓伊|晓秋|慧慧|姚瑶/u;
+  function voiceGender(v){const n=normalizedVoiceName(v.name);if(chineseFemale.test(n)||femaleVoice.test(n))return 'female';if(chineseMale.test(n)||maleVoice.test(n))return 'male';return '';}
   function voiceRank(v,lang){
     const region=String(v.lang||'').toLowerCase().split(/[-_]/)[1]||'';
     const own=baseLang(originalLang)===lang?String(originalLang).toLowerCase().split(/[-_]/)[1]:'';
@@ -96,44 +97,34 @@
     const lang=language==='zh'?'zh':baseLang(originalLang);
     const values=(native?.getVoices?.()||[]).filter(v=>v.localService!==false&&baseLang(v.lang)===lang);
     values.sort((a,b)=>voiceRank(a,lang)-voiceRank(b,lang)||normalizedVoiceName(a.name).localeCompare(normalizedVoiceName(b.name)));
-    const byName=new Map();for(const v of values){const key=normalizedVoiceName(v.name).toLowerCase();if(!byName.has(key))byName.set(key,v);}
+    // 演示腔、机器人腔声音不作默认：只有本机这种语言只剩它们时才列出
+    const plain=values.filter(v=>!noveltyVoice.test(normalizedVoiceName(v.name)));
+    const byName=new Map();for(const v of plain.length?plain:values){const key=normalizedVoiceName(v.name).toLowerCase();if(!byName.has(key))byName.set(key,v);}
     return [...byName.values()];
   }
   // 每种语言固定“男声1、男声2、女声1、女声2”四个位置，所有条目一致；只用本语种的声音，不借用别的语言。
+  // 每种语言只列本机真实自带的声音：男声1…、女声1…；认不出性别的如实列为“声音N”。
+  // 同一种语言在所有条目里列表一致；本机没有男声就不出现男声，不用变调冒充。
   function voiceOptions(){
-    const all=localVoices(),plain=all.filter(v=>!noveltyVoice.test(normalizedVoiceName(v.name)));
-    const real=plain.length?plain:all,onlyNovelty=!plain.length;
-    const men=real.filter(v=>voiceGender(v)==='male'),women=real.filter(v=>voiceGender(v)==='female'),others=real.filter(v=>!voiceGender(v));
-    const rest=[...men.slice(2),...women.slice(2)],slots={male:[men[0],men[1]],female:[women[0],women[1]]},pitch={};
-    const unused=list=>list.find(v=>!Object.values(slots).flat().includes(v))||list[0];
-    for(let i=0;i<2;i++){
-      if(!slots.male[i]){const v=unused(women)||unused(men);if(v){slots.male[i]=v;pitch['male'+i]=0.62+i*0.12;}}
-      if(!slots.female[i]){const v=unused(men)||unused(women);if(v){slots.female[i]=v;pitch['female'+i]=1.14+i*0.12;}}
-    }
-    const out=[],taken=new Set(Object.values(slots).flat());
-    for(const [key,label] of [['male','男声'],['female','女声']])for(let i=0;i<2;i++){
-      const v=slots[key][i];if(!v)continue;
-      const variant=pitch[key+i],low=variant<1,note=variant?'（本机没有这种语言的自带'+label+'，由 '+normalizedVoiceName(v.name)+(low?'降调':'升调')+'得到）':'';
-      out.push({key:v.voiceURI+(variant?'|v|'+variant:''),label:label+(i+1)+(variant?(low?'（降调）':'（升调）'):''),title:normalizedVoiceName(v.name)+' · '+v.lang+note,
-        voice:v,gender:key,pitch:variant||1,variant:Boolean(variant)});
-    }
-    // 没有标出性别的真实声音与多出来的声音排在四个位置之后，如实列出
-    for(const v of [...others,...rest])if(!taken.has(v))out.push({key:v.voiceURI,label:'其他 · '+normalizedVoiceName(v.name),title:normalizedVoiceName(v.name)+' · '+v.lang,voice:v,gender:'',pitch:1,variant:false});
-    out.onlyNovelty=onlyNovelty&&all.length>0;
+    const real=localVoices(),out=[],add=(v,label,gender)=>out.push({key:v.voiceURI,label,title:normalizedVoiceName(v.name)+' · '+v.lang,voice:v,gender,pitch:1,variant:false});
+    real.filter(v=>voiceGender(v)==='male').forEach((v,i)=>add(v,'男声'+(i+1),'male'));
+    real.filter(v=>voiceGender(v)==='female').forEach((v,i)=>add(v,'女声'+(i+1),'female'));
+    real.filter(v=>!voiceGender(v)).forEach((v,i)=>add(v,'声音'+(i+1),''));
+    out.onlyNovelty=real.length>0&&real.every(v=>noveltyVoice.test(normalizedVoiceName(v.name)));
     return out;
   }
   function selectedVoice(){
     const options=voiceOptions();
-    return options.find(v=>v.key===voicePrefs[language])||options.find(v=>v.gender==='male'&&!v.variant)||options.find(v=>!v.variant)||options[0]||null;
+    return options.find(v=>v.key===voicePrefs[language])||options.find(v=>v.gender==='male')||options.find(v=>v.gender==='female')||options[0]||null;
   }
 
   // ---------- 总体时间轴音轨 ----------
   // 系统朗读没有可供锁屏使用的音频流。这里按本章各句的预计时长即时生成一条极低音量的音轨，交给 <audio> 播放，
   // 系统媒体控件（含 iPhone 锁屏与后台）对应的就是这条音轨：标题、封面、播放/暂停、总时长与进度条。
   // 每句开口时把音轨对齐到这一句的起点，所以进度条反映的是实际读到哪里；拖动进度条则定位到对应的那一句。
-  const TL_RATE=8000,TL_MAX=7200;
+  const TL_RATE=8000,TL_MAX=1500; // 每条音轨最长 25 分钟；读完自动续下一段
   const timeline=new Audio();timeline.preload='auto';timeline.hidden=true;timeline.dataset.audiobookTimeline='';panel.append(timeline);
-  let starts=[],shift=0,wavSeconds=0,timelineUrl='',timelineFailed=false;
+  let starts=[],shift=0,wavSeconds=0,timelineUrl='',timelineFailed=false,timelineState='';
   let pace=1,paceWeight=0,anchor=0,anchorWall=0;
   function cps(lang){return /^(zh|ja|ko)$/i.test(baseLang(lang))?4.6:15;}
   function estimate(row){return (speechText(row.text).length/cps(row.lang)/rate+0.35)*pace;}
@@ -146,9 +137,11 @@
   function makeTimeline(from){
     shift=starts[Math.max(0,Math.min(from,starts.length-1))]||0;
     wavSeconds=Math.min(TL_MAX,Math.max(20,(totalSeconds()-shift)*1.2+45));
+    timelineState='ready';
     const pcm=new Int16Array(Math.round(wavSeconds*TL_RATE));
-    // 纯静音（零采样）：音轨本身不出声，声音来自系统朗读；它的作用是让锁屏与后台的媒体控件接管播放。
-    pcm.fill(0);
+    // 极低音量（约 -68 dB，正常音量下听不见）的真实信号：纯数字静音会被 iPhone 判定为“无声”而不接管后台，
+    // 必须是真实音频流，锁屏与后台的媒体控件才会认它；声音本身来自系统朗读。
+    let seed=20261205;for(let i=0;i<pcm.length;i++){seed=(seed*1103515245+12345)&0x7fffffff;pcm[i]=((seed>>>16)&31)-15;}
     const buf=new ArrayBuffer(44+pcm.length*2),v=new DataView(buf);
     const str=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
     str(0,'RIFF');v.setUint32(4,36+pcm.length*2,true);str(8,'WAVE');str(12,'fmt ');
@@ -170,6 +163,7 @@
     if(!timeline.src||!timeline.paused)return;
     const playing=timeline.play();
     if(playing&&playing.catch)playing.catch(()=>{timelineFailed=true;render('');});
+    timeline.addEventListener('playing',()=>{timelineFailed=false;timelineState='playing';render('');},{once:true});
   }
   function position(){
     const row=sentences[sentenceIndex];if(!row)return 0;
@@ -203,8 +197,8 @@
       previoustrack:()=>step(-1,true),
       nexttrack:()=>step(1,true),
       seekto:details=>{const t=Number(details?.seekTime);if(Number.isFinite(t))seekSeconds(t,true);},
-      seekbackward:details=>seekSeconds(position()-(Number(details?.seekOffset)||10),true),
-      seekforward:details=>seekSeconds(position()+(Number(details?.seekOffset)||10),true)
+      seekbackward:details=>seekSeconds(position()-(Number(details?.seekOffset)||15),true),
+      seekforward:details=>seekSeconds(position()+(Number(details?.seekOffset)||15),true)
     };
     for(const [key,action] of Object.entries(actions))try{navigator.mediaSession.setActionHandler(key,action);}catch{}
     if(state==='playing')mediaPosition();
@@ -337,16 +331,18 @@
         if(!live())return;
         queue=queue.filter(c=>c!==chunk);systemActive=rec;
         if(rec.first){enter();startTimeline();mediaState('playing');save();prime();}
-        else{const s=sentences[sentenceIndex];anchor=starts[sentenceIndex]+estimate(s)*(rec.start-s.start)/Math.max(1,s.end-s.start);anchorWall=Date.now();anchorWhole=false;}
+        else{const s=sentences[sentenceIndex],at=rec.spec.start+rec.start;anchor=starts[sentenceIndex]+estimate(s)*Math.max(0,at-s.start)/Math.max(1,s.end-s.start);anchorWall=Date.now();anchorWhole=false;}
         scheduleShow();
       };
       rec.utterance.onboundary=event=>{
         if(!current())return;
         rec.last=Date.now();
-        const at=Number(event.charIndex),src=Number.isFinite(at)?rec.start+rec.run.map[Math.min(at,rec.run.map.length-1)]:NaN;
+        const at=Number(event.charIndex),src=Number.isFinite(at)?rec.spec.start+rec.start+rec.run.map[Math.min(at,rec.run.map.length-1)]:NaN;
         if(!Number.isFinite(src))return;
         offset=src;
-        const idx=sentenceAt(src);
+        let idx=sentenceAt(src);
+        // 有的系统在一句话快读完时就提前报出下一句的位置；本句估计时长未过半时不换句
+        if(idx!==sentenceIndex&&anchorWall&&(Date.now()-anchorWall)<0.5*estimate(sentences[sentenceIndex])){idx=sentenceIndex;offset=Math.max(offset,Math.min(sentences[idx].end-1,src));}
         if(idx!==sentenceIndex){
           if(anchorWall&&anchorWhole)calibrate(sentences[sentenceIndex],(Date.now()-anchorWall)/1000);
           sentenceIndex=idx;unitIndex=sentences[idx].unitIndex;anchor=starts[idx];anchorWall=Date.now();anchorWhole=true;
@@ -379,7 +375,8 @@
     };
     const prime=()=>{
       let guard=0;
-      while(queue.length<2&&guard++<3){
+      const depth=document.visibilityState==='hidden'?8:2;
+      while(queue.length<depth&&guard++<9){
         const k=(queue[queue.length-1]||chunk).spec.i1+1;
         if(k>=sentences.length)break;
         const next=chunkFrom(k),queued=next&&makeChunk(token,next);
@@ -388,6 +385,7 @@
         for(const r of queued.recs){try{native.speak(r.utterance);}catch{queue.pop();return;}}
       }
     };
+    chunk.deepen=prime;
     return chunk;
   }
   function speak(token){
@@ -406,6 +404,7 @@
   // 引擎仍在朗读或排队时绝不打断。
   setInterval(()=>{
     if(!account||mode!=='playing')return;
+    if(sleepAt&&Date.now()>=sleepAt){sleepAt=0;sleepMode='0';pause();render('定时关闭：已暂停。');return;}
     if(native?.speaking||native?.pending){systemStalledAt=0;return;}
     if(systemActive&&Date.now()-systemActive.last<1500)return;
     systemStalledAt=systemStalledAt||Date.now();
@@ -418,6 +417,7 @@
     if(sentenceIndex+1<sentences.length){
       sentenceIndex++;offset=sentences[sentenceIndex].start;unitIndex=sentences[sentenceIndex].unitIndex;anchorWall=0;queue=[];save(true);speak(token);return;
     }
+    if(sleepMode==='chapter'){sleepMode='0';endReached=true;mode='idle';systemActive=null;queue=[];anchorWall=0;try{timeline.pause();}catch{}showCurrent(true);mediaState('none');save(true);render('定时关闭：本章已读完。');return;}
     if(groupIndex+1<groups.length){
       loadGroup(groupIndex+1);
       if(sentences.length&&selectedVoice()){save(true);speak(token);return;}
@@ -485,9 +485,10 @@
     let status=lastMessage;
     if(!status&&account){
       const options=voiceOptions();
-      const missing=options.find(v=>v.variant);
-      status=!systemSupported?'此浏览器不支持系统朗读。':!options.length?'这台设备没有安装'+(language==='zh'?'中文':'这种语言')+'朗读声音，也没有借用别的语言代替；可在系统设置里下载，或换 Safari 打开。':options.onlyNovelty?'本机这种语言只有演示腔声音，读起来不地道；建议在系统设置里下载该语言的声音，或换 Safari 打开。':missing?'“降调/升调”是本机没有自带'+(missing.gender==='male'?'男声':'女声')+'时由已有声音变调得到；可在系统设置里下载更多声音。':'';
+      const langName=language==='zh'?'中文':'这种语言',noMale=options.length>0&&!options.some(v=>v.gender==='male');
+      status=!systemSupported?'此浏览器不支持系统朗读。':!options.length?'这台设备没有安装'+langName+'朗读声音；可在系统设置里下载该语言的声音。':options.onlyNovelty?'本机'+langName+'只有演示腔声音，读起来不地道；建议在系统设置里下载该语言的声音。':noMale?'本机没有'+langName+'男声，列表里只列真实声音；可在系统设置里下载更多声音。':'';
     }
+    if(account&&mode==='playing')status=(status?status+' ':'')+(timelineFailed||timelineState!=='playing'?'锁屏播放器未启用（点一下播放重试）。':'锁屏播放器已接管。');
     field('status').textContent=status;
   }
   // 声音列表在部分浏览器里是异步到的：面板打开后轮询到有声音为止
@@ -843,6 +844,9 @@
     render('');if(running)play();
   });
   field('play').addEventListener('click',play);field('prev').addEventListener('click',()=>step(-1));field('next').addEventListener('click',()=>step(1));
+  field('back15').addEventListener('click',()=>seekSeconds(position()-15,mode==='playing'));field('fwd15').addEventListener('click',()=>seekSeconds(position()+15,mode==='playing'));
+  let sleepMode='0',sleepAt=0;
+  field('timer').addEventListener('change',e=>{sleepMode=e.target.value;sleepAt=/^\d+$/.test(sleepMode)&&sleepMode!=='0'?Date.now()+Number(sleepMode)*60000:0;lastMessage='';render('');});
   native?.addEventListener?.('voiceschanged',()=>{foreignVoiceCache.clear();if(account){refreshVoices();render('');}});
   timeline.addEventListener('timeupdate',()=>{
     if(mode!=='playing')return;
@@ -859,7 +863,7 @@
   timeline.addEventListener('error',()=>{if(account&&mode==='playing')render('锁屏时间轴音轨未能播放；朗读会继续。');});
   document.addEventListener('visibilitychange',()=>{
     if(!account)return;
-    if(document.visibilityState==='hidden'){if(mode==='playing')save(true);return;}
+    if(document.visibilityState==='hidden'){if(mode==='playing'){save(true);if(systemActive)try{systemActive.chunk?.deepen?.();}catch{}}return;}
     if(systemInterruption&&mode==='paused'){systemInterruption=false;play();showCurrent(true);return;}
     if(mode==='playing'){
       // Some browsers suspend an utterance in the background. On returning, resume it
