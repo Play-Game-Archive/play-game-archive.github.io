@@ -5,7 +5,7 @@ const owner = 'Play-Game-Archive';
 const ownerId = 358516810;
 const authorizedAccounts = new Map([[ownerId, owner] ]);
 const repo = 'repos/' + owner + '/play-game-archive-notes';
-const revision = '8789e98fdbc43cd41a81cbd3b9429a22223107a4';
+const revision = '14dcbd4dda62bad19a85eaf5fb28c0f856e5ba41';
 const oauthKeyPath = 'contents/reading-envelope.json?ref=owner-access';
 const publicFiles = new Set([
   '/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png',

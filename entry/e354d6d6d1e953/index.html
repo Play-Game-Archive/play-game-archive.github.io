@@ -31,7 +31,7 @@
 <div class="reading-block" id="p-7524ba15643"><p>再把策略写成“观察与内部状态进入，动作分布出来”的映射。语言模型生成的计划、代码技能的调用和环境执行，都可以放到这条映射周围，逐一标出成本。若一个动作名叫“收集木材”，应追问它是一次按键，还是已经封装导航、识别与采集的程序。比较两套系统时，先统一这个粒度，才知道高层推理面对的难度是否一致。</p>
 </div>
 <h2 id="h-6530860e42f" data-heading><span class="anchor-alias" id="s-4" data-alias-for="h-6530860e42f"></span><span class="heading-chinese">单元一：把推理放到棋盘上：表示怎样改变问题？</span></h2>
-<div class="reading-block" id="p-fcbf1c89812"><span class="anchor-alias" id="p-b40f5199145" data-alias-for="p-fcbf1c89812" data-alias-scope="paragraph"></span><p>必读：刘易斯·卡罗尔（Lewis Carroll, 1832–1898），《逻辑游戏（The Game of Logic）》，第一章“New Lamps for Old”，以及第二章习题与第三章对应答案；Russell与Norvig，<em>Artificial Intelligence: A Modern Approach</em>第四版美国版，第2章2.1—2.4节。选读：同书第7章7.1—7.4节，知识智能体、Wumpus世界与命题逻辑。</p>
+<div class="reading-block" id="p-fcbf1c89812"><span class="anchor-alias" id="p-b40f5199145" data-alias-for="p-fcbf1c89812" data-alias-scope="paragraph"></span><p>必读：刘易斯·卡罗尔（Lewis Carroll, 1832–1898），《逻辑游戏（The Game of Logic）》，第一章“New Lamps for Old”，以及第二章习题与第三章对应答案；Russell与Norvig，<em class="em-title">Artificial Intelligence: A Modern Approach</em>第四版美国版，第2章2.1—2.4节。选读：同书第7章7.1—7.4节，知识智能体、Wumpus世界与命题逻辑。</p>
 </div>
 <div class="reading-block" id="p-c8516ef289d"><span class="anchor-alias" id="p-bdde18ee95d" data-alias-for="p-c8516ef289d" data-alias-scope="paragraph"></span><span class="anchor-alias" id="p-faf773031c1" data-alias-for="p-c8516ef289d" data-alias-scope="paragraph"></span><p>卡罗尔把自然语言判断转化为筹码与格子的关系，使推理能够通过操作检查。格子、筹码与操作者之间的分工，重新分配了记忆和推断负担：格子组织类别关系，筹码记录空类或存在信息，操作者依据符号约定完成更新。逻辑游戏因此提供了研究表示、操作与理解如何配合的具体装置。</p>
 </div>
@@ -44,7 +44,7 @@
 <div class="reading-block" id="p-8244f8bc666"><span class="anchor-alias" id="p-4ec5efadfea" data-alias-for="p-8244f8bc666" data-alias-scope="paragraph"></span><span class="anchor-alias" id="p-94e7f7eb6c3" data-alias-for="p-8244f8bc666" data-alias-scope="paragraph"></span><p>历史配读：<a href="../../entry/2c957da1fc703f/">《伊莉莎（ELIZA）》</a>与<a href="../../entry/ab86a086dba8d9/">《积木世界对话程序（SHRDLU）》</a>。先读约瑟夫·魏岑鲍姆（Joseph Weizenbaum）的1966年程序论文，再读特里·维诺格拉德（Terry Winograd）的1980年回顾第210—216页。ELIZA把输入拆分、重组为下一句话；SHRDLU还要把描述对应到积木世界中的对象、状态和可执行动作。分别追踪一句含代词的输入：系统保留了什么，哪些关系由脚本或世界模型预先给定，哪里需要澄清。两种交互都可能让人产生理解感，但能够正确回应一句话，与能够据此在环境里行动，是两个需要分别检查的结果。</p>
 </div>
 <h2 id="h-fcd5cef490f" data-heading><span class="anchor-alias" id="s-5" data-alias-for="h-fcd5cef490f"></span><span class="heading-chinese">单元二：知道目标之后怎样找到路：搜索、启发式与对弈</span></h2>
-<div class="reading-block" id="p-099cb150511"><span class="anchor-alias" id="p-6ad60cb5871" data-alias-for="p-099cb150511" data-alias-scope="paragraph"></span><p>必读：AIMA第四版美国版第3章3.1、3.3—3.6节，第5章5.1—5.4节。选读：戴维·西尔弗（David Silver）等，〈Mastering the Game of Go with Deep Neural Networks and Tree Search〉，<em>Nature</em> 529，2016，484—489；Cameron Browne等，〈A Survey of Monte Carlo Tree Search Methods〉，2012，全文中的基本算法与应用部分。</p>
+<div class="reading-block" id="p-099cb150511"><span class="anchor-alias" id="p-6ad60cb5871" data-alias-for="p-099cb150511" data-alias-scope="paragraph"></span><p>必读：AIMA第四版美国版第3章3.1、3.3—3.6节，第5章5.1—5.4节。选读：戴维·西尔弗（David Silver）等，〈Mastering the Game of Go with Deep Neural Networks and Tree Search〉，<em class="em-emph">Nature</em> 529，2016，484—489；Cameron Browne等，〈A Survey of Monte Carlo Tree Search Methods〉，2012，全文中的基本算法与应用部分。</p>
 </div>
 <div class="reading-block" id="p-ea4c7a21973"><p>搜索把行动问题转成在可能状态之间寻找路径。需要先明确初始条件、合法行动、状态转移、目标判断和成本，算法才知道怎样比较两条路线。一个求解器可以在精确建模的问题中保证找到某类答案，但这种保证依赖建模与算法条件。如果转移模型写错了，搜索越彻底也可能只是在错误世界里得到正确结果。</p>
 </div>
@@ -63,7 +63,7 @@
 <div class="reading-block" id="p-f4da7e616a9"><span class="anchor-alias" id="p-5e770cfcb7e" data-alias-for="p-f4da7e616a9" data-alias-scope="paragraph"></span><p>到达路线附近之后还要持续运动。以<a href="../../entry/f90b030790c20f/">势场法（Artificial Potential Field Method）</a>和<a href="../../entry/260114f2486309/">群体转向（Group Steering and Flocking）</a>比较局部吸引、避障、分离与对齐，再追问局部动作如何服从全局目标。可以在纸上构造一个凹形障碍，展示角色沿局部方向移动却无法退出的情形，说明“每一步都有方向”为什么并不保证最终到达。地图搜索、导航表示和运动控制可以协作，但没有任何一个层次能够自动替代其余两层。</p>
 </div>
 <h2 id="h-8c6e61452fe" data-heading><span class="anchor-alias" id="p-8d69287b9c8" data-alias-for="h-8c6e61452fe" data-alias-scope="section"></span><span class="anchor-alias" id="s-6" data-alias-for="h-8c6e61452fe"></span><span class="heading-chinese">单元三：失败怎样改变未来：强化学习的反馈结构</span></h2>
-<div class="reading-block" id="p-9d8ab4b9475"><span class="anchor-alias" id="p-a79450e31af" data-alias-for="p-9d8ab4b9475" data-alias-scope="paragraph"></span><p>必读：Richard S. Sutton与Andrew G. Barto，<em>Reinforcement Learning: An Introduction</em>第二版，第1章、第3章，以及第6章的时间差分学习。选读：沃洛季米尔·姆尼赫（Volodymyr Mnih）等，〈Human-Level Control through Deep Reinforcement Learning〉，<em>Nature</em> 518，2015，529—533；Sutton与Barto第13章策略梯度方法。</p>
+<div class="reading-block" id="p-9d8ab4b9475"><span class="anchor-alias" id="p-a79450e31af" data-alias-for="p-9d8ab4b9475" data-alias-scope="paragraph"></span><p>必读：Richard S. Sutton与Andrew G. Barto，<em class="em-title">Reinforcement Learning: An Introduction</em>第二版，第1章、第3章，以及第6章的时间差分学习。选读：沃洛季米尔·姆尼赫（Volodymyr Mnih）等，〈Human-Level Control through Deep Reinforcement Learning〉，<em class="em-emph">Nature</em> 518，2015，529—533；Sutton与Barto第13章策略梯度方法。</p>
 </div>
 <div class="reading-block" id="p-7bc1f462469"><p>强化学习研究行动者怎样利用与环境的互动，改善累积回报。它与监督学习的区别不只是有没有人工标签：行动会改变后续遇到的数据，奖励也可能延迟到一长串决定之后才出现。信用分配因此成为核心问题。最终成功并没有告诉系统，前面哪一步最有帮助；最终失败也不能说明每个早期行动都应被否定。</p>
 </div>
@@ -78,7 +78,7 @@
 <div class="reading-block" id="p-72130453eb3"><span class="anchor-alias" id="p-a930d5aac1d" data-alias-for="p-72130453eb3" data-alias-scope="paragraph"></span><p>从论文到研究路线：<a href="../../entry/158784d7cbf0f9/">沃洛季米尔·姆尼赫</a>、<a href="../../entry/4f26d9ccb42e33/">戴维·西尔弗</a>、<a href="../../entry/4cb3ee3215b61f/">奥里奥尔·维尼亚尔斯（Oriol Vinyals）</a>与<a href="../../entry/efa4d0e57ea7c4/">德米斯·哈萨比斯（Demis Hassabis）</a>。分别沿Atari像素控制、围棋中的学习与搜索、星际争霸Ⅱ（StarCraft II）的多智能体训练，以及智能系统与科学研究的组织脉络阅读。用一张表列出观察、动作、回报、训练资源、执行限制与评估对手，避免仅按胜负给“通用智能”排序。人物现职属于会变化的机构信息；论文里报告的系统则必须保留当年的任务与实验条件，不能因研究者后来转向新的项目而追溯扩大早期成果。</p>
 </div>
 <h2 id="h-bb14035d74c" data-heading><span class="anchor-alias" id="s-7" data-alias-for="h-bb14035d74c"></span><span class="heading-chinese">单元四：别人的行动也是环境：自我博弈与多智能体</span></h2>
-<div class="reading-block" id="p-b1acf51533f"><p>必读：AIMA第5章5.2.2节多人决策、5.5节随机游戏与5.6节部分可观察游戏；Bowen Baker等，〈Emergent Tool Use from Multi-Agent Autocurricula〉，arXiv:1909.07528，方法、实验与消融部分。选读：Max Jaderberg等，〈Human-Level Performance in 3D Multiplayer Games with Population-Based Reinforcement Learning〉，<em>Science</em> 364，2019，859—865。</p>
+<div class="reading-block" id="p-b1acf51533f"><p>必读：AIMA第5章5.2.2节多人决策、5.5节随机游戏与5.6节部分可观察游戏；Bowen Baker等，〈Emergent Tool Use from Multi-Agent Autocurricula〉，arXiv:1909.07528，方法、实验与消融部分。选读：Max Jaderberg等，〈Human-Level Performance in 3D Multiplayer Games with Population-Based Reinforcement Learning〉，<em class="em-emph">Science</em> 364，2019，859—865。</p>
 </div>
 <div class="reading-block" id="p-124279c06f7"><p>当其他行动者也在学习时，环境就不再是固定背景。某个策略今天有效，可能只是因为对手还不会反制。自我博弈能不断提高挑战，也可能让系统集中适应有限的策略生态。评价需要把训练对手、未见对手与人类参与者分开，检验能力究竟适用于哪些互动条件。</p>
 </div>
@@ -93,7 +93,7 @@
 <div class="reading-block" id="p-ccb7935bdf5"><span class="anchor-alias" id="p-1ec7c8aee1b" data-alias-for="p-ccb7935bdf5" data-alias-scope="paragraph"></span><p>资源与伙伴：<a href="../../entry/671aa96fbac932/">《骡子（M.U.L.E.）》</a>。读原手册的土地分配、生产与拍卖，追踪一轮食品或能源短缺怎样改变下一轮选择。制作一张共同需求与个人收益表：某次交易何时帮助双方，何时允许一方控制价格，何时由场外市场约束。把Tournament才提供的Crystite与Collusion独立列出，不拿高级模式的规则解释所有对局。这里的多智能体问题首先是相互依赖的行动者及其激励；不需要预先假设每个玩家都在求一个完全已知的均衡。</p>
 </div>
 <h2 id="h-f2a0ae7527e" data-heading><span class="anchor-alias" id="p-89bc0584deb" data-alias-for="h-f2a0ae7527e" data-alias-scope="section"></span><span class="anchor-alias" id="p-72dd8e0004e" data-alias-for="h-f2a0ae7527e" data-alias-scope="section"></span><span class="anchor-alias" id="p-e4424c9f1a0" data-alias-for="h-f2a0ae7527e" data-alias-scope="section"></span><span class="anchor-alias" id="s-8" data-alias-for="h-f2a0ae7527e"></span><span class="heading-chinese">单元五：智能体为谁行动：规划、人物与戏剧管理</span></h2>
-<div class="reading-block" id="p-422ba7bf15d"><span class="anchor-alias" id="p-404fe4b36a8" data-alias-for="p-422ba7bf15d" data-alias-scope="paragraph"></span><p>必读：马克·O.里德尔（Mark O. Riedl）与R. Michael Young，〈Narrative Planning: Balancing Plot and Character〉，<em>Journal of Artificial Intelligence Research</em> 39，2010，217—268，问题定义、意图规划与评价部分；安德鲁·斯特恩（Andrew Stern），〈Embracing the Combinatorial Explosion〉，2008，1—5。选读：PCG教材第7章“Planning with Applications to Quests and Story”，123—141。</p>
+<div class="reading-block" id="p-422ba7bf15d"><span class="anchor-alias" id="p-404fe4b36a8" data-alias-for="p-422ba7bf15d" data-alias-scope="paragraph"></span><p>必读：马克·O.里德尔（Mark O. Riedl）与R. Michael Young，〈Narrative Planning: Balancing Plot and Character〉，<em class="em-title">Journal of Artificial Intelligence Research</em> 39，2010，217—268，问题定义、意图规划与评价部分；安德鲁·斯特恩（Andrew Stern），〈Embracing the Combinatorial Explosion〉，2008，1—5。选读：PCG教材第7章“Planning with Applications to Quests and Story”，123—141。</p>
 </div>
 <div class="reading-block" id="p-03ec187a984"><p>传统规划关心如何从初始状态到达目标状态；人物行动还要求观众能够把事件理解为角色基于某种动机作出的选择。一连串在逻辑上有效的动作，可能形成难以理解的故事。例如，角色突然交出关键物品，能够使目标达成，却未必符合此前建立的人物关系。叙事规划由此需要同时处理因果连贯与意图可理解。</p>
 </div>
@@ -236,7 +236,7 @@
 <td><a href="https://www.gutenberg.org/ebooks/4763">原作转录</a></td>
 </tr>
 <tr>
-<td><em>Façade</em>，2005年作品</td>
+<td><em class="em-emph">Façade</em>，2005年作品</td>
 <td>迈克尔·马蒂亚斯（Michael Mateas）、安德鲁·斯特恩</td>
 <td>输入识别、人物目标、戏剧后果</td>
 <td><a href="https://www.playablstudios.com/facade">创作者</a></td>
@@ -284,35 +284,35 @@
 </div>
 <h2 id="h-9550a7fae29" data-heading><span class="anchor-alias" id="p-f645537c455" data-alias-for="h-9550a7fae29" data-alias-scope="section"></span><span class="anchor-alias" id="s-17" data-alias-for="h-9550a7fae29"></span><span class="heading-chinese">总参考文献与官方入口</span></h2>
 <div class="reading-block" id="p-4a6fad78378"><span class="anchor-alias" id="p-812e63c8631" data-alias-for="p-4a6fad78378" data-alias-scope="paragraph"></span><ol>
-<li><p>Carroll, Lewis. <em><a href="../../entry/4285720435954e/">The Game of Logic</a></em>. Macmillan, 1887.</p>
+<li><p>Carroll, Lewis. <em class="em-title"><a href="../../entry/4285720435954e/">The Game of Logic</a></em>. Macmillan, 1887.</p>
 </li>
-<li><p>Russell, Stuart, and Peter Norvig. <em><a href="https://aima.cs.berkeley.edu/contents.html">Artificial Intelligence: A Modern Approach</a></em>. 4th U.S. ed. Pearson, 2021. Released 2020. <a href="https://aima.cs.berkeley.edu/translations.html">Edition and translation records</a>.</p>
+<li><p>Russell, Stuart, and Peter Norvig. <em class="em-emph"><a href="https://aima.cs.berkeley.edu/contents.html">Artificial Intelligence: A Modern Approach</a></em>. 4th U.S. ed. Pearson, 2021. Released 2020. <a href="https://aima.cs.berkeley.edu/translations.html">Edition and translation records</a>.</p>
 </li>
-<li><p>Sutton, Richard S., and Andrew G. Barto. <em><a href="http://incompleteideas.net/book/the-book-2nd.html">Reinforcement Learning: An Introduction</a></em>. 2nd ed. MIT Press, 2018.</p>
+<li><p>Sutton, Richard S., and Andrew G. Barto. <em class="em-title"><a href="http://incompleteideas.net/book/the-book-2nd.html">Reinforcement Learning: An Introduction</a></em>. 2nd ed. MIT Press, 2018.</p>
 </li>
-<li><p>Silver, David, Aja Huang, Chris J. Maddison, et al. “<a href="https://doi.org/10.1038/nature16961">Mastering the Game of Go with Deep Neural Networks and Tree Search</a>.” <em>Nature</em> 529, no. 7587 (2016): 484–89.</p>
+<li><p>Silver, David, Aja Huang, Chris J. Maddison, et al. “<a href="https://doi.org/10.1038/nature16961">Mastering the Game of Go with Deep Neural Networks and Tree Search</a>.” <em class="em-emph">Nature</em> 529, no. 7587 (2016): 484–89.</p>
 </li>
-<li><p>Browne, Cameron B., Edward Powley, Daniel Whitehouse, et al. “<a href="https://doi.org/10.1109/TCIAIG.2012.2186810">A Survey of Monte Carlo Tree Search Methods</a>.” <em>IEEE Transactions on Computational Intelligence and AI in Games</em> 4, no. 1 (2012): 1–43.</p>
+<li><p>Browne, Cameron B., Edward Powley, Daniel Whitehouse, et al. “<a href="https://doi.org/10.1109/TCIAIG.2012.2186810">A Survey of Monte Carlo Tree Search Methods</a>.” <em class="em-title">IEEE Transactions on Computational Intelligence and AI in Games</em> 4, no. 1 (2012): 1–43.</p>
 </li>
-<li><p>Mnih, Volodymyr, Koray Kavukcuoglu, David Silver, et al. “<a href="https://doi.org/10.1038/nature14236">Human-Level Control through Deep Reinforcement Learning</a>.” <em>Nature</em> 518, no. 7540 (2015): 529–33.</p>
+<li><p>Mnih, Volodymyr, Koray Kavukcuoglu, David Silver, et al. “<a href="https://doi.org/10.1038/nature14236">Human-Level Control through Deep Reinforcement Learning</a>.” <em class="em-emph">Nature</em> 518, no. 7540 (2015): 529–33.</p>
 </li>
-<li><p>Baker, Bowen, Ingmar Kanitscheider, Todor Markov, et al. “<a href="https://arxiv.org/abs/1909.07528">Emergent Tool Use from Multi-Agent Autocurricula</a>.” In <em>International Conference on Learning Representations</em>, 2020. Originally posted 2019.</p>
+<li><p>Baker, Bowen, Ingmar Kanitscheider, Todor Markov, et al. “<a href="https://arxiv.org/abs/1909.07528">Emergent Tool Use from Multi-Agent Autocurricula</a>.” In <em class="em-title">International Conference on Learning Representations</em>, 2020. Originally posted 2019.</p>
 </li>
-<li><p>Jaderberg, Max, Wojciech M. Czarnecki, Iain Dunning, et al. “<a href="https://doi.org/10.1126/science.aau6249">Human-Level Performance in 3D Multiplayer Games with Population-Based Reinforcement Learning</a>.” <em>Science</em> 364, no. 6443 (2019): 859–65.</p>
+<li><p>Jaderberg, Max, Wojciech M. Czarnecki, Iain Dunning, et al. “<a href="https://doi.org/10.1126/science.aau6249">Human-Level Performance in 3D Multiplayer Games with Population-Based Reinforcement Learning</a>.” <em class="em-emph">Science</em> 364, no. 6443 (2019): 859–65.</p>
 </li>
-<li><p>Riedl, Mark O., and R. Michael Young. “<a href="https://doi.org/10.1613/jair.2989">Narrative Planning: Balancing Plot and Character</a>.” <em>Journal of Artificial Intelligence Research</em> 39 (2010): 217–68.</p>
+<li><p>Riedl, Mark O., and R. Michael Young. “<a href="https://doi.org/10.1613/jair.2989">Narrative Planning: Balancing Plot and Character</a>.” <em class="em-title">Journal of Artificial Intelligence Research</em> 39 (2010): 217–68.</p>
 </li>
-<li><p>Stern, Andrew. “<a href="https://doi.org/10.1007/978-3-540-89454-4_1">Embracing the Combinatorial Explosion: A Brief Prescription for Interactive Story R&amp;D</a>.” In <em>Interactive Storytelling</em>, edited by Ulrike Spierling and Nicolas Szilas, 1–5. Lecture Notes in Computer Science 5334. Springer, 2008.</p>
+<li><p>Stern, Andrew. “<a href="https://doi.org/10.1007/978-3-540-89454-4_1">Embracing the Combinatorial Explosion: A Brief Prescription for Interactive Story R&amp;D</a>.” In <em class="em-title">Interactive Storytelling</em>, edited by Ulrike Spierling and Nicolas Szilas, 1–5. Lecture Notes in Computer Science 5334. Springer, 2008.</p>
 </li>
-<li><p>Shaker, Noor, Julian Togelius, and Mark J. Nelson. <em><a href="https://www.pcgbook.com/">Procedural Content Generation in Games: A Textbook and an Overview of Current Research</a></em>. Springer, 2016.</p>
+<li><p>Shaker, Noor, Julian Togelius, and Mark J. Nelson. <em class="em-title"><a href="https://www.pcgbook.com/">Procedural Content Generation in Games: A Textbook and an Overview of Current Research</a></em>. Springer, 2016.</p>
 </li>
-<li><p>Pathak, Deepak, Pulkit Agrawal, Alexei A. Efros, and Trevor Darrell. “<a href="https://proceedings.mlr.press/v70/pathak17a.html">Curiosity-Driven Exploration by Self-Supervised Prediction</a>.” <em>Proceedings of Machine Learning Research</em> 70 (2017): 2778–87.</p>
+<li><p>Pathak, Deepak, Pulkit Agrawal, Alexei A. Efros, and Trevor Darrell. “<a href="https://proceedings.mlr.press/v70/pathak17a.html">Curiosity-Driven Exploration by Self-Supervised Prediction</a>.” <em class="em-title">Proceedings of Machine Learning Research</em> 70 (2017): 2778–87.</p>
 </li>
 <li><p>Côté, Marc-Alexandre, Ákos Kádár, Xingdi Yuan, et al. “<a href="https://arxiv.org/abs/1806.11532v2">TextWorld: A Learning Environment for Text-Based Games</a>.” arXiv preprint, version 2, 2019. Originally posted 2018. <a href="https://github.com/microsoft/TextWorld">Source code</a>.</p>
 </li>
-<li><p>Shridhar, Mohit, Xingdi Yuan, Marc-Alexandre Côté, Yonatan Bisk, Adam Trischler, and Matthew Hausknecht. “<a href="https://arxiv.org/abs/2010.03768v2">ALFWorld: Aligning Text and Embodied Environments for Interactive Learning</a>.” In <em>International Conference on Learning Representations</em>, 2021. <a href="https://alfworld.github.io/">Project</a>.</p>
+<li><p>Shridhar, Mohit, Xingdi Yuan, Marc-Alexandre Côté, Yonatan Bisk, Adam Trischler, and Matthew Hausknecht. “<a href="https://arxiv.org/abs/2010.03768v2">ALFWorld: Aligning Text and Embodied Environments for Interactive Learning</a>.” In <em class="em-title">International Conference on Learning Representations</em>, 2021. <a href="https://alfworld.github.io/">Project</a>.</p>
 </li>
-<li><p>Yao, Shunyu, Jeffrey Zhao, Dian Yu, et al. “<a href="https://arxiv.org/abs/2210.03629v3">ReAct: Synergizing Reasoning and Acting in Language Models</a>.” In <em>International Conference on Learning Representations</em>, 2023. <a href="https://react-lm.github.io/">Project</a>.</p>
+<li><p>Yao, Shunyu, Jeffrey Zhao, Dian Yu, et al. “<a href="https://arxiv.org/abs/2210.03629v3">ReAct: Synergizing Reasoning and Acting in Language Models</a>.” In <em class="em-title">International Conference on Learning Representations</em>, 2023. <a href="https://react-lm.github.io/">Project</a>.</p>
 </li>
 <li><p>Shinn, Noah, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, and Shunyu Yao. “<a href="https://arxiv.org/abs/2303.11366v4">Reflexion: Language Agents with Verbal Reinforcement Learning</a>.” arXiv preprint, version 4, 2023.</p>
 </li>
@@ -322,9 +322,9 @@
 </li>
 <li><p>Park, Joon Sung, Joseph C. O’Brien, Carrie J. Cai, Meredith Ringel Morris, Percy Liang, and Michael S. Bernstein. “<a href="https://arxiv.org/abs/2304.03442v2">Generative Agents: Interactive Simulacra of Human Behavior</a>.” arXiv preprint, version 2, 2023.</p>
 </li>
-<li><p>Liu, Xiao, Hao Yu, Hanchen Zhang, et al. “<a href="https://arxiv.org/abs/2308.03688v1">AgentBench: Evaluating LLMs as Agents</a>.” arXiv preprint, 2023. Published in <em>International Conference on Learning Representations</em>, 2024.</p>
+<li><p>Liu, Xiao, Hao Yu, Hanchen Zhang, et al. “<a href="https://arxiv.org/abs/2308.03688v1">AgentBench: Evaluating LLMs as Agents</a>.” arXiv preprint, 2023. Published in <em class="em-title">International Conference on Learning Representations</em>, 2024.</p>
 </li>
-<li><p>Cobbe, Karl, Chris Hesse, Jacob Hilton, and John Schulman. “<a href="https://proceedings.mlr.press/v119/cobbe20a.html">Leveraging Procedural Generation to Benchmark Reinforcement Learning</a>.” <em>Proceedings of Machine Learning Research</em> 119 (2020): 2048–2056. <a href="https://arxiv.org/abs/1912.01588">Preprint</a>, first posted 2019.</p>
+<li><p>Cobbe, Karl, Chris Hesse, Jacob Hilton, and John Schulman. “<a href="https://proceedings.mlr.press/v119/cobbe20a.html">Leveraging Procedural Generation to Benchmark Reinforcement Learning</a>.” <em class="em-title">Proceedings of Machine Learning Research</em> 119 (2020): 2048–2056. <a href="https://arxiv.org/abs/1912.01588">Preprint</a>, first posted 2019.</p>
 </li>
 </ol>
 </div>

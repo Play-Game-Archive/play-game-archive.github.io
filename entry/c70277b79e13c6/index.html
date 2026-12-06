@@ -61,7 +61,7 @@ $$
 <div class="reading-block" id="p-43a04be5f9b"><span class="anchor-alias" id="p-1b9d6c11d85" data-alias-for="p-43a04be5f9b" data-alias-scope="paragraph"></span><p>启发值越接近真实剩余代价，通常越能排除明显无望的候选，但求值本身也会消耗时间。对小地图逐次执行昂贵分析，可能比扩展几个额外节点更慢。选择函数时应比较总运行时间、峰值内存和路径质量，并记录地图、起终点与硬件条件。</p>
 </div>
 <h2 id="h-34354850b66" data-heading><span class="anchor-alias" id="s-6" data-alias-for="h-34354850b66"></span><span class="heading-chinese">效率、平局与理论争论</span></h2>
-<div class="reading-block" id="p-e15943a8ed0"><p>把启发函数全部设为零，A<em>便按累计代价扩展，与一致代价搜索相联系；在适当非负图模型中，它体现Dijkstra式最短路的顺序。只看剩余估计的贪心最佳优先搜索，则会忽略已经付出的代价。两种极端帮助说明A</em>的作用：它用总路径的乐观估计协调已知支出与未来承诺。</p>
+<div class="reading-block" id="p-e15943a8ed0"><p>把启发函数全部设为零，A<em class="em-emph">便按累计代价扩展，与一致代价搜索相联系；在适当非负图模型中，它体现Dijkstra式最短路的顺序。只看剩余估计的贪心最佳优先搜索，则会忽略已经付出的代价。两种极端帮助说明A</em>的作用：它用总路径的乐观估计协调已知支出与未来承诺。</p>
 </div>
 <div class="reading-block" id="p-05a7f5371e6"><span class="anchor-alias" id="p-9fbcae03a9b" data-alias-for="p-05a7f5371e6" data-alias-scope="paragraph"></span><p>候选节点的总估价相同时，平局规则会改变搜索工作量和返回的等价路线。优先较低的剩余估计值可以更快向目标推进，稳定的插入顺序则支持复现。成本函数、平局规则和后续路径平滑，分别在不同阶段形成路线偏好。</p>
 </div>
@@ -98,9 +98,9 @@ $$
 </div>
 <h2 id="h-1184d9947b1" data-heading><span class="anchor-alias" id="p-e804fa26dfd" data-alias-for="h-1184d9947b1" data-alias-scope="section"></span><span class="anchor-alias" id="p-ffdb7388314" data-alias-for="h-1184d9947b1" data-alias-scope="section"></span><span class="anchor-alias" id="s-10" data-alias-for="h-1184d9947b1"></span><span class="heading-chinese">参考文献</span></h2>
 <div class="reading-block" id="p-e3600ac05c9"><ol>
-<li>Hart, P. E., N. J. Nilsson, and B. Raphael. “<a href="https://www.cs.auckland.ac.nz/courses/compsci709s2c/resources/Mike.d/astarNilsson.pdf">A Formal Basis for the Heuristic Determination of Minimum Cost Paths</a>.” <em>IEEE Transactions on Systems Science and Cybernetics</em> 4, no. 2 (1968): 100–107.</li>
-<li>Dechter, R., and J. Pearl. “<a href="https://procaccia.info/courses/15780/readings/dechter_and_pearl.pdf">Generalized Best-First Search Strategies and the Optimality of A*</a>.” <em>Journal of the ACM</em> 32, no. 3 (1985): 505–536.</li>
-<li>Poole, David L., and Alan K. Mackworth. <em><a href="https://artint.info/3e/html/ArtInt3e.Ch3.S6.html">Artificial Intelligence: Foundations of Computational Agents</a></em>. 3rd ed. Cambridge University Press, 2023. Sec. 3.6.</li>
-<li>Recast Navigation contributors. “<a href="https://raw.githubusercontent.com/recastnavigation/recastnavigation/main/Docs/_1_Introduction.md">Introduction</a>.” <em>Recast Navigation</em>. Accessed November 21, 2026.</li>
+<li>Hart, P. E., N. J. Nilsson, and B. Raphael. “<a href="https://www.cs.auckland.ac.nz/courses/compsci709s2c/resources/Mike.d/astarNilsson.pdf">A Formal Basis for the Heuristic Determination of Minimum Cost Paths</a>.” <em class="em-title">IEEE Transactions on Systems Science and Cybernetics</em> 4, no. 2 (1968): 100–107.</li>
+<li>Dechter, R., and J. Pearl. “<a href="https://procaccia.info/courses/15780/readings/dechter_and_pearl.pdf">Generalized Best-First Search Strategies and the Optimality of A*</a>.” <em class="em-title">Journal of the ACM</em> 32, no. 3 (1985): 505–536.</li>
+<li>Poole, David L., and Alan K. Mackworth. <em class="em-title"><a href="https://artint.info/3e/html/ArtInt3e.Ch3.S6.html">Artificial Intelligence: Foundations of Computational Agents</a></em>. 3rd ed. Cambridge University Press, 2023. Sec. 3.6.</li>
+<li>Recast Navigation contributors. “<a href="https://raw.githubusercontent.com/recastnavigation/recastnavigation/main/Docs/_1_Introduction.md">Introduction</a>.” <em class="em-title">Recast Navigation</em>. Accessed November 21, 2026.</li>
 </ol>
 </div></article><section class="related graph-section" id="related" data-heading><h2>关系图谱</h2><div class="local-library-graph" data-library-graph data-graph-root="c70277b79e13c6"></div></section></main></div><footer class="archive-footer"><p><a href="mailto:ivanhughyifanhu@gmail.com">ivanhughyifanhu@gmail.com</a><span aria-hidden="true"> · </span><a href="https://ivanyifanhu.github.io/" target="_blank" rel="noopener noreferrer">个人网页</a></p><p><a class="archive-license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer"><img src="../../assets/cc-by-nc-sa-4.0.png" alt="CC BY-NC-SA 4.0" width="80" height="28">馆方原创内容：CC BY-NC-SA 4.0</a><span>；第三方内容依原许可，其他权利由各权利人保留 · All other rights reserved.</span></p></footer></body></html>

@@ -307,3 +307,4 @@ html[data-language=zh] .reading-body .bilingual-pair:has(>.original img.source-i
   .header-librarian > span { background: none; color: LinkText; }
 }
 .reading-body strong{text-emphasis:filled dot;text-emphasis-position:under right;-webkit-text-emphasis:filled dot;-webkit-text-emphasis-position:under right}
+.reading-body em.em-emph{font-style:normal;text-emphasis:filled dot;text-emphasis-position:under right;-webkit-text-emphasis:filled dot;-webkit-text-emphasis-position:under right}.reading-body em.em-title{font-style:italic}
