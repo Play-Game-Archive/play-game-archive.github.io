@@ -311,3 +311,4 @@ html[data-language=zh] .reading-body .bilingual-pair:has(>.original img.source-i
 .reading-body .original em.em-emph{font-style:italic}
 .reading-body .translation em.em-emph,.reading-body .original-source[lang="zh"] em.em-emph{font-style:normal;text-emphasis:filled dot;text-emphasis-position:under right;-webkit-text-emphasis:filled dot;-webkit-text-emphasis-position:under right}
 .reading-body :is(h1,h2,h3,h4,h5,h6,.source-toc,.source-note-heading,.source-reference-pair,.source-index-entry,.source-frontmatter,.source-authors,.source-caption) em.em-emph{font-style:normal;text-emphasis:none;-webkit-text-emphasis:none}
+.reading-body .source-toc p{line-height:2.05}
