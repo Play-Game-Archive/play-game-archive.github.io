@@ -61,7 +61,7 @@ $$
 <div class="reading-block" id="p-43a04be5f9b"><span class="anchor-alias" id="p-1b9d6c11d85" data-alias-for="p-43a04be5f9b" data-alias-scope="paragraph"></span><p>启发值越接近真实剩余代价，通常越能排除明显无望的候选，但求值本身也会消耗时间。对小地图逐次执行昂贵分析，可能比扩展几个额外节点更慢。选择函数时应比较总运行时间、峰值内存和路径质量，并记录地图、起终点与硬件条件。</p>
 </div>
 <h2 id="h-34354850b66" data-heading><span class="anchor-alias" id="s-6" data-alias-for="h-34354850b66"></span><span class="heading-chinese">效率、平局与理论争论</span></h2>
-<div class="reading-block" id="p-e15943a8ed0"><p>把启发函数全部设为零，A<em class="em-emph">便按累计代价扩展，与一致代价搜索相联系；在适当非负图模型中，它体现Dijkstra式最短路的顺序。只看剩余估计的贪心最佳优先搜索，则会忽略已经付出的代价。两种极端帮助说明A</em>的作用：它用总路径的乐观估计协调已知支出与未来承诺。</p>
+<div class="reading-block" id="p-e15943a8ed0"><p>把启发函数全部设为零，A<em class="em-title" data-script="zh">便按累计代价扩展，与一致代价搜索相联系；在适当非负图模型中，它体现Dijkstra式最短路的顺序。只看剩余估计的贪心最佳优先搜索，则会忽略已经付出的代价。两种极端帮助说明A</em>的作用：它用总路径的乐观估计协调已知支出与未来承诺。</p>
 </div>
 <div class="reading-block" id="p-05a7f5371e6"><span class="anchor-alias" id="p-9fbcae03a9b" data-alias-for="p-05a7f5371e6" data-alias-scope="paragraph"></span><p>候选节点的总估价相同时，平局规则会改变搜索工作量和返回的等价路线。优先较低的剩余估计值可以更快向目标推进，稳定的插入顺序则支持复现。成本函数、平局规则和后续路径平滑，分别在不同阶段形成路线偏好。</p>
 </div>
