@@ -53,7 +53,7 @@ async function session() {
   }
   if (state) {
     const id = state.id ?? (state.username === owner ? ownerId : null);
-    if (state.expires <= Date.now() || !authorizedAccounts.has(id) || authorizedAccounts.get(id) !== state.username) await forget();
+    if (state.expires <= Date.now() || state.vaultOwnerId !== vaultOwnerId || !authorizedAccounts.has(id) || authorizedAccounts.get(id) !== state.username) await forget();
   }
   return state;
 }
@@ -183,7 +183,7 @@ async function signIn(token, expiresIn, unlock) {
   const repository = await github(repo, token);
   if (!repository.private || repository.owner?.id !== vaultOwnerId) throw new Error('私有资料馆仓库不可用。');
   const key = await readingKey(token, unlock);
-  const next = { id: profile.id, username: profile.login, token, key, expires: Date.now() + expiresIn * 1000 };
+  const next = { id: profile.id, username: profile.login, vaultOwnerId, token, key, expires: Date.now() + expiresIn * 1000 };
   const files = await manifest(next);
   if (generation !== before) throw new Error('会话已变化，请重新登入。');
   await db('put', next);
@@ -328,7 +328,7 @@ async function handle(event, url) {
     if (file) return file;
     return inactive();
   } catch (error) {
-    if (error.status === 401) {
+    if (error.status === 401 || error.status === 403 || error.status === 404) {
       await forget();
       return inactive();
     }
