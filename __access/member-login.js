@@ -54,7 +54,7 @@
     const url = new URL('https://github.com/login/oauth/authorize');
     url.search = new URLSearchParams({ client_id: client, redirect_uri: callback, state,
       code_challenge: base64url(new Uint8Array(bytes)), code_challenge_method: 'S256',
-      login: 'Play-Game-Archive', allow_signup: 'false' });
+      allow_signup: 'false' });
     location.assign(url);
   }
 

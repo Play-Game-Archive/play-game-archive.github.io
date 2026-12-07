@@ -3,7 +3,7 @@
   const button = document.querySelector('[data-archive-account]');
   if (!button) return;
   const api = 'https://api.github.com/';
-  const repository = 'play-game-archive-notes';
+  const repository = 'play-game-archive-personal-notes';
   // Forget credentials left by the retired personal-token sign-in.
   try { sessionStorage.removeItem('play-game-archive:github-session'); } catch {}
   const listeners = new Set();

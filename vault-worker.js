@@ -3,9 +3,9 @@
 const api = 'https://api.github.com/';
 const owner = 'Play-Game-Archive';
 const ownerId = 358516810;
-const authorizedAccounts = new Map([[ownerId, owner] ]);
+const authorizedAccounts = new Map([[ownerId, owner] ,[242607956,"ailanwhite010-svg"]]);
 const repo = 'repos/' + owner + '/play-game-archive-notes';
-const revision = '09647ad1af609eaf7760fe937283ade6a8a91bac';
+const revision = 'f04d9b27b9aabc3dee6ea505174eb75a1c296867';
 const oauthKeyPath = 'contents/reading-envelope.json?ref=owner-access';
 const publicFiles = new Set([
   '/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png',
