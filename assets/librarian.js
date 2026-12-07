@@ -116,10 +116,94 @@
     drawResearch();
     if(settings.open)drawSheet();
   }
+  function providerIcon(id, cls = 'lib-provider-logo') {
+    const p = api?.providers?.[id];
+    if (!p?.logo) return null;
+    const img = node('img', undefined, cls);
+    img.src = new URL(p.logo, root).href;
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.width = 18;
+    img.height = 18;
+    img.decoding = 'async';
+    return img;
+  }
+  function createProviderPicker(entriesList, selected) {
+    const ids = entriesList.map(([id]) => id);
+    let current = ids.includes(selected) ? selected : ids[0];
+    const wrap = node('div', undefined, 'lib-provider');
+    const trigger = node('button', undefined, 'lib-provider-trigger');
+    trigger.type = 'button';
+    trigger.setAttribute('role', 'combobox');
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+    const listId = 'lib-provider-list-' + Math.random().toString(36).slice(2, 8);
+    trigger.setAttribute('aria-controls', listId);
+    const list = node('div', undefined, 'lib-provider-menu');
+    list.id = listId;
+    list.setAttribute('role', 'listbox');
+    list.hidden = true;
+    const rows = new Map();
+    let onChange = null;
+
+    function syncTrigger() {
+      const p = api.providers[current];
+      trigger.replaceChildren();
+      const ic = providerIcon(current);
+      if (ic) trigger.append(ic);
+      trigger.append(node('span', p?.name || current, 'lib-provider-name'), node('span', '▾', 'lib-provider-caret'));
+      for (const [id, opt] of rows) opt.setAttribute('aria-selected', String(id === current));
+    }
+    function setOpen(open) {
+      list.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+      wrap.classList.toggle('is-open', open);
+    }
+    function pick(id, emit = true) {
+      if (!rows.has(id)) return;
+      const changed = id !== current;
+      current = id;
+      syncTrigger();
+      setOpen(false);
+      if (emit && changed && typeof onChange === 'function') onChange();
+    }
+    for (const [id, p] of entriesList) {
+      const opt = node('button', undefined, 'lib-provider-option');
+      opt.type = 'button';
+      opt.setAttribute('role', 'option');
+      opt.dataset.provider = id;
+      const ic = providerIcon(id);
+      if (ic) opt.append(ic);
+      opt.append(node('span', p.name, 'lib-provider-name'), node('span', '✓', 'lib-provider-check'));
+      opt.addEventListener('click', () => pick(id, true));
+      rows.set(id, opt);
+      list.append(opt);
+    }
+    trigger.addEventListener('click', () => setOpen(list.hidden));
+    wrap.addEventListener('keydown', ev => {
+      const idx = ids.indexOf(current);
+      if (ev.key === 'Escape' && !list.hidden) { ev.preventDefault(); ev.stopPropagation(); setOpen(false); trigger.focus(); }
+      else if (ev.key === 'ArrowDown') { ev.preventDefault(); const next = ids[(idx + 1) % ids.length]; if (list.hidden) setOpen(true); pick(next, true); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); const prev = ids[(idx - 1 + ids.length) % ids.length]; if (list.hidden) setOpen(true); pick(prev, true); }
+      else if (ev.key === 'Home') { ev.preventDefault(); pick(ids[0], true); }
+      else if (ev.key === 'End') { ev.preventDefault(); pick(ids[ids.length - 1], true); }
+    });
+    const onDocClick = ev => { if (!wrap.isConnected) { document.removeEventListener('pointerdown', onDocClick); return; } if (!wrap.contains(ev.target)) setOpen(false); };
+    document.addEventListener('pointerdown', onDocClick);
+    syncTrigger();
+    wrap.append(trigger, list);
+    return {
+      el: wrap,
+      trigger,
+      get value() { return current; },
+      set value(v) { pick(v, false); },
+      set onchange(fn) { onChange = fn; }
+    };
+  }
   function drawAPI(content){
     modelRequest?.abort();
     content.append(node('h2','连接模型'));
-    const service=select(Object.entries(api.providers).map(([id,p])=>[id,p.name]),config?.provider||'openai');
+    const service=createProviderPicker(Object.entries(api.providers),config?.provider||'openai');
     const token=input('password','此服务商的 API 密钥',config?.token||'');
     const model=node('select'), feedback=node('p',undefined,'lib-api-status');
     feedback.setAttribute('role','status');
@@ -153,7 +237,11 @@
     }
     service.onchange=()=>{token.value='';resetModels();token.focus();};
     token.oninput=resetModels;token.onchange=load;
-    content.append(field('服务商',service),field('API 密钥',token),field('模型',model),node('small','密钥仅供本页使用。提问时，相关馆藏摘录和个人记忆会发送给所选服务商。','lib-api-note'),feedback,retry,confirm);
+    const providerWrap=node('div',undefined,'lib-field');
+    const providerLabel=node('span','服务商');providerLabel.id='lib-provider-label';
+    service.trigger.setAttribute('aria-labelledby',providerLabel.id);
+    providerWrap.append(providerLabel,service.el);
+    content.append(providerWrap,field('API 密钥',token),field('模型',model),node('small','密钥仅供本页使用。提问时，相关馆藏摘录和个人记忆会发送给所选服务商。','lib-api-note'),feedback,retry,confirm);
     resetModels();if(token.value)load();
   }
   function drawMemory(content){
@@ -219,7 +307,9 @@
     (thread?.messages||[]).forEach(m=>history.append(renderMessage(m)));content.append(history);
     const form=node('form',undefined,'lib-compose'),q=node('textarea');q.rows=2;q.maxLength=10000;q.placeholder='给馆员发消息';q.setAttribute('aria-label','研究问题');q.value=draft;q.oninput=()=>{draft=q.value;};
     const tools=node('div',undefined,'lib-compose-tools');
-    const model=button(config?config.model+' ⌄':'选择模型 ⌄',()=>navigate('api'),'lib-model');model.setAttribute('aria-label','选择模型与 API');model.disabled=!!job;
+    const model=button('',()=>navigate('api'),'lib-model');model.setAttribute('aria-label','选择模型与 API');model.disabled=!!job;
+    if(config){const ic=providerIcon(config.provider,'lib-provider-logo lib-provider-logo-sm');if(ic)model.append(ic);model.append(node('span',config.model+' ⌄','lib-model-label'));}
+    else model.textContent='选择模型 ⌄';
     const memory=button('个人记忆',()=>navigate('memory'),'lib-personal-memory');memory.disabled=!!job;
     if(thread){
       const menu=node('details',undefined,'lib-thread-options'),summary=node('summary','⋯');summary.setAttribute('aria-label','管理此对话');menu.append(summary);

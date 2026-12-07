@@ -5,7 +5,7 @@ const owner = 'Play-Game-Archive';
 const ownerId = 358516810;
 const authorizedAccounts = new Map([[ownerId, owner] ]);
 const repo = 'repos/' + owner + '/play-game-archive-notes';
-const revision = '50b576bf69de0ff03633adf08a98bcddd6047c7b';
+const revision = '595dd684606767763d64d2792f9726baef6e67f8';
 const oauthKeyPath = 'contents/reading-envelope.json?ref=owner-access';
 const publicFiles = new Set([
   '/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png',
@@ -20,7 +20,7 @@ const forcedHeaders = {
   'Referrer-Policy': 'no-referrer'
 };
 const pagePolicy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src 'self' blob:; base-uri 'none'; object-src 'none'; frame-ancestors 'self'";
-const librarianPagePolicy = pagePolicy.replace("connect-src 'self' https://api.github.com", "connect-src 'self' https://api.github.com https://api.openai.com https://api.deepseek.com https://generativelanguage.googleapis.com https://api.anthropic.com https://open.bigmodel.cn https://dashscope.aliyuncs.com https://api.moonshot.cn");
+const librarianPagePolicy = pagePolicy.replace("connect-src 'self' https://api.github.com", "connect-src 'self' https://api.github.com https://api.openai.com https://generativelanguage.googleapis.com https://api.anthropic.com https://api.x.ai https://api.deepseek.com https://api.moonshot.cn https://open.bigmodel.cn https://api.minimaxi.com https://api.minimax.io");
 const database = new Promise((resolve, reject) => {
   const request = indexedDB.open('play-game-archive-github-oauth', 1);
   request.onupgradeneeded = () => request.result.createObjectStore('session');

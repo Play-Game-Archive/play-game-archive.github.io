@@ -1,17 +1,22 @@
 'use strict';
 (() => {
   const providers = Object.freeze({
-    openai: {name:'OpenAI', base:'https://api.openai.com/v1'},
-    deepseek: {name:'DeepSeek', base:'https://api.deepseek.com'},
-    google: {name:'Google Gemini', base:'https://generativelanguage.googleapis.com/v1beta', protocol:'gemini'},
-    anthropic: {name:'Anthropic', base:'https://api.anthropic.com/v1', protocol:'anthropic'},
-    zhipu: {name:'智谱 GLM', base:'https://open.bigmodel.cn/api/paas/v4'},
-    qwen: {name:'通义千问（北京）', base:'https://dashscope.aliyuncs.com/compatible-mode/v1'},
-    moonshot: {name:'月之暗面 Kimi', base:'https://api.moonshot.cn/v1'}
+    openai: {name:'OpenAI', base:'https://api.openai.com/v1', logo:'assets/providers/openai.svg'},
+    google: {name:'Google Gemini', base:'https://generativelanguage.googleapis.com/v1beta', protocol:'gemini', logo:'assets/providers/google.svg'},
+    anthropic: {name:'Anthropic', base:'https://api.anthropic.com/v1', protocol:'anthropic', logo:'assets/providers/anthropic.svg'},
+    grok: {name:'Grok', base:'https://api.x.ai/v1', logo:'assets/providers/grok.svg'},
+    deepseek: {name:'DeepSeek', base:'https://api.deepseek.com', logo:'assets/providers/deepseek.svg'},
+    moonshot: {name:'Kimi', base:'https://api.moonshot.cn/v1', logo:'assets/providers/moonshot.svg'},
+    zhipu: {name:'Zhipu GLM', base:'https://open.bigmodel.cn/api/paas/v4', logo:'assets/providers/zhipu.svg'},
+    minimax: {name:'MiniMax', base:'https://api.minimaxi.com/v1', fallbackBase:'https://api.minimax.io/v1', logo:'assets/providers/minimax.svg'}
   });
+  const resolvedBases = new Map();
   function service(id) {
     if (!Object.hasOwn(providers,id)) throw Error('请选择服务商。');
     return providers[id];
+  }
+  function activeBase(id, target) {
+    return resolvedBases.get(id) || target.base;
   }
   function headers(target, key) {
     if (!key) throw Error('请填写此服务商的 API 密钥。');
@@ -43,10 +48,10 @@
   function isTextCandidate(id){
     return !/(?:embedding|embed-|rerank|whisper|transcrib|dall-e|image(?:gen)?|imagen|(^|-)tts|moderation|realtime|speech|(?:^|-)audio|sora|video|veo-|babbage|davinci-002)/i.test(id);
   }
-  async function listModels(id, key, signal) {
-    const target=service(id), out=new Map(), seen=new Set();let cursor='';
+  async function listModelsAt(target, base, key, signal) {
+    const out=new Map(), seen=new Set();let cursor='';
     do {
-      const u=new URL(target.base+'/models');
+      const u=new URL(base+'/models');
       if(target.protocol==='gemini'){u.searchParams.set('pageSize','1000');if(cursor)u.searchParams.set('pageToken',cursor);}
       if(target.protocol==='anthropic'){u.searchParams.set('limit','1000');if(cursor)u.searchParams.set('after_id',cursor);}
       const data=await call(target,key,u,signal);
@@ -65,18 +70,31 @@
     if(!out.size)throw Error('此密钥未列出可用于文字对话的模型。');
     return [...out].map(([id,label])=>({id,label}));
   }
+  async function listModels(id, key, signal) {
+    const target=service(id);
+    try {
+      const rows=await listModelsAt(target,target.base,key,signal);
+      resolvedBases.set(id,target.base);
+      return rows;
+    } catch(err) {
+      if(signal?.aborted||!target.fallbackBase)throw err;
+      const rows=await listModelsAt(target,target.fallbackBase,key,signal);
+      resolvedBases.set(id,target.fallbackBase);
+      return rows;
+    }
+  }
   async function complete(config,messages,signal,jsonOutput=false) {
-    const {provider,token,model}=config, target=service(provider);
+    const {provider,token,model}=config, target=service(provider), base=activeBase(provider,target);
     if(!model||!token)throw Error('请先选择模型并连接自己的 API。');
-    let address=target.base+'/chat/completions',body={model,messages,stream:false};
+    let address=base+'/chat/completions',body={model,messages,stream:false};
     const system=messages.filter(m=>m.role==='system').map(m=>m.content).join('\n\n'), dialog=messages.filter(m=>m.role!=='system');
     if(target.protocol==='gemini'){
-      address=target.base+'/models/'+encodeURIComponent(model)+':generateContent';
+      address=base+'/models/'+encodeURIComponent(model)+':generateContent';
       body={contents:dialog.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}))};
       if(system)body.systemInstruction={parts:[{text:system}]};
       if(jsonOutput)body.generationConfig={responseMimeType:'application/json'};
     }else if(target.protocol==='anthropic'){
-      address=target.base+'/messages';body={model,max_tokens:jsonOutput?1024:4096,messages:dialog};
+      address=base+'/messages';body={model,max_tokens:jsonOutput?1024:4096,messages:dialog};
       if(system)body.system=system;
     }else if(provider==='openai'){body.store=false;}
     const data=await call(target,token,address,signal,body);
