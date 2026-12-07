@@ -222,7 +222,11 @@ html.reader-selection-painted #reading-body::selection,html.reader-selection-pai
 
 /* Native index subentries preserve source hierarchy without becoming quotations. */
 .source-index-entry{margin-block:1em}.source-index-entry>.original,.source-index-entry>.translation{margin-block:.35em}.source-index-subentry{margin-left:1.25em}.source-index-entry p{margin-block:0}
-.source-note-heading{font-size:.85em;margin-block:1.2em .5em}.source-note-pair{font-size:.9em;margin-block:.8em 1.5em}
+.source-note-heading{font-size:.85em;margin-block:1.2em .5em}
+.reading-body .source-inline-note-heading{display:none}
+.reading-body .source-note-pair,.reading-body .source-note{font-size:.86em;line-height:1.78;color:#525b6c;margin-block:.65em 1.4em}
+.reading-body .source-note-pair .original{font-size:.94em;line-height:1.75;margin-bottom:8px}
+.reading-body .source-note-pair .translation{line-height:1.8;color:#4a5363}
 
 .source-editorial-note{font-size:.87em;border-left:2px solid var(--line);padding-left:.8em;margin-block:.8em 1.4em}
 
@@ -311,4 +315,5 @@ html[data-language=zh] .reading-body .bilingual-pair:has(>.original img.source-i
 .reading-body .original em.em-emph{font-style:italic}
 .reading-body .translation em.em-emph,.reading-body .original-source[lang="zh"] em.em-emph{font-style:inherit;font-family:'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-weight:600;text-emphasis:filled dot;text-emphasis-position:under right;-webkit-text-emphasis:filled dot;-webkit-text-emphasis-position:under right}
 .reading-body :is(h1,h2,h3,h4,h5,h6,.source-toc,.source-note-heading,.source-reference-pair,.source-index-entry,.source-frontmatter,.source-authors,.source-caption) em.em-emph{font-style:inherit;font-family:inherit;font-weight:inherit;text-emphasis:none;-webkit-text-emphasis:none}
+.reading-body .original blockquote em.em-bq-emph,.reading-body .original .in-text-quotation em.em-title,.reading-body .original .in-text-quotation em.em-bq-emph{font-style:italic;font-weight:600;color:#4a5363}
 .reading-body .source-toc p{line-height:2.05}
