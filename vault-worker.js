@@ -3,8 +3,10 @@
 const api = 'https://api.github.com/';
 const owner = 'Play-Game-Archive';
 const ownerId = 358516810;
+const vaultOwner = 'Play-Game-Archive-Vault';
+const vaultOwnerId = 365955276;
 const authorizedAccounts = new Map([[ownerId, owner] ,[242607956,"ailanwhite010-svg"]]);
-const repo = 'repos/' + owner + '/play-game-archive-notes';
+const repo = 'repos/' + vaultOwner + '/play-game-archive-notes';
 const revision = 'f04d9b27b9aabc3dee6ea505174eb75a1c296867';
 const oauthKeyPath = 'contents/reading-envelope.json?ref=owner-access';
 const publicFiles = new Set([
@@ -179,7 +181,7 @@ async function signIn(token, expiresIn, unlock) {
   const profile = await github('user', token);
   if (!authorizedAccounts.has(profile.id) || authorizedAccounts.get(profile.id) !== profile.login) throw new Error('此 GitHub 账号没有资料馆访问权限。');
   const repository = await github(repo, token);
-  if (!repository.private || repository.owner?.id !== ownerId) throw new Error('私有资料馆仓库不可用。');
+  if (!repository.private || repository.owner?.id !== vaultOwnerId) throw new Error('私有资料馆仓库不可用。');
   const key = await readingKey(token, unlock);
   const next = { id: profile.id, username: profile.login, token, key, expires: Date.now() + expiresIn * 1000 };
   const files = await manifest(next);
