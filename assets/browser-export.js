@@ -85,7 +85,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
       const header=documentCopy.querySelector('.entry-header'),coverRaw=header?.querySelector('.entry-media img')?.getAttribute('src');
       meta={url:url.href,originalTitle:header?.querySelector('.entry-original')?.textContent.trim()||'',citation:header?.querySelector('.citation')?.textContent.trim()||'',cover:coverRaw?new URL(coverRaw,url).href:''};
       source=documentCopy.querySelector('#reading-body')?.cloneNode(true);if(!source)throw Error('条目正文尚未载入。');
-      source.querySelectorAll('script,style,iframe,object,embed,.book-note-index,.katex-html').forEach(n=>n.remove());
+      source.querySelectorAll('script,style,iframe,object,embed,.book-note-index,.source-residual-notes,.source-inline-note-heading,.katex-html').forEach(n=>n.remove());
       for(const node of source.querySelectorAll('*'))for(const attribute of [...node.attributes])if(/^on/i.test(attribute.name))node.removeAttribute(attribute.name);
       source.querySelectorAll('img').forEach(img=>{
         const raw=img.getAttribute('src');if(!raw){img.remove();return;}

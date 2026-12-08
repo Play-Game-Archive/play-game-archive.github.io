@@ -223,10 +223,11 @@ html.reader-selection-painted #reading-body::selection,html.reader-selection-pai
 /* Native index subentries preserve source hierarchy without becoming quotations. */
 .source-index-entry{margin-block:1em}.source-index-entry>.original,.source-index-entry>.translation{margin-block:.35em}.source-index-subentry{margin-left:1.25em}.source-index-entry p{margin-block:0}
 .source-note-heading{font-size:.85em;margin-block:1.2em .5em}
-.reading-body .source-inline-note-heading{display:none}
+.reading-body .source-inline-note-heading,.reading-body .source-residual-notes,.reading-body .book-note-index{display:none}
 .reading-body .source-note-pair,.reading-body .source-note{font-size:.86em;line-height:1.78;color:#525b6c;margin-block:.65em 1.4em}
 .reading-body .source-note-pair .original{font-size:.94em;line-height:1.75;margin-bottom:8px}
 .reading-body .source-note-pair .translation{line-height:1.8;color:#4a5363}
+.reading-body .source-note-pair .page-mark,.reading-body .source-note .page-mark{font-size:9.5px;margin-left:5px}
 
 .source-editorial-note{font-size:.87em;border-left:2px solid var(--line);padding-left:.8em;margin-block:.8em 1.4em}
 
