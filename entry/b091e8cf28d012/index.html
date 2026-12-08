@@ -3,7 +3,7 @@
 </section><h2 id="h-63084a6a0c3" data-heading><span class="anchor-alias" id="p-bc962e967ea" data-alias-for="h-63084a6a0c3" data-alias-scope="section"></span><span class="anchor-alias" id="s-1" data-alias-for="h-63084a6a0c3"></span><span class="heading-chinese">从符号规划到实时游戏</span></h2>
 <div class="reading-block" id="p-870130f2a15"><span class="anchor-alias" id="p-2b386dd0576" data-alias-for="p-870130f2a15" data-alias-scope="paragraph"></span><p>GOAP借鉴了经典符号规划中使用前提与效果描述动作的思想。STRIPS是这条历史线索的重要系统；游戏实践又需要处理实时预算、空间查询和持续动作等额外要求。把这种方法称为规划，意味着它会在一个内部世界模型中比较组合。</p>
 </div>
-<div class="reading-block" id="p-8a8f83fba3b"><p>奥金在2006年的《三个状态与一个计划》中解释了《极度恐慌》的相关架构。低层状态机主要负责移动、动画与智能对象交互，规划层把这些执行能力组合成战斗行为。“三个状态”描述执行层划分，战术由规划和其他规则共同组织。 <a href="https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf">杰夫·奥金（Jeff Orkin），2006，第1—3页</a></p>
+<div class="reading-block" id="p-8a8f83fba3b"><p>奥金在2006年的《三个状态与一个计划》中解释了《极度恐慌》的相关架构。低层状态机主要负责移动、动画与智能对象交互，规划层把这些执行能力组合成战斗行为。“三个状态”描述执行层划分，战术由规划和其他规则共同组织。 <a href="https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf">杰夫·奥金（Jeff Orkin），2006，第1–3页</a></p>
 </div>
 <div class="reading-block" id="p-d404eb8d857"><p>这一开发案例还把作者工作方式纳入技术说明。传统系统若在许多目标中分别复制状态转换，新增一个公共要求就可能到处修改。动作前提与效果的共享，使新条件可以通过动作描述影响许多计划。其收益是减少某些重复连接，代价则是团队必须维护一致的世界模型与动作契约。</p>
 </div>
@@ -31,14 +31,14 @@
 <h2 id="h-53861b34af8" data-heading><span class="anchor-alias" id="p-b38b5e28ee5" data-alias-for="h-53861b34af8" data-alias-scope="section"></span><span class="anchor-alias" id="s-4" data-alias-for="h-53861b34af8"></span><span class="heading-chinese">搜索怎样找到行动序列</span></h2>
 <div class="reading-block" id="p-748f76846a4"><p>规划可以把抽象状态看作图上的节点，把动作看作连接状态的边。向前搜索从当前状态尝试动作，向后推理则从尚未满足的目标寻找能提供所需效果的动作。各GOAP实现对变量、目标回归、动作实例化与搜索采用不同的组织方式。</p>
 </div>
-<div class="reading-block" id="p-5fcb935bd9c"><p>奥金的《极度恐慌》实现利用动作代价与A星搜索。这里的A星搜索对象是世界状态与动作的图，并非导航网格：前者寻找怎样完成目标，后者寻找怎样移动到目的地。两者可以嵌套使用，例如一个移动动作的可行性与代价，可能需要调用导航查询。具体问题的状态、边和代价由其数据表示定义。 <a href="https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf">杰夫·奥金，2006，第11—12页</a></p>
+<div class="reading-block" id="p-5fcb935bd9c"><p>奥金的《极度恐慌》实现利用动作代价与A星搜索。这里的A星搜索对象是世界状态与动作的图，并非导航网格：前者寻找怎样完成目标，后者寻找怎样移动到目的地。两者可以嵌套使用，例如一个移动动作的可行性与代价，可能需要调用导航查询。具体问题的状态、边和代价由其数据表示定义。 <a href="https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf">杰夫·奥金，2006，第11–12页</a></p>
 </div>
 <div class="reading-block" id="p-6bbbaec8711"><span class="anchor-alias" id="p-f3896b15773" data-alias-for="p-6bbbaec8711" data-alias-scope="paragraph"></span><p>启发式估计能够减少搜索，其性质也影响最优性。依靠A星取得最低代价计划，需要相应的代价与启发式条件；游戏也可能为了速度接受非最优方案或限制扩展数。预算中断、模型无解、状态数据失效和执行失败分别发生在计算与行动的不同环节，因而需要不同的恢复办法。</p>
 </div>
 <div class="reading-block" id="p-0e458d04602"><p>动作空间也需要限制。不同对象上的同一种操作可能形成大量实例：拿哪一把枪、攻击哪一个人、走到哪一个掩体。全部展开会很昂贵。《极度恐慌》的世界状态数组与外部目标、武器选择系统，把注意对象控制在较小范围。这样的限制提高效率，也意味着某些跨多个对象的推理由其他子系统承担。</p>
 </div>
 <h2 id="h-fad633e9a79" data-heading><span class="anchor-alias" id="p-a0464cf3fd8" data-alias-for="h-fad633e9a79" data-alias-scope="section"></span><span class="anchor-alias" id="s-5" data-alias-for="h-fad633e9a79"></span><span class="heading-chinese">运行时条件与实际执行</span></h2>
-<div class="reading-block" id="p-54b2031c0d3"><p>并非所有前提都适合预先存成一个变量。安全撤退路线是否存在，可能需要昂贵的导航计算。奥金描述的程序性前提允许在需要时调用检查。这样把符号描述与游戏代码连接起来，但也要求查询结果与规划时假设一致，并注意重复查询的成本。 <a href="https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf">杰夫·奥金，2006，第12—13页</a></p>
+<div class="reading-block" id="p-54b2031c0d3"><p>并非所有前提都适合预先存成一个变量。安全撤退路线是否存在，可能需要昂贵的导航计算。奥金描述的程序性前提允许在需要时调用检查。这样把符号描述与游戏代码连接起来，但也要求查询结果与规划时假设一致，并注意重复查询的成本。 <a href="https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf">杰夫·奥金，2006，第12–13页</a></p>
 </div>
 <div class="reading-block" id="p-6cb598a7108"><span class="anchor-alias" id="p-782b9301fb0" data-alias-for="p-6cb598a7108" data-alias-scope="paragraph"></span><span class="anchor-alias" id="p-20357332e36" data-alias-for="p-6cb598a7108" data-alias-scope="paragraph"></span><p>程序性效果把计划动作接到真实执行流程。移动动作启动导航并持续运行，最后根据成功或失败更新状态。动作中断、目标移动或角色死亡，都会改变执行结果；完成、失败与取消的反馈，使规划层能够据实际状态安排后续动作。</p>
 </div>
@@ -51,9 +51,9 @@
 <div class="reading-block" id="p-2dc67f44c92"><p>无法达到目标时，角色仍需有清楚表现：等待新信息、换一个目标或报告失败，都可能合理。规划失败不是完整的行为结尾；它必须进入控制系统的反馈链，才能避免角色停在原地而没有可解释的反应。</p>
 </div>
 <h2 id="h-dce3be11f94" data-heading><span class="anchor-alias" id="p-9bcb27ed76e" data-alias-for="h-dce3be11f94" data-alias-scope="section"></span><span class="anchor-alias" id="p-0021bf7fd87" data-alias-for="h-dce3be11f94" data-alias-scope="section"></span><span class="anchor-alias" id="s-6" data-alias-for="h-dce3be11f94"></span><span class="heading-chinese">从个体战术到团队行为</span></h2>
-<div class="reading-block" id="p-f7a8600ff4f"><p>小队协调还需要共享信息、分工与冲突处理机制。两个角色可能同时抢占同一掩体，或都等待对方执行开门。奥金的开发说明另设小队协调器，选择参与者并发出任务，个体再把响应命令与生存等目标进行协调。这个结构说明团队策略、资源分配与个体行动规划可以分层合作。 <a href="https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf">杰夫·奥金，2006，第13—15页</a></p>
+<div class="reading-block" id="p-f7a8600ff4f"><p>小队协调还需要共享信息、分工与冲突处理机制。两个角色可能同时抢占同一掩体，或都等待对方执行开门。奥金的开发说明另设小队协调器，选择参与者并发出任务，个体再把响应命令与生存等目标进行协调。这个结构说明团队策略、资源分配与个体行动规划可以分层合作。 <a href="https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf">杰夫·奥金，2006，第13–15页</a></p>
 </div>
-<div class="reading-block" id="p-d2ddf0d7a05"><p>奥金在开发演讲中说明，某些看似包抄的动作来自个体寻找有效掩体与可用路线的共同结果。局部规划与地形机会相互配合，形成玩家能够辨认的战术协调。这一案例展示了整体行为怎样从个体选择和共享环境中产生。<a href="https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf">杰夫·奥金，2006，第14—15页</a></p>
+<div class="reading-block" id="p-d2ddf0d7a05"><p>奥金在开发演讲中说明，某些看似包抄的动作来自个体寻找有效掩体与可用路线的共同结果。局部规划与地形机会相互配合，形成玩家能够辨认的战术协调。这一案例展示了整体行为怎样从个体选择和共享环境中产生。<a href="https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf">杰夫·奥金，2006，第14–15页</a></p>
 </div>
 <div class="reading-block" id="p-abc6daef6b5"><p>语音和动作表现也会影响玩家怎样理解计划。例如，敌人喊出包抄后从侧面出现，能让原本不可见的决策结构变得可读；若喊话与真实行动无关，就只是制造一种聪明的印象。计划、执行结果与表现线索，共同决定了决策过程怎样被玩家感知。</p>
 </div>
@@ -81,7 +81,7 @@
 </div>
 <h2 id="h-1184d9947b1" data-heading><span class="anchor-alias" id="p-1796fafaefe" data-alias-for="h-1184d9947b1" data-alias-scope="section"></span><span class="anchor-alias" id="s-9" data-alias-for="h-1184d9947b1"></span><span class="heading-chinese">参考文献</span></h2>
 <div class="reading-block" id="p-690898a92ea"><ol>
-<li>Orkin, Jeff. “<a href="https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf">Three States and a Plan: The A.I. of F.E.A.R.</a>.” Paper presented at the Game Developers Conference, 2006.</li>
+<li>Orkin, Jeff. “<a href="https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf">Three States and a Plan: The A.I. of F.E.A.R.</a>.”Paper presented at the Game Developers Conference, 2006.</li>
 <li>Colledanchise, Michele, and Petter Ögren. <em class="em-title"><a href="https://arxiv.org/abs/1709.00084v6">Behavior Trees in Robotics and AI: An Introduction</a></em>. arXiv:1709.00084v6, revised October 25, 2022. First posted August 31, 2017.</li>
 </ol>
 </div></article><section class="related graph-section" id="related" data-heading><h2>关系图谱</h2><div class="local-library-graph" data-library-graph data-graph-root="b091e8cf28d012"></div></section></main></div><footer class="archive-footer"><p><a href="mailto:ivanhughyifanhu@gmail.com">ivanhughyifanhu@gmail.com</a><span aria-hidden="true"> · </span><a href="https://ivanyifanhu.github.io/" target="_blank" rel="noopener noreferrer">个人网页</a></p><p><a class="archive-license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer"><img src="../../assets/cc-by-nc-sa-4.0.png" alt="CC BY-NC-SA 4.0" width="80" height="28">馆方原创内容：CC BY-NC-SA 4.0</a><span>；第三方内容依原许可，其他权利由各权利人保留 · All other rights reserved.</span></p></footer></body></html>
