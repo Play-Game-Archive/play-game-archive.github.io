@@ -63,6 +63,7 @@ html[data-language=zh] .reading-body .source-figure-pair .original>*:not(:has(im
 html[data-language=zh] .reading-body .source-code-pair .original{display:block}
 
 html[data-language=zh] .reading-body .bilingual-pair:has(.original img)>.original{display:block}html[data-language=zh] .reading-body .bilingual-pair:has(.original img)>.original>*:not(:has(img)){display:none}
+.reading-body .bilingual-pair .translation .is-duplicate-source-image{display:none!important}
 
 .entry-summary>p{font:inherit;line-height:inherit;color:inherit;margin:0 0 .8em}.entry-summary>p:last-child{margin-bottom:0}
 
