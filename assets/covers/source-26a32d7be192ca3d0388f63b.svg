@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="label">
+<title id="label">董源</title>
+<rect width="1200" height="900" rx="68" fill="#e1edf4"/>
+<g transform="translate(600 0)" fill="#244661" text-anchor="middle">
+<path d="M-452 300h226m452 0h226" stroke="#244661" opacity=".42" stroke-width="3"/>
+<circle cy="300" r="158" fill="#244661"/>
+<text y="351" fill="#e1edf4" font-size="150" font-family="Georgia,Times New Roman,Songti SC,serif">董</text>
+<text y="665" font-size="130" font-family="Georgia,Times New Roman,Songti SC,serif">董源</text>
+</g></svg>

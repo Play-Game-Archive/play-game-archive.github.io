@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="label">
+<title id="label">David Knoebel · 戴维·克内贝尔</title>
+<rect width="1200" height="900" rx="68" fill="#f4e6eb"/>
+<g transform="translate(600 0)" fill="#653f51" text-anchor="middle">
+<path d="M-452 300h226m452 0h226" stroke="#653f51" opacity=".42" stroke-width="3"/>
+<circle cy="300" r="158" fill="#653f51"/>
+<text y="351" fill="#f4e6eb" font-size="141" font-family="Georgia,Times New Roman,Songti SC,serif">DK</text>
+<text y="595" font-size="86" font-family="Georgia,Times New Roman,Songti SC,serif">David Knoebel</text>
+<text y="700" font-size="74" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">戴维·克内贝尔</text></g></svg>
