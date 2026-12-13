@@ -10,12 +10,12 @@
 <div class="reading-block" id="p-c71a0f54f43"><p>区分这两个层次有助于解释开放式智能体。一个模型能够生成很长的行动计划，并不因此拥有课程；课程生成器提出的目标，还需要由智能体的行动能力来实现。研究应呈现目标如何产生、由谁接受、怎样验证完成，以及失败后如何改变任务分布。仅展示连续出现不同任务标题，无法说明课程机制具有适应性。</p>
 </div>
 <h2 id="h-0ce2690ab3c" data-heading><span class="anchor-alias" id="s-3" data-alias-for="h-0ce2690ab3c"></span><span class="heading-chinese">三、谁规定课程的方向</span></h2>
-<div class="reading-block" id="p-7713071e30d"><p>自动化不会消除预设目标。设计者仍然决定任务空间、观察接口、成功标准和资源预算。有的课程以某个最终任务的表现为目标，有的追求多任务能力，有的追求探索覆盖。三者会产生不同选择：对最终任务没有帮助的丰富探索，在覆盖指标下可能很有价值。</p>
+<div class="reading-block" id="p-7713071e30d"><p><a class="auto-entity-link" href="../../entry/b232170a175526/">自动化</a>不会消除预设目标。设计者仍然决定任务空间、观察接口、成功标准和资源预算。有的课程以某个最终任务的表现为目标，有的追求多任务能力，有的追求探索覆盖。三者会产生不同选择：对最终任务没有帮助的丰富探索，在覆盖指标下可能很有价值。</p>
 </div>
 <div class="reading-block" id="p-62c84ebb7d2"><p>因此，讨论“自主选择目标”需要说明自主发生在哪一层。系统可以在预先限定的目标语言里自由提议，也可以从固定任务集合里调整采样概率，还可以修改目标本身。它们的自由度不同。一个看似开放的自然语言目标，最终仍需转换为环境中可执行和可验证的条件；行动空间由环境实际能够执行的动作与结果规定。</p>
 </div>
 <h2 id="h-78c076b7cf6" data-heading><span class="anchor-alias" id="s-4" data-alias-for="h-78c076b7cf6"></span><span class="heading-chinese">四、历史上的课程思路</span></h2>
-<div class="reading-block" id="p-e34b18cea73"><p>自动课程研究继承了一个朴素但重要的问题：训练材料的顺序会影响学习过程。在神经网络中，这可以表现为调整样本和任务的分布；在强化学习中，可以表现为改变目标、初始状态或环境难度；在语言智能体中，也可以表现为选择接下来生成和执行的任务，而不进行即时参数训练。</p>
+<div class="reading-block" id="p-e34b18cea73"><p>自动课程研究继承了一个朴素但重要的问题：训练材料的顺序会影响学习过程。在神经网络中，这可以表现为调整样本和任务的分布；在<a class="auto-entity-link" href="../../entry/7bc32a87e18df9/">强化学习</a>中，可以表现为改变目标、初始状态或环境难度；在语言智能体中，也可以表现为选择接下来生成和执行的任务，而不进行即时参数训练。</p>
 </div>
 <div class="reading-block" id="p-42c8110eff8"><span class="anchor-alias" id="p-cf82b5d3315" data-alias-for="p-42c8110eff8" data-alias-scope="paragraph"></span><p>Graves等人的2017年研究把任务选择与学习进展信号连接，利用非平稳多臂老虎机安排训练分布。[1]这说明课程可以依据正在变化的收益选择，而不只是由人预先排序。该论文研究神经网络训练，语言模型的外部技能积累则采用另一种学习组织方式；比较时必须保留学习机制的差别。</p>
 </div>
@@ -55,14 +55,14 @@
 <div class="reading-block" id="p-cec085d3df7"><span class="anchor-alias" id="p-8b89b246ad0" data-alias-for="p-cec085d3df7" data-alias-scope="paragraph"></span><p>可以设置有限尝试预算，同时保留失败原因供以后重访。Voyager的实现通过若干轮代码修订后切换任务，体现了这种资源安排。[2]具体次数是实验设置，不是通用最优值。研究更应说明切换规则如何影响探索覆盖、难题攻克与资源消耗，并检查失败任务是否获得新的条件后能够重新进入课程。</p>
 </div>
 <h2 id="h-0806ab00336" data-heading><span class="anchor-alias" id="s-12" data-alias-for="h-0806ab00336"></span><span class="heading-chinese">十二、课程与技能库的反馈</span></h2>
-<div class="reading-block" id="p-53714361359"><p>已有技能改变下一任务的可行性，新任务又决定未来会产生哪些技能。课程和技能库因此形成相互塑造的关系。如果课程只选择能够调用既有技能的目标，库可能难以突破；如果课程完全忽视既有能力，则可能重复学习或选择跨度过大的目标。</p>
+<div class="reading-block" id="p-53714361359"><p>已有技能改变下一任务的可行性，新任务又决定未来会产生哪些技能。课程和<a class="auto-entity-link" href="../../entry/157ce1b13eda53/">技能库</a>因此形成相互塑造的关系。如果课程只选择能够调用既有技能的目标，库可能难以突破；如果课程完全忽视既有能力，则可能重复学习或选择跨度过大的目标。</p>
 </div>
 <div class="reading-block" id="p-50eff957b8d"><p>可以把任务价值理解为对能力结构的预期影响：补足一个瓶颈、检验一个脆弱技能、形成一种新组合，或探索一种未知机制。这样的课程比简单追求任务数量更能支持累积发展。与此同时，预期价值只是估计，仍需要执行结果反馈。保存任务选择理由与实际收益，有助于研究系统的课程判断是否逐渐变得准确。</p>
 </div>
 <h2 id="h-cd6f7985632" data-heading><span class="anchor-alias" id="s-13" data-alias-for="h-cd6f7985632"></span><span class="heading-chinese">十三、参数学习与上下文适应</span></h2>
 <div class="reading-block" id="p-bb5d637fa8f"><p>“学会”可能指模型权重改变，也可能指写入新程序、保存一段反思，或在当前上下文中形成临时计划。这些变化持续时间和迁移方式不同。课程在所作用的系统环节中，改变对应的训练、经验或任务组织。</p>
 </div>
-<div class="reading-block" id="p-debe1acc4b6"><span class="anchor-alias" id="p-6ffb0c9a525" data-alias-for="p-debe1acc4b6" data-alias-scope="paragraph"></span><p>Reflexion通过语言反馈与外部记忆影响下一次尝试，并不以每次失败后的权重更新为必要步骤。[3]它可作为课程之外的适应机制，与任务选择互补。一个系统若同时改变课程、记忆和代码，应通过对照区分各部分贡献，否则无法知道性能提升主要来自更合适的任务，还是来自更充分的单任务修复。</p>
+<div class="reading-block" id="p-debe1acc4b6"><span class="anchor-alias" id="p-6ffb0c9a525" data-alias-for="p-debe1acc4b6" data-alias-scope="paragraph"></span><p>Reflexion通过<a class="auto-entity-link" href="../../entry/8b4aaf01233a29/">语言反馈</a>与外部记忆影响下一次尝试，并不以每次失败后的权重更新为必要步骤。[3]它可作为课程之外的适应机制，与任务选择互补。一个系统若同时改变课程、记忆和代码，应通过对照区分各部分贡献，否则无法知道性能提升主要来自更合适的任务，还是来自更充分的单任务修复。</p>
 </div>
 <h2 id="h-ed063867f6a" data-heading><span class="anchor-alias" id="s-14" data-alias-for="h-ed063867f6a"></span><span class="heading-chinese">十四、预算公平与比较</span></h2>
 <div class="reading-block" id="p-a1e7a3dbdb3"><p>课程系统可能使用额外的模型调用分析状态、生成目标、检验结果和总结失败。这些成本应计入比较。尝试次数、上下文长度、评估器与课程策略，共同影响任务完成表现。公平比较需要说明环境步数、计算预算、可见信息和失败重试是否一致。</p>
@@ -75,7 +75,7 @@
 <div class="reading-block" id="p-6bd78164239"><p>迁移包含不同层次：在新位置重用已学技能、组合已有技能解决新目标，以及面对新机制自行探索。各层表现和代表性失败，可以呈现课程建立了哪些能力，也揭示总分所压缩的差异。</p>
 </div>
 <h2 id="h-860c079d428" data-heading><span class="anchor-alias" id="s-16" data-alias-for="h-860c079d428"></span><span class="heading-chinese">十六、课程的盲点与反馈偏差</span></h2>
-<div class="reading-block" id="p-109d835beb4"><p>课程依赖已有结果估计价值，可能因此忽略尚未尝试的区域。缺乏成功记录的任务看起来没有收益，系统便不再尝试，进一步维持无记录状态。相反，某类任务偶然早期成功，可能得到过多资源，挤压其他方向。这种反馈偏差需要通过保留探索机会或不确定性估计来处理。</p>
+<div class="reading-block" id="p-109d835beb4"><p>课程依赖已有结果估计价值，可能因此忽略尚未尝试的区域。缺乏成功记录的任务看起来没有收益，系统便不再尝试，进一步维持无记录状态。相反，某类任务偶然早期成功，可能得到过多资源，挤压其他方向。这种反馈偏差需要通过保留探索机会或<a class="auto-entity-link" href="../../entry/7ee8936ed06be7/">不确定性</a>估计来处理。</p>
 </div>
 <div class="reading-block" id="p-ead4d8aa2ce"><p>评估器也可能偏爱容易观察的成果。物品数量增加可直接检查，而协作质量、创意建造或探索理解较难测量；课程便可能系统性偏向前者。指标选择会塑造智能体的发展方向。课程指标规定了当前能够衡量和促进的能力范围。</p>
 </div>
@@ -92,7 +92,7 @@
 <h2 id="h-3880e925e8b" data-heading><span class="anchor-alias" id="s-19" data-alias-for="h-3880e925e8b"></span><span class="heading-chinese">十九、如何阅读一条课程轨迹</span></h2>
 <div class="reading-block" id="p-21ae7837618"><p>一条连续任务列表能够展示发展过程，但需要结合状态和理由阅读。相同的任务顺序，可能来自预设脚本，也可能来自动态判断；没有状态记录，二者看起来一样。至少应保留任务提出时的能力与资源、选择依据、尝试成本、结果和之后的变化。</p>
 </div>
-<div class="reading-block" id="p-501460aa4c0"><p>分析时可以寻找转折：一次失败是否促使系统补足前置技能，一个新工具是否打开新的任务区域，某个长期重复是否暴露指标漏洞。这样的过程研究可以解释总分背后的机制。它也能发现成功率掩盖的问题，例如系统通过不断选择简单任务维持高分，却没有接近更广阔的能力空间。</p>
+<div class="reading-block" id="p-501460aa4c0"><p>分析时可以寻找转折：一次失败是否促使系统补足前置技能，一个新工具是否打开新的任务区域，某个长期重复是否暴露指标漏洞。这样的<a class="auto-entity-link" href="../../entry/b8f06c6378b34d/">过程研究</a>可以解释总分背后的机制。它也能发现成功率掩盖的问题，例如系统通过不断选择简单任务维持高分，却没有接近更广阔的能力空间。</p>
 </div>
 <h2 id="h-853d0303045" data-heading><span class="anchor-alias" id="s-20" data-alias-for="h-853d0303045"></span><span class="heading-chinese">二十、课程的停止与重启</span></h2>
 <div class="reading-block" id="p-f1e4a16f7a9"><p>自动课程不仅需要决定下一任务，还需要决定何时停止练习。停止过早会把偶然成功当作掌握，停止过晚则会浪费资源。可以通过重复验证、置信度或跨情景测试判断是否稳定，但每种方法都带来成本。对于高风险或不可逆行动，确认要求也应高于可轻易重试的操作。</p>
@@ -124,7 +124,7 @@
 <h2 id="h-1184d9947b1" data-heading><span class="anchor-alias" id="p-cbe59486d69" data-alias-for="h-1184d9947b1" data-alias-scope="section"></span><span class="anchor-alias" id="s-25" data-alias-for="h-1184d9947b1"></span><span class="heading-chinese">参考文献</span></h2>
 <div class="reading-block" id="p-44cd2ab5692"><span class="anchor-alias" id="p-583d8173700" data-alias-for="p-44cd2ab5692" data-alias-scope="paragraph"></span><ol>
 <li>Graves, Alex, Marc G. Bellemare, Jacob Menick, Rémi Munos, and Koray Kavukcuoglu. “<a href="https://proceedings.mlr.press/v70/graves17a.html">Automated Curriculum Learning for Neural Networks</a>.” <em class="em-title">Proceedings of Machine Learning Research</em> 70 (2017): 1311–1320.</li>
-<li>Wang, Guanzhi, Yuqi Xie, Yunfan Jiang, et al. “<a href="../../entry/a35ee2f2799296/">Voyager: An Open-Ended Embodied Agent with Large Language Models</a>.” <em class="em-title">Transactions on Machine Learning Research</em>(2024). <a href="https://openreview.net/forum?id=ehfRiF0R3a">https://openreview.net/forum?id=ehfRiF0R3a</a>.</li>
-<li>Shinn, Noah, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, and Shunyu Yao. “<a href="../../entry/4338098d6bcc23/">Reflexion: Language Agents with Verbal Reinforcement Learning</a>.”arXiv:2303.11366v4, 2023. <a href="https://doi.org/10.48550/arXiv.2303.11366">https://doi.org/10.48550/arXiv.2303.11366</a>.</li>
+<li>Wang, Guanzhi, <a class="auto-entity-link" href="../../entry/c370b425588ebc/">Yuqi Xie</a>, <a class="auto-entity-link" href="../../entry/72ffa927e40f7a/">Yunfan Jiang</a>, et al. “<a href="../../entry/a35ee2f2799296/">Voyager: An Open-Ended Embodied Agent with Large Language Models</a>.” <em class="em-title">Transactions on Machine Learning Research</em>(2024). <a href="https://openreview.net/forum?id=ehfRiF0R3a">https://openreview.net/forum?id=ehfRiF0R3a</a>.</li>
+<li>Shinn, Noah, <a class="auto-entity-link" href="../../entry/f2f2b992593609/">Federico Cassano</a>, <a class="auto-entity-link" href="../../entry/1d6642a771d240/">Edward Berman</a>, <a class="auto-entity-link" href="../../entry/06ff2c3863ca7f/">Ashwin Gopinath</a>, <a class="auto-entity-link" href="../../entry/6788a7245712ec/">Karthik Narasimhan</a>, and <a class="auto-entity-link" href="../../entry/2130f2896396dd/">Shunyu Yao</a>. “<a href="../../entry/4338098d6bcc23/">Reflexion: Language Agents with Verbal Reinforcement Learning</a>.”arXiv:2303.11366v4, 2023. <a href="https://doi.org/10.48550/arXiv.2303.11366">https://doi.org/10.48550/arXiv.2303.11366</a>.</li>
 </ol>
 </div></article><section class="related graph-section" id="related" data-heading><h2>关系图谱</h2><div class="local-library-graph" data-library-graph data-graph-root="d5ceb82f3e94b6"></div></section></main></div><footer class="archive-footer"><p><a href="mailto:ivanhughyifanhu@gmail.com">ivanhughyifanhu@gmail.com</a><span aria-hidden="true"> · </span><a href="https://ivanyifanhu.github.io/" target="_blank" rel="noopener noreferrer">个人网页</a></p><p><a class="archive-license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer"><img src="../../assets/cc-by-nc-sa-4.0.png" alt="CC BY-NC-SA 4.0" width="80" height="28">馆方原创内容：CC BY-NC-SA 4.0</a><span>；第三方内容依原许可，其他权利由各权利人保留 · All other rights reserved.</span></p></footer></body></html>

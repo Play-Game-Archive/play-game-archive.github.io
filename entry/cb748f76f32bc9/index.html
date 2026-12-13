@@ -17,7 +17,7 @@
 </div>
 <div class="reading-block" id="p-3920fc0c206"><p>玩家可以选择迎合，也可以讽刺、转移或把限制转化成故事材料。例如在国王偏好的胜利叙事中安排对武器的描述，既满足他期待的题材，也为玩家积累战斗资源。作品的趣味由这种双重阅读产生：表面在讲给国王听，实际上也在为另一场行动铺路。AI角色的可预测部分由此成为玩家可以学习和利用的规则。</p>
 </div>
-<div class="reading-block" id="p-420362b1ada"><p>这与完全自由的共同写作不同。背景、角色、道具类别、回合流程和战斗条件为开放输入提供边界；模型允许玩家在这些条件之间寻找表达路径。约束使语言反馈可以被辨认，也让“写了很多文字”与“改变了游戏状态”成为两个需要分别观察的结果。</p>
+<div class="reading-block" id="p-420362b1ada"><p>这与完全自由的共同写作不同。背景、角色、道具类别、回合流程和战斗条件为开放输入提供边界；模型允许玩家在这些条件之间寻找表达路径。约束使<a class="auto-entity-link" href="../../entry/8b4aaf01233a29/">语言反馈</a>可以被辨认，也让“写了很多文字”与“改变了游戏状态”成为两个需要分别观察的结果。</p>
 </div>
 <h3 id="h-7e29e4fcc1d" data-heading><span class="anchor-alias" id="s-4" data-alias-for="h-7e29e4fcc1d"></span><span class="heading-chinese">从关键词到物品的桥梁</span></h3>
 <div class="reading-block" id="p-5697b6d8067"><p>早期V1把特定英文或中文武器表达映射到已有装备。论文说明四种攻击性关键词和两种防御性关键词；触发后出现的是程序事先能够处理的物品。模型负责续写情境，游戏层负责检查、赋予物件和执行战斗规则。这一分工让语言的开放性可以进入有限而可玩的系统。</p>
@@ -28,11 +28,11 @@
 </div>
 <h2 id="h-00a17374b2c" data-heading><span class="anchor-alias" id="s-5" data-alias-for="h-00a17374b2c"></span><span class="heading-chinese">三代研究原型的差异</span></h2>
 <h3 id="h-cce0c263642" data-heading><span class="anchor-alias" id="s-6" data-alias-for="h-cce0c263642"></span><span class="heading-chinese">V1：让讲述有一个可达成的目标</span></h3>
-<div class="reading-block" id="p-38787bfa15e"><span class="anchor-alias" id="p-d4ab02c3739" data-alias-for="p-38787bfa15e" data-alias-scope="paragraph"></span><p>最早实验曾采用微调后的GPT-2，随后转用Dreamily。2022年的交互数字叙事国际会议（ICIDS）论文介绍的V1已经具备中英输入、轮流叙事、关键词获取道具以及随后战斗的基本循环。早期故事上下文只保留有限的最近输入，开新局和进入战斗又会改变上下文；国王不会无条件记得此前说过的一切。</p>
+<div class="reading-block" id="p-38787bfa15e"><span class="anchor-alias" id="p-d4ab02c3739" data-alias-for="p-38787bfa15e" data-alias-scope="paragraph"></span><p>最早实验曾采用微调后的GPT-2，随后转用Dreamily。2022年的<a class="auto-entity-link" href="../../entry/c6bb4dd6b97287/">交互数字叙事国际会议</a>（ICIDS）论文介绍的V1已经具备中英输入、轮流叙事、关键词获取道具以及随后战斗的基本循环。早期故事上下文只保留有限的最近输入，开新局和进入战斗又会改变上下文；国王不会无条件记得此前说过的一切。</p>
 </div>
 <div class="reading-block" id="p-7e2160f52db"><p>V1战斗并非只是一段自动宣布胜利的结尾。论文给出攻击、防御与空手行动之间的区别，防具本身不能造成伤害，武器的使用也受次数约束。怎样收集会影响能否获胜。玩家于是有了回到讲述阶段尝试另一种叙事的方法，也可能为了获取所需类别而调整下一局的故事。</p>
 </div>
-<div class="reading-block" id="p-15ff0d846d2"><p>V1的重要尝试，是把生成文字的动机从“看看模型会说什么”推进到“为了一个游戏内目标而组织共同创作”。它仍然可以产生岔路、荒诞或不连贯续写，然而这些偏离是否值得接受，要放回正在进行的故事和资源目标中判断。模型的不确定性从技术现象变成了游玩中的机会和阻力。</p>
+<div class="reading-block" id="p-15ff0d846d2"><p>V1的重要尝试，是把生成文字的动机从“看看模型会说什么”推进到“为了一个游戏内目标而组织共同创作”。它仍然可以产生岔路、荒诞或不连贯续写，然而这些偏离是否值得接受，要放回正在进行的故事和资源目标中判断。模型的<a class="auto-entity-link" href="../../entry/7ee8936ed06be7/">不确定性</a>从技术现象变成了游玩中的机会和阻力。</p>
 </div>
 <h3 id="h-17e21fb9458" data-heading><span class="anchor-alias" id="p-df7fe51f809" data-alias-for="h-17e21fb9458" data-alias-scope="section"></span><span class="anchor-alias" id="s-7" data-alias-for="h-17e21fb9458"></span><span class="heading-chinese">V2：有脾气的评判者与随故事变化的背景</span></h3>
 <div class="reading-block" id="p-325c3af0b05"><span class="anchor-alias" id="p-323651636c5" data-alias-for="p-325c3af0b05" data-alias-scope="paragraph"></span><p>2023年论文介绍的V2改用GPT-4，强化国王的人格与故事评判。系统用预设背景、示例和结构化输出，让模型给出故事是否有效、国王的评论与下一段续写。将拒绝写成国王的反应，可以让限制进入角色关系。</p>
@@ -57,7 +57,7 @@
 <h3 id="h-5752a369bc3" data-heading><span class="anchor-alias" id="s-9" data-alias-for="h-5752a369bc3"></span><span class="heading-chinese">当前商业开发：保留语言核心，改变图像流程</span></h3>
 <div class="reading-block" id="p-7e767d2a514"><p>Ada Eden现行官方资料把项目作为完整游戏继续开发，加入灵感卡、更多故事与角色，以及来自此前新娘的叙事线索。当前商店题名Book of Infinity: 1001 Nights也表明它不只是早期论文演示的原封保留版。研究原型的结构为产品提供起点，具体流程和美术仍可变化。</p>
 </div>
-<div class="reading-block" id="p-30d4fd70608"><p>官方press kit明确说明，早期曾使用的图像生成模块后来被移除，现阶段以语言模型驱动游戏，艺术资产由团队画师制作。因此，2023和2025论文中存在生成背景，与当前版本宣称手绘美术，可以同时成立。读图、讨论制作劳动与评价AI使用范围，都应先标清所谈版本。</p>
+<div class="reading-block" id="p-30d4fd70608"><p>官方press kit明确说明，早期曾使用的图像生成模块后来被移除，现阶段以语言模型驱动游戏，艺术资产由团队画师制作。因此，2023和2025论文中<a class="auto-entity-link" href="../../entry/c94569af6119d1/">存在生成</a>背景，与当前版本宣称手绘美术，可以同时成立。读图、讨论制作劳动与评价AI使用范围，都应先标清所谈版本。</p>
 </div>
 <div class="reading-block" id="p-c69b20fce21"><p>截至现行官方说明，完整版尚在制作，商店标示发行日待定，演示版则已提供。已有演示、论文展示和计划中的完整内容构成不同的证据范围。商店介绍还呈现了长程情节的规划。</p>
 </div>

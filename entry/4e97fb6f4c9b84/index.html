@@ -12,7 +12,7 @@
 <h2 id="h-4767a0ee545" data-heading><span class="anchor-alias" id="s-2" data-alias-for="h-4767a0ee545"></span><span class="heading-chinese">历史与游戏实践</span></h2>
 <div class="reading-block" id="p-62886cc430c"><p>有限状态的描述方式来自自动机、控制与反应式系统等研究传统，早于现代电子游戏。其在游戏中的吸引力，是把行为写成容易绘制与检查的节点和箭头。Harel的1987年状态图论文进一步研究层次、并发与通信，回应复杂反应式系统难以用平面图清楚表达的问题；这一扩展并不是有限状态机本身的起点。<a href="https://www.weizmann.ac.il/math/harel/sites/math.harel/files/users/user50/Statecharts.pdf">Harel，1987</a></p>
 </div>
-<div class="reading-block" id="p-32306fd3e06"><span class="anchor-alias" id="p-e3fc96d657d" data-alias-for="p-32306fd3e06" data-alias-scope="paragraph"></span><p>Dawe等人在2013年的游戏开发综述中，用守卫的巡逻、调查、攻击和逃跑说明基本结构，并与层次状态机、行为树、效用系统和规划作比较。这个例子的意义在于把状态与转换的职责展开。算法选择还取决于角色数量、作者工作方式与行为变化的范围。<a href="https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter04_Behavior_Selection_Algorithms.pdf">Dawe等，2013，第4.2节</a></p>
+<div class="reading-block" id="p-32306fd3e06"><span class="anchor-alias" id="p-e3fc96d657d" data-alias-for="p-32306fd3e06" data-alias-scope="paragraph"></span><p>Dawe等人在2013年的游戏开发综述中，用守卫的巡逻、调查、攻击和逃跑说明基本结构，并与层次状态机、<a class="auto-entity-link" href="../../entry/07a1cefc5d5b4f/">行为树</a>、效用系统和规划作比较。这个例子的意义在于把状态与转换的职责展开。算法选择还取决于角色数量、作者工作方式与行为变化的范围。<a href="https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter04_Behavior_Selection_Algorithms.pdf">Dawe等，2013，第4.2节</a></p>
 </div>
 <div class="reading-block" id="p-09f1df0adb1"><p>Graham在2017年的开发章节中介绍了可复用的状态、转换对象及数据配置，并说明相关技术曾用于Wii版《Drawn to Life: The Next Chapter》的敌人AI。其层次状态机部分则是扩展建议，作者明确说该项目并不需要这种复杂度。区分实际使用与可选改进，才能理解一个开发案例真正支持什么结论。<a href="https://www.gameaipro.com/GameAIPro3/GameAIPro3_Chapter12_A_Reusable_Light-Weight_Finite-State_Machine.pdf">Graham，2017</a></p>
 </div>
@@ -54,7 +54,7 @@
 <h2 id="h-7df2027937f" data-heading><span class="anchor-alias" id="p-01d12dd7f13" data-alias-for="h-7df2027937f" data-alias-scope="section"></span><span class="anchor-alias" id="s-6" data-alias-for="h-7df2027937f"></span><span class="heading-chinese">与其他决策方法的区别</span></h2>
 <div class="reading-block" id="p-1d2bbbed64b"><span class="anchor-alias" id="p-6db6f6b126a" data-alias-for="p-1d2bbbed64b" data-alias-scope="paragraph"></span><p>行为树通过任务返回成功、失败或运行中，并由父节点组织组合；状态机主要围绕当前状态与显式转换。两者都可以分层、响应事件和复用模块，区别不在能否画成图，而在控制怎样流动。小范围状态转换可能十分清楚，跨许多任务的优先响应则可能更适合行为树。判断应依据具体维护成本。</p>
 </div>
-<div class="reading-block" id="p-2c2173993ee"><p>效用系统比较候选行为的连续评分，状态机可以把评分作为转换条件；目标导向规划搜索多步动作组合，状态机可以承担其低层执行。神经网络和强化学习策略也能作为某个状态中的控制器。混合架构需要说明哪些模块选择目标、哪些模块持续执行，以及发生失败时由谁决定切换，否则多个选择器可能同时争夺控制。</p>
+<div class="reading-block" id="p-2c2173993ee"><p>效用系统比较候选行为的连续评分，状态机可以把评分作为转换条件；目标导向规划搜索多步动作组合，状态机可以承担其低层执行。神经网络和<a class="auto-entity-link" href="../../entry/7bc32a87e18df9/">强化学习</a>策略也能作为某个状态中的控制器。混合架构需要说明哪些模块选择目标、哪些模块持续执行，以及发生失败时由谁决定切换，否则多个选择器可能同时争夺控制。</p>
 </div>
 <div class="reading-block" id="p-aceab754365"><p>状态在不同模型中描述不同对象。完整环境状态可能包含地图、物体与角色信息，AI控制状态则可能只表示“搜索”这一行动阶段。角色处于攻击阶段时仍可具有不同的恐惧程度。环境、控制与情感各自的状态划分，反映了模型需要处理的差异。</p>
 </div>
@@ -71,7 +71,7 @@
 </div>
 <h2 id="h-1184d9947b1" data-heading><span class="anchor-alias" id="s-8" data-alias-for="h-1184d9947b1"></span><span class="heading-chinese">参考文献</span></h2>
 <div class="reading-block" id="p-66e88655bd4"><span class="anchor-alias" id="p-981f90ce38d" data-alias-for="p-66e88655bd4" data-alias-scope="paragraph"></span><ol>
-<li>Dawe, Michael, Steve Gargolinski, Luke Dicken, Troy Humphreys, and Dave Mark. “<a href="https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter04_Behavior_Selection_Algorithms.pdf">Behavior Selection Algorithms: An Overview</a>.” In <em class="em-title">Game AI Pro: Collected Wisdom of Game AI Professionals</em>, edited by Steve Rabin, 47–60. CRC Press, 2013. Publisher copyright 2014; first released 2013.</li>
+<li>Dawe, Michael, Steve Gargolinski, Luke Dicken, Troy Humphreys, and <a class="auto-entity-link" href="../../entry/b7dd5e82c329bc/">Dave Mark</a>. “<a href="https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter04_Behavior_Selection_Algorithms.pdf">Behavior Selection Algorithms: An Overview</a>.” In <em class="em-title">Game AI Pro: Collected Wisdom of Game AI Professionals</em>, edited by <a class="auto-entity-link" href="../../entry/5d6db196dfc251/">Steve Rabin</a>, 47–60. <a class="auto-entity-link" href="../../entry/304d2b9467a27b/">CRC Press</a>, 2013. Publisher copyright 2014; first released 2013.</li>
 <li>Graham, David “Rez”. “<a href="https://www.gameaipro.com/GameAIPro3/GameAIPro3_Chapter12_A_Reusable_Light-Weight_Finite-State_Machine.pdf">A Reusable, Light-Weight Finite-State Machine</a>.” In <em class="em-title">Game AI Pro 3: Collected Wisdom of Game AI Professionals</em>, edited by Steve Rabin, 159–166. CRC Press, 2017.</li>
 <li>Harel, David. “<a href="https://www.weizmann.ac.il/math/harel/sites/math.harel/files/users/user50/Statecharts.pdf">Statecharts: A Visual Formalism for Complex Systems</a>.” <em class="em-title">Science of Computer Programming</em> 8 (1987): 231–274.</li>
 </ol>

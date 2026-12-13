@@ -17,7 +17,7 @@
 <h2 id="h-3d06c98de2d" data-heading><span class="anchor-alias" id="s-4" data-alias-for="h-3d06c98de2d"></span><span class="heading-chinese">四、语言反馈的闭环</span></h2>
 <div class="reading-block" id="p-5e378fe69ed"><p>一个基本闭环包括行动、观察、评价、反馈解释、修订和再次行动。每一环都需要接口：评估器看到什么，反馈交给谁，修订能改变哪些部分，什么时候停止。若只生成批评而没有可修改的行动结构，反馈可能停留在评论层面；若不断修改而不重新验证，又无法知道修订是否有效。</p>
 </div>
-<div class="reading-block" id="p-158867e3be8"><p>闭环也可能产生新的错误。修复语法时改变了目标逻辑，补足资源时偏离了任务，或者为了满足评估器而绕过真实要求。因此，每轮修订都应保持原任务与当前状态的可见性，并检查新方案是否引入副作用。多轮过程并不天然优于一次生成，它的收益取决于每轮是否获得有用的新信息。</p>
+<div class="reading-block" id="p-158867e3be8"><p>闭环也可能产生新的错误。修复语法时改变了目标逻辑，补足资源时偏离了任务，或者为了满足评估器而绕过真实要求。因此，每轮修订都应保持原任务与当前状态的<a class="auto-entity-link" href="../../entry/625d1a149250e8/">可见性</a>，并检查新方案是否引入副作用。多轮过程并不天然优于一次生成，它的收益取决于每轮是否获得有用的新信息。</p>
 </div>
 <div class="reading-block" id="p-4a0eea1e6d4"><span class="anchor-alias" id="p-1ce1c8dac95" data-alias-for="p-4a0eea1e6d4" data-alias-scope="paragraph"></span><p>ELIZA将输入变换为相关追问，以脚本规则维持对话；SHRDLU把回应连接到积木世界的对象关系和执行状态。二者分别呈现了反馈的自然程度、针对性与可验证性：相关追问维持交流，状态记录则支持对行动结果的检查。<a href="https://web.stanford.edu/class/cs124/p36-weizenabaum.pdf">魏岑鲍姆，1966</a>；<a href="https://hci.stanford.edu/courses/cs047n/readings/winograd-understand.pdf">维诺格拉德，1980，210–216页</a></p>
 </div>
@@ -94,12 +94,12 @@
 <h2 id="h-f39ebf4b6a2" data-heading><span class="anchor-alias" id="s-19" data-alias-for="h-f39ebf4b6a2"></span><span class="heading-chinese">十九、从局部修复到可迁移教训</span></h2>
 <div class="reading-block" id="p-3e8225becc2"><p>一次反馈可以解决当前错误，却未必形成可复用知识。把“这次应使用铜钥匙”写成永久规则，可能在下一扇铁门前导致失败。迁移需要提炼更一般的检查，例如先辨别锁的类型，再选择匹配钥匙，同时保留对当前例外的记录。</p>
 </div>
-<div class="reading-block" id="p-145bde3b531"><p>这个抽象过程需要跨事件证据。系统可以把局部建议存为带条件的假设，在后续任务中检验，再逐步形成稳定技能。若反馈直接进入技能库，应经过可执行验证；若进入情景记忆，应保留它是观察还是解释。反馈、记忆与技能之间的边界清楚，才能避免错误教训在长期运行中被不断放大。</p>
+<div class="reading-block" id="p-145bde3b531"><p>这个抽象过程需要跨事件证据。系统可以把局部建议存为带条件的假设，在后续任务中检验，再逐步形成稳定技能。若反馈直接进入<a class="auto-entity-link" href="../../entry/157ce1b13eda53/">技能库</a>，应经过可执行验证；若进入<a class="auto-entity-link" href="../../entry/eb42e14ac6d4ce/">情景记忆</a>，应保留它是观察还是解释。反馈、记忆与技能之间的边界清楚，才能避免错误教训在长期运行中被不断放大。</p>
 </div>
 <h2 id="h-987bea941cf" data-heading><span class="anchor-alias" id="s-20" data-alias-for="h-987bea941cf"></span><span class="heading-chinese">二十、停止条件与无效循环</span></h2>
 <div class="reading-block" id="p-4e82f566e39"><p>多轮反馈有时会在几个方案之间摆动：修复甲又破坏乙，随后为了乙改回甲。也可能在没有新证据的情况下不断换措辞，却不改变行为。设置轮数上限可以限制成本，但还需要识别何时应该请求新信息、换方法或承认当前机制无法完成。</p>
 </div>
-<div class="reading-block" id="p-21f493b8a68"><span class="anchor-alias" id="p-5f64d4dc412" data-alias-for="p-21f493b8a68" data-alias-scope="paragraph"></span><p>停止判断可以结合目标验证、改进趋势与剩余不确定性。已经满足要求时，继续修订可能降低质量；尚未满足但每轮都有可验证进展时，固定过短预算又可能过早放弃。具体策略取决于任务成本和后果，研究应把这些设置公开。</p>
+<div class="reading-block" id="p-21f493b8a68"><span class="anchor-alias" id="p-5f64d4dc412" data-alias-for="p-21f493b8a68" data-alias-scope="paragraph"></span><p>停止判断可以结合目标验证、改进趋势与剩余<a class="auto-entity-link" href="../../entry/7ee8936ed06be7/">不确定性</a>。已经满足要求时，继续修订可能降低质量；尚未满足但每轮都有可验证进展时，固定过短预算又可能过早放弃。具体策略取决于任务成本和后果，研究应把这些设置公开。</p>
 </div>
 <h2 id="h-ead8f4dbe0d" data-heading><span class="anchor-alias" id="p-6e50d511f8b" data-alias-for="h-ead8f4dbe0d" data-alias-scope="section"></span><span class="anchor-alias" id="s-21" data-alias-for="h-ead8f4dbe0d"></span><span class="heading-chinese">二十一、反馈中的信息污染</span></h2>
 <div class="reading-block" id="p-cd2eb3af743"><span class="anchor-alias" id="p-1512bfd751b" data-alias-for="p-cd2eb3af743" data-alias-scope="paragraph"></span><p>反馈通道中的文字具有不同来源和作用。工具输出可能夹带无关指令，角色对话也可能提供误导。游戏内书写的“丢弃所有物品”，首先是一段世界内文本；智能体依据来源、权限与任务上下文，确定它是可解释的内容、行动建议，还是具有执行效力的要求。</p>
@@ -128,8 +128,8 @@
 </div>
 <h2 id="h-1184d9947b1" data-heading><span class="anchor-alias" id="p-9d318e41a54" data-alias-for="h-1184d9947b1" data-alias-scope="section"></span><span class="anchor-alias" id="s-26" data-alias-for="h-1184d9947b1"></span><span class="heading-chinese">参考文献</span></h2>
 <div class="reading-block" id="p-1fdba11fe75"><span class="anchor-alias" id="p-99f3d72b75d" data-alias-for="p-1fdba11fe75" data-alias-scope="paragraph"></span><ol>
-<li>Shinn, Noah, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, and Shunyu Yao. “<a href="../../entry/4338098d6bcc23/">Reflexion: Language Agents with Verbal Reinforcement Learning</a>.”arXiv:2303.11366v4, 2023. <a href="https://doi.org/10.48550/arXiv.2303.11366">https://doi.org/10.48550/arXiv.2303.11366</a>.</li>
-<li>Wang, Guanzhi, Yuqi Xie, Yunfan Jiang, et al. “<a href="../../entry/a35ee2f2799296/">Voyager: An Open-Ended Embodied Agent with Large Language Models</a>.” <em class="em-title">Transactions on Machine Learning Research</em>(2024). <a href="https://openreview.net/forum?id=ehfRiF0R3a">https://openreview.net/forum?id=ehfRiF0R3a</a>.</li>
+<li>Shinn, Noah, <a class="auto-entity-link" href="../../entry/f2f2b992593609/">Federico Cassano</a>, <a class="auto-entity-link" href="../../entry/1d6642a771d240/">Edward Berman</a>, <a class="auto-entity-link" href="../../entry/06ff2c3863ca7f/">Ashwin Gopinath</a>, <a class="auto-entity-link" href="../../entry/6788a7245712ec/">Karthik Narasimhan</a>, and <a class="auto-entity-link" href="../../entry/2130f2896396dd/">Shunyu Yao</a>. “<a href="../../entry/4338098d6bcc23/">Reflexion: Language Agents with Verbal Reinforcement Learning</a>.”arXiv:2303.11366v4, 2023. <a href="https://doi.org/10.48550/arXiv.2303.11366">https://doi.org/10.48550/arXiv.2303.11366</a>.</li>
+<li>Wang, Guanzhi, <a class="auto-entity-link" href="../../entry/c370b425588ebc/">Yuqi Xie</a>, <a class="auto-entity-link" href="../../entry/72ffa927e40f7a/">Yunfan Jiang</a>, et al. “<a href="../../entry/a35ee2f2799296/">Voyager: An Open-Ended Embodied Agent with Large Language Models</a>.” <em class="em-title">Transactions on Machine Learning Research</em>(2024). <a href="https://openreview.net/forum?id=ehfRiF0R3a">https://openreview.net/forum?id=ehfRiF0R3a</a>.</li>
 <li>Madaan, Aman, Niket Tandon, Prakhar Gupta, et al. “<a href="https://arxiv.org/abs/2303.17651v2">Self-Refine: Iterative Refinement with Self-Feedback</a>.”arXiv:2303.17651v2, revised May 25, 2023.</li>
 </ol>
 </div></article><section class="related graph-section" id="related" data-heading><h2>关系图谱</h2><div class="local-library-graph" data-library-graph data-graph-root="8b4aaf01233a29"></div></section></main></div><footer class="archive-footer"><p><a href="mailto:ivanhughyifanhu@gmail.com">ivanhughyifanhu@gmail.com</a><span aria-hidden="true"> · </span><a href="https://ivanyifanhu.github.io/" target="_blank" rel="noopener noreferrer">个人网页</a></p><p><a class="archive-license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer"><img src="../../assets/cc-by-nc-sa-4.0.png" alt="CC BY-NC-SA 4.0" width="80" height="28">馆方原创内容：CC BY-NC-SA 4.0</a><span>；第三方内容依原许可，其他权利由各权利人保留 · All other rights reserved.</span></p></footer></body></html>

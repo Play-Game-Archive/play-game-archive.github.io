@@ -26,7 +26,7 @@
 "><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mtext>攻击</mtext></msub><mo>=</mo><mn>0.7</mn><mo>×</mo><mn>0.5</mn><mo>+</mo><mn>0.3</mn><mo>×</mo><mn>0.9</mn><mo>=</mo><mn>0.62.</mn></mrow><annotation encoding="application/x-tex">U_{\text{攻击}}=0.7\times0.5+0.3\times0.9=0.62.</annotation></semantics></math></span></div></div>
 <div class="reading-block" id="p-ab946e07cd5"><span class="anchor-alias" id="p-9c0464a1aa5" data-alias-for="p-ab946e07cd5" data-alias-scope="paragraph"></span><p>这个计算成立的前提，是两动作的最终分数已经按可比较的设计含义校准。如果治疗的一分表示绝对必需，攻击的一分却只是普通机会，直接比较就会误导。权重之和为一只保证一种数值形式。设计者需要检查典型局面中各行动的相对排序，以及分数变化是否产生预期的取舍。</p>
 </div>
-<div class="reading-block" id="p-23ac09f92d6"><span class="anchor-alias" id="p-b3d0b278ec1" data-alias-for="p-23ac09f92d6" data-alias-scope="paragraph"></span><p>若采用按分数加权随机，治疗被选中的概率约为0.544，攻击约为0.456。它使相同状态不必永远产生相同行为，但也允许低分行动出现。紧急逃生时，随机选择危险动作可能破坏可信度。因此，随机性往往要放在已经过滤过的适当候选集合中。</p>
+<div class="reading-block" id="p-23ac09f92d6"><span class="anchor-alias" id="p-b3d0b278ec1" data-alias-for="p-23ac09f92d6" data-alias-scope="paragraph"></span><p>若采用按分数加权随机，治疗被选中的概率约为0.544，攻击约为0.456。它使相同状态不必永远产生相同行为，但也允许低分行动出现。紧急逃生时，随机选择危险动作可能破坏可信度。因此，<a class="auto-entity-link" href="../../entry/4e501af3f87c32/">随机性</a>往往要放在已经过滤过的适当候选集合中。</p>
 </div>
 <div class="reading-block" id="p-45dc65a980a"><p>期望效用可以提供另一种解释。例如某行动有四分之一概率获得效用八、四分之三概率获得效用零，期望效用为二。这里必须确实存在对结果概率与结果价值的估计。前述血量评分是指标的加权组合；期望收益则需要行动结果及其概率分布。</p>
 </div>
@@ -56,11 +56,11 @@
 <div class="reading-block" id="p-81dbae39745"><p>冷却时间与持续偏好还承担不同功能。冷却可以让某能力在一段时间内不可再次使用，持续偏好则只提高当前行动继续执行的吸引力。一个动作可以允许立刻重选却不值得重选，也可以分数很高却因冷却不能执行。把可用性、偏好与中断分别记录，有助于解释看似相近但机制不同的行为变化。</p>
 </div>
 <h2 id="h-6c45e448e91" data-heading><span class="anchor-alias" id="s-7" data-alias-for="h-6c45e448e91"></span><span class="heading-chinese">与其他方法的区别</span></h2>
-<div class="reading-block" id="p-a55d369f6f4"><p>普通行为树通过节点结构与优先顺序组织控制，效用型AI通过连续分数比较候选；两者可以组合。行为树负责区分战斗和日常，效用模块在战斗中选择技能，执行子树再处理移动与施放。这种分工使阶段约束保持明确，同时保留情境性的细致取舍。</p>
+<div class="reading-block" id="p-a55d369f6f4"><p>普通<a class="auto-entity-link" href="../../entry/07a1cefc5d5b4f/">行为树</a>通过节点结构与优先顺序组织控制，效用型AI通过连续分数比较候选；两者可以组合。行为树负责区分战斗和日常，效用模块在战斗中选择技能，执行子树再处理移动与施放。这种分工使阶段约束保持明确，同时保留情境性的细致取舍。</p>
 </div>
-<div class="reading-block" id="p-618a038e9fc"><p>基于目标的行动规划比较能达到目标的行动序列；常见效用选择器只比较当前候选，不自动推导多步计划。最高即时分数可能导致长期资源耗尽，因此需要预测后果、加入计划或另外估计长期价值。把每次选择都做得数值上最高，并不能保证整场游戏的总结果最佳。</p>
+<div class="reading-block" id="p-618a038e9fc"><p><a class="auto-entity-link" href="../../entry/b091e8cf28d012/">基于目标的行动规划</a>比较能达到目标的行动序列；常见效用选择器只比较当前候选，不自动推导多步计划。最高即时分数可能导致长期资源耗尽，因此需要预测后果、加入计划或另外估计长期价值。把每次选择都做得数值上最高，并不能保证整场游戏的总结果最佳。</p>
 </div>
-<div class="reading-block" id="p-45489be5be1"><p>强化学习可以从经验学习价值函数或策略，而许多效用系统的曲线与权重由设计者手工制定。两者并不互斥：学习可以调整评分参数，效用结构也可以作为学习系统的一部分。但角色因为血量下降而改变分数，通常只是输入变化引发计算结果变化，不能单凭这一点说它已经学会新的行为。</p>
+<div class="reading-block" id="p-45489be5be1"><p><a class="auto-entity-link" href="../../entry/7bc32a87e18df9/">强化学习</a>可以从经验学习价值函数或策略，而许多效用系统的曲线与权重由设计者手工制定。两者并不互斥：学习可以调整评分参数，效用结构也可以作为学习系统的一部分。但角色因为血量下降而改变分数，通常只是输入变化引发计算结果变化，不能单凭这一点说它已经学会新的行为。</p>
 </div>
 <div class="reading-block" id="p-36ce166dc3b"><p>历史与关系也可以作为评分输入。例如同伴刚帮助过角色，回报性行为的分数可以在一段时间内提高；相同物品被多次拒绝后，相关候选可以暂时降低吸引力。这些是需要明确编写和维护的状态关系，不是一个无记忆总分自行产生的社会理解。引入历史时，还要规定记录保留多久、哪些事件会使它失效。</p>
 </div>
@@ -77,7 +77,7 @@
 </div>
 <h2 id="h-1184d9947b1" data-heading><span class="anchor-alias" id="s-9" data-alias-for="h-1184d9947b1"></span><span class="heading-chinese">参考文献</span></h2>
 <div class="reading-block" id="p-99f75e1eff8"><span class="anchor-alias" id="p-544f1c6eac6" data-alias-for="p-99f75e1eff8" data-alias-scope="paragraph"></span><ol>
-<li>Graham, David “Rez”. “<a href="https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter09_An_Introduction_to_Utility_Theory.pdf">An Introduction to Utility Theory</a>.” In <em class="em-title">Game AI Pro: Collected Wisdom of Game AI Professionals</em>, edited by Steve Rabin, 113–126. CRC Press, 2013. Publisher copyright 2014; first released 2013.</li>
+<li>Graham, David “Rez”. “<a href="https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter09_An_Introduction_to_Utility_Theory.pdf">An Introduction to Utility Theory</a>.” In <em class="em-title">Game AI Pro: Collected Wisdom of Game AI Professionals</em>, edited by <a class="auto-entity-link" href="../../entry/5d6db196dfc251/">Steve Rabin</a>, 113–126. <a class="auto-entity-link" href="../../entry/304d2b9467a27b/">CRC Press</a>, 2013. Publisher copyright 2014; first released 2013.</li>
 <li>Dill, Kevin. “<a href="https://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter03_Dual-Utility_Reasoning.pdf">Dual-Utility Reasoning</a>.” In <em class="em-title">Game AI Pro 2: Collected Wisdom of Game AI Professionals</em>, edited by Steven Rabin, 23–26. CRC Press, 2015.</li>
 <li>Hanlon, Sebastian, and Cody Watts. “<a href="https://www.gameaipro.com/GameAIPro3/GameAIPro3_Chapter31_Behavior_Decision_System_Dragon_Age_Inquisition%E2%80%99s_Utility_Scoring_Architecture.pdf">Behavior Decision System: Dragon Age Inquisition’s Utility Scoring Architecture</a>.” In <em class="em-title">Game AI Pro 3: Collected Wisdom of Game AI Professionals</em>, edited by Steve Rabin, 371–379. CRC Press, 2017.</li>
 </ol>

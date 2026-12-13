@@ -3,7 +3,7 @@
 </section><h2 id="h-75a5dc92945" data-heading><span class="anchor-alias" id="s-1" data-alias-for="h-75a5dc92945"></span><span class="heading-chinese">从角色控制到模块化结构</span></h2>
 <div class="reading-block" id="p-b9a57dc02ff"><p>行为树在游戏AI实践中发展起来，随后被机器人等领域采用。Michele Colledanchise与Petter Ögren的作者书稿以模块化和反应性解释这种传播：同一个子行为可以放进不同任务，而环境变化又能够重新影响控制流程。模块化减少模块之间需要预先知道的关系，节点组合还需满足接口和执行条件。 <a href="https://arxiv.org/abs/1709.00084">Colledanchise与Ögren，作者书稿，第1章</a></p>
 </div>
-<div class="reading-block" id="p-8afc3215e31"><p>有限状态机以当前状态与状态转换组织控制，例如巡逻发现敌人后转为战斗，受伤时再转为逃跑。状态机容易理解，也适合许多规模有限的问题；当大量行为需要互相打断时，显式转换关系可能迅速增多。行为树把部分转换逻辑放到父节点的组合规则中，使子任务通常只需向上报告结果，而不必逐一指定下一步跳到哪个独立状态。</p>
+<div class="reading-block" id="p-8afc3215e31"><p><a class="auto-entity-link" href="../../entry/4e97fb6f4c9b84/">有限状态机</a>以当前状态与状态转换组织控制，例如巡逻发现敌人后转为战斗，受伤时再转为逃跑。状态机容易理解，也适合许多规模有限的问题；当大量行为需要互相打断时，显式转换关系可能迅速增多。行为树把部分转换逻辑放到父节点的组合规则中，使子任务通常只需向上报告结果，而不必逐一指定下一步跳到哪个独立状态。</p>
 </div>
 <div class="reading-block" id="p-cbd0831b3a2"><p>这种组织差异并不是表达能力的绝对高下。小型状态机可能比大树更清楚，层次状态机也能减少重复转换。行为树的实际优势往往来自开发流程：任务有统一的进入、运行、结束与取消约定，子树可以独立调试，再组合到更高层。若节点通过大量隐藏的全局变量互相影响，画面上的树再整齐，也可能失去这种优势。</p>
 </div>
@@ -39,7 +39,7 @@
 </div>
 <div class="reading-block" id="p-a1fbf930999"><p>效用型AI给多个候选动作评分，适合比较连续变化的需求；普通优先选择器通过顺序和成功条件作选择。前者需要设计可比较的分数与切换机制，后者需要设计分支优先级和适用条件。一个角色完全可以在高层行为树中区分紧急、战斗与日常，再在某个分支里用效用评分选择具体对象。</p>
 </div>
-<div class="reading-block" id="p-52424695bc1"><p>强化学习可以学出动作选择策略，但普通行为树不因重复运行就自动更新。学习模块若作为叶节点接入，树仍可以约束何时调用它、允许控制哪些动作，以及失败时如何处理。把决策结构与学习机制分开，有助于说明角色到底在哪里适应，哪些行为仍由设计者明确规定。</p>
+<div class="reading-block" id="p-52424695bc1"><p><a class="auto-entity-link" href="../../entry/7bc32a87e18df9/">强化学习</a>可以学出动作选择策略，但普通行为树不因重复运行就自动更新。学习模块若作为叶节点接入，树仍可以约束何时调用它、允许控制哪些动作，以及失败时如何处理。把决策结构与学习机制分开，有助于说明角色到底在哪里适应，哪些行为仍由设计者明确规定。</p>
 </div>
 <div class="reading-block" id="p-d413df15c38"><p>条件节点最好避免隐藏的执行副作用。若一次“是否能攻击”的检查同时消耗弹药，父节点重新检查条件就可能改变世界，树的可读语义随之失效。需要改变世界的工作应放在有明确生命周期的动作中，查询则尽量保持一致。这是接口约定的一部分，有助于让调试图上的控制路径真实反映实际因果。</p>
 </div>
@@ -72,6 +72,6 @@
 <h2 id="h-1184d9947b1" data-heading><span class="anchor-alias" id="p-900b43273ef" data-alias-for="h-1184d9947b1" data-alias-scope="section"></span><span class="anchor-alias" id="p-0510ecfa480" data-alias-for="h-1184d9947b1" data-alias-scope="section"></span><span class="anchor-alias" id="s-8" data-alias-for="h-1184d9947b1"></span><span class="heading-chinese">参考文献</span></h2>
 <div class="reading-block" id="p-438ff7cdef1"><ol>
 <li>Colledanchise, Michele, and Petter Ögren. <em><a href="https://arxiv.org/abs/1709.00084v6">Behavior Trees in Robotics and AI: An Introduction</a></em>. arXiv:1709.00084v6, revised October 25, 2022. First posted August 31, 2017.</li>
-<li>Epic Games. “<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-overview?application_version=4.27">Behavior Tree Overview</a>.” <em class="em-title">Unreal Engine 4.27 Documentation</em>. Accessed November 21, 2026.</li>
+<li><a class="auto-entity-link" href="../../entry/d42727e3bce64b/">Epic Games</a>. “<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-overview?application_version=4.27">Behavior Tree Overview</a>.” <em class="em-title">Unreal Engine 4.27 Documentation</em>. Accessed November 21, 2026.</li>
 </ol>
 </div></article><section class="related graph-section" id="related" data-heading><h2>关系图谱</h2><div class="local-library-graph" data-library-graph data-graph-root="07a1cefc5d5b4f"></div></section></main></div><footer class="archive-footer"><p><a href="mailto:ivanhughyifanhu@gmail.com">ivanhughyifanhu@gmail.com</a><span aria-hidden="true"> · </span><a href="https://ivanyifanhu.github.io/" target="_blank" rel="noopener noreferrer">个人网页</a></p><p><a class="archive-license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer"><img src="../../assets/cc-by-nc-sa-4.0.png" alt="CC BY-NC-SA 4.0" width="80" height="28">馆方原创内容：CC BY-NC-SA 4.0</a><span>；第三方内容依原许可，其他权利由各权利人保留 · All other rights reserved.</span></p></footer></body></html>

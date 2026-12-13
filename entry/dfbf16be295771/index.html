@@ -61,11 +61,11 @@
 <div class="reading-block" id="p-9446175e3b5"><p>多个目标还可能冲突。增加支路提高探索空间，却延长通关时间；资源分布更均匀，又可能削弱角色差异。用单一加权总分可以作取舍，但权重表达了设计判断，不是数学求解器替团队发现的客观答案。也可以保留多个互不支配的方案供人比较，使工具支持判断而不掩盖价值选择。</p>
 </div>
 <h2 id="h-0a7286e1407" data-heading><span class="anchor-alias" id="s-8" data-alias-for="h-0a7286e1407"></span><span class="heading-chinese">与邻近方法的区别</span></h2>
-<div class="reading-block" id="p-c9ca607be8a"><p>图文法通过规则逐步构造或改写结构，约束满足先表达变量之间的合法关系，再寻找赋值。前者容易把某些设计模式写成可复用生成步骤，后者容易表达多个位置必须共同遵守的条件。混合流程可以先用文法生成任务骨架，再由约束求解安排对象与资源，两种方法并不需要彼此排斥。</p>
+<div class="reading-block" id="p-c9ca607be8a"><p><a class="auto-entity-link" href="../../entry/301ce9640e1af7/">图文法</a>通过规则逐步构造或改写结构，约束满足先表达变量之间的合法关系，再寻找赋值。前者容易把某些设计模式写成可复用生成步骤，后者容易表达多个位置必须共同遵守的条件。混合流程可以先用文法生成任务骨架，再由约束求解安排对象与资源，两种方法并不需要彼此排斥。</p>
 </div>
 <div class="reading-block" id="p-6726879d0ea"><span class="anchor-alias" id="p-278ebad37ee" data-alias-for="p-6726879d0ea" data-alias-scope="paragraph"></span><p>布尔可满足性把问题表示成布尔公式，满足模理论结合特定理论中的关系，回答集编程则有自己的逻辑语义。许多有限约束问题能转换到这些框架，但转换方式与求解器能力不同。 <a href="https://smt-lib.org/about.shtml">SMT-LIB官方说明</a>、<a href="https://www.cs.utexas.edu/~ai-lab/pub-view.php?PubID=126815">Lifschitz作者摘要</a></p>
 </div>
-<div class="reading-block" id="p-61700c2b14a"><p>行为树、效用选择与行动规划主要组织运行中的行为决策，约束满足更一般地寻找符合条件的配置。它也能用于任务分配或决策子问题，但不自动提供角色的持续执行过程。求得“谁去哪个掩体”的分配以后，仍需导航、资源预约和失败反馈，才能让抽象赋值在动态世界中成立。</p>
+<div class="reading-block" id="p-61700c2b14a"><p><a class="auto-entity-link" href="../../entry/07a1cefc5d5b4f/">行为树</a>、效用选择与行动规划主要组织运行中的行为决策，约束满足更一般地寻找符合条件的配置。它也能用于任务分配或决策子问题，但不自动提供角色的持续执行过程。求得“谁去哪个掩体”的分配以后，仍需导航、资源预约和失败反馈，才能让抽象赋值在动态世界中成立。</p>
 </div>
 <div class="reading-block" id="p-51556718359"><p>约束冲突的解释也影响工具体验。仅返回“无解”无法告诉设计者是所有资源太少，还是入口与首领位置要求互相矛盾。某些求解工具能够提供冲突子集或相关诊断，简单实现也可以记录最近失败的约束。这样的信息需要说明解释范围：一个失败分支中的冲突，并不一定就是整个问题无解的全部原因。</p>
 </div>
@@ -80,7 +80,7 @@
 <div class="reading-block" id="p-86ea512fb34"><span class="anchor-alias" id="p-76a4b8625a5" data-alias-for="p-86ea512fb34" data-alias-scope="paragraph"></span><ol>
 <li>Mackworth, Alan K. “<a href="https://www.cs.ubc.ca/~mack/Publications/AI77.pdf">Consistency in Networks of Relations</a>.” <em class="em-title">Artificial Intelligence</em> 8 (1977): 99–118.</li>
 <li>Poole, David L., and Alan K. Mackworth. <em><a href="https://artint.info/3e/html/ArtInt3e.Ch4.S1.html">Artificial Intelligence: Foundations of Computational Agents</a></em>. 3rd ed. Cambridge University Press, 2023. Chap. 4: secs. <a href="https://artint.info/3e/html/ArtInt3e.Ch4.S1.html">4.1</a>, <a href="https://artint.info/3e/html/ArtInt3e.Ch4.S2.html">4.2</a>, <a href="https://artint.info/3e/html/ArtInt3e.Ch4.S3.html">4.3</a>, and <a href="https://artint.info/3e/html/ArtInt3e.Ch4.S8.html">4.8</a>.</li>
-<li>Foged, Leif, and Ian Horswill. “<a href="https://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter26_Rolling_Your_Own_Finite-Domain_Constraint_Solver.pdf">Rolling Your Own Finite-Domain Constraint Solver</a>.” In <em class="em-title">Game AI Pro 2: Collected Wisdom of Game AI Professionals</em>, edited by Steven Rabin, 283–302. CRC Press, 2015.</li>
+<li>Foged, Leif, and <a class="auto-entity-link" href="../../entry/82b99a06bcb43e/">Ian Horswill</a>. “<a href="https://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter26_Rolling_Your_Own_Finite-Domain_Constraint_Solver.pdf">Rolling Your Own Finite-Domain Constraint Solver</a>.” In <em class="em-title">Game AI Pro 2: Collected Wisdom of Game AI Professionals</em>, edited by Steven Rabin, 283–302. <a class="auto-entity-link" href="../../entry/304d2b9467a27b/">CRC Press</a>, 2015.</li>
 <li>“<a href="https://smt-lib.org/about.shtml">SMT-LIB The Satisfiability Modulo Theories Library</a>.”Accessed November 20, 2026.</li>
 <li>Lifschitz, Vladimir. “<a href="https://www.cs.utexas.edu/~ai-lab/pub-view.php?PubID=126815">What Is Answer Set Programming?</a>” In <em class="em-title">Proceedings of the AAAI Conference on Artificial Intelligence</em>, 1594–1597. 2008.</li>
 </ol>

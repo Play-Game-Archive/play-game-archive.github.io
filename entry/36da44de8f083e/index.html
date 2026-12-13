@@ -10,7 +10,7 @@
 <h2 id="h-0754f7b0858" data-heading><span class="anchor-alias" id="s-2" data-alias-for="h-0754f7b0858"></span><span class="heading-chinese">历史中的知识与一般方法</span></h2>
 <div class="reading-block" id="p-8b60f63106e"><p>Newell、Shaw与Simon的通用问题求解程序报告，在1958年原稿、1959年修订中把启发式与问题求解联系起来，讨论手段—目的分析及规划。他们强调，把问题内容与求解技术分开，能够让一般机制应用到不同题材。这里的“启发”包含领域知识和控制办法，并非专指一个距离函数。<a href="https://bitsavers.trailing-edge.com/pdf/rand/ipl/P-1584_Report_On_A_General_Problem-Solving_Program_Feb59.pdf">Newell等，1959</a></p>
 </div>
-<div class="reading-block" id="p-92295e13faa"><span class="anchor-alias" id="p-e9ed03584af" data-alias-for="p-92295e13faa" data-alias-scope="paragraph"></span><p>克劳德·香农（Claude E. Shannon, 1916–2001）在1950年的计算机国际象棋论文中，讨论如何选择值得展开的变化、何时把局面视为稳定，以及怎样近似评价位置。游戏中的搜索由此同时涉及计算速度与判断知识：前者允许更多尝试，后者依据领域结构分配搜索预算。<a href="https://gilkalai.wordpress.com/wp-content/uploads/2008/06/computerchess.pdf">香农，1950</a></p>
+<div class="reading-block" id="p-92295e13faa"><span class="anchor-alias" id="p-e9ed03584af" data-alias-for="p-92295e13faa" data-alias-scope="paragraph"></span><p><a class="auto-entity-link" href="../../entry/81b32aa6afbacf/">克劳德·香农</a>（Claude E. Shannon, 1916–2001）在1950年的计算机国际象棋论文中，讨论如何选择值得展开的变化、何时把局面视为稳定，以及怎样近似评价位置。游戏中的搜索由此同时涉及计算速度与判断知识：前者允许更多尝试，后者依据领域结构分配搜索预算。<a href="https://gilkalai.wordpress.com/wp-content/uploads/2008/06/computerchess.pdf">香农，1950</a></p>
 </div>
 <div class="reading-block" id="p-2b7fbca526b"><p>1968年的A*论文进一步将一种启发估计纳入图搜索的数学条件，使“利用经验更快找到答案”与“证明返回最低代价解”能够在同一框架中讨论。此后的理论工作又细分解最优性和计算效率。启发式搜索由此形成一条重要传统：经验知识可以参与算法，而其保证需要逐项列出条件。</p>
 </div>
@@ -57,7 +57,7 @@
 </div>
 <div class="reading-block" id="p-da114d0016e"><p>对抗游戏使用局面价值估计指导展开和截断，目标通常是争取更有利的结果，未必是最小化到终点的距离。棋类中偏好材料、机动性或安全的评价，会形成不同风格。把所有启发都称为“离目标还有多远”，会丢失这种价值判断与成本下界之间的重要差异。</p>
 </div>
-<div class="reading-block" id="p-f913c99b487"><p>程序化内容生成也能把候选地图视为搜索状态，以可达性、节奏和难度等指标引导修改。此时评分表述的是创作目标，合法性检查则保证地图满足约束。一个高分候选是否有趣，还需要玩家体验或设计审查支持；搜索对评分的优化能力，可能同时放大评分遗漏。</p>
+<div class="reading-block" id="p-f913c99b487"><p><a class="auto-entity-link" href="../../entry/86b7ed30aafb9e/">程序化内容生成</a>也能把候选地图视为搜索状态，以可达性、节奏和难度等指标引导修改。此时评分表述的是创作目标，合法性检查则保证地图满足约束。一个高分候选是否有趣，还需要玩家体验或设计审查支持；搜索对评分的优化能力，可能同时放大评分遗漏。</p>
 </div>
 <div class="reading-block" id="p-a54811d6122"><p>设计工具应允许查看候选为何得分、哪些规则导致排除，以及预算在哪里被耗尽。若某种启发奖励接近资源，生成器可能把全部资源挤在入口；若惩罚危险过重，战术角色可能拒绝参加任务。暴露特征和权重，有助于把智能行为还原为可讨论的创作选择。</p>
 </div>

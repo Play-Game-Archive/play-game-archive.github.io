@@ -15,14 +15,14 @@
 <div class="reading-block" id="p-f4e7ede6fa4"><p>目标图像、动作空间、场景构成和训练分布界定了这项导航方法的适用条件。论文的模拟到现实实验通过少量微调适应真实环境，展示了将感知、目标表示和控制联合学习的一条早期路径。</p>
 </div>
 <h2 id="h-1f4b05ad91a" data-heading><span class="anchor-alias" id="p-97be33199f1" data-alias-for="h-1f4b05ad91a" data-alias-scope="section"></span><span class="anchor-alias" id="s-3" data-alias-for="h-1f4b05ad91a"></span><span class="heading-chinese">三、视觉语义规划：物体、前提与效果</span></h2>
-<div class="reading-block" id="p-d9dbcd807e5"><span class="anchor-alias" id="p-4ca3d778282" data-alias-for="p-d9dbcd807e5" data-alias-scope="paragraph"></span><p>2017年的《Visual Semantic Planning using Deep Successor Representations》进一步研究怎样从视觉观察预测一连串动作，使环境从初态转到目标状态。动作需要满足前置条件，并对物体产生效果；论文结合模仿学习、强化学习与successor representations研究跨任务泛化，Zhu与Daniel Gordon在项目资料中标注同等贡献。<a href="https://arxiv.org/abs/1705.08080">原始论文</a>。</p>
+<div class="reading-block" id="p-d9dbcd807e5"><span class="anchor-alias" id="p-4ca3d778282" data-alias-for="p-d9dbcd807e5" data-alias-scope="paragraph"></span><p>2017年的《Visual Semantic Planning using Deep Successor Representations》进一步研究怎样从视觉观察预测一连串动作，使环境从初态转到目标状态。动作需要满足前置条件，并对物体产生效果；论文结合模仿学习、<a class="auto-entity-link" href="../../entry/7bc32a87e18df9/">强化学习</a>与successor representations研究跨任务泛化，Zhu与Daniel Gordon在项目资料中标注同等贡献。<a href="https://arxiv.org/abs/1705.08080">原始论文</a>。</p>
 </div>
 <div class="reading-block" id="p-b0510965081"><p>这一问题超出“到达某处”。打开、取出、放置等操作之间有依赖；一个物体是否可操作，取决于当前状态和环境关系。预测未来状态特征的表示，为不同奖励或目标之间共享知识提供了途径。它将机器人学习中的语义，落实为能够改变行动可行性的条件。</p>
 </div>
 <div class="reading-block" id="p-e4d23f97971"><p>视觉为规划提供对象、位置和状态，执行又以接触和动作结果反馈新的信息。现实机器人的视觉误差、物理变化与失败恢复，使感知和行动持续相互约束。朱玉可的研究将这些联系组织为可学习的决策系统。</p>
 </div>
 <h2 id="h-bf10b3830be" data-heading><span class="anchor-alias" id="h-04468263c47" data-alias-for="h-bf10b3830be" data-alias-scope="heading"></span><span class="anchor-alias" id="s-4" data-alias-for="h-bf10b3830be"></span><span class="heading-chinese">四、RoboTurk与示范：把人的操作转成可学数据</span></h2>
-<div class="reading-block" id="p-0c0bc3e6397"><span class="anchor-alias" id="p-fc9849d0e9a" data-alias-for="p-0c0bc3e6397" data-alias-scope="paragraph"></span><p>2018年的RoboTurk由阿杰伊·曼德尔卡尔（Ajay Mandlekar）第一作者、Zhu等人共同完成，用普及的移动设备支持远程六自由度遥操作，收集机器人学习所需示范。它的研究贡献包括采集界面、网络条件和数据对策略学习的影响，而不只是某种机械臂算法。<a href="https://proceedings.mlr.press/v87/mandlekar18a.html">RoboTurk正式论文</a>。</p>
+<div class="reading-block" id="p-0c0bc3e6397"><span class="anchor-alias" id="p-fc9849d0e9a" data-alias-for="p-0c0bc3e6397" data-alias-scope="paragraph"></span><p>2018年的RoboTurk由<a class="auto-entity-link" href="../../entry/64f321e4358c62/">阿杰伊·曼德尔卡尔</a>（Ajay Mandlekar）第一作者、Zhu等人共同完成，用普及的移动设备支持远程六自由度遥操作，收集机器人学习所需示范。它的研究贡献包括采集界面、网络条件和数据对策略学习的影响，而不只是某种机械臂算法。<a href="https://proceedings.mlr.press/v87/mandlekar18a.html">RoboTurk正式论文</a>。</p>
 </div>
 <div class="reading-block" id="p-2637769136b"><p>人类示范能够绕开部分探索和奖励设计困难，但采集过程本身影响学习内容。不同操作员、延迟、控制映射和任务说明，都可能造成轨迹差异。示范并不是天然整齐的监督标签，系统需要记录观察、动作与时间关系。</p>
 </div>
@@ -56,12 +56,12 @@
 <h2 id="h-5edc17a68a8" data-heading><span class="anchor-alias" id="s-8" data-alias-for="h-5edc17a68a8"></span><span class="heading-chinese">八、多模态提示、互联网知识与开放世界</span></h2>
 <div class="reading-block" id="p-20e608ee17d"><span class="anchor-alias" id="p-c16f55a6006" data-alias-for="p-20e608ee17d" data-alias-scope="paragraph"></span><p>VIMA研究通过多模态提示指定机器人任务：图像、物体示例和语言能够共同描述目标。MineDojo在我的世界（Minecraft）中组织环境与互联网知识，探索如何利用人类已有的游戏经验。它们分别强调任务表达和知识来源，Zhu在合作中参与构建较广的具身学习路线。<a href="https://vimalabs.github.io/">VIMA原作者项目</a>、<a href="https://minedojo.org/">MineDojo原作者项目</a>。</p>
 </div>
-<div class="reading-block" id="p-29c242a206b"><span class="anchor-alias" id="p-0f793cde8a5" data-alias-for="p-29c242a206b" data-alias-scope="paragraph"></span><p>Voyager将大语言模型接入我的世界，结合自动课程、可执行技能库和迭代反馈。Zhu为共同作者，谢雨齐（Yuqi Xie）等人按论文署名参与。技能程序使经验可以跨任务复用，但这一外部记忆过程与通过梯度训练策略不同。这些能力依赖游戏API与反馈所提供的行动和观察条件。<a href="https://arxiv.org/abs/2305.16291">Voyager原始论文</a>。</p>
+<div class="reading-block" id="p-29c242a206b"><span class="anchor-alias" id="p-0f793cde8a5" data-alias-for="p-29c242a206b" data-alias-scope="paragraph"></span><p>Voyager将大语言模型接入我的世界，结合<a class="auto-entity-link" href="../../entry/d5ceb82f3e94b6/">自动课程</a>、可执行<a class="auto-entity-link" href="../../entry/157ce1b13eda53/">技能库</a>和迭代反馈。Zhu为共同作者，<a class="auto-entity-link" href="../../entry/c370b425588ebc/">谢雨齐</a>（Yuqi Xie）等人按论文署名参与。技能程序使经验可以跨任务复用，但这一外部记忆过程与通过梯度训练策略不同。这些能力依赖游戏API与反馈所提供的行动和观察条件。<a href="https://arxiv.org/abs/2305.16291">Voyager原始论文</a>。</p>
 </div>
 <div class="reading-block" id="p-d2f17c77ffd"><p>这些项目为游戏与机器人之间建立了技术交流空间。游戏提供丰富规则与便宜试错，机器人提出身体、接触和现实风险等更强约束。共同的挑战是把不同来源知识变成可执行的行动条件；不同的成功标准则必须保留。</p>
 </div>
 <h2 id="h-2a31ccc46fb" data-heading><span class="anchor-alias" id="h-0f2ee63bec4" data-alias-for="h-2a31ccc46fb" data-alias-scope="heading"></span><span class="anchor-alias" id="p-66db88d1f49" data-alias-for="h-2a31ccc46fb" data-alias-scope="section"></span><span class="anchor-alias" id="p-589275a0db5" data-alias-for="h-2a31ccc46fb" data-alias-scope="section"></span><span class="anchor-alias" id="s-9" data-alias-for="h-2a31ccc46fb"></span><span class="heading-chinese">九、GR00T与通用具身模型</span></h2>
-<div class="reading-block" id="p-f815aad2f8a"><span class="anchor-alias" id="p-fe824fdbfce" data-alias-for="p-f815aad2f8a" data-alias-scope="paragraph"></span><p>2025年的GR00T N1以团队论文发表，作者按字母排序，范麟熙（Linxi Fan）与朱玉可明确列项目负责人。模型采用视觉语言与动作生成耦合的双系统设计，结合真实机器人轨迹、人类视频与合成数据。它将语义理解与快速运动输出接在同一训练系统中。<a href="https://arxiv.org/abs/2503.14734">GR00T N1原始论文</a>。</p>
+<div class="reading-block" id="p-f815aad2f8a"><span class="anchor-alias" id="p-fe824fdbfce" data-alias-for="p-f815aad2f8a" data-alias-scope="paragraph"></span><p>2025年的GR00T N1以团队论文发表，作者按字母排序，<a class="auto-entity-link" href="../../entry/edac44f6188c5d/">范麟熙</a>（Linxi Fan）与朱玉可明确列项目负责人。模型采用视觉语言与动作生成耦合的双系统设计，结合真实机器人轨迹、人类视频与合成数据。它将语义理解与快速运动输出接在同一训练系统中。<a href="https://arxiv.org/abs/2503.14734">GR00T N1原始论文</a>。</p>
 </div>
 <div class="reading-block" id="p-7ed93a01140"><p>跨任务通用性需要协调不同身体的自由度、感知、动作表示和数据来源。双系统架构把认知与动作等模块联系起来，再通过具体训练和机器人任务检验配合方式。研究目标由这些逐步扩展的任务范围落实。</p>
 </div>
@@ -123,7 +123,7 @@
 </li>
 <li><p>“<a href="https://minedojo.org/">MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge</a>.”n.d. Accessed November 21, 2026.</p>
 </li>
-<li><p>Wang, Guanzhi, Yuqi Xie, Yunfan Jiang, et al. “<a href="https://arxiv.org/abs/2305.16291">Voyager: An Open-Ended Embodied Agent with Large Language Models</a>.”arXiv preprint arXiv:2305.16291, 2023.</p>
+<li><p>Wang, Guanzhi, Yuqi Xie, <a class="auto-entity-link" href="../../entry/72ffa927e40f7a/">Yunfan Jiang</a>, et al. “<a href="https://arxiv.org/abs/2305.16291">Voyager: An Open-Ended Embodied Agent with Large Language Models</a>.”arXiv preprint arXiv:2305.16291, 2023.</p>
 </li>
 <li><p>NVIDIA. “<a href="https://arxiv.org/abs/2503.14734">GR00T N1: An Open Foundation Model for Generalist Humanoid Robots</a>.”arXiv preprint arXiv:2503.14734, 2025.</p>
 </li>

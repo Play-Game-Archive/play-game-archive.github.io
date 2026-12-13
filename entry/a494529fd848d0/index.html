@@ -46,7 +46,7 @@
 </div>
 <div class="reading-block" id="p-b082517d769"><p>粒子方法用许多可能状态的样本近似分布，避免显式列出全部状态。样本足够覆盖重要可能性时，可以高效进行预测与筛选；样本过少或罕见事件未被保留时，也可能丢失关键解释。模拟器与采样规则仍然编码了世界变化及观察概率。</p>
 </div>
-<div class="reading-block" id="p-b3e12e1fdce"><span class="anchor-alias" id="p-3d07da7c49e" data-alias-for="p-b3e12e1fdce" data-alias-scope="paragraph"></span><p>戴维·西尔弗（David Silver）与Veness在2010年的POMCP研究中，将信念采样与蒙特卡洛树搜索结合，使用能够产生下一状态、观察与奖励的黑箱模拟器进行在线规划。论文采用战舰及部分可观察吃豆人等研究环境，考察搜索预算、信念质量和状态规模对规划表现的影响。<a href="https://papers.nips.cc/paper/2010/file/edfbe1afcf9246bb0d40eb4d8027d90f-Paper.pdf">戴维·西尔弗与Veness，2010</a></p>
+<div class="reading-block" id="p-b3e12e1fdce"><span class="anchor-alias" id="p-3d07da7c49e" data-alias-for="p-b3e12e1fdce" data-alias-scope="paragraph"></span><p><a class="auto-entity-link" href="../../entry/4f26d9ccb42e33/">戴维·西尔弗</a>（David Silver）与Veness在2010年的POMCP研究中，将信念采样与<a class="auto-entity-link" href="../../entry/c7dbc70a33854f/">蒙特卡洛树搜索</a>结合，使用能够产生下一状态、观察与奖励的黑箱模拟器进行在线规划。论文采用战舰及部分可观察吃豆人等研究环境，考察搜索预算、信念质量和状态规模对规划表现的影响。<a href="https://papers.nips.cc/paper/2010/file/edfbe1afcf9246bb0d40eb4d8027d90f-Paper.pdf">戴维·西尔弗与Veness，2010</a></p>
 </div>
 <div class="reading-block" id="p-a7d7fa06168"><p>规则式记忆、有限状态控制器、历史窗口和循环网络，则提供了不同复杂度的近似。一个潜行守卫只记录最后已知位置和搜索阶段，可能已经足以支持目标体验。采用更复杂分布以前，应确认额外信息确实能够改善行为。求解理论给出分析语言，实际游戏仍需衡量作者控制、性能与可测试性。</p>
 </div>
@@ -60,9 +60,9 @@
 <div class="reading-block" id="p-f105f177496"><p>共享小队信息可以增强协作，但需要明确传播方式。若一个守卫看到玩家后，所有远处敌人瞬间获得准确位置，这既改变难度，也改变世界的可信关系。允许通信、听见警报或查看公共地图，是不同的信息机制。相同的追击动作，可以因为信息来自不同渠道而具有不同的公平性解释。</p>
 </div>
 <h2 id="h-393a1144519" data-heading><span class="anchor-alias" id="s-7" data-alias-for="h-393a1144519"></span><span class="heading-chinese">与贝叶斯推断和强化学习的关系</span></h2>
-<div class="reading-block" id="p-5b91d44082d"><span class="anchor-alias" id="p-471506e0d05" data-alias-for="p-5b91d44082d" data-alias-scope="paragraph"></span><p>贝叶斯推断提供依据证据更新概率的一般规则，部分可观测性描述行动者的信息条件，POMDP则把这种条件与顺序行动、转移和奖励结合。贝叶斯分类、非概率规则记忆与部分可观测规划，分别提供了处理信息和行动的不同方法。</p>
+<div class="reading-block" id="p-5b91d44082d"><span class="anchor-alias" id="p-471506e0d05" data-alias-for="p-5b91d44082d" data-alias-scope="paragraph"></span><p><a class="auto-entity-link" href="../../entry/d5cfd6ed1c5324/">贝叶斯推断</a>提供依据证据更新概率的一般规则，部分可观测性描述行动者的信息条件，POMDP则把这种条件与顺序行动、转移和奖励结合。贝叶斯分类、非概率规则记忆与部分可观测规划，分别提供了处理信息和行动的不同方法。</p>
 </div>
-<div class="reading-block" id="p-703e2c5332b"><span class="anchor-alias" id="p-5a2b3471461" data-alias-for="p-703e2c5332b" data-alias-scope="paragraph"></span><p>强化学习能够在部分可观测环境中学习策略，策略可依据的内容则由观察接口、历史与记忆结构决定。训练时长影响学习程度，输入是否可区分则影响状态辨识的可能性。不同系统的比较，需要同时呈现这些信息条件与算法的作用。</p>
+<div class="reading-block" id="p-703e2c5332b"><span class="anchor-alias" id="p-5a2b3471461" data-alias-for="p-703e2c5332b" data-alias-scope="paragraph"></span><p><a class="auto-entity-link" href="../../entry/7bc32a87e18df9/">强化学习</a>能够在部分可观测环境中学习策略，策略可依据的内容则由观察接口、历史与记忆结构决定。训练时长影响学习程度，输入是否可区分则影响状态辨识的可能性。不同系统的比较，需要同时呈现这些信息条件与算法的作用。</p>
 </div>
 <div class="reading-block" id="p-ddb103aa07f"><p>蒙特卡洛树搜索若直接从真实隐藏状态开始模拟，可能无意中提供全知信息。面对多个可能状态，策略还应保持信息一致：在相同行动历史与观察下，不能因为模拟器私下抽到了不同手牌，就让真实决策使用这些不可见差别。隐藏状态采样只是起点，正确处理决策所知范围仍然十分重要。</p>
 </div>

@@ -10,9 +10,9 @@
 <div class="reading-block" id="p-4392152a645"><p>完整技能条目将可执行程序与用途说明结合。程序明确接口调用、前提检查与失败处理，说明则解释适用情境、目标与限制。两者相互校验，使精确执行与恰当选择能够共同成立。</p>
 </div>
 <h2 id="h-aa5fa4db536" data-heading><span class="anchor-alias" id="s-3" data-alias-for="h-aa5fa4db536"></span><span class="heading-chinese">三、行动的时间尺度</span></h2>
-<div class="reading-block" id="p-f4c4a7e8cd7"><span class="anchor-alias" id="p-f4d7e459f63" data-alias-for="p-f4c4a7e8cd7" data-alias-scope="paragraph"></span><p>技能能够持续多个基础时间步。强化学习中的选项框架用启动集合、内部策略和终止条件来刻画这种时间抽象：并非每个状态都适合启动某项技能，技能执行期间仍需根据观察调整，结束也不必等于固定步数。[1]这一框架帮助说明，技能既不同于单个动作，也不同于一次完全展开的长期计划。</p>
+<div class="reading-block" id="p-f4c4a7e8cd7"><span class="anchor-alias" id="p-f4d7e459f63" data-alias-for="p-f4c4a7e8cd7" data-alias-scope="paragraph"></span><p>技能能够持续多个基础时间步。<a class="auto-entity-link" href="../../entry/7bc32a87e18df9/">强化学习</a>中的选项框架用启动集合、内部策略和终止条件来刻画这种时间抽象：并非每个状态都适合启动某项技能，技能执行期间仍需根据观察调整，结束也不必等于固定步数。[1]这一框架帮助说明，技能既不同于单个动作，也不同于一次完全展开的长期计划。</p>
 </div>
-<div class="reading-block" id="p-aa0a854b8c8"><p>例如，“通过走廊”可以在遇到障碍时绕行，在出口处终止。固定录制的前进十步没有这些反馈条件，只是一段动作宏。两者在简单场景里可能表现相同，环境一变便分出差别。选项的形式化定义并不要求每个程序技能都采用同一训练算法；它提供的是检查行为单元是否具备启动、控制与停止结构的概念工具。</p>
+<div class="reading-block" id="p-aa0a854b8c8"><p>例如，“通过走廊”可以在遇到障碍时绕行，在出口处终止。固定录制的前进十步没有这些反馈条件，只是一段动作宏。两者在简单场景里可能表现相同，环境一变便分出差别。选项的<a class="auto-entity-link" href="../../entry/7268a02e24f554/">形式化</a>定义并不要求每个程序技能都采用同一训练算法；它提供的是检查行为单元是否具备启动、控制与停止结构的概念工具。</p>
 </div>
 <h2 id="h-d96ac5bead2" data-heading><span class="anchor-alias" id="s-4" data-alias-for="h-d96ac5bead2"></span><span class="heading-chinese">四、技能可以用什么表示</span></h2>
 <div class="reading-block" id="p-7156e617bc3"><p>一种表示是参数化策略：输入观察，输出行动，能力保存在模型参数中。另一种是显式程序：通过条件、循环、函数和接口调用完成任务。还可以保存动作示范、自然语言操作规程或多模态片段。表示的选择决定检索之后还要做多少解释工作，也决定失败时能够追踪到什么层次。</p>
@@ -47,7 +47,7 @@
 <h2 id="h-509d8b0e72d" data-heading><span class="anchor-alias" id="s-10" data-alias-for="h-509d8b0e72d"></span><span class="heading-chinese">十、抽象层次与库的增长</span></h2>
 <div class="reading-block" id="p-0bb876ab9c8"><p>过细的库会把规划重新压回低层：每个条目只做一个动作，上层仍需安排漫长序列。过粗的库则难以迁移，因为它把目标、路径和环境细节绑在一起。一个实用库需要在不同尺度间建立结构，使长期任务能够调用中层技能，中层技能再调用更稳定的基础能力。</p>
 </div>
-<div class="reading-block" id="p-5f6e5f98ad6"><span class="anchor-alias" id="p-14398e29f87" data-alias-for="p-5f6e5f98ad6" data-alias-scope="paragraph"></span><p>库的增长也可能制造冗余。十个名称不同、只改变资源数量的函数，可能适合合并为一个带参数的技能；两个名称相同、适用地形不同的条目，则需要分开。抽象是找到能够解释差别的参数。合并时必须重新验证：把两个成功实例概括成一条规则，可能引入原先没有测试的中间状态。</p>
+<div class="reading-block" id="p-5f6e5f98ad6"><span class="anchor-alias" id="p-14398e29f87" data-alias-for="p-5f6e5f98ad6" data-alias-scope="paragraph"></span><p>库的增长也可能制造冗余。十个名称不同、只改变资源数量的函数，可能适合合并为一个带参数的技能；两个名称相同、适用地形不同的条目，则需要分开。抽象是找到能够解释差别的参数。合并时必须重新验证：把两个成功实例概括成一条规则，可能引入原先没有测试的<a class="auto-entity-link" href="../../entry/e1e3636e3c8163/">中间状态</a>。</p>
 </div>
 <h2 id="h-29e70361d0f" data-heading><span class="anchor-alias" id="p-37b167ac85f" data-alias-for="h-29e70361d0f" data-alias-scope="section"></span><span class="anchor-alias" id="s-11" data-alias-for="h-29e70361d0f"></span><span class="heading-chinese">十一、维护、修订与遗忘</span></h2>
 <div class="reading-block" id="p-6210d32c9e2"><p>技能会过时。游戏更新改变配方、接口升级改变函数签名、智能体获得更强工具，都可能使旧实现失去优势。技能库因此需要版本、依赖和失效记录。新条目失败时，应能追溯它依赖的旧技能，而不只是把失败再写进一个越来越长的日志。</p>
@@ -55,7 +55,7 @@
 <div class="reading-block" id="p-e467312b407"><p>技能维护通过移除失效条目、合并可靠替代项和降低检索噪声保持可用性。保留策略综合考虑使用频率、独特性、风险与重新学习成本：逃生技能调用稀少，却可能在关键时刻具有重要价值。删除理由则帮助追踪知识如何更新，以及哪些内容因偶然原因遗失。</p>
 </div>
 <h2 id="h-b3fe82ca016" data-heading><span class="anchor-alias" id="s-12" data-alias-for="h-b3fe82ca016"></span><span class="heading-chinese">十二、技能库与情景记忆的互补</span></h2>
-<div class="reading-block" id="p-7f36df39ae2"><p>情景记忆保留某次任务发生了什么，技能库则试图提取可以再次执行的结构。一次失败记录“工作台被移走”，可以帮助系统解释程序为何中断；它本身没有提供完整修复方法。反过来，一个成功程序通常不保留当时每一步观察，难以说明为什么某个判断最初被加入。</p>
+<div class="reading-block" id="p-7f36df39ae2"><p><a class="auto-entity-link" href="../../entry/eb42e14ac6d4ce/">情景记忆</a>保留某次任务发生了什么，技能库则试图提取可以再次执行的结构。一次失败记录“工作台被移走”，可以帮助系统解释程序为何中断；它本身没有提供完整修复方法。反过来，一个成功程序通常不保留当时每一步观察，难以说明为什么某个判断最初被加入。</p>
 </div>
 <div class="reading-block" id="p-b40563f6d62"><span class="anchor-alias" id="p-edf9539063f" data-alias-for="p-b40563f6d62" data-alias-scope="paragraph"></span><p>Reflexion把行动轨迹与反思摘要分开，使用后者影响下一次尝试。[3]这类摘要可能促成技能修订，却不因此成为可执行技能。比较两种记忆机制，应检查写入的内容、检索依据和实际使用方式。一个统一数据库也可以同时保存不同类型条目，前提是系统仍能识别其证据地位与调用方式。</p>
 </div>
@@ -72,7 +72,7 @@
 <h2 id="h-2f25e563745" data-heading><span class="anchor-alias" id="s-15" data-alias-for="h-2f25e563745"></span><span class="heading-chinese">十五、库的来源与控制权</span></h2>
 <div class="reading-block" id="p-eba66adc89d"><p>技能可以由研究者预写、从示范抽取、经试错生成，或由语言模型根据既有知识编写。这些来源会改变“自主获得能力”的含义。预训练模型知道游戏配方，与智能体在环境中首次发现配方，不是相同的学习过程。描述系统时，应说明哪些能力由控制接口提供，哪些由提示提供，哪些经过现场反馈形成。</p>
 </div>
-<div class="reading-block" id="p-2234b709874"><p>多人环境还涉及技能使用的社会条件。一个技术上能够自动采集资源的程序，未必符合服务器规则或团队分工；执行权限由服务器规则与协作约定共同规定。把权限和协作约定写进调用条件，可以让技能库服务于共同活动。由谁批准新技能、谁可以修订和停用它，也会决定自动化能力最终由谁支配。</p>
+<div class="reading-block" id="p-2234b709874"><p>多人环境还涉及技能使用的社会条件。一个技术上能够自动采集资源的程序，未必符合服务器规则或团队分工；执行权限由服务器规则与协作约定共同规定。把权限和协作约定写进调用条件，可以让技能库服务于共同活动。由谁批准新技能、谁可以修订和停用它，也会决定<a class="auto-entity-link" href="../../entry/b232170a175526/">自动化</a>能力最终由谁支配。</p>
 </div>
 <h2 id="h-dc2a3e06f78" data-heading><span class="anchor-alias" id="s-16" data-alias-for="h-dc2a3e06f78"></span><span class="heading-chinese">十六、开放问题</span></h2>
 <div class="reading-block" id="p-140dbcdf03f"><p>技能库的长期难题是如何在可靠性、可迁移性与发现新能力之间取得可检验的平衡。只保存严格验证的条目可能增长缓慢，轻易纳入每次成功又会累积脆弱程序。一个值得研究的方向是为技能保留不同成熟阶段，让试验性能力在受控条件下使用，并根据反复证据调整可信度。</p>
@@ -116,7 +116,7 @@
 <h2 id="h-1184d9947b1" data-heading><span class="anchor-alias" id="p-c3ca45841d8" data-alias-for="h-1184d9947b1" data-alias-scope="section"></span><span class="anchor-alias" id="s-23" data-alias-for="h-1184d9947b1"></span><span class="heading-chinese">参考文献</span></h2>
 <div class="reading-block" id="p-3c47358c469"><span class="anchor-alias" id="p-eda2475d575" data-alias-for="p-3c47358c469" data-alias-scope="paragraph"></span><ol>
 <li>Sutton, Richard S., Doina Precup, and Satinder Singh. “<a href="https://ics.uci.edu/~dechter/courses/ics-295/winter-2018/papers/Sutton-Precup-Singh-AIJ99.pdf">Between MDPs and Semi-MDPs: A Framework for Temporal Abstraction in Reinforcement Learning</a>.” <em class="em-title">Artificial Intelligence</em> 112 (1999): 181–211. See 181–183, 186–187.</li>
-<li>Wang, Guanzhi, Yuqi Xie, Yunfan Jiang, et al. “<a href="../../entry/a35ee2f2799296/">Voyager: An Open-Ended Embodied Agent with Large Language Models</a>.” <em class="em-title">Transactions on Machine Learning Research</em>(2024). <a href="https://openreview.net/forum?id=ehfRiF0R3a">https://openreview.net/forum?id=ehfRiF0R3a</a>.</li>
-<li>Shinn, Noah, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, and Shunyu Yao. “<a href="../../entry/4338098d6bcc23/">Reflexion: Language Agents with Verbal Reinforcement Learning</a>.”arXiv:2303.11366v4, 2023. <a href="https://doi.org/10.48550/arXiv.2303.11366">https://doi.org/10.48550/arXiv.2303.11366</a>.</li>
+<li>Wang, Guanzhi, <a class="auto-entity-link" href="../../entry/c370b425588ebc/">Yuqi Xie</a>, <a class="auto-entity-link" href="../../entry/72ffa927e40f7a/">Yunfan Jiang</a>, et al. “<a href="../../entry/a35ee2f2799296/">Voyager: An Open-Ended Embodied Agent with Large Language Models</a>.” <em class="em-title">Transactions on Machine Learning Research</em>(2024). <a href="https://openreview.net/forum?id=ehfRiF0R3a">https://openreview.net/forum?id=ehfRiF0R3a</a>.</li>
+<li>Shinn, Noah, <a class="auto-entity-link" href="../../entry/f2f2b992593609/">Federico Cassano</a>, <a class="auto-entity-link" href="../../entry/1d6642a771d240/">Edward Berman</a>, <a class="auto-entity-link" href="../../entry/06ff2c3863ca7f/">Ashwin Gopinath</a>, <a class="auto-entity-link" href="../../entry/6788a7245712ec/">Karthik Narasimhan</a>, and <a class="auto-entity-link" href="../../entry/2130f2896396dd/">Shunyu Yao</a>. “<a href="../../entry/4338098d6bcc23/">Reflexion: Language Agents with Verbal Reinforcement Learning</a>.”arXiv:2303.11366v4, 2023. <a href="https://doi.org/10.48550/arXiv.2303.11366">https://doi.org/10.48550/arXiv.2303.11366</a>.</li>
 </ol>
 </div></article><section class="related graph-section" id="related" data-heading><h2>关系图谱</h2><div class="local-library-graph" data-library-graph data-graph-root="157ce1b13eda53"></div></section></main></div><footer class="archive-footer"><p><a href="mailto:ivanhughyifanhu@gmail.com">ivanhughyifanhu@gmail.com</a><span aria-hidden="true"> · </span><a href="https://ivanyifanhu.github.io/" target="_blank" rel="noopener noreferrer">个人网页</a></p><p><a class="archive-license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer"><img src="../../assets/cc-by-nc-sa-4.0.png" alt="CC BY-NC-SA 4.0" width="80" height="28">馆方原创内容：CC BY-NC-SA 4.0</a><span>；第三方内容依原许可，其他权利由各权利人保留 · All other rights reserved.</span></p></footer></body></html>

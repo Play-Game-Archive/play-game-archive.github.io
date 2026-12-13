@@ -20,7 +20,7 @@
 </div>
 <div class="reading-block" id="p-e709caa2e5d"><p>游戏中的行动改变持续存在的世界，失败与资源获取又形成明确反馈，为这类研究提供了环境。系统通过生成代码调用程序化动作接口，可读状态与游戏规则共同决定了它能够学习和执行哪些行为。</p>
 </div>
-<div class="reading-block" id="p-cd2d45e6f0e"><p>Jiang与Lucy Xiaoyang Shi共同第一作者的Cross-Episodic Curriculum，发表于神经信息处理系统大会（NeurIPS）2023。它将多个回合的经验按能力进步或任务难度组织为序列，让Transformer在当前行动之外访问先前回合。训练资料可以体现策略改善，也可以来自水平不同的人类示范。<a href="https://cec-agent.github.io/">CEC原作者项目</a>。</p>
+<div class="reading-block" id="p-cd2d45e6f0e"><p>Jiang与Lucy Xiaoyang Shi共同第一作者的Cross-Episodic Curriculum，发表于<a class="auto-entity-link" href="../../entry/39606942254261/">神经信息处理系统大会</a>（NeurIPS）2023。它将多个回合的经验按能力进步或任务难度组织为序列，让Transformer在当前行动之外访问先前回合。训练资料可以体现策略改善，也可以来自水平不同的人类示范。<a href="https://cec-agent.github.io/">CEC原作者项目</a>。</p>
 </div>
 <div class="reading-block" id="p-272d3b9d5ec"><span class="anchor-alias" id="p-740a1a56185" data-alias-for="p-272d3b9d5ec" data-alias-scope="paragraph"></span><p>这一方法把经验组织本身当作学习信号。把轨迹打散为彼此独立的样本，可能丢掉“怎样从较差执行走向较好执行”的关系；跨回合注意力则尝试利用这种变化。项目在DeepMind Lab与RoboMimic中分别研究离散决策和连续操作，说明方法不限于单一种动作空间。</p>
 </div>
@@ -29,16 +29,16 @@
 <h2 id="h-35c00cef1b7" data-heading><span class="anchor-alias" id="p-0649c03393c" data-alias-for="h-35c00cef1b7" data-alias-scope="section"></span><span class="anchor-alias" id="s-4" data-alias-for="h-35c00cef1b7"></span><span class="heading-chinese">四、TRANSIC：通过人的纠正跨越仿真差距</span></h2>
 <div class="reading-block" id="p-c185512e367"><span class="anchor-alias" id="p-2792b9bb75e" data-alias-for="p-c185512e367" data-alias-scope="paragraph"></span><p>TRANSIC正式发表于CoRL 2024，Jiang为第一作者。它从一个实际困难出发：仿真策略进入真实机器人后，视觉、控制与接触模型的多种差异可能同时发生，难以靠事先手工列出全部误差来解决。方法让人监看执行，在必要时通过遥操作接管并纠正，再利用这些数据学习残差策略。<a href="https://transic-robot.github.io/">TRANSIC方法与实验</a>。</p>
 </div>
-<div class="reading-block" id="p-fad03befb52"><p>系统先在仿真中通过强化学习获得教师策略，再蒸馏为可使用点云观测和关节位置动作的策略。真实执行时收集人的干预，学习对基础策略的补充，并将二者结合。点云和动作空间转换各自承担迁移作用，人类纠正则处理仿真没有充分覆盖的实际问题。</p>
+<div class="reading-block" id="p-fad03befb52"><p>系统先在仿真中通过<a class="auto-entity-link" href="../../entry/7bc32a87e18df9/">强化学习</a>获得教师策略，再蒸馏为可使用点云观测和关节位置动作的策略。真实执行时收集人的干预，学习对基础策略的补充，并将二者结合。点云和动作空间转换各自承担迁移作用，人类纠正则处理仿真没有充分覆盖的实际问题。</p>
 </div>
 <div class="reading-block" id="p-95d256f705f"><p>“人在环中”在这里是明确定义的数据生成与学习机制。人不是只在任务开始说一句目标，也不是全程替机器人完成动作；重要的是何时需要干预、干预如何被记录、纠正如何形成可再次自主执行的策略。基础策略仍提供大量原有能力，残差学习利用有限现实经验修补不足。</p>
 </div>
 <div class="reading-block" id="p-74c9bb120e0"><p>人类观察、判断与接管构成方法运行的一部分，干预资料又集中于原策略失败的情形。比较数据收集效率时，需要把操作员时间、重置、设备与失败风险一同计入，说明节省的示范工作怎样同新的维护成本相联系。</p>
 </div>
 <h2 id="h-7498da276e3" data-heading><span class="anchor-alias" id="s-5" data-alias-for="h-7498da276e3"></span><span class="heading-chinese">五、Digital Cousins：相似可供性与环境分布</span></h2>
-<div class="reading-block" id="p-95fa88ac94c"><span class="anchor-alias" id="p-90ce7df0165" data-alias-for="p-95fa88ac94c" data-alias-scope="paragraph"></span><p>Jiang参与的Digital Cousins研究发表于CoRL 2024，提出构造具有相似几何和语义可供性的仿真场景，而非必须逐件精确复制现实。其ACDC流程从输入图像提取对象信息，匹配资产并构成可交互的场景，用一组相似环境训练策略。<a href="https://digital-cousins.github.io/">Digital Cousins原作者项目</a>。</p>
+<div class="reading-block" id="p-95fa88ac94c"><span class="anchor-alias" id="p-90ce7df0165" data-alias-for="p-95fa88ac94c" data-alias-scope="paragraph"></span><p>Jiang参与的Digital Cousins研究发表于CoRL 2024，提出构造具有相似几何和语义<a class="auto-entity-link" href="../../entry/88d3657a81b4f0/">可供性</a>的仿真场景，而非必须逐件精确复制现实。其ACDC流程从输入图像提取对象信息，匹配资产并构成可交互的场景，用一组相似环境训练策略。<a href="https://digital-cousins.github.io/">Digital Cousins原作者项目</a>。</p>
 </div>
-<div class="reading-block" id="p-6f8a658e3c5"><p>“数字孪生”追求对应关系的精确，“数字表亲”更重视能支持相似行动的变化。例如，训练开柜门时，门与把手的几何、关节及空间关系可能比纹理逐像素一致更重要。多个类似场景能够让策略接触变化，减少仅适应某个精确副本的风险。</p>
+<div class="reading-block" id="p-6f8a658e3c5"><p>“<a class="auto-entity-link" href="../../entry/bebd55213052c1/">数字孪生</a>”追求对应关系的精确，“数字表亲”更重视能支持相似行动的变化。例如，训练开柜门时，门与把手的几何、关节及空间关系可能比纹理逐像素一致更重要。多个类似场景能够让策略接触变化，减少仅适应某个精确副本的风险。</p>
 </div>
 <div class="reading-block" id="p-dcfbed0b6d3"><p>这种思路并不取消物理精度。若生成资产的关节、接触或尺寸不能支持任务，相似外观也不能挽救执行。研究的关键是决定哪些属性必须保留、哪些变化可以扩大训练分布。作者通过柜门等任务评价了这一方法在相应设置中的效果。</p>
 </div>
@@ -63,7 +63,7 @@
 </div>
 <div class="reading-block" id="p-cb15632ec68"><p>这种设计与把全部历史放进不断变长的注意力缓存不同。固定规模的快速状态能够降低历史增长带来的推理负担，也意味着过去信息经过压缩，未必能逐项无损取回。项目通过序列训练、分段反向传播与门控连接学习这种记忆方式，并报告长任务和示例条件化能力。性能结论属于作者给定的任务、基线和设备设置。</p>
 </div>
-<div class="reading-block" id="p-cdabc4576fb"><p>上下文示范为当前任务提供信息，交互纠正则利用执行中的新反馈。Jiang参与的I3L研究交互纠正，T2-z则在世界模型中优化环境潜变量。任务状态、策略与环境表示分别成为适应的对象，呈现不同的学习路径。</p>
+<div class="reading-block" id="p-cdabc4576fb"><p>上下文示范为当前任务提供信息，交互纠正则利用执行中的新反馈。Jiang参与的I3L研究交互纠正，T2-z则在<a class="auto-entity-link" href="../../entry/8d2a41f6c73b90/">世界模型</a>中优化环境潜变量。任务状态、策略与环境表示分别成为适应的对象，呈现不同的学习路径。</p>
 </div>
 <h2 id="h-582881e4954" data-heading><span class="anchor-alias" id="p-3d80346637b" data-alias-for="h-582881e4954" data-alias-scope="section"></span><span class="anchor-alias" id="p-6985e2c72c5" data-alias-for="h-582881e4954" data-alias-scope="section"></span><span class="anchor-alias" id="s-9" data-alias-for="h-582881e4954"></span><span class="heading-chinese">九、贡献与评估问题</span></h2>
 <div class="reading-block" id="p-45e922ca4e5"><p>Jiang的研究通过具体机制连接任务表达、经验组织、环境生成与身体控制。目标如何给出、规则如何执行、经验如何保存和利用纠正，为游戏与AI4PG提供了分析维度。技能库、策略权重与上下文状态，分别承担不同的能力存储任务。</p>

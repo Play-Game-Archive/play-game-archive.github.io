@@ -8,7 +8,7 @@
 <div class="reading-block" id="p-c88f816de66"><span class="anchor-alias" id="p-85ee17e5f37" data-alias-for="p-c88f816de66" data-alias-scope="paragraph"></span><p>2013年的深度Q网络研究用卷积神经网络处理游戏像素输入，以经验回放等办法训练动作价值估计器。它的重要性在于连接感知表示与强化学习。网络架构与主要设置跨游戏复用，仍然可以为不同游戏分别训练参数。比较研究结果时，必须看清游戏版本、观察形式、训练数据量和对手条件。 <a href="https://arxiv.org/abs/1312.5602">沃洛季米尔·姆尼赫（Volodymyr Mnih）等，2013</a></p>
 </div>
 <h2 id="h-d8daeb2272e" data-heading><span class="anchor-alias" id="s-2" data-alias-for="h-d8daeb2272e"></span><span class="heading-chinese">状态、动作、奖励与回报</span></h2>
-<div class="reading-block" id="p-08a1326d041"><p>常见形式化工具是马尔可夫决策过程。一个状态概括预测下一步所需的相关信息，动作影响状态转移，环境同时提供奖励。马尔可夫性要求：给定当前状态与动作后，预测下一状态不再需要额外的过去历史。如果输入只有一张截图，速度或被遮挡物体的位置未必能从中确定，因此观察不一定就是完整状态。 <a href="http://incompleteideas.net/book/RLbook2020.pdf">Sutton与Barto，2018，第3章</a></p>
+<div class="reading-block" id="p-08a1326d041"><p>常见<a class="auto-entity-link" href="../../entry/7268a02e24f554/">形式化</a>工具是马尔可夫决策过程。一个状态概括预测下一步所需的相关信息，动作影响状态转移，环境同时提供奖励。马尔可夫性要求：给定当前状态与动作后，预测下一状态不再需要额外的过去历史。如果输入只有一张截图，速度或被遮挡物体的位置未必能从中确定，因此观察不一定就是完整状态。 <a href="http://incompleteideas.net/book/RLbook2020.pdf">Sutton与Barto，2018，第3章</a></p>
 </div>
 <div class="reading-block" id="p-9c422ee8c7f"><p>策略规定行动者在状态或已有信息下怎样选择动作，可以是确定规则，也可以是动作的概率分布。价值函数评估遵循某个策略之后的预期回报；动作价值函数进一步区分当前先采取哪个动作。一个数值高的动作，不一定马上产生高奖励，它也可能把代理带到未来更有利的位置。区分奖励和价值，是理解长期决策的基础。</p>
 </div>
@@ -54,7 +54,7 @@
 </div>
 <div class="reading-block" id="p-c8d9ac1cce2"><p>模仿学习利用示范中的动作或轨迹，监督学习通常拥有输入对应的目标输出；强化学习的奖励经常只评价结果好坏，不直接给出每一步正确动作。实际系统可以先从示范起步，再通过奖励继续改进。组合时应明确哪一阶段使用何种信号，否则容易把人类提供的策略知识误记成完全从零探索获得。</p>
 </div>
-<div class="reading-block" id="p-d8298131fc2"><p>行为树和规则通常直接规定条件下的控制流程，强化学习则能够从多次经验中改变选择倾向。学习得到的策略可以成为行为树中的一个动作模块，手工逻辑也可以限制其可用动作。这样的问题不在于哪种方法在名称上更先进，而在于哪些行为需要稳定的作者控制，哪些部分值得交给数据和反馈调整。</p>
+<div class="reading-block" id="p-d8298131fc2"><p><a class="auto-entity-link" href="../../entry/07a1cefc5d5b4f/">行为树</a>和规则通常直接规定条件下的控制流程，强化学习则能够从多次经验中改变选择倾向。学习得到的策略可以成为行为树中的一个动作模块，手工逻辑也可以限制其可用动作。这样的问题不在于哪种方法在名称上更先进，而在于哪些行为需要稳定的作者控制，哪些部分值得交给数据和反馈调整。</p>
 </div>
 <h2 id="h-534f7fc9c25" data-heading><span class="anchor-alias" id="p-9448d9d06f8" data-alias-for="h-534f7fc9c25" data-alias-scope="section"></span><span class="anchor-alias" id="p-e6a6ab7430a" data-alias-for="h-534f7fc9c25" data-alias-scope="section"></span><span class="anchor-alias" id="p-5391a8f159e" data-alias-for="h-534f7fc9c25" data-alias-scope="section"></span><span class="anchor-alias" id="s-7" data-alias-for="h-534f7fc9c25"></span><span class="heading-chinese">游戏设计中的实际用途</span></h2>
 <div class="reading-block" id="p-977ffc8ca1b"><p>强化学习根据任务定义承担不同工作：对战代理优化竞争表现，测试代理寻找卡关或越界，动作控制器兼顾目标与平稳运动。奖励、观察与行动空间的安排，决定了学习怎样进入制作流程和玩家体验。</p>
@@ -82,6 +82,6 @@
 <div class="reading-block" id="p-1461f16c3b7"><span class="anchor-alias" id="p-a11c8527d1a" data-alias-for="p-1461f16c3b7" data-alias-scope="paragraph"></span><ol>
 <li>Sutton, Richard S., and Andrew G. Barto. <em><a href="http://incompleteideas.net/book/RLbook2020.pdf">Reinforcement Learning: An Introduction</a></em>. 2nd ed. MIT Press, 2018. 2020 printing.</li>
 <li>Watkins, Christopher J. C. H., and Peter Dayan. “<a href="https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf">Q-Learning</a>.” <em class="em-title">Machine Learning</em> 8 (1992): 279–292.</li>
-<li>Mnih, Volodymyr, Koray Kavukcuoglu, David Silver, et al. “<a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning</a>.”arXiv:1312.5602, 2013.</li>
+<li>Mnih, Volodymyr, Koray Kavukcuoglu, <a class="auto-entity-link" href="../../entry/4f26d9ccb42e33/">David Silver</a>, et al. “<a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning</a>.”arXiv:1312.5602, 2013.</li>
 </ol>
 </div></article><section class="related graph-section" id="related" data-heading><h2>关系图谱</h2><div class="local-library-graph" data-library-graph data-graph-root="7bc32a87e18df9"></div></section></main></div><footer class="archive-footer"><p><a href="mailto:ivanhughyifanhu@gmail.com">ivanhughyifanhu@gmail.com</a><span aria-hidden="true"> · </span><a href="https://ivanyifanhu.github.io/" target="_blank" rel="noopener noreferrer">个人网页</a></p><p><a class="archive-license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer"><img src="../../assets/cc-by-nc-sa-4.0.png" alt="CC BY-NC-SA 4.0" width="80" height="28">馆方原创内容：CC BY-NC-SA 4.0</a><span>；第三方内容依原许可，其他权利由各权利人保留 · All other rights reserved.</span></p></footer></body></html>

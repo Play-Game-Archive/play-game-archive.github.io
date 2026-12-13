@@ -7,11 +7,11 @@
 <div class="reading-block" id="p-c03882f57ba"><p>他的论文围绕程序正确性、修改指令、失败反馈和持续规则遵守展开。程序语言方法规定行为要求，机器学习形成候选，交互系统则通过执行与反馈检验这些候选，构成一组相互联系的研究问题。</p>
 </div>
 <h2 id="h-a29127e0e6c" data-heading><span class="anchor-alias" id="h-f9781ee50bd" data-alias-for="h-a29127e0e6c" data-alias-scope="heading"></span><span class="anchor-alias" id="s-2" data-alias-for="h-a29127e0e6c"></span><span class="heading-chinese">二、Reflexion的问题：让失败留下作用</span></h2>
-<div class="reading-block" id="p-8d26c4ba2ef"><span class="anchor-alias" id="p-3a147cb6c78" data-alias-for="p-8d26c4ba2ef" data-alias-scope="paragraph"></span><p>2023年Reflexion以语言反馈组织代理的重复尝试。诺亚·希恩在采用的arXiv 2303.11366v4中列第一位作者，题名页同时列费代里科·卡萨诺（Federico Cassano）、爱德华·伯曼（Edward Berman）、阿什温·戈皮纳特（Ashwin Gopinath）、卡尔蒂克·纳拉西姆汉（Karthik Narasimhan）和姚顺雨（Shunyu Yao）。作者网站列表与其他出版版本保留了不同署名，引用可以据具体版本对应。<a href="https://arxiv.org/abs/2303.11366v4">v4原文</a></p>
+<div class="reading-block" id="p-8d26c4ba2ef"><span class="anchor-alias" id="p-3a147cb6c78" data-alias-for="p-8d26c4ba2ef" data-alias-scope="paragraph"></span><p>2023年Reflexion以<a class="auto-entity-link" href="../../entry/8b4aaf01233a29/">语言反馈</a>组织代理的重复尝试。诺亚·希恩在采用的arXiv 2303.11366v4中列第一位作者，题名页同时列<a class="auto-entity-link" href="../../entry/f2f2b992593609/">费代里科·卡萨诺</a>（Federico Cassano）、<a class="auto-entity-link" href="../../entry/1d6642a771d240/">爱德华·伯曼</a>（Edward Berman）、<a class="auto-entity-link" href="../../entry/06ff2c3863ca7f/">阿什温·戈皮纳特</a>（Ashwin Gopinath）、<a class="auto-entity-link" href="../../entry/6788a7245712ec/">卡尔蒂克·纳拉西姆汉</a>（Karthik Narasimhan）和<a class="auto-entity-link" href="../../entry/2130f2896396dd/">姚顺雨</a>（Shunyu Yao）。作者网站列表与其他出版版本保留了不同署名，引用可以据具体版本对应。<a href="https://arxiv.org/abs/2303.11366v4">v4原文</a></p>
 </div>
 <div class="reading-block" id="p-6e77c42ccff"><span class="anchor-alias" id="p-fe6576eb270" data-alias-for="p-6e77c42ccff" data-alias-scope="paragraph"></span><p>方法所面对的困难，是代理在失败后可能重新犯同样的错误。只给下一轮更多采样机会，未必使先前经验发生作用；直接用梯度训练大型模型，又需要另一种数据和计算条件。Reflexion转而把结果写成可加入后续上下文的文字经验，让行为在不更新基础模型权重时发生改变。</p>
 </div>
-<div class="reading-block" id="p-8a17c7bc4b9"><p>这一机制中的“学习”发生在系统使用的记忆里。代理保留对前次轨迹的解释，再根据这些解释选择后续动作。它与传统强化学习共享利用反馈改进策略的目标，但实现方式不同。verbal reinforcement指利用语言反馈组织下一次尝试的机制。</p>
+<div class="reading-block" id="p-8a17c7bc4b9"><p>这一机制中的“学习”发生在系统使用的记忆里。代理保留对前次轨迹的解释，再根据这些解释选择后续动作。它与传统<a class="auto-entity-link" href="../../entry/7bc32a87e18df9/">强化学习</a>共享利用反馈改进策略的目标，但实现方式不同。verbal reinforcement指利用语言反馈组织下一次尝试的机制。</p>
 </div>
 <h2 id="h-4118613de1d" data-heading><span class="anchor-alias" id="s-3" data-alias-for="h-4118613de1d"></span><span class="heading-chinese">三、行动者、评价者与反思模块</span></h2>
 <div class="reading-block" id="p-b35fc575d6f"><span class="anchor-alias" id="p-ba0bd82ad02" data-alias-for="p-b35fc575d6f" data-alias-scope="paragraph"></span><p>Reflexion将行为生成、结果评价和反思分为不同角色。行动者产生推理和动作，评价者根据任务确定结果，自我反思模块分析轨迹与反馈，生成下一轮可用的建议。三者可以调用语言模型，也可以使用外部检查或启发式，因此不是三个天然可靠、相互独立的心智。</p>
@@ -60,7 +60,7 @@
 </div>
 <div class="reading-block" id="p-66e835d6b6a"><p>这将关注点从单次回答移向交互过程。用户可能逐步补充要求，工具可能返回需要继续处理的信息，代理还要判断哪些动作符合规则。它不只要“知道答案”，还要保持状态、选择工具并正确完成实际改变。</p>
 </div>
-<div class="reading-block" id="p-cd41e3cae81"><p>重复试验呈现同一代理在相近任务中的稳定性。成功与失败的分布，能够揭示环境变化、随机性和行动选择怎样影响表现。论文通过多次运行，把演示中的能力进一步放到可靠性的尺度上考察。</p>
+<div class="reading-block" id="p-cd41e3cae81"><p>重复试验呈现同一代理在相近任务中的稳定性。成功与失败的分布，能够揭示环境变化、<a class="auto-entity-link" href="../../entry/4e501af3f87c32/">随机性</a>和行动选择怎样影响表现。论文通过多次运行，把演示中的能力进一步放到可靠性的尺度上考察。</p>
 </div>
 <h2 id="h-df559d23df0" data-heading><span class="anchor-alias" id="p-d553eccc5ac" data-alias-for="h-df559d23df0" data-alias-scope="section"></span><span class="anchor-alias" id="s-10" data-alias-for="h-df559d23df0"></span><span class="heading-chinese">十、工具制作与系统工程</span></h2>
 <div class="reading-block" id="p-e9430884a33"><p>希恩还开发了网页检索、Git搜索、命令行辅助与公共API网络等原型。它们将模型连接到实际工作流，以不同接口探索资料发现、工具调用和程序操作，也呈现了其从语言反馈延伸到智能体基础设施的兴趣。</p>

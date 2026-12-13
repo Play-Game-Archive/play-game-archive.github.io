@@ -7,12 +7,12 @@
 <h2 id="h-a6c2633b4b5" data-heading><span class="anchor-alias" id="s-2" data-alias-for="h-a6c2633b4b5"></span><span class="heading-chinese">二、TIA芯片、“追逐光束”与硬件约束</span></h2>
 <div class="reading-block" id="p-be3b20f85bd"><p>雅达利2600在计算史与媒介研究中最具代表性的物质条件，来自其极度节俭的内存与显示架构。受1970年代中期RAM价格高昂所限，主机总内存仅有128字节，不足以在内存中存储整帧屏幕像素；定制TIA芯片仅能保存一条水平扫描线的图形状态（包含20位低分辨率“场地”背景、两个8位玩家精灵、两枚1位导弹与1个1位球体）。[2]</p>
 </div>
-<div class="reading-block" id="p-6316a7e6768"><p>这意味着开发者无法像现代图形系统那样向帧缓冲写入二维图像，而必须编写“显示核心（display kernel）”，让MOS6507处理器在CRT电视电子束扫过每一条水平线的间隙——每条扫描线仅有76个处理器时钟周期，其中电子束折返的水平消隐期（horizontal blank）仅22个周期——实时改写TIA寄存器中的颜色、位置与图样。[2]尼克·蒙特福特（Nick Montfort）与伊恩·博格斯特（Ian Bogost）在《追逐光束》（<em class="em-title">Racing the Beam</em>，2009）中将这种编程方式概括为“与电子束赛跑”。</p>
+<div class="reading-block" id="p-6316a7e6768"><p>这意味着开发者无法像现代图形系统那样向帧缓冲写入二维图像，而必须编写“显示核心（display kernel）”，让MOS6507处理器在CRT电视电子束扫过每一条水平线的间隙——每条扫描线仅有76个处理器时钟周期，其中电子束折返的水平消隐期（horizontal blank）仅22个周期——实时改写TIA寄存器中的颜色、位置与图样。[2]<a class="auto-entity-link" href="../../entry/9db283cf408119/">尼克·蒙特福特</a>（Nick Montfort）与<a class="auto-entity-link" href="../../entry/100142fbfe3ecb/">伊恩·博格斯特</a>（Ian Bogost）在《追逐光束》（<em class="em-title">Racing the Beam</em>，2009）中将这种编程方式概括为“与电子束赛跑”。</p>
 </div>
 <h2 id="h-dac5b4b8e2d" data-heading><span class="anchor-alias" id="s-3" data-alias-for="h-dac5b4b8e2d"></span><span class="heading-chinese">三、硬件限制如何转化为视觉与玩法形式</span></h2>
 <div class="reading-block" id="p-5f0dbd853ea"><p>正是TIA逐行扫描的苛刻约束，深刻塑造了1977至1980年代初一大批经典游戏的视觉文法。例如，拉里·卡普兰（Larry Kaplan）1977年首发作品《海空大战（<em class="em-title">Air-Sea Battle</em>）》将敌机与舰艇按严格分层的水平横排排布，使程序得以在行间迅速切换寄存器数据；动视（Activision）开发者史蒂夫·卡特赖特（Steve Cartwright）1982年的《谷仓风暴（<em class="em-title">Barnstorming</em>）》则利用逐行变色的水平色带构筑出层次丰富的落日地平线与云影。[2][3]</p>
 </div>
-<div class="reading-block" id="p-217e1e84a74"><p>与此同时，开发者不断发掘硬件文档之外的边缘技巧：通过隔帧交替绘制精灵实现多角色同屏（伴随经典的CRT闪烁现象），借卡带内嵌的存储体切换（bank switching）突破原本4KB寻址上限，或借助电子束余辉在低分辨率下营造柔和的色彩过渡。这些实践表明，硬件平台并非消极中立的容器，其电路时序与物理媒介特性直接构成了创作表达的语法。</p>
+<div class="reading-block" id="p-217e1e84a74"><p>与此同时，开发者不断发掘硬件文档之外的边缘技巧：通过隔帧交替绘制精灵实现多角色同屏（伴随经典的CRT闪烁现象），借卡带内嵌的存储体切换（bank switching）突破原本4KB寻址上限，或借助电子束余辉在低分辨率下营造柔和的色彩过渡。这些实践表明，硬件平台并非消极中立的容器，其电路时序与<a class="auto-entity-link" href="../../entry/107839cc83974a/">物理媒介</a>特性直接构成了创作表达的语法。</p>
 </div>
 <h2 id="h-daa1ba6e7f2" data-heading><span class="anchor-alias" id="s-4" data-alias-for="h-daa1ba6e7f2"></span><span class="heading-chinese">四、平台研究与游戏媒介物质性</span></h2>
 <div class="reading-block" id="p-dc2a39d52a4"><p>在游戏研究与媒体考古学领域，雅达利2600成为“平台研究（Platform Studies）”方法论的开篇范本。[2]通过同时追踪硅片逻辑、CRT显像管物理特性、卡带制造工业、第三方发行制度（如1979年动视的创立）以及《冒险（<em class="em-title">Adventure</em>）》、《亚尔的复仇（<em class="em-title">Yars’ Revenge</em>）》、《吃豆人（<em class="em-title">Pac-Man</em>）》移植版等具体作品的代码实现，研究者得以打通底层硬件机制与上层文化美学之间的隔阂，也使这台1977年的家用主机在当代独立艺术、芯片音乐与复古自制游戏（homebrew）社群中持续焕发活力。</p>
@@ -20,7 +20,7 @@
 <h2 id="h-1184d9947b1" data-heading><span class="anchor-alias" id="s-5" data-alias-for="h-1184d9947b1"></span><span class="heading-chinese">参考文献</span></h2>
 <div class="reading-block" id="p-6993444cb43"><ol>
 <li>Atari. “<a href="https://atari.com/pages/history">History</a>.”Official Corporate History. Accessed December 2, 2026.</li>
-<li>Montfort, Nick, and Ian Bogost. <em class="em-title">Racing the Beam: The Atari Video Computer System</em>. Cambridge, MA: The MIT Press, 2009.</li>
-<li>Bogost, Ian. <em class="em-title">Play Anything: The Pleasure of Limits, the Uses of Boredom, and the Secret of Games</em>. New York: Basic Books, 2016, Conclusion (“Living with Things”).</li>
+<li>Montfort, Nick, and Ian Bogost. <em class="em-title">Racing the Beam: The Atari Video Computer System</em>. Cambridge, MA: <a class="auto-entity-link" href="../../entry/d71fe0818b0a88/">The MIT Press</a>, 2009.</li>
+<li>Bogost, Ian. <em class="em-title">Play Anything: The Pleasure of Limits, the Uses of Boredom, and the Secret of Games</em>. New York: <a class="auto-entity-link" href="../../entry/096f81a7c0e441/">Basic Books</a>, 2016, Conclusion (“Living with Things”).</li>
 </ol>
 </div></article><section class="related graph-section" id="related" data-heading><h2>关系图谱</h2><div class="local-library-graph" data-library-graph data-graph-root="5c2bd762cfcc57"></div></section></main></div><footer class="archive-footer"><p><a href="mailto:ivanhughyifanhu@gmail.com">ivanhughyifanhu@gmail.com</a><span aria-hidden="true"> · </span><a href="https://ivanyifanhu.github.io/" target="_blank" rel="noopener noreferrer">个人网页</a></p><p><a class="archive-license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer"><img src="../../assets/cc-by-nc-sa-4.0.png" alt="CC BY-NC-SA 4.0" width="80" height="28">馆方原创内容：CC BY-NC-SA 4.0</a><span>；第三方内容依原许可，其他权利由各权利人保留 · All other rights reserved.</span></p></footer></body></html>

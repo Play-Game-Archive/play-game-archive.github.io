@@ -26,12 +26,12 @@
 </div>
 <div class="reading-block" id="p-3f4537b868c"><span class="anchor-alias" id="p-65c7ad989c2" data-alias-for="p-3f4537b868c" data-alias-scope="paragraph"></span><p>例如，父节点已经访问一百次。行动甲访问二十五次、胜十五次，平均值为0.6；行动乙访问四次、胜三次，平均值为0.75。取探索常数1.4，甲的选择分数约为1.201，乙约为2.252。较少的访问使乙得到更高的探索加成，算法因而优先收集关于它的新信息。选择分数综合利用与探索两项作用。</p>
 </div>
-<div class="reading-block" id="p-0f47e71bc3d"><p>若这次模拟乙失败，乙的记录变为五次中胜三次，平均值降为0.6，访问数增加又会降低其探索奖励。随着迭代继续，统计量与搜索分配会共同变化。这里的胜率只是当前采样过程下的估计，还会受到后续行动选择、对手模型和随机性影响。用一个很小样本的高均值直接下结论，正是探索项试图纠正的问题之一。</p>
+<div class="reading-block" id="p-0f47e71bc3d"><p>若这次模拟乙失败，乙的记录变为五次中胜三次，平均值降为0.6，访问数增加又会降低其探索奖励。随着迭代继续，统计量与搜索分配会共同变化。这里的胜率只是当前采样过程下的估计，还会受到后续行动选择、对手模型和<a class="auto-entity-link" href="../../entry/4e501af3f87c32/">随机性</a>影响。用一个很小样本的高均值直接下结论，正是探索项试图纠正的问题之一。</p>
 </div>
 <h2 id="h-85337781f36" data-heading><span class="anchor-alias" id="p-17163351c97" data-alias-for="h-85337781f36" data-alias-scope="section"></span><span class="anchor-alias" id="p-ac8305902e6" data-alias-for="h-85337781f36" data-alias-scope="section"></span><span class="anchor-alias" id="p-db943e50ae4" data-alias-for="h-85337781f36" data-alias-scope="section"></span><span class="anchor-alias" id="s-4" data-alias-for="h-85337781f36"></span><span class="heading-chinese">搜索中的探索与最终行动</span></h2>
 <div class="reading-block" id="p-f100b852194"><p>搜索阶段的选择规则与最终落子规则承担不同任务。搜索时选择某条分支，可以是为了了解它；真正执行动作时，则需要依据累计证据作决定。程序可以选根部访问最多的分支，也可以按经验价值或其他准则决定。若直接把含有探索奖励的最高分当作最终行动，就可能在时间结束时选择一个仍然主要因未知而得到高分的动作。</p>
 </div>
-<div class="reading-block" id="p-886784ddc6e"><p>树搜索在内部模型中模拟多种选择，以计算预算换取决策信息；模拟的有效性取决于模型准确度。强化学习则从真实交互或模型经验中改进策略和价值，使学习结果能够跨局面复用。两者结合时，搜索与学习分别承担即时推演和经验积累。</p>
+<div class="reading-block" id="p-886784ddc6e"><p>树搜索在内部模型中模拟多种选择，以计算预算换取决策信息；模拟的有效性取决于模型准确度。<a class="auto-entity-link" href="../../entry/7bc32a87e18df9/">强化学习</a>则从真实交互或模型经验中改进策略和价值，使学习结果能够跨局面复用。两者结合时，搜索与学习分别承担即时推演和经验积累。</p>
 </div>
 <div class="reading-block" id="p-eb404237aca"><p>UCT论文在有限时域或满足相应条件的折扣决策问题中，分析了随着采样增加的性质。这类渐近结论说明预算不断增加时的方向。树的深度、分支数、回报差距和危险分支出现概率，都会影响实际需要的样本数量。有限预算下的性能必须另外检验。 <a href="https://aima.eecs.berkeley.edu/~russell/classes/cs294/s11/readings/Kocsis%2BSzepesvari%3A2006.pdf">Kocsis与Szepesvári，2006</a></p>
 </div>
@@ -42,7 +42,7 @@
 <div class="reading-block" id="p-95f09bf5ef3"><p>扩展策略可以随计算预算增加，逐步开放更多候选行动。行动排序影响哪些选择先得到搜索资源，因此记录各类行动进入搜索的机会，可以说明这一策略怎样改变结果。</p>
 </div>
 <h2 id="h-51db35c0f67" data-heading><span class="anchor-alias" id="p-daeeaa64747" data-alias-for="h-51db35c0f67" data-alias-scope="section"></span><span class="anchor-alias" id="s-5" data-alias-for="h-51db35c0f67"></span><span class="heading-chinese">与其他搜索和学习方法的关系</span></h2>
-<div class="reading-block" id="p-6d3628e385c"><p>极小化极大搜索把对手的最优应对明确放进递归关系，常与剪枝、局面评价和固定深度结合；蒙特卡洛树搜索主要依据采样结果分配扩展。两者都能加入领域知识，也都可能使用启发式估值。具体游戏的信息结构与预算，决定了不同搜索方法的使用方式。</p>
+<div class="reading-block" id="p-6d3628e385c"><p><a class="auto-entity-link" href="../../entry/60e41461357d7b/">极小化极大搜索</a>把对手的最优应对明确放进递归关系，常与剪枝、局面评价和固定深度结合；蒙特卡洛树搜索主要依据采样结果分配扩展。两者都能加入领域知识，也都可能使用启发式估值。具体游戏的信息结构与预算，决定了不同搜索方法的使用方式。</p>
 </div>
 <div class="reading-block" id="p-bdd0d0ad787"><p>宽度优先或固定深度展开提供较均匀的结构覆盖，而蒙特卡洛树搜索有意形成不均匀树。其优势在于能把更多计算投入当前看来有希望或尚不确定的部分，代价是可能对罕见但致命的后果认识不足。某一动作如果大部分随机续局都获胜，却存在对手容易找到的唯一反击，平均采样可能高估它。对抗性决策尤其需要关注这种陷阱。</p>
 </div>

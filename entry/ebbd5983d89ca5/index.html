@@ -2,7 +2,7 @@
 </section><h2 id="h-1695fd92587" data-heading><span class="anchor-alias" id="s-1" data-alias-for="h-1695fd92587"></span><span class="heading-chinese">从展示样例到研究生成空间</span></h2>
 <div class="reading-block" id="p-2ee1343b1cd"><p>一套生成器可以迅速输出大量不同文件，却让玩家反复经历同一种取舍；也可以展示几张出色作品，实际运行时却经常失败。生成数量、速度和精选结果各自提供信息，但都不足以单独描述系统的风格与变化范围。表达范围分析把研究对象扩展到一组输出及其形成条件，使这些差别能够被检查。</p>
 </div>
-<div class="reading-block" id="p-5be427a51b8"><span class="anchor-alias" id="p-bac35bd96f5" data-alias-for="p-5be427a51b8" data-alias-scope="paragraph"></span><p>吉莉安·史密斯（Gillian Smith）与吉姆·怀特黑德（Jim Whitehead）在2010年以Launchpad平台游戏关卡生成器提出这一方法：确定比较指标，大量生成并测量内容，可视化分布，再观察参数改变的影响。他们使用线性程度与宽容度等指标，并通过二维直方图研究常见区域和空缺。这是一种面向生成器理解与设计的方法，并非给所有游戏排定优劣的统一量表。<a href="https://www.pcgworkshop.com/archive/smith2010analyzing.pdf">吉莉安·史密斯与吉姆·怀特黑德，2010，第1–4节</a></p>
+<div class="reading-block" id="p-5be427a51b8"><span class="anchor-alias" id="p-bac35bd96f5" data-alias-for="p-5be427a51b8" data-alias-scope="paragraph"></span><p><a class="auto-entity-link" href="../../entry/b7cea904c054a5/">吉莉安·史密斯</a>（Gillian Smith）与<a class="auto-entity-link" href="../../entry/ef0915c13866cf/">吉姆·怀特黑德</a>（Jim Whitehead）在2010年以Launchpad平台游戏关卡生成器提出这一方法：确定比较指标，大量生成并测量内容，可视化分布，再观察参数改变的影响。他们使用线性程度与宽容度等指标，并通过二维直方图研究常见区域和空缺。这是一种面向生成器理解与设计的方法，并非给所有游戏排定优劣的统一量表。<a href="https://www.pcgworkshop.com/archive/smith2010analyzing.pdf">吉莉安·史密斯与吉姆·怀特黑德，2010，第1–4节</a></p>
 </div>
 <div class="reading-block" id="p-f5cee680d91"><p>“表达”在这里也不必指人物表达情感或作品传达思想。它首先指生成系统可实现的形式与关系。地图可以在空间连接上富于变化，语言生成器可以在主题和叙述结构上呈现倾向，创作界面则可以使一部分可能结果容易到达、另一部分几乎不可到达。具体研究需要先说明，自己关心的是哪一种变化。</p>
 </div>
@@ -61,14 +61,14 @@
 <h2 id="h-4fa985f3312" data-heading><span class="anchor-alias" id="p-0598d4f9649" data-alias-for="h-4fa985f3312" data-alias-scope="section"></span><span class="anchor-alias" id="s-8" data-alias-for="h-4fa985f3312"></span><span class="heading-chinese">控制参数与因果解释</span></h2>
 <div class="reading-block" id="p-99ac582a0bf"><span class="anchor-alias" id="p-f9eb9049e99" data-alias-for="p-99ac582a0bf" data-alias-scope="paragraph"></span><p>参数分析同时涉及输出变化及其可理解、可利用的程度。一个“难度”参数可能一并改变长度、资源和敌人密度，最终分数因而汇集了多种变化。逐步改变单一参数，再考察参数之间的交互，能够揭示控制项与实际内容属性之间的关系。</p>
 </div>
-<div class="reading-block" id="p-edc1715c7d7"><p>使用同一种子比较参数组，有时有助于减少无关变化，却并非普遍保证。参数改变可能让程序进入不同分支，使后续随机调用完全错开；这时“同种子”不再意味着两个结果只相差一个设计因素。程序记录和中间状态能够帮助判断比较是否保持了预想的对应。</p>
+<div class="reading-block" id="p-edc1715c7d7"><p>使用同一种子比较参数组，有时有助于减少无关变化，却并非普遍保证。参数改变可能让程序进入不同分支，使后续随机调用完全错开；这时“同种子”不再意味着两个结果只相差一个设计因素。程序记录和<a class="auto-entity-link" href="../../entry/e1e3636e3c8163/">中间状态</a>能够帮助判断比较是否保持了预想的对应。</p>
 </div>
 <div class="reading-block" id="p-46a75e2b3a6"><p>交互生成包含往返调整：用户依据已见结果改变输入，系统又可能随用户行动更新状态。记录输入顺序、系统变化与对照条件，能够呈现这种关系，并解释提示与结果之间的联系怎样形成。</p>
 </div>
 <h2 id="h-f67cc487414" data-heading><span class="anchor-alias" id="s-9" data-alias-for="h-f67cc487414"></span><span class="heading-chinese">数值、解释与人的参与</span></h2>
-<div class="reading-block" id="p-cbd6ebb8eb7"><span class="anchor-alias" id="p-ae9e0defe7c" data-alias-for="p-cbd6ebb8eb7" data-alias-scope="paragraph"></span><p>约西亚·布歇（Josiah Boucher）、吉莉安·史密斯与尤努斯·多安·泰利埃尔（Yunus Doğan Telliel）提出一个扩展分类，用五组维度描述ERA方法：内容无关与语义、定量与定性、产物与过程、客观与主观、自动与人工。其目的在于扩大可讨论的方法范围，尤其是把生成式AI和交互过程纳入考察。这些维度可以交叉组合，不构成从“低级”到“高级”的排序。<a href="https://ceur-ws.org/Vol-3926/paper9.pdf">约西亚·布歇、吉莉安·史密斯与尤努斯·多安·泰利埃尔，2025，第3–6节</a></p>
+<div class="reading-block" id="p-cbd6ebb8eb7"><span class="anchor-alias" id="p-ae9e0defe7c" data-alias-for="p-cbd6ebb8eb7" data-alias-scope="paragraph"></span><p>约西亚·布歇（Josiah Boucher）、吉莉安·史密斯与<a class="auto-entity-link" href="../../entry/48f12f832025d3/">尤努斯·多安·泰利埃尔</a>（Yunus Doğan Telliel）提出一个扩展分类，用五组维度描述ERA方法：内容无关与语义、定量与定性、产物与过程、客观与主观、自动与人工。其目的在于扩大可讨论的方法范围，尤其是把生成式AI和交互过程纳入考察。这些维度可以交叉组合，不构成从“低级”到“高级”的排序。<a href="https://ceur-ws.org/Vol-3926/paper9.pdf">约西亚·布歇、吉莉安·史密斯与尤努斯·多安·泰利埃尔，2025，第3–6节</a></p>
 </div>
-<div class="reading-block" id="p-35ae8566799"><p>定量不自动等于客观，自动化也不自动排除人的解释。一个人工设定权重的数值可以包含主观取舍；一个自动分类器可能依赖人工标签和训练资料。反过来，人工阅读也可以依据公开的分类规则进行。分析需要写出判断发生在哪里，谁参与判断，不同判断者的分歧怎样保留或处理。</p>
+<div class="reading-block" id="p-35ae8566799"><p>定量不自动等于客观，<a class="auto-entity-link" href="../../entry/b232170a175526/">自动化</a>也不自动排除人的解释。一个人工设定权重的数值可以包含主观取舍；一个自动分类器可能依赖人工标签和训练资料。反过来，人工阅读也可以依据公开的分类规则进行。分析需要写出判断发生在哪里，谁参与判断，不同判断者的分歧怎样保留或处理。</p>
 </div>
 <div class="reading-block" id="p-3003fdef60e"><span class="anchor-alias" id="p-240440ee204" data-alias-for="p-3003fdef60e" data-alias-scope="paragraph"></span><p>同一空间形状在潜行、竞速和叙事探索中承担不同作用，相同文本主题也能表达不同立场。词频与图块特征覆盖形式的部分方面，语义指标则进一步解释意义关系，并通过具体语境和材料检验其可靠性。</p>
 </div>
@@ -98,7 +98,7 @@
 <li>Smith, Gillian, and Jim Whitehead. “<a href="https://www.pcgworkshop.com/archive/smith2010analyzing.pdf">Analyzing the Expressive Range of a Level Generator</a>.” In <em class="em-title">Proceedings of the 2010 Workshop on Procedural Content Generation in Games</em>, 1–7. 2010.</li>
 <li>Summerville, Adam. “<a href="https://doi.org/10.1609/aiide.v14i1.13012">Expanding Expressive Range: Evaluation Methodologies for Procedural Content Generation</a>.” <em class="em-title">Proceedings of the AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment</em> 14, no. 1 (2018): 116–122.</li>
 <li>Boucher, Josiah, Gillian Smith, and Yunus Doğan Telliel. “<a href="../../entry/5239546704792d/">Axes of Characterizing Generative Systems: A Taxonomy of Approaches to Expressive Range Analysis</a>.” <em class="em-title">CEUR Workshop Proceedings</em> 3926 (2025). Presented at EXAG 2024.</li>
-<li>Togelius, Julian, Noor Shaker, and Mark J. Nelson. “<a href="https://pcgbook.com/chapter01.pdf">Introduction</a>.” In <em class="em-title">Procedural Content Generation in Games: A Textbook and an Overview of Current Research</em>, 1–15. Springer, 2016.</li>
+<li>Togelius, Julian, <a class="auto-entity-link" href="../../entry/4827fd0ebe9320/">Noor Shaker</a>, and Mark J. Nelson. “<a href="https://pcgbook.com/chapter01.pdf">Introduction</a>.” In <em class="em-title">Procedural Content Generation in Games: A Textbook and an Overview of Current Research</em>, 1–15. Springer, 2016.</li>
 <li>Summerville, Adam, Sam Snodgrass, Matthew Guzdial, et al. “<a href="https://arxiv.org/abs/1702.00539">Procedural Content Generation via Machine Learning (PCGML)</a>.” <em class="em-title">IEEE Transactions on Games</em> 10, no. 3 (2018): 257–270.</li>
 </ol>
 </div></article><section class="related graph-section" id="related" data-heading><h2>关系图谱</h2><div class="local-library-graph" data-library-graph data-graph-root="ebbd5983d89ca5"></div></section></main></div><footer class="archive-footer"><p><a href="mailto:ivanhughyifanhu@gmail.com">ivanhughyifanhu@gmail.com</a><span aria-hidden="true"> · </span><a href="https://ivanyifanhu.github.io/" target="_blank" rel="noopener noreferrer">个人网页</a></p><p><a class="archive-license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer"><img src="../../assets/cc-by-nc-sa-4.0.png" alt="CC BY-NC-SA 4.0" width="80" height="28">馆方原创内容：CC BY-NC-SA 4.0</a><span>；第三方内容依原许可，其他权利由各权利人保留 · All other rights reserved.</span></p></footer></body></html>
