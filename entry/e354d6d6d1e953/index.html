@@ -38,9 +38,9 @@
 <div class="reading-block" id="p-9d26ecfd6c6"><p>AIMA的智能体框架使这一问题扩展到环境。感知、内部状态、行动和评价不必由同一个模块承担。可以将卡罗尔的操作者、图板和规则分别画出，再与知识智能体的观察、知识库和推理过程对应。这种对应用于比较两类研究的问题结构。</p>
 </div>
 <h3 id="h-875e139f798" data-heading><span class="anchor-alias" id="s-5" data-alias-for="h-875e139f798"></span><span class="heading-chinese">必读文献（Required Readings）</span></h3>
-<div class="reading-block" id="p-644f40b3013"><ol>
+<div class="reading-block" id="p-d947e9f1f61"><ol>
 <li><p><strong><a href="../../entry/b033becb29c305/">刘易斯·卡罗尔</a>（Lewis Carroll），<a href="../../entry/4285720435954e/">《逻辑游戏（The Game of Logic）》</a>，第1章第1、2节，第2章习题与第3章对应答案。</strong></p>
-<p>[导读评注：卡罗尔请读者把全世界的蛋糕放进一只橱柜。新旧分上下，好吃与否分左右。把一个红筹码放在上半部的分界线上，就能断言有新蛋糕，同时保留它落在左右哪一格的悬念。这里的“有些”可以少到只有一个。沿边摆放的细节尤其重要，因为把红筹码分别放进相邻两格，立刻多断言了一类对象的存在。再读灰筹码进入其中一格时红筹码的移动，就能看到推理怎样借排除候选位置而发生。转入大图时，<a class="auto-entity-link" href="../../entry/282374c7502197/">第三项</a>让同一区域进一步分裂；回到小图时，消去中项还须保存哪些存在信息？找一题把答案中的图逆向展开，列出所有能产生这一小图的大图。这个逆向练习揭示了表示的方向性。小图足以回答某类问题，若想恢复推导来路，还得保存筹码移动的历史。后面讨论知识库时，这正是结论与论证记录之间的差别。]</p>
+<p>[导读评注：卡罗尔请读者把全世界的蛋糕放进一座橱柜。新旧分上下，好吃与否分左右。把一个红筹码放在上半部的分界线上，就能断言有新蛋糕，同时保留它落在左右哪一格的悬念。这里的“有些”可以少到只有一个。沿边摆放的细节尤其重要，因为把红筹码分别放进相邻两格，立刻多断言了一类对象的存在。再读灰筹码进入其中一格时红筹码的移动，就能看到推理怎样借排除候选位置而发生。转入大图时，<a class="auto-entity-link" href="../../entry/282374c7502197/">第三项</a>让同一区域进一步分裂；回到小图时，消去中项还须保存哪些存在信息？找一题把答案中的图逆向展开，列出所有能产生这一小图的大图。这个逆向练习揭示了表示的方向性。小图足以回答某类问题，若想恢复推导来路，还得保存筹码移动的历史。后面讨论知识库时，这正是结论与论证记录之间的差别。]</p>
 </li>
 <li><p><strong>斯图尔特·罗素（Stuart Russell）、彼得·诺维格（Peter Norvig），《<a href="../../entry/edcb1f8af10983/">人工智能</a>：一种现代的方法》（下称AIMA），美国第4版第2章第2.1–2.4节。</strong></p>
 <p>[导读评注：吸尘器世界把智能体的外延规定得极为苛刻。给定一段感知序列，智能体函数指定一个行动。程序却只能取得当下输入和自己保存下来的状态。将二者分开，就可以准确描述一台看似健忘的机器究竟丢了什么。设两段经历末尾都显示左室干净，一次刚刚打扫过右室，一次尚未过去。处置差异取决于行动耗费、污物是否再生，以及评价者按清洁持续时间还是按打扫次数计分。沿教材对理性行动的说明，把先验知识、可行动作、感知历史和性能度量逐一放回这个例子。再把卡罗尔的图板算入机器外部，或连同操作员一道划入系统内部，两种画法赋予内部记忆完全不同的负担。由此可以提出一个实验上可判定的问题。若收走图板，允许系统多保存一个状态变量，哪些行动选择仍能保持一致？这一问题给后面的记忆消融提供了基线。]</p>
@@ -59,7 +59,7 @@
 </div>
 <div class="reading-block" id="p-14c011c1172"><p>历史配读：<a href="../../entry/2c957da1fc703f/">《伊莉莎（ELIZA）》</a>与<a href="../../entry/ab86a086dba8d9/">《积木世界对话程序（SHRDLU）》</a>。先读<a href="../../entry/79ae353b1a9409/">约瑟夫·魏岑鲍姆</a>（Joseph Weizenbaum）的1966年程序论文，再读<a href="../../entry/4438ab03043ab5/">特里·维诺格拉德</a>（Terry Winograd）的1980年回顾第210–216页。ELIZA把输入拆分、重组为下一句话；SHRDLU还要把描述对应到积木世界中的对象、状态和可执行动作。分别追踪一句含代词的输入：系统保留了什么，哪些关系由脚本或<a href="../../entry/8d2a41f6c73b90/">世界模型</a>预先给定，哪里需要澄清。两种交互都可能让人产生理解感，但能够正确回应一句话，与能够据此在环境里行动，是两个需要分别检查的结果。</p>
 </div>
-<h2 id="h-fcd5cef490f" data-heading><span class="anchor-alias" id="p-099cb150511" data-alias-for="h-fcd5cef490f" data-alias-scope="section"></span><span class="anchor-alias" id="p-6ad60cb5871" data-alias-for="h-fcd5cef490f" data-alias-scope="section"></span><span class="anchor-alias" id="s-8" data-alias-for="h-fcd5cef490f"></span><span class="heading-chinese">单元二：知道目标之后怎样找到路：搜索、启发式与对弈</span></h2>
+<h2 id="h-fcd5cef490f" data-heading><span class="anchor-alias" id="p-f4da7e616a9" data-alias-for="h-fcd5cef490f" data-alias-scope="section"></span><span class="anchor-alias" id="p-5e770cfcb7e" data-alias-for="h-fcd5cef490f" data-alias-scope="section"></span><span class="anchor-alias" id="p-099cb150511" data-alias-for="h-fcd5cef490f" data-alias-scope="section"></span><span class="anchor-alias" id="p-6ad60cb5871" data-alias-for="h-fcd5cef490f" data-alias-scope="section"></span><span class="anchor-alias" id="s-8" data-alias-for="h-fcd5cef490f"></span><span class="heading-chinese">单元二：知道目标之后怎样找到路：搜索、启发式与对弈</span></h2>
 <div class="reading-block" id="p-ea4c7a21973"><p>搜索把行动问题转成在可能状态之间寻找路径。需要先明确初始条件、合法行动、状态转移、目标判断和成本，算法才知道怎样比较两条路线。一个求解器可以在精确建模的问题中保证找到某类答案，但这种保证依赖建模与算法条件。如果转移模型写错了，搜索越彻底也可能只是在错误世界里得到正确结果。</p>
 </div>
 <div class="reading-block" id="p-00aeb09c027"><p>启发式函数用估计帮助搜索把资源投向更有希望的方向。估计的质量、计算成本与搜索深度之间存在交换关系。以教学迷宫为例，直线距离容易计算，却可能忽略墙壁；更复杂的估计可能更准确，也更耗时。讨论“模型是否真的规划”时，不妨先问系统是否比较了替代行动、怎样估计后果，以及计算预算增加后表现如何变化。</p>
@@ -92,10 +92,10 @@
 </div>
 <div class="reading-block" id="p-0932ce5fae8"><span class="anchor-alias" id="p-7a6cde13009" data-alias-for="p-0932ce5fae8" data-alias-scope="paragraph"></span><span class="anchor-alias" id="p-c0fce45181d" data-alias-for="p-0932ce5fae8" data-alias-scope="paragraph"></span><p>本单元将“找路”展开为可核算的几个层次：通过<a href="../../entry/2d7342138a672e/">寻路（Pathfinding）</a>确定可达范围与路线代价，再以<a href="../../entry/3561bde149b3dd/">导航网格（Navigation Mesh）</a>考察连续空间的离散表示。配读<a href="../../entry/36da44de8f083e/">启发式搜索（Heuristic Search）</a>与<a href="../../entry/c70277b79e13c6/">A*搜索</a>，在含不同边代价的小图上手算已付代价、剩余估计和扩展次序，观察低估、一致性及重复节点处理怎样参与最优性保证。随后比较<a href="../../entry/60e41461357d7b/">极小化极大搜索（Minimax Search）</a>与<a href="../../entry/7bb74dda879816/">阿尔法贝塔剪枝（Alpha–Beta Pruning）</a>：前者根据对手的选择评价后续局面，后者利用已有上下界省去无法改变结论的分支。</p>
 </div>
-<div class="reading-block" id="p-f4da7e616a9"><span class="anchor-alias" id="p-5e770cfcb7e" data-alias-for="p-f4da7e616a9" data-alias-scope="paragraph"></span><p>到达路线附近之后还要持续运动。以<a href="../../entry/f90b030790c20f/">势场法（Artificial Potential Field Method）</a>和<a href="../../entry/260114f2486309/">群体转向（Group Steering and Flocking）</a>比较局部吸引、避障、分离与对齐，再追问局部动作如何服从全局目标。可以在纸上构造一个凹形障碍，展示角色沿局部方向移动却无法退出的情形，说明“每一步都有方向”为什么并不保证最终到达。地图搜索、导航表示和运动控制可以协作，但没有任何一个层次能够自动替代其余两层。</p>
+<div class="reading-block" id="p-b6e927a1821"><p>到达路线附近之后还要持续运动。以<a href="../../entry/f90b030790c20f/">势场法（Artificial Potential Field Method）</a>和<a href="../../entry/260114f2486309/">群体转向（Group Steering and Flocking）</a>比较局部吸引、避障、分离与对齐，再追问局部动作如何服从全局目标。在纸上构造一个凹形障碍，让角色每步沿局部代价下降的方向移动。角色会在哪里停下？地图上哪一条暂时远离终点的路能使它绕出凹槽？地图搜索、导航表示和运动控制可以协作，但没有任何一个层次能够自动替代其余两层。</p>
 </div>
-<h2 id="h-8c6e61452fe" data-heading><span class="anchor-alias" id="p-8d69287b9c8" data-alias-for="h-8c6e61452fe" data-alias-scope="section"></span><span class="anchor-alias" id="p-9d8ab4b9475" data-alias-for="h-8c6e61452fe" data-alias-scope="section"></span><span class="anchor-alias" id="p-a79450e31af" data-alias-for="h-8c6e61452fe" data-alias-scope="section"></span><span class="anchor-alias" id="s-12" data-alias-for="h-8c6e61452fe"></span><span class="heading-chinese">单元三：失败怎样改变未来：强化学习的反馈结构</span></h2>
-<div class="reading-block" id="p-7bc1f462469"><p>强化学习研究行动者怎样利用与环境的互动，改善累积回报。它与监督学习的区别不只是有没有人工标签：行动会改变后续遇到的数据，奖励也可能延迟到一长串决定之后才出现。信用分配因此成为核心问题。最终成功并没有告诉系统，前面哪一步最有帮助；最终失败也不能说明每个早期行动都应被否定。</p>
+<h2 id="h-8c6e61452fe" data-heading><span class="anchor-alias" id="p-72130453eb3" data-alias-for="h-8c6e61452fe" data-alias-scope="section"></span><span class="anchor-alias" id="p-a930d5aac1d" data-alias-for="h-8c6e61452fe" data-alias-scope="section"></span><span class="anchor-alias" id="p-8d69287b9c8" data-alias-for="h-8c6e61452fe" data-alias-scope="section"></span><span class="anchor-alias" id="p-9d8ab4b9475" data-alias-for="h-8c6e61452fe" data-alias-scope="section"></span><span class="anchor-alias" id="p-a79450e31af" data-alias-for="h-8c6e61452fe" data-alias-scope="section"></span><span class="anchor-alias" id="s-12" data-alias-for="h-8c6e61452fe"></span><span class="heading-chinese">单元三：失败怎样改变未来：强化学习的反馈结构</span></h2>
+<div class="reading-block" id="p-216d84236e1"><p>强化学习研究行动者怎样利用与环境的互动，改善累积回报。一次行动会改变系统随后能够采集的数据，奖励又可能延迟到一长串决定之后才出现。信用分配因此成为核心问题。一次失败中或许包含代价极低的绕行，一次成功也可能掩盖了开头的浪费。要分辨早期决策的价值，得沿着不同选择改变后续收益的路径追溯下去。</p>
 </div>
 <div class="reading-block" id="p-099e775e996"><p>学习折扣回报、价值函数与策略时，可以先用教学例子理解：眼前取得一个小奖励，与冒险获得后续较大收益之间怎样比较？如果改变折扣、回合长度或终止条件，算法偏好的行动可能改变。由此可见，所谓理性行为从来相对于任务设定成立。选择指标已经包含对时间、风险和成功的安排。</p>
 </div>
@@ -123,12 +123,12 @@
 </div>
 <div class="reading-block" id="p-7783f8831fb"><span class="anchor-alias" id="p-afd425e7596" data-alias-for="p-7783f8831fb" data-alias-scope="paragraph"></span><span class="anchor-alias" id="p-9fc62d9cf06" data-alias-for="p-7783f8831fb" data-alias-scope="paragraph"></span><p>机制配读：<a href="../../entry/1597348031ad4a/">《生物（Creatures）》</a>与<a href="../../entry/a56a95cf5d6e9f/">《黑与白（Black &amp; White）》</a>。前者连接神经网络、人工生化与遗传结构，分别安排个体学习和代际遗传；后者把奖励、命令、观察与自身经验纳入混合角色架构。依据<a href="https://www.sussex.ac.uk/informatics/cogslib/reports/csrp/csrp434.pdf">史蒂夫·格兰德（Steve Grand）等1996年的技术报告</a>及<a href="https://media.gdcvault.com/GD_Mag_Archives/GDM_August_2001.pdf">理查德·埃文斯（Richard Evans）2001年的实现说明</a>，追踪一次反馈进入哪些内部变量，以及这些变量怎样影响后续行动。</p>
 </div>
-<div class="reading-block" id="p-72130453eb3"><span class="anchor-alias" id="p-a930d5aac1d" data-alias-for="p-72130453eb3" data-alias-scope="paragraph"></span><p>从论文到研究路线：<a href="../../entry/158784d7cbf0f9/">沃洛季米尔·姆尼赫</a>、<a href="../../entry/4f26d9ccb42e33/">戴维·西尔弗</a>、<a href="../../entry/4cb3ee3215b61f/">奥里奥尔·维尼亚尔斯（Oriol Vinyals）</a>与<a href="../../entry/efa4d0e57ea7c4/">德米斯·哈萨比斯（Demis Hassabis）</a>。分别沿Atari像素控制、围棋中的学习与搜索、星际争霸Ⅱ（StarCraft II）的多智能体训练，以及智能系统与科学研究的组织脉络阅读。用一张表列出观察、动作、回报、训练资源、执行限制与评估对手，避免仅按胜负给“通用智能”排序。人物现职属于会变化的机构信息；论文里报告的系统则必须保留当年的任务与实验条件，不能因研究者后来转向新的项目而追溯扩大早期成果。</p>
+<div class="reading-block" id="p-e14983bcbe7"><p>从论文到研究路线：<a href="../../entry/158784d7cbf0f9/">沃洛季米尔·姆尼赫</a>、<a href="../../entry/4f26d9ccb42e33/">戴维·西尔弗</a>、<a href="../../entry/4cb3ee3215b61f/">奥里奥尔·维尼亚尔斯（Oriol Vinyals）</a>与<a href="../../entry/efa4d0e57ea7c4/">德米斯·哈萨比斯（Demis Hassabis）</a>。分别沿Atari像素控制、围棋中的学习与搜索、星际争霸Ⅱ（StarCraft II）的多智能体训练，以及智能系统与科学研究的组织脉络阅读。用一张表列出观察、动作、回报、训练资源、执行限制与评估对手，避免仅按胜负给“通用智能”排序。把各项研究放回发表时使用的机器与实验条件中，可以辨认训练规模、任务表示和对手选择分别给成绩带来多大影响。</p>
 </div>
 <h2 id="h-bb14035d74c" data-heading><span class="anchor-alias" id="p-691c2c49bb3" data-alias-for="h-bb14035d74c" data-alias-scope="section"></span><span class="anchor-alias" id="p-e4bdfe61903" data-alias-for="h-bb14035d74c" data-alias-scope="section"></span><span class="anchor-alias" id="p-0f10ae72ff1" data-alias-for="h-bb14035d74c" data-alias-scope="section"></span><span class="anchor-alias" id="s-16" data-alias-for="h-bb14035d74c"></span><span class="heading-chinese">单元四：别人的行动也是环境：自我博弈与多智能体</span></h2>
 <div class="reading-block" id="p-124279c06f7"><p>当其他行动者也在学习时，环境就不再是固定背景。某个策略今天有效，可能只是因为对手还不会反制。自我博弈能不断提高挑战，也可能让系统集中适应有限的策略生态。评价需要把训练对手、未见对手与人类参与者分开，检验能力究竟适用于哪些互动条件。</p>
 </div>
-<div class="reading-block" id="p-01c13772d8e"><p>捉迷藏研究展示了工具利用和反制如何在训练过程中发展，但“涌现”需要具体定义。研究者预先设计了物体、动作、物理环境、奖励与可使用的接口；新行为是在这些条件中形成的组合。指出其设计条件不会抹去结果，而会帮助解释为什么某些行为出现、另一些没有出现。应同时阅读有吸引力的行为片段与消融，确认作者给出的因果支持。</p>
+<div class="reading-block" id="p-bc738f1485b"><p>捉迷藏研究展示了工具利用和反制如何在训练过程中发展，但“涌现”需要具体定义。研究者预先设计了物体、动作、物理环境、奖励与可使用的接口；新行为是在这些条件中形成的组合。把实验中的行动空间、报酬和对手逐项列出，便能追问哪些条件鼓励了合作，哪些条件又使另一种策略逐渐消失。应同时阅读有吸引力的行为片段与消融，确认作者给出的因果支持。</p>
 </div>
 <div class="reading-block" id="p-3f2d5603447"><p>多人游戏还涉及合作的评价单位。团队合作需要通过分工、信息交换与行动配合共同实现。合作可以依赖共享训练史、隐含约定或集中信息。若希望把智能体放进玩家共同参与的世界，就要另外考察可理解性、临场调整与失败后的修复。</p>
 </div>
@@ -150,7 +150,7 @@
 </ol>
 </div>
 <h3 id="h-f3b23cd2ad0-3" data-heading><span class="anchor-alias" id="s-19" data-alias-for="h-f3b23cd2ad0-3"></span><span class="heading-chinese">作品与问题讨论</span></h3>
-<div class="reading-block" id="p-558a52e9548"><p>本单元以合作解谜为设计比较：一方知道规则，另一方知道地图，双方只能交换有限信息。先说明任务如何要求协作，再讨论模型是否利用了绕过协作的捷径。将“共同解决任务”“产生复杂社会行为”和“拥有社会理解”分为递进但并不等价的命题，后面的生成式角色研究才不会从流畅对话直接跳到强心理结论。</p>
+<div class="reading-block" id="p-2c6795ad037"><p>本单元以合作解谜为设计比较：一方知道规则，另一方知道地图，双方只能交换有限信息。先说明任务如何要求协作，再讨论模型是否利用了绕过协作的捷径。共同解题可以从成绩看出，协作分工还需追踪双方的行动次序。要进一步判断角色理解了伙伴的处境，可以改变一方掌握的信息，观察另一方是否相应调整了提示。</p>
 </div>
 <div class="reading-block" id="p-bcac4aaf5c5"><p>群体配读：<a href="../../entry/d029648eaf0f20/">《模拟蚂蚁（SimAnt: The Electronic Ant Colony）》</a>。先读原电脑手册的三种模式、气味、招募和劳动力分配，再读<a href="../../entry/8f0db77f34c60b/">威尔·赖特</a>（Will Wright）对早期模拟设计的回顾。分别画出一只蚂蚁能读取的信息、气味在环境中的留下与消散，以及玩家在群体比例和黄色蚂蚁之间切换的位置。将“群体获得了有用结果”同“每个个体知道整个计划”分开，再考察玩家主动招募何时打断原有分工。实验模式与完整模式，围绕各自的问题尺度安排资源。</p>
 </div>
@@ -161,7 +161,7 @@
 </div>
 <div class="reading-block" id="p-5b4f460b462"><p><a href="../../entry/c8e76df4a093a5/">马克·O.里德尔</a>与R.迈克尔·扬的工作把这一区分落实为规划约束。阅读时分别标出世界状态、行动前提、行动效果、故事目标和角色意图，再观察算法如何限制可能计划。这里的人物意图是计算模型中的一种表示。模型可以在明确目标下支持可信的角色行为，其解释效力由具体评价决定。</p>
 </div>
-<div class="reading-block" id="p-e90e9d3db36"><p><a href="../../entry/6536b621fa626a/">安德鲁·斯特恩</a>进一步把人物、表达界面与戏剧组织相接。对话系统允许玩家说什么，与世界系统能够改变什么之间，往往存在很大距离。一个可以回答任何问题的角色，仍可能无法影响任务、关系或事件。因此，AI原生叙事的创作问题不只是提升语言质量，还包括建立可持续状态、行动后果和作者可控制的戏剧结构。</p>
+<div class="reading-block" id="p-dc41aeb1929"><p><a href="../../entry/6536b621fa626a/">安德鲁·斯特恩</a>进一步把人物、表达界面与戏剧组织相接。对话系统允许玩家说什么，与世界系统能够改变什么之间，往往存在很大距离。一个可以回答任何问题的角色，仍可能无法影响任务、关系或事件。AI原生叙事因而给写作者提出一个跨越多轮对话的问题。角色怎样记住前一幕的承诺，让兑现承诺的代价进入下一幕，给作者保留调整冲突节奏的位置。</p>
 </div>
 <h3 id="h-875e139f798-4" data-heading><span class="anchor-alias" id="s-21" data-alias-for="h-875e139f798-4"></span><span class="heading-chinese">必读文献（Required Readings）</span></h3>
 <div class="reading-block" id="p-a019086e3ec"><ol>
@@ -332,7 +332,7 @@
 </ol>
 </div>
 <h3 id="h-f3b23cd2ad0-8" data-heading><span class="anchor-alias" id="s-39" data-alias-for="h-f3b23cd2ad0-8"></span><span class="heading-chinese">作品与问题讨论</span></h3>
-<div class="reading-block" id="p-58c0d3b781d"><p>本单元可以为一个小型探索世界列出三种课程：人工预先排序、依据当前能力推荐、由环境与智能体共同演化。比较的是问题生成权、能力复用与评价成本。若系统在新世界中成功，应进一步区分真正迁移、重新试错和调用已经包含答案的程序。开放性最值得研究的部分，是能力怎样持续形成可重新组合的资源，而不只是运行时间变长。</p>
+<div class="reading-block" id="p-cbac14e3a29"><p>本单元可以为一个小型探索世界列出三种课程：人工预先排序、依据当前能力推荐、由环境与智能体共同演化。比较的是问题生成权、能力复用与评价成本。若系统在新世界中成功，应进一步区分真正迁移、重新试错和调用已经包含答案的程序。观察开放性的一条路径，是追踪早期习得的能力怎样成为后续任务可以重新组合的资源。</p>
 </div>
 <h2 id="h-180e4f3d71f" data-heading><span class="anchor-alias" id="p-681e30e74e5" data-alias-for="h-180e4f3d71f" data-alias-scope="section"></span><span class="anchor-alias" id="p-4d24c66471b" data-alias-for="h-180e4f3d71f" data-alias-scope="section"></span><span class="anchor-alias" id="p-96c9e7d85f1" data-alias-for="h-180e4f3d71f" data-alias-scope="section"></span><span class="anchor-alias" id="p-2cf0d9651a0" data-alias-for="h-180e4f3d71f" data-alias-scope="section"></span><span class="anchor-alias" id="p-83fb88152b3" data-alias-for="h-180e4f3d71f" data-alias-scope="section"></span><span class="anchor-alias" id="p-029478c9d9c" data-alias-for="h-180e4f3d71f" data-alias-scope="section"></span><span class="anchor-alias" id="p-249fbaf11c6" data-alias-for="h-180e4f3d71f" data-alias-scope="section"></span><span class="anchor-alias" id="p-db9b682ef11" data-alias-for="h-180e4f3d71f" data-alias-scope="section"></span><span class="anchor-alias" id="s-40" data-alias-for="h-180e4f3d71f"></span><span class="heading-chinese">单元十：像人、有效与值得玩：评价与创作的边界</span></h2>
 <div class="reading-block" id="p-0b59f143496"><p>生成式角色把记忆、反思、计划与社会互动放进可观察的模拟环境，使行为可信性成为独立评价对象。本课程从设计与人机互动角度考察：角色的行动和生活解释如何满足评价条件，人们又怎样理解这些表现。事实准确性、心理属性与行为可信性分别需要相应证据和论证。</p>
@@ -449,7 +449,7 @@
 </div>
 <div class="reading-block" id="p-4ae6a479f5e"><p>随后选择一类失败建立真正有区分力的比较。增加记忆、扩大工具权限和提高模型能力可能都使成功率上升，但它们对应不同解释。固定其余条件，只改变与假说相关的一项；若条件无法完全对齐，就把比较的适用范围写清楚。一次定性案例可以发现机制，一组受控比较可以检验某种差异，二者各有用途。</p>
 </div>
-<div class="reading-block" id="p-9b6507c9004"><p>针对长期系统，还要保存能力退化、错误经验复用与环境变化后的恢复。让系统不断总结并不保证它不断进步。研究可以明确提出一种记忆何时应被降低权重，某个技能何时应重新验证，以及玩家怎样介入修正。这些问题把工程可靠性与游戏中的共同控制相接，也为AI4PG提供具体的研究与创作入口。</p>
+<div class="reading-block" id="p-86cd635ea94"><p>针对长期系统，还要保存能力退化、错误经验复用与环境变化后的恢复。反复写入相同的解释，有时会让一项错误判断在检索时占据优势。研究可以明确提出一种记忆何时应被降低权重，某个技能何时应重新验证，以及玩家怎样介入修正。这些问题把工程可靠性与游戏中的共同控制相接，也为AI4PG提供具体的研究与创作入口。</p>
 </div>
 <h2 id="h-9550a7fae29" data-heading><span class="anchor-alias" id="p-2edbfe3f25c" data-alias-for="h-9550a7fae29" data-alias-scope="section"></span><span class="anchor-alias" id="p-e857b450e92" data-alias-for="h-9550a7fae29" data-alias-scope="section"></span><span class="anchor-alias" id="p-f645537c455" data-alias-for="h-9550a7fae29" data-alias-scope="section"></span><span class="anchor-alias" id="s-47" data-alias-for="h-9550a7fae29"></span><span class="heading-chinese">总参考文献与官方入口</span></h2>
 <div class="reading-block" id="p-4a6fad78378"><span class="anchor-alias" id="p-812e63c8631" data-alias-for="p-4a6fad78378" data-alias-scope="paragraph"></span><ol>
