@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="label">
+<title id="label">Joe Carlsmith 乔·卡尔史密斯</title>
+<rect width="1200" height="900" rx="68" fill="#e4e8e1"/>
+<g transform="translate(600 0)" fill="#273a32" text-anchor="middle">
+<path d="M-452 285h226m452 0h226" stroke="#273a32" opacity=".40" stroke-width="3"/>
+<circle cy="285" r="152" fill="#273a32"/>
+<text y="334" fill="#e4e8e1" font-size="134" font-family="Georgia,Times New Roman,serif">JC</text>
+<text y="588" font-size="86" font-family="Georgia,Times New Roman,serif">Joe Carlsmith</text>
+<text y="700" font-size="66" font-family="Georgia,Songti SC,STSong,serif" opacity=".88">乔·卡尔史密斯</text>
+</g></svg>

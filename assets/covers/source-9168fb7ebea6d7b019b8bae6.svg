@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="label">
+<title id="label">Chris Olah 克里斯·奥拉</title>
+<rect width="1200" height="900" rx="68" fill="#e8e2dd"/>
+<g transform="translate(600 0)" fill="#3c2a2c" text-anchor="middle">
+<path d="M-452 285h226m452 0h226" stroke="#3c2a2c" opacity=".40" stroke-width="3"/>
+<circle cy="285" r="152" fill="#3c2a2c"/>
+<text y="334" fill="#e8e2dd" font-size="134" font-family="Georgia,Times New Roman,serif">CO</text>
+<text y="588" font-size="86" font-family="Georgia,Times New Roman,serif">Chris Olah</text>
+<text y="700" font-size="66" font-family="Georgia,Songti SC,STSong,serif" opacity=".88">克里斯·奥拉</text>
+</g></svg>

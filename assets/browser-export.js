@@ -38,7 +38,7 @@
     return selected;
   }
 
-function textNodes(root,language='both'){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n,list=[],text='';while(n=w.nextNode()){if(n.parentElement.closest('script,style,.katex-html'))continue;if(language==='zh'&&n.parentElement.closest('.original,.heading-original')&&!n.parentElement.closest('pre'))continue;if(language==='original'&&n.parentElement.closest('.translation,.heading-chinese'))continue;list.push({n,start:text.length,end:text.length+n.length});text+=n.nodeValue;}return{list,text};}
+function textNodes(root,language='both'){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n,list=[],text='';while(n=w.nextNode()){if(n.parentElement.closest('script,style,.katex-html'))continue;if(language==='zh'&&n.parentElement.closest('.original,.translation-en,.heading-original,.heading-en')&&!n.parentElement.closest('pre'))continue;if(language==='original'&&n.parentElement.closest('.translation,.translation-en,.heading-chinese,.heading-en'))continue;list.push({n,start:text.length,end:text.length+n.length});text+=n.nodeValue;}return{list,text};}
 function fold(text){let out='',map=[],pos=0;for(const ch of text){const s=ch.normalize('NFKC').toLowerCase().replace(/\s/g,'');for(let j=0;j<s.length;j++)map.push({start:pos,end:pos+ch.length});out+=s;pos+=ch.length;}return{out,map};}
 function anchorTextScope(root,anchor,wholeSection=false){
  if(!anchor||!root.contains(anchor))return()=>false;
@@ -58,7 +58,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
 
 
   function filterLanguage(source,options,row){
-    if(options.language==='zh')source.querySelectorAll('.original,.heading-original').forEach(node=>{
+    if(options.language==='zh')source.querySelectorAll('.original,.translation-en,.heading-original,.heading-en').forEach(node=>{
       // Original-language code and figures also belong to the Chinese reading view.
       if(node.classList.contains('original')){
         const translation=node.parentElement.querySelector('.translation');
@@ -71,7 +71,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
     });
     if(options.language==='original'){
       if(['books','articles'].includes(row.category)&&row.language!=='zh'&&row.reading!=='bibliographic')source.querySelectorAll('.editorial-intro').forEach(n=>n.remove());
-      source.querySelectorAll('.translation,.heading-chinese').forEach(n=>n.remove());
+      source.querySelectorAll('.translation,.translation-en,.heading-chinese,.heading-en').forEach(n=>n.remove());
     }
   }
   async function prepare(row,options={},annotations=[],signal){
@@ -145,7 +145,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
       if(['table','dl','details'].includes(tag))return '\n\n'+node.outerHTML+'\n\n';
       const text=[...node.childNodes].map(md).join('');
       if(/^h[1-6]$/.test(tag)){
-        const layers=[...node.children].filter(n=>n.matches('.heading-original,.heading-native,.heading-chinese'));
+        const layers=[...node.children].filter(n=>n.matches('.heading-original,.heading-en,.heading-native,.heading-chinese'));
         const heading=layers.length>1?layers.map(n=>md(n).trim()).join(' / '):text.trim();
         const depth=Number(node.getAttribute('aria-level'))||Number(tag[1]);
         if(depth>6)return '\n\n'+node.outerHTML+'\n\n';
@@ -233,7 +233,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
   function xhtmlDocument(title,language,body,depth=0){
     return '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="'+esc(language)+'"><head><meta charset="utf-8"/><title>'+esc(title)+'</title><link rel="stylesheet" type="text/css" href="'+(depth?'../':'')+'style.css"/></head><body>'+body+'</body></html>\n';
   }
-  const headingTitle=node=>{const layers=[...node.children].filter(n=>n.matches('.heading-original,.heading-native,.heading-chinese'));return (layers.length>1?layers.map(n=>n.textContent).join(' / '):node.textContent).replace(/\s+/g,' ').trim();};
+  const headingTitle=node=>{const layers=[...node.children].filter(n=>n.matches('.heading-original,.heading-en,.heading-native,.heading-chinese'));return (layers.length>1?layers.map(n=>n.textContent).join(' / '):node.textContent).replace(/\s+/g,' ').trim();};
   // 按目录的主级标题拆成多个文件；篇幅很短的条目（卡片、标签）不拆
   function splitChapters(body,outline){
     const points=[];
@@ -265,7 +265,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
   const noteHtml=note=>'<section class="epub-note"'+(note.id?' id="note-'+esc(String(note.id).replace(/[^A-Za-z0-9_-]/g,''))+'"':'')+'><blockquote><p>'+esc(note.quote)+'</p></blockquote>'+(String(note.body||'').trim()?'<p>'+esc(note.body)+'</p>':'')+'<p class="epub-note-time"><time datetime="'+esc(note.createdAt)+'">'+esc(when(note.createdAt))+'</time></p></section>';
   const EPUB_CSS='body{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.75;margin:0 .6em;color:#111}'
     +'h1,h2,h3,h4,h5,h6{font-family:inherit;line-height:1.35;margin:1.5em 0 .6em}h1{font-size:1.6em}h2{font-size:1.35em}h3{font-size:1.18em}h4,h5,h6{font-size:1.05em}'
-    +'p{margin:.45em 0}.bilingual-pair{margin:.9em 0}.bilingual-pair .original{margin-bottom:.25em;color:#333}.entry-summary{margin:0 0 1.2em}'
+    +'p{margin:.45em 0}.bilingual-pair{margin:.9em 0}.bilingual-pair .original{margin-bottom:.25em;color:#444}.bilingual-pair .translation-en{margin:.25em 0;padding-top:.25em;border-top:1px solid #d5cfc0;color:#333}.bilingual-pair .original+.translation,.bilingual-pair .translation-en+.translation{margin-top:.25em;padding-top:.25em;border-top:1px solid #d5cfc0}.entry-summary{margin:0 0 1.2em}'
     +'.page-mark{font-size:.7em;color:#8a8a8a;vertical-align:super}img{max-width:100%;height:auto}figure,.book-illustration{margin:1.2em 0;text-align:center}figcaption{font-size:.85em;color:#555;text-align:center;margin:.4em 0}'
     +'table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.82em}td,th{border:1px solid #999;padding:.3em .45em;vertical-align:top}th{background:#eee}'
     +'pre{white-space:pre-wrap;word-break:break-all;font-size:.82em;background:#f3f3f3;padding:.7em;margin:1em 0}code,kbd,samp{font-family:monospace;font-size:.92em}'

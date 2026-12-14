@@ -17,7 +17,7 @@ function pack(width,height,count,random=Math.random){if(width<=0||height<=0||cou
  for(let i=rects.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[rects[i],rects[j]]=[rects[j],rects[i]];}return rects;
 }
 const names=r=>{const a=r.original||r.title,b=r.original&&r.chinese?.normalize('NFKC')!==a.normalize('NFKC')?r.chinese:'';return`${a?`<span class="title-original${r.titleKind==='journal'&&r.language!=='zh'?' journal-title':''}" lang="${r.language||'en'}">${esc(a)}</span>`:''}${b?`<span class="title-chinese">${esc(b)}</span>`:''}`;};
-function galleryCard(r,showCategory=false){return `<a class="gallery-card${['articles','books','works'].includes(r.category)?' has-card-credit':''} kind-${r.kind}${r.surface?' surface-'+r.surface:''}" href="${url(r.url)}" aria-label="${esc([r.original,r.chinese].filter(Boolean).join(' ')||r.title)}"><div class="media-frame">${r.cover?`<img src="${url(r.displayCover||r.cover)}" alt="${esc(r.caption||r.title)}" loading="lazy">`:''}${showCategory?`<span class="gallery-category">${CATS[r.category]}</span>`:''}</div>${['articles','books','works'].includes(r.category)?`<div class="card-credit"><span title="${esc(r.creator.join(' / '))}">${esc(r.creator.join(' / '))}</span><time>${r.yearLabel||r.year||''}</time></div>`:''}<h2>${names(r)}</h2><p>${esc(r.summary)}</p></a>`;}
+function galleryCard(r,showCategory=false){return `<a class="gallery-card${['articles','books','works'].includes(r.category)?' has-card-credit':''} kind-${r.kind}${r.surface?' surface-'+r.surface:''}${r.whiteGround?' has-white-ground':''}" href="${url(r.url)}" aria-label="${esc([r.original,r.chinese].filter(Boolean).join(' ')||r.title)}"><div class="media-frame">${r.cover?`<img src="${url(r.displayCover||r.cover)}" alt="${esc(r.caption||r.title)}" loading="lazy">`:''}${showCategory?`<span class="gallery-category">${CATS[r.category]}</span>`:''}</div>${['articles','books','works'].includes(r.category)?`<div class="card-credit"><span title="${esc(r.creator.join(' / '))}">${esc(r.creator.join(' / '))}</span><time>${r.yearLabel||r.year||''}</time></div>`:''}<h2>${names(r)}</h2><p>${esc(r.summary)}</p></a>`;}
 const readStorage=(key,fallback=null)=>{try{const value=JSON.parse(localStorage.getItem(key));return value??fallback;}catch{return fallback;}};
 const writeStorage=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
 const RECENT_VISITS_KEY='markdown-library:recent-visits:v1';
@@ -38,7 +38,7 @@ if(board){
  function draw(animate=true,keep=false){if(board.hidden)return;const width=board.clientWidth,height=board.clientHeight;if(width<1||height<1)return;let count=Math.max(width<600?3:6,Math.min(12,Math.round(width*height/85000)));if(height<280)count=Math.min(count,width<600?3:6);count=Math.min(count,pool.length);const rects=pack(width,height,count);count=rects.length;const chosen=keep&&previous.length===count?previous.map(id=>pool.find(r=>r.id===id)).filter(Boolean):(mixed?selectMixed(pool,count,previous):sample(pool,count,previous));previous=chosen.map(x=>x.id);const gen=++generation,previousRects=animate?nodes.map(n=>n.getBoundingClientRect()):[];
   while(nodes.length>count)nodes.pop().remove();
   chosen.forEach((r,i)=>{let node=nodes[i];if(node?._morph)node._morph.cancel();const first=!node;if(!node){node=document.createElement('a');node.className='bubble-card';board.append(node);nodes.push(node);}const rect=rects[i],gap=width<600?7:11,w=rect.w-gap,h=rect.h-gap;
-   const fill=()=>{if(gen!==generation)return;node.href=url(r.url);node.dataset.entry=r.id;node.className=`bubble-card kind-${r.kind}${r.surface?' surface-'+r.surface:''}${w/h>1.7?' layout-wide':''}${h/w>1.15?' layout-tall':''}${w*h<61000?' layout-small':''}${animate&&!first?' is-arriving':''}`;node.setAttribute('aria-label',[r.original,r.chinese].filter(Boolean).join(' ')||r.title);node.innerHTML=`${r.cover?`<div class="bubble-visual"><img src="${url(r.displayCover||r.cover)}" alt="${esc(r.caption||r.title)}" draggable="false"></div>`:''}<div class="bubble-copy"><span class="bubble-category">${CATS[r.category]}</span><h2 class="bubble-title">${names(r)}</h2>${r.creator.length?`<span class="bubble-creator">${esc(r.creator.join(' / '))}</span>`:''}</div>`;};
+   const fill=()=>{if(gen!==generation)return;node.href=url(r.url);node.dataset.entry=r.id;node.className=`bubble-card kind-${r.kind}${r.surface?' surface-'+r.surface:''}${r.whiteGround?' has-white-ground':''}${w/h>1.7?' layout-wide':''}${h/w>1.15?' layout-tall':''}${w*h<61000?' layout-small':''}${animate&&!first?' is-arriving':''}`;node.setAttribute('aria-label',[r.original,r.chinese].filter(Boolean).join(' ')||r.title);node.innerHTML=`${r.cover?`<div class="bubble-visual"><img src="${url(r.displayCover||r.cover)}" alt="${esc(r.caption||r.title)}" draggable="false"></div>`:''}<div class="bubble-copy"><span class="bubble-category">${CATS[r.category]}</span><h2 class="bubble-title">${names(r)}</h2>${r.creator.length?`<span class="bubble-creator">${esc(r.creator.join(' / '))}</span>`:''}</div>`;};
    if(first||!animate){node.style.transition='none';fill();}else{node.classList.remove('is-changing','is-arriving');node.classList.add('is-changing');setTimeout(fill,430);}
    node.style.left=(rect.x+gap/2)+'px';node.style.top=(rect.y+gap/2)+'px';node.style.width=w+'px';node.style.height=h+'px';node.style.setProperty('--radius',Math.min(39,Math.max(18,Math.min(w,h)*.115))+'px');node.style.setProperty('--drift',(11+i%6*1.7)+'s');node.style.setProperty('--delay',(-i*1.4)+'s');if(first||!animate)requestAnimationFrame(()=>{node.style.transition='';});
   });
@@ -71,11 +71,11 @@ function matchRanges(text,terms){const plain=text.normalize('NFKC'),lower=text.t
 function searchLocations(index,q){const terms=queryTerms(q);if(!terms.length)return[];return index.map(block=>{const text=block.text.normalize('NFKC').toLowerCase();if(!terms.every(t=>text.includes(t)))return null;const row=BY_ID.get(block.entry);if(!row)return null;const name=[row.title,row.original,row.chinese].join(' ').toLowerCase();const score=(block.lang==='meta'&&terms.every(t=>name.includes(t))?100:0)+terms.reduce((n,t)=>n+(text.match(new RegExp(regexEscape(t),'g'))||[]).length,0)*5-Math.min(5,text.length/500);return{...block,row,score};}).filter(Boolean).sort((a,b)=>b.score-a.score||compare(a.row,b.row));}
 function groupSearchHits(hits){const groups=new Map();for(const hit of hits){let g=groups.get(hit.entry);if(!g){g={entry:hit.entry,row:hit.row,score:hit.score,hits:[],languages:[],keys:new Set()};groups.set(hit.entry,g);}const key=hit.anchor+'\n'+hit.lang;if(!g.keys.has(key)){g.keys.add(key);g.hits.push(hit);}let lang=hit.lang==='meta'?(/[\u3400-\u9fff]/.test(hit.text)?'zh':hit.row.language):hit.lang;if(!g.languages.includes(lang))g.languages.push(lang);}return[...groups.values()].sort((a,b)=>b.score-a.score||compare(a.row,b.row));}
 const searchPage=document.querySelector('.search-page');if(searchPage){
- const q=new URLSearchParams(location.search).get('q')?.trim()||'',results=document.querySelector('#search-results'),count=document.querySelector('#result-count'),more=document.querySelector('#more-results');let groups=[],shown=0;const terms=queryTerms(q),languageName={zh:'汉语',ja:'日语',en:'英语',es:'西班牙语',mul:'多语',de:'德语',fr:'法语',it:'意大利语',pt:'葡萄牙语',meta:'简介'};
+ const q=new URLSearchParams(location.search).get('q')?.trim()||'',results=document.querySelector('#search-results'),count=document.querySelector('#result-count'),more=document.querySelector('#more-results');let groups=[],shown=0;const terms=queryTerms(q),languageName={zh:'汉语',ja:'日语',en:'英语',nl:'荷兰语',ru:'俄语',es:'西班牙语',mul:'多语',de:'德语',fr:'法语',it:'意大利语',pt:'葡萄牙语',ko:'韩语',el:'希腊语',la:'拉丁语',meta:'简介'};
  function highlight(s){let out='',last=0;for(const range of matchRanges(s,terms)){out+=esc(s.slice(last,range.start))+`<mark class="search-mark">${esc(s.slice(range.start,range.end))}</mark>`;last=range.end;}return out+esc(s.slice(last));}
  function snippet(text){const at=matchRanges(text,terms)[0]?.start||0,start=Math.max(0,at-56),end=Math.min(text.length,start+270);return(start?'…':'')+text.slice(start,end)+(end<text.length?'…':'');}
  function hitHTML(hit){const language=hit.lang==='meta'?(/[\u3400-\u9fff]/.test(q)?'zh':hit.row.language):hit.lang;return `<a class="search-passage" href="${url(hit.row.url)}?q=${encodeURIComponent(q)}&l=${language}&view=both#${encodeURIComponent(hit.anchor)}"><span class="passage-language">${languageName[language]||'原文'}</span><p>${highlight(snippet(hit.text))}</p><span class="passage-arrow" aria-hidden="true">↗</span></a>`;}
- function groupHTML(group,index){const visible=group.hits.slice(0,6),languages=[...new Set(group.hits.map(h=>h.lang==='meta'?(/[\u3400-\u9fff]/.test(q)?'zh':h.row.language):h.lang))];return `<details class="search-result-group" data-result-group="${index}" data-result-entry="${group.entry}" open><summary><span class="search-disclosure" aria-hidden="true">▸</span>${group.row.cover?`<img class="search-result-image" src="${url(group.row.displayCover||group.row.cover)}" alt="" width="88" height="88" loading="lazy">`:''}<span class="search-result-heading"><span class="search-result-title">${names(group.row)}</span><span class="search-match-language">匹配语言：${languages.map(l=>languageName[l]||'原文').join('、')}</span></span><span class="search-match-count">${group.hits.length}处</span></summary><div class="search-group-hits">${visible.map(hitHTML).join('')}${group.hits.length>visible.length?`<button class="search-group-more" data-more-group="${index}" data-offset="${visible.length}">展开更多位置 <span>▾</span></button>`:''}</div></details>`;}
+ function groupHTML(group,index){const visible=group.hits.slice(0,6),languages=[...new Set(group.hits.map(h=>h.lang==='meta'?(/[\u3400-\u9fff]/.test(q)?'zh':h.row.language):h.lang))];return `<details class="search-result-group" data-result-group="${index}" data-result-entry="${group.entry}" open><summary><span class="search-disclosure" aria-hidden="true">▸</span>${group.row.cover?`<img class="search-result-image${group.row.whiteGround?' has-white-ground':''}" src="${url(group.row.displayCover||group.row.cover)}" alt="" width="88" height="88" loading="lazy">`:''}<span class="search-result-heading"><span class="search-result-title">${names(group.row)}</span><span class="search-match-language">匹配语言：${languages.map(l=>languageName[l]||'原文').join('、')}</span></span><span class="search-match-count">${group.hits.length}处</span></summary><div class="search-group-hits">${visible.map(hitHTML).join('')}${group.hits.length>visible.length?`<button class="search-group-more" data-more-group="${index}" data-offset="${visible.length}">展开更多位置 <span>▾</span></button>`:''}</div></details>`;}
  function draw(){const chunk=groups.slice(shown,shown+16);results.insertAdjacentHTML('beforeend',chunk.map((g,i)=>groupHTML(g,shown+i)).join(''));shown+=chunk.length;more.hidden=shown>=groups.length;more.textContent='更多条目';}
  more.addEventListener('click',draw);results.addEventListener('click',event=>{const button=event.target.closest('[data-more-group]');if(!button)return;const group=groups[Number(button.dataset.moreGroup)],start=Number(button.dataset.offset),end=Math.min(group.hits.length,start+20);button.insertAdjacentHTML('beforebegin',group.hits.slice(start,end).map(hitHTML).join(''));button.dataset.offset=String(end);if(end===group.hits.length)button.remove();});
  if(q){
@@ -108,12 +108,40 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
  recordVisit(reading.dataset.entry);
  const id=reading.dataset.entry,body=document.querySelector('#reading-body'),toc=document.querySelector('.reading-toc'),previewReading=document.querySelector('meta[name=archive-reading]')?.content==='preview',key='markdown-library:reading:'+id+(previewReading?':preview':''),params=new URLSearchParams(location.search);
  const tocLinks=[...document.querySelectorAll('[data-toc]')],linksById=new Map(tocLinks.map(a=>[a.dataset.toc,a]));
- let mode=params.get('q')?'both':readStorage('markdown-library:language','both');if(mode==='en')mode='original';
+ const langButtons=[...document.querySelectorAll('.language-switch button[data-lang-layer]')];
+ const availableLayers=new Set(langButtons.map(b=>b.dataset.langLayer));
+ function initialLayers(){
+  if(params.get('q'))return {original:true,en:true,zh:true};
+  const savedLayers=readStorage('markdown-library:lang-layers',null);
+  if(savedLayers&&typeof savedLayers==='object'){
+   const state={original:savedLayers.original!==false,en:savedLayers.en!==false,zh:savedLayers.zh!==false};
+   if(availableLayers.size&&![...availableLayers].some(k=>state[k]))return {original:true,en:true,zh:true};
+   return state;
+  }
+  let legacy=readStorage('markdown-library:language','both');if(legacy==='en')legacy='original';
+  if(legacy==='zh')return {original:false,en:false,zh:true};
+  if(legacy==='original')return {original:true,en:true,zh:false};
+  return {original:true,en:true,zh:true};
+ }
+ let layers=initialLayers();
  let geometryDirty=true,geometry=null,scheduled=false,lastSave=0,lastOffset=0,activeLink=null,pinned=null,jumpSerial=0,jumpFrame=0,heldPlace=null;
  const headings=[...document.querySelectorAll('[data-heading]')],toolbar=reading.querySelector?.('.reading-toolbar')||document.querySelector('.reading-toolbar');
  function requestUpdate(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
  function invalidate(){geometryDirty=true;if(heldPlace&&heldPlace.serial===jumpSerial&&Date.now()<heldPlace.until)restoreReadingPlace(heldPlace.place,heldPlace.serial,heldPlace.exact);requestUpdate();}
- function applyLanguage(){document.documentElement.dataset.language=mode;document.querySelectorAll('.language-switch button[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===mode)));}applyLanguage();
+ function deriveLegacyMode(){
+  const active=availableLayers.size?[...availableLayers].filter(k=>layers[k]):['original','en','zh'].filter(k=>layers[k]);
+  if(active.length!==1)return 'both';
+  return active[0]==='zh'?'zh':'original';
+ }
+ function applyLanguage(){
+  const rootEl=document.documentElement;
+  rootEl.dataset.showOriginal=layers.original?'1':'0';
+  rootEl.dataset.showEn=layers.en?'1':'0';
+  rootEl.dataset.showZh=layers.zh?'1':'0';
+  rootEl.dataset.language=deriveLegacyMode();
+  langButtons.forEach(b=>b.setAttribute('aria-checked',String(!!layers[b.dataset.langLayer])));
+ }
+ applyLanguage();
  function readingPlace(){
   const line=readerOffset(),box=body.getBoundingClientRect();if(box.top>line||box.bottom<line)return null;
   const selector='.bilingual-pair,.reading-block,[data-heading],.book-illustration';
@@ -124,10 +152,11 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
    let lo=0,hi=blocks.length;while(lo<hi){const mid=(lo+hi)>>1;if(blocks[mid].getBoundingClientRect().bottom<=line)lo=mid+1;else hi=mid;}node=blocks[lo];
   }
   if(!node)return null;
-  const layers=[...node.children].filter(n=>n.matches('.original,.translation,.heading-original,.heading-chinese'));
-  const visible=layers.filter(n=>n.getBoundingClientRect().height>0),layer=visible.find(n=>n.getBoundingClientRect().bottom>line)||visible.at(-1)||node;
+  const childLayers=[...node.children].filter(n=>n.matches('.original,.translation-en,.translation,.heading-original,.heading-en,.heading-chinese'));
+  const visible=childLayers.filter(n=>n.getBoundingClientRect().height>0),layer=visible.find(n=>n.getBoundingClientRect().bottom>line)||visible.at(-1)||node;
   const rect=layer.getBoundingClientRect(),within=rect.top<line;
-  const place={node,layer,language:layer.matches('.translation,.heading-chinese')?'zh':'original',fraction:within?Math.max(0,Math.min(1,(line-rect.top)/Math.max(1,rect.height))):0,gap:within?0:rect.top-line};
+  const layerKind=layer.matches('.translation,.heading-chinese')?'zh':layer.matches('.translation-en,.heading-en')?'en':'original';
+  const place={node,layer,language:layerKind,fraction:within?Math.max(0,Math.min(1,(line-rect.top)/Math.max(1,rect.height))):0,gap:within?0:rect.top-line};
   if(within&&document.createRange){
    // Save an offset within the visible language layer, not its old pixel height.
    const targetY=line+2,anchorX=Math.max(rect.left+3,Math.min(rect.right-3,x));
@@ -141,10 +170,19 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   }
   return place;
  }
+ function layerSelector(kind){
+  return kind==='zh'?':scope > .translation,:scope > .heading-chinese':kind==='en'?':scope > .translation-en,:scope > .heading-en':':scope > .original,:scope > .heading-original';
+ }
  function restoreReadingPlace(place,serial,exact=false){
   if(!place||serial!==jumpSerial||!place.node.isConnected)return;
-  const preferred=mode==='both'?place.language:mode,layer=place.node.querySelector(preferred==='zh'?':scope > .translation,:scope > .heading-chinese':':scope > .original,:scope > .heading-original');
-  const target=layer&&layer.getBoundingClientRect().height?layer:place.node,rect=target.getBoundingClientRect();
+  const order=[place.language,'zh','en','original'];
+  let layer=null;
+  for(const k of order){
+   if(!layers[k])continue;
+   const cand=place.node.querySelector(layerSelector(k));
+   if(cand&&cand.getBoundingClientRect().height){layer=cand;break;}
+  }
+  const target=layer||place.node,rect=target.getBoundingClientRect();
   let top=scrollY+rect.top+rect.height*place.fraction-readerOffset()-place.gap;
   if(exact&&target===place.layer&&Number.isInteger(place.character)){
    const w=document.createTreeWalker(target,NodeFilter.SHOW_TEXT);let text,remaining=place.character;
@@ -152,8 +190,24 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   }
   scrollTo({top:Math.max(0,top),behavior:'instant'});geometryDirty=true;requestUpdate();
  }
- document.querySelectorAll('.language-switch button[data-language]').forEach(b=>b.addEventListener('pointerdown',ev=>{if(ev.button===0)ev.preventDefault();}));
- document.querySelectorAll('.language-switch button[data-language]').forEach(b=>b.addEventListener('click',()=>{if(mode===b.dataset.language)return;const place=readingPlace();stopJump();const serial=jumpSerial;mode=b.dataset.language;writeStorage('markdown-library:language',mode);heldPlace=place?{place,serial,until:Date.now()+1200}:null;applyLanguage();if(!place){invalidate();return;}restoreReadingPlace(place,serial);let until=Date.now()+300;function settle(){restoreReadingPlace(place,serial);if(serial===jumpSerial&&Date.now()<until)requestAnimationFrame(settle);}requestAnimationFrame(settle);}));
+ langButtons.forEach(b=>b.addEventListener('pointerdown',ev=>{if(ev.button===0)ev.preventDefault();}));
+ langButtons.forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.langLayer;if(!k)return;
+  const next=!layers[k];
+  const checkedCount=langButtons.filter(btn=>layers[btn.dataset.langLayer]).length;
+  if(!next&&checkedCount<=1)return;
+  const place=readingPlace();stopJump();const serial=jumpSerial;
+  layers={...layers,[k]:next};
+  writeStorage('markdown-library:lang-layers',layers);
+  writeStorage('markdown-library:language',deriveLegacyMode());
+  heldPlace=place?{place,serial,until:Date.now()+1200}:null;
+  applyLanguage();
+  if(!place){invalidate();return;}
+  restoreReadingPlace(place,serial);
+  let until=Date.now()+300;
+  function settle(){restoreReadingPlace(place,serial);if(serial===jumpSerial&&Date.now()<until)requestAnimationFrame(settle);}
+  requestAnimationFrame(settle);
+ }));
  let size=Number(readStorage('markdown-library:font',19));const font=()=>document.documentElement.style.setProperty('--body-size',size+'px');font();
  document.querySelectorAll('[data-font]').forEach(b=>b.addEventListener('click',()=>{stopJump();size=Math.max(15,Math.min(26,size+(b.dataset.font==='plus'?1:-1)));writeStorage('markdown-library:font',size);font();invalidate();}));
  document.querySelector('.mobile-toc-button')?.addEventListener('click',ev=>{const open=toc.classList.toggle('is-open');ev.currentTarget.setAttribute('aria-expanded',String(open));invalidate();});
@@ -184,7 +238,7 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
  }
  function jump(anchor,initial=false,matchQuery=true){let target;if(typeof anchor==='string'){let key;try{key=decodeURIComponent(anchor);}catch{return;}target=document.getElementById(key);}else if(anchor?.nodeType===1)target=anchor;if(!target)return;if(target.classList.contains('anchor-alias'))target=target.parentElement;if(target.classList.contains('source-continuation')&&params.get('l')==='zh'&&matchQuery)target=document.getElementById(target.id+'--zh')||target;
   stopJump();const serial=jumpSerial;openParents(target);if(target.tagName==='DETAILS')target.open=true;pinned=linksById.has(target.id)?target.id:null;
-  requestAnimationFrame(()=>{if(serial!==jumpSerial)return;const q=matchQuery&&params.get('q'),lang=params.get('l'),scope=q?(lang==='zh'?target.querySelector?.('.translation,.heading-chinese'):lang?target.querySelector?.('.original,.heading-original'):null)||target:target,mark=q?highlightTarget(scope,q):null,point=mark||target;
+  requestAnimationFrame(()=>{if(serial!==jumpSerial)return;const q=matchQuery&&params.get('q'),lang=params.get('l'),scope=q?(lang==='zh'?target.querySelector?.('.translation,.heading-chinese'):lang==='en'?(target.querySelector?.('.translation-en,.heading-en')||target.querySelector?.('.original,.heading-original')):lang?target.querySelector?.('.original,.heading-original'):null)||target:target,mark=q?highlightTarget(scope,q):null,point=mark||target;
    const destination=()=>Math.max(0,scrollY+point.getBoundingClientRect().top-readerOffset());
    const align=()=>{if(serial===jumpSerial){const top=destination();if(Math.abs(scrollY-top)>2)scrollTo({top,behavior:'instant'});}};
    const arrive=()=>{if(serial!==jumpSerial)return;jumpFrame=0;align();geometryDirty=true;update();revealToc(target);flash(mark||target.querySelector?.(':scope > summary,:scope > h2')||target);if(mark){mark.tabIndex=-1;mark.focus?.({preventScroll:true});}setTimeout(()=>{if(serial===jumpSerial){pinned=null;requestUpdate();}},220);};
@@ -214,7 +268,7 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   let node=document.getElementById(saved.id);if(!node||!body.contains(node))return false;
   if(node.classList.contains('anchor-alias'))node=node.parentElement;
   for(let parent=node.parentElement;parent&&parent!==body;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
-  const layer=node.querySelector(saved.language==='zh'?':scope > .translation,:scope > .heading-chinese':':scope > .original,:scope > .heading-original')||node;
+  const layer=node.querySelector(layerSelector(saved.language))||node;
   let character=saved.character;
   if(Number.isInteger(saved.plainCharacter)){let remaining=saved.plainCharacter,raw=0;const walker=document.createTreeWalker(layer,NodeFilter.SHOW_TEXT);let text;while(text=walker.nextNode()){if(text.parentElement?.closest('.page-mark,.source-reference-number,.anchor-alias')){raw+=text.length;continue;}if(remaining<text.length){raw+=remaining;break;}remaining-=text.length;raw+=text.length;}character=raw;}
   const p={...saved,character,node,layer};stopJump();restoreReadingPlace(p,jumpSerial,true);return true;

@@ -1,20 +1,21 @@
-:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;color:#262b37;background:#f6f7fa;color-scheme:light}
+:root{font-family:'Source Serif 4','Noto Serif SC','Source Han Serif SC','Songti SC','STSong','Hiragino Mincho ProN',Georgia,serif;color:#1c1b18;background:#f2f0e8;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;display:grid;min-height:100svh;place-items:center;padding:max(20px,env(safe-area-inset-top)) 20px}
-main{width:min(100%,400px);padding:42px 34px 30px;background:#fff;border:1px solid #e1e5ef;border-radius:20px}
+main{width:min(100%,400px);padding:42px 34px 30px;background:#f8f6ef;border:1px solid #dcd7c9;border-radius:20px}
 .login-brand{display:grid;justify-items:center;gap:22px;margin:0 0 32px}
 .login-brand .login-icon{display:block;width:72px;height:72px}
 .login-wordmark{display:grid;width:min(100%,208px);gap:4px}
 .login-wordmark h1{margin:0}
 .login-wordmark img{width:100%;height:auto;display:block}
 form{display:grid;gap:14px}
-label{display:grid;gap:6px;font-size:.9rem}
-input{width:100%;font:inherit;font-size:16px;background:#f8f9fc;border:1px solid #d8deea;border-radius:8px;padding:9px;color:inherit}
-button{font:inherit;background:#30384e;color:#fff;border:0;border-radius:8px;padding:11px;cursor:pointer}
+label{display:grid;gap:6px;font-size:.95rem}
+input{width:100%;font:inherit;font-size:16px;background:#f4f1e8;border:1px solid #cfc8b8;border-radius:8px;padding:9px;color:inherit}
+button{font:inherit;background:#2b2722;color:#faf8f2;border:0;border-radius:8px;padding:11px;cursor:pointer}
+button:hover:not(:disabled){background:#9a4e32}
 button:disabled{opacity:.55}
-[role=status]{min-height:1.1rem;margin:0;font-size:.87rem;color:#626a7d}
-.access-links{display:flex;gap:18px;padding-top:14px;font-size:.875rem}
-a{color:#394474;text-underline-offset:3px}
+[role=status]{min-height:1.1rem;margin:0;font-size:.9rem;color:#686156}
+.access-links{display:flex;gap:18px;padding-top:14px;font-size:.9rem}
+a{color:#9a4e32;text-underline-offset:3px}
 @media(max-width:430px){main{padding:32px 26px 24px}.login-brand{gap:20px;margin-bottom:28px}.login-brand .login-icon{width:64px;height:64px}.login-wordmark{width:min(100%,196px)}}
 @media(max-height:500px) and (orientation:landscape){body{padding:16px 20px}main{padding:22px 32px 18px}.login-brand{gap:14px;margin-bottom:22px}.login-brand .login-icon{width:48px;height:48px}.login-wordmark{width:min(100%,174px)}}
 

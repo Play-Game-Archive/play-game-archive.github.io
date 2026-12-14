@@ -237,7 +237,7 @@ function jump(n){
  if(n.deleted)return;clearRelink();openPanel();
  requestAnimationFrame(()=>requestAnimationFrame(()=>{let marks=[...body.querySelectorAll('mark[data-user-note]')].filter(m=>m.dataset.userNote.split(',').includes(n.id));if(!marks.length){applyNotes();marks=[...body.querySelectorAll('mark[data-user-note]')].filter(m=>m.dataset.userNote.split(',').includes(n.id));}
   const visible=marks.find(m=>m.getClientRects().length);let target=visible||marks[0]||noteAnchor(document,n.anchorId,n.language);if(!target)return;
-  if(!visible&&marks.length){document.querySelector('.language-switch button[data-language="both"]')?.click();}
+  if(!visible&&marks.length){document.querySelectorAll('.language-switch button[data-lang-layer][aria-checked="false"]').forEach(btn=>btn.click());}
   const reveal=()=>{if(window.LibraryReader?.reveal)window.LibraryReader.reveal(target);else{for(let p=target.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;target.scrollIntoView({behavior:'smooth',block:'center'});}};requestAnimationFrame(reveal);
   panel.querySelectorAll('.note-card').forEach(card=>card.classList.toggle('is-current',card.dataset.noteCard===n.id));
  }));
