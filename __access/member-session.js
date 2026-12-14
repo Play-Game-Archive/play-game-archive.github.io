@@ -1,5 +1,11 @@
 (() => {
   'use strict';
+  try {
+    if (localStorage.getItem('markdown-library:theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+      document.documentElement.style.colorScheme = 'dark';
+    }
+  } catch {}
   const ready = (async () => {
     if (!navigator.serviceWorker || !crypto.subtle) throw new Error('请使用支持安全登录的浏览器。');
     await navigator.serviceWorker.register('/vault-worker.js?auth=github-1', { scope: '/' });

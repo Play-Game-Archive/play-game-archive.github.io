@@ -20,3 +20,11 @@ a{color:#9a4e32;text-underline-offset:3px}
 @media(max-height:500px) and (orientation:landscape){body{padding:16px 20px}main{padding:22px 32px 18px}.login-brand{gap:14px;margin-bottom:22px}.login-brand .login-icon{width:48px;height:48px}.login-wordmark{width:min(100%,174px)}}
 
 .github-login button{display:block;width:100%}.github-login [role=status]{margin-top:12px}
+html[data-theme="dark"]{color:#f3f1eb;background:#1b1b19;color-scheme:dark}
+html[data-theme="dark"] main{background:#242421;border-color:#2d2c28}
+html[data-theme="dark"] .login-wordmark img{filter:brightness(0) invert(.94) sepia(.06)}
+html[data-theme="dark"] input{background:#1d1d1a;border-color:#403e38;color:#f3f1eb}
+html[data-theme="dark"] button{background:#ebe7dc;color:#161614;font-weight:600}
+html[data-theme="dark"] button:hover:not(:disabled){background:#dc8b66}
+html[data-theme="dark"] [role=status]{color:#9c968a}
+html[data-theme="dark"] a{color:#dc8b66}
