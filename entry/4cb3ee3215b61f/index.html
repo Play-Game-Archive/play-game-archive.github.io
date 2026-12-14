@@ -27,7 +27,7 @@
 <h2 id="h-4cb076fadd6" data-heading><span class="anchor-alias" id="p-f24d0080e97" data-alias-for="h-4cb076fadd6" data-alias-scope="section"></span><span class="anchor-alias" id="s-4" data-alias-for="h-4cb076fadd6"></span><span class="heading-chinese">知识蒸馏：训练与使用可以分工</span></h2>
 <div class="reading-block" id="p-f84b542664e"><span class="anchor-alias" id="p-54820606da4" data-alias-for="p-f84b542664e" data-alias-scope="paragraph"></span><p>奥里奥尔·维尼亚尔斯与<a class="auto-entity-link" href="../../entry/2038d0e6bdc5ab/">Geoffrey Hinton</a>、Jeff Dean于2015年合写《Distilling the Knowledge in a Neural Network》。论文从训练和部署需求不同出发：训练阶段可以使用庞大模型或多个模型的集成，以取得较强泛化；向大量使用者提供预测时，计算延迟和成本却可能要求一个较小模型。蒸馏试图把大系统学到的输入输出关系转移给更适合部署的学生模型。[5]</p>
 </div>
-<div class="reading-block" id="p-f99679e98d0"><span class="anchor-alias" id="p-fbf98f9c31d" data-alias-for="p-f99679e98d0" data-alias-scope="paragraph"></span><p>教师提供的不仅是正确类别，还包括其他类别的相对概率。例如，一个<a class="auto-entity-link" href="../../entry/44b7963c0e542b/">数字图像</a>更像某些数字而较不像另一些数字，这些差别揭示教师怎样组织相似性。学生拟合这种软目标，能够获得单一正确标签没有明确表达的信息。温度等设置用于让细小概率差异在训练中发挥作用；知识由此被理解为模型的预测行为。[5]</p>
+<div class="reading-block" id="p-f99679e98d0"><span class="anchor-alias" id="p-fbf98f9c31d" data-alias-for="p-f99679e98d0" data-alias-scope="paragraph"></span><p>教师提供的不仅是正确类别，还包括其他类别的相对概率。例如，一个数字图像更像某些数字而较不像另一些数字，这些差别揭示教师怎样组织相似性。学生拟合这种软目标，能够获得单一正确标签没有明确表达的信息。温度等设置用于让细小概率差异在训练中发挥作用；知识由此被理解为模型的预测行为。[5]</p>
 </div>
 <div class="reading-block" id="p-bbd05ccaef8"><p>论文通过手写数字和语音声学模型等实验，讨论完整模型与专门模型组成的集成如何向学生模型传递能力。迁移效果取决于学生容量、资料与目标函数，使强模型的训练和经济使用能够分别选择合适的系统形态。[5]</p>
 </div>
