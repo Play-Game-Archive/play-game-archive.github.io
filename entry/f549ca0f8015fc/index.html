@@ -26,7 +26,7 @@
 </div>
 <div class="reading-block" id="p-4d0f3ab42f5"><p>这使安全评测面临动态对手：系统在公开测试集上表现良好之后，测试者仍可能发展新策略。固定输入集便于复现，却可能逐渐变成训练目标本身；自适应评测能够补充这种不足，但也需要公开预算与评价协议，防止只选择最好看的尝试。</p>
 </div>
-<div class="reading-block" id="p-077556eb946"><p>外部策略库通过记忆检索、控制流程与评价机制支持持续改进，基础模型参数则保持其相应状态。分别消融这些组件，可以定位性能提升来自何处，说明系统如何积累和运用经验。</p>
+<div class="reading-block" id="p-077556eb946"><p>外部策略库通过记忆检索、控制流程与评价机制支持持续改进，<a class="auto-entity-link" href="../../entry/95564c3ed70c15/">基础模型</a>参数则保持其相应状态。分别消融这些组件，可以定位性能提升来自何处，说明系统如何积累和运用经验。</p>
 </div>
 <h2 id="h-e413dd76ea7" data-heading><span class="anchor-alias" id="s-5" data-alias-for="h-e413dd76ea7"></span><span class="heading-chinese">五、指令微调投毒：训练样本怎样改变行为</span></h2>
 <div class="reading-block" id="p-07828738efd"><span class="anchor-alias" id="p-4b1d19d43f2" data-alias-for="p-07828738efd" data-alias-scope="paragraph"></span><p>2023年的《On the Exploitability of Instruction Tuning》研究指令微调中的数据污染，提出AutoPoison测试流程，考察少量被修改的指令示例怎样影响后续行为，包括内容偏置与过度拒绝。肖超玮与Manli Shu、Jiongxiao Wang、Chen Zhu、Jonas Geiping、Tom Goldstein合作。<a href="https://arxiv.org/abs/2306.17194">原始论文</a>。</p>

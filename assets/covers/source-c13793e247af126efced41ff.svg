@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="mwbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141320"/>
+      <stop offset="52%" stop-color="#212038"/>
+      <stop offset="100%" stop-color="#0a0912"/>
+    </linearGradient>
+    <linearGradient id="mwline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#72c6b3"/>
+      <stop offset="50%" stop-color="#f2cf83"/>
+      <stop offset="100%" stop-color="#7aa6eb"/>
+    </linearGradient>
+    <radialGradient id="mwglow" cx="50%" cy="45%" r="54%">
+      <stop offset="0%" stop-color="#383661" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#141320" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#mwbg)"/>
+  <rect width="1200" height="900" fill="url(#mwglow)"/>
+  <rect x="46" y="46" width="1108" height="808" rx="8" fill="none" stroke="url(#mwline)" stroke-width="2" stroke-opacity="0.82"/>
+  <rect x="60" y="60" width="1080" height="780" rx="4" fill="none" stroke="#6c6b94" stroke-width="1" stroke-opacity="0.42"/>
+  <g opacity="0.22" stroke="#72c6b3" fill="none">
+    <rect x="260" y="210" width="680" height="480" rx="16" stroke-width="1.1" stroke-dasharray="10 7"/>
+    <circle cx="600" cy="450" r="245" stroke="#f2cf83" stroke-width="1.1" stroke-dasharray="5 8"/>
+  </g>
+  <text x="600" y="250" text-anchor="middle" fill="#9de3d2" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="4.5">COMPUTER SCIENTIST · PIONEER OF UBIQUITOUS COMPUTING</text>
+  <line x1="330" y1="290" x2="870" y2="290" stroke="url(#mwline)" stroke-width="2"/>
+  <text x="600" y="402" text-anchor="middle" fill="#f8f6f0" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="bold" letter-spacing="2.5">Mark Weiser</text>
+  <text x="600" y="484" text-anchor="middle" fill="#f2cf83" font-family="'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif" font-size="42" letter-spacing="6">马克·维泽</text>
+  <text x="600" y="542" text-anchor="middle" fill="#a8c4f5" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="3">1952–1999 · CHIEF TECHNOLOGIST · XEROX PARC</text>
+  <line x1="380" y1="580" x2="820" y2="580" stroke="#6c6b94" stroke-width="1.2" stroke-opacity="0.74"/>
+  <text x="600" y="634" text-anchor="middle" fill="#e2e0ed" font-family="Georgia, 'Times New Roman', serif" font-size="20">“The Computer for the Twenty-First Century” (1991) · “Designing Calm Technology” (1995/1996)</text>
+  <text x="600" y="672" text-anchor="middle" fill="#e2e0ed" font-family="Georgia, 'Times New Roman', serif" font-size="20">Tabs · Pads · LiveBoard · Embodied Virtuality · Ready-to-Hand Computing</text>
+  <text x="600" y="720" text-anchor="middle" fill="#bebde0" font-family="'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="19.5" letter-spacing="2">施乐帕洛阿尔托研究中心首席技术官 · 普适计算与平静技术范式奠基人</text>
+  <text x="600" y="782" text-anchor="middle" fill="#8280a8" font-family="Georgia, serif" font-size="17" letter-spacing="4">PALO ALTO · EMBODIED VIRTUALITY · PLAY / GAME ARCHIVE</text>
+</svg>

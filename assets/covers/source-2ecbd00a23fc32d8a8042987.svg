@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="kbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121824"/>
+      <stop offset="50%" stop-color="#1a2536"/>
+      <stop offset="100%" stop-color="#0d121b"/>
+    </linearGradient>
+    <linearGradient id="kaccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4ea8b8"/>
+      <stop offset="50%" stop-color="#9be2ec"/>
+      <stop offset="100%" stop-color="#d8a85b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#kbg)"/>
+  <rect x="48" y="48" width="1104" height="804" rx="10" fill="none" stroke="#3c5675" stroke-width="2" stroke-opacity="0.65"/>
+  <rect x="64" y="64" width="1072" height="772" rx="6" fill="none" stroke="url(#kaccent)" stroke-width="1.2" stroke-opacity="0.5"/>
+  <!-- 1-bit square wave & acoustic pulse motif -->
+  <path d="M 150 230 L 230 230 L 230 185 L 290 185 L 290 230 L 350 230 L 350 185 L 440 185 L 440 230 L 520 230 L 520 185 L 560 185 L 560 230 L 640 230 L 640 185 L 730 185 L 730 230 L 810 230 L 810 185 L 880 185 L 880 230 L 960 230 L 960 185 L 1050 185" fill="none" stroke="#64c5d6" stroke-width="2.2" stroke-opacity="0.35"/>
+  <text x="600" y="325" text-anchor="middle" fill="#7fc7d6" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="6">SCHOLAR ARCHIVE · GAME SOUND &amp; INTERACTIVE AUDIO</text>
+  <text x="600" y="430" text-anchor="middle" fill="#f7f4ec" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="bold" letter-spacing="2">Karen Collins</text>
+  <text x="600" y="512" text-anchor="middle" fill="#e5c27b" font-family="'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif" font-size="40" letter-spacing="6">卡伦·科林斯</text>
+  <line x1="390" y1="562" x2="810" y2="562" stroke="url(#kaccent)" stroke-width="2"/>
+  <text x="600" y="625" text-anchor="middle" fill="#c9d6e4" font-family="Georgia, 'Times New Roman', serif" font-size="24">University of Waterloo · Canada Research Chair in Interactive Audio</text>
+  <text x="600" y="675" text-anchor="middle" fill="#92a8bf" font-family="'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="21" letter-spacing="2">《游戏声音》作者 · 一比特声音与动觉听觉理论奠基学者</text>
+  <text x="600" y="768" text-anchor="middle" fill="#637b94" font-family="Georgia, serif" font-size="18" letter-spacing="4">B. 1973 · PLAY / GAME ARCHIVE</text>
+</svg>

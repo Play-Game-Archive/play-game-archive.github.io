@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="ucbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1522"/>
+      <stop offset="55%" stop-color="#16243a"/>
+      <stop offset="100%" stop-color="#070b13"/>
+    </linearGradient>
+    <linearGradient id="ucacc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4bc4d9"/>
+      <stop offset="50%" stop-color="#f2cb7e"/>
+      <stop offset="100%" stop-color="#e37c66"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#ucbg)"/>
+  <rect x="40" y="40" width="1120" height="820" rx="10" fill="none" stroke="url(#ucacc)" stroke-width="2" stroke-opacity="0.84"/>
+  <text x="600" y="102" text-anchor="middle" fill="#f7f5ee" font-family="'PingFang SC', 'Noto Serif CJK SC', serif" font-size="30" font-weight="bold" letter-spacing="3">普适计算与复杂性文化：人—机共同个体化与三大实践场域图式</text>
+  <text x="600" y="136" text-anchor="middle" fill="#9fb6d4" font-family="Georgia, serif" font-size="16.5" letter-spacing="2.2">UBIQUITY-EFFECTS · ORGANIZED &amp; DISORGANIZED COMPLEXITY · SITUATING · EVENTUALIZING · DESIGNING</text>
+
+  <!-- Top Core Layer: Co-Emergence of Ubicomp & Complexity Theory -->
+  <rect x="76" y="168" width="1048" height="236" rx="10" fill="#132033" stroke="#4bc4d9" stroke-width="1.8"/>
+  <text x="600" y="204" text-anchor="middle" fill="#a8ebf7" font-family="'PingFang SC', sans-serif" font-size="20" font-weight="bold">一、理论基底：从“平静隐形神话”转向“普适效应（Ubiquity-Effects）”与复杂性本体论</text>
+
+  <rect x="102" y="224" width="314" height="156" rx="7" fill="#1a2a42" stroke="#4bc4d9" stroke-width="1.3"/>
+  <text x="259" y="254" text-anchor="middle" fill="#c2f2fc" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">复杂性谱系（韦弗 → 西蒙 → 普里戈金）</text>
+  <text x="259" y="282" text-anchor="middle" fill="#c5d2e6" font-family="'PingFang SC', sans-serif" font-size="13.5">无序复杂性 vs. 有序复杂性（Weaver 1948）</text>
+  <text x="259" y="306" text-anchor="middle" fill="#c5d2e6" font-family="'PingFang SC', sans-serif" font-size="13.5">近可分解层级架构（Simon 1962）</text>
+  <text x="259" y="330" text-anchor="middle" fill="#f2cb7e" font-family="'PingFang SC', sans-serif" font-size="13.5">远平衡态耗散自组织与非线性涌现</text>
+  <text x="259" y="354" text-anchor="middle" fill="#f2cb7e" font-family="'PingFang SC', sans-serif" font-size="13.5">德兰达《强度科学与虚拟哲学》装配论</text>
+
+  <rect x="443" y="224" width="314" height="156" rx="7" fill="#1d283f" stroke="#f2cb7e" stroke-width="1.3"/>
+  <text x="600" y="254" text-anchor="middle" fill="#fcf0c7" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">人—技术共同个体化与拓扑感性</text>
+  <text x="600" y="282" text-anchor="middle" fill="#c5d2e6" font-family="'PingFang SC', sans-serif" font-size="13.5">西蒙东亚稳态场域与跨个体转导（Ekman）</text>
+  <text x="600" y="306" text-anchor="middle" fill="#c5d2e6" font-family="'PingFang SC', sans-serif" font-size="13.5">汉森：非主体间性的数据库“拓扑感性”</text>
+  <text x="600" y="330" text-anchor="middle" fill="#c5d2e6" font-family="'PingFang SC', sans-serif" font-size="13.5">卢曼二阶观察悖论与流动监控（Díaz）</text>
+  <text x="600" y="354" text-anchor="middle" fill="#f2cb7e" font-family="'PingFang SC', sans-serif" font-size="13.5">全喜卿：习惯性记忆外铭写与生命政治</text>
+
+  <rect x="784" y="224" width="314" height="156" rx="7" fill="#23243b" stroke="#e37c66" stroke-width="1.3"/>
+  <text x="941" y="254" text-anchor="middle" fill="#fad2c8" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">对维泽“平静技术”的多维批判重构</text>
+  <text x="941" y="282" text-anchor="middle" fill="#c5d2e6" font-family="'PingFang SC', sans-serif" font-size="13.5">博尔特：现代主义透明性与计算极繁主义</text>
+  <text x="941" y="306" text-anchor="middle" fill="#c5d2e6" font-family="'PingFang SC', sans-serif" font-size="13.5">彭尼：具身感觉运动耦合批判符号认知论</text>
+  <text x="941" y="330" text-anchor="middle" fill="#c5d2e6" font-family="'PingFang SC', sans-serif" font-size="13.5">松德高：媒介艺术重审不可见的审美盲区</text>
+  <text x="941" y="354" text-anchor="middle" fill="#f5bfb3" font-family="'PingFang SC', sans-serif" font-size="13.5">杜里什／贝尔：现实杂乱基础设施与神话</text>
+
+  <!-- Bottom Three Columns: Situating / Designing / Eventualizing -->
+  <rect x="76" y="432" width="332" height="334" rx="10" fill="#142336" stroke="#4bc4d9" stroke-width="1.7"/>
+  <text x="242" y="470" text-anchor="middle" fill="#a8ebf7" font-family="'PingFang SC', sans-serif" font-size="19" font-weight="bold">二、情境化（Situating）</text>
+  <text x="242" y="496" text-anchor="middle" fill="#76bed1" font-family="Georgia, serif" font-size="13">URBANISM · ATTENTION · ECOLOGIES</text>
+  <text x="100" y="532" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">• 智慧城市批判：浪漫主义全景控制 vs.</text>
+  <text x="112" y="556" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">巴洛克式褶皱与过载（Steiner &amp; Veel）</text>
+  <text x="100" y="588" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">• 环境公地：具身注意力生态抗衡分心</text>
+  <text x="112" y="612" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">峰值与信息商品化（McCullough）</text>
+  <text x="100" y="644" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">• 定位文学与混杂城市体验（Dovey）</text>
+  <text x="100" y="676" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">• 内殖民基础设施批判（Cubitt）与大历</text>
+  <text x="112" y="700" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">史尺度下的宇宙媒介（Kember/Zylinska）</text>
+  <text x="100" y="732" fill="#f2cb7e" font-family="'PingFang SC', sans-serif" font-size="13.5">• 爆破理论《顺从的乌尔丽克与伊蒙》等</text>
+
+  <rect x="434" y="432" width="332" height="334" rx="10" fill="#182436" stroke="#f2cb7e" stroke-width="1.7"/>
+  <text x="600" y="470" text-anchor="middle" fill="#fae6b1" font-family="'PingFang SC', sans-serif" font-size="19" font-weight="bold">三、设计化（Designing）</text>
+  <text x="600" y="496" text-anchor="middle" fill="#c9ae71" font-family="Georgia, serif" font-size="13">DISABILITY · BIO-DISPLAY · ALIFE</text>
+  <text x="458" y="532" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">• 香港移动生态与人工生命衍射纠缠：</text>
+  <text x="470" y="556" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">《口袋兴隆》去西方中心（Prophet 等）</text>
+  <text x="458" y="588" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">• 残障与定位无障碍政治：众包盲道测绘</text>
+  <text x="470" y="612" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">《无障碍日内瓦》与可穿戴（Goggin/Ellis）</text>
+  <text x="458" y="644" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">• 指示性可视化（Indexical Visualization）：</text>
+  <text x="470" y="668" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">生物活体与微流控物质痕（Offenhuber等）</text>
+  <text x="458" y="700" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">• 终端用户元设计与混合现实空间构件</text>
+  <text x="470" y="724" fill="#f2cb7e" font-family="'PingFang SC', sans-serif" font-size="13.5">（Mavrommati / Electroland / Jacobsen）</text>
+
+  <rect x="792" y="432" width="332" height="334" rx="10" fill="#1e2136" stroke="#e37c66" stroke-width="1.7"/>
+  <text x="958" y="470" text-anchor="middle" fill="#fad2c8" font-family="'PingFang SC', sans-serif" font-size="19" font-weight="bold">四、事件化（Eventualizing）</text>
+  <text x="958" y="496" text-anchor="middle" fill="#cc8170" font-family="Georgia, serif" font-size="13">NEURO-IMAGE · PERFORMANCE · BIG DATA</text>
+  <text x="816" y="532" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">• 复杂叙事电影与“神经－影像”数据库</text>
+  <text x="828" y="556" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">时间性（Poulaki《忧郁症》/ Pisters）</text>
+  <text x="816" y="588" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">• 反向监控（Sousveillance）的数据洪流</text>
+  <text x="828" y="612" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">过载自卫策略（伊拉希 / Bolter 访谈）</text>
+  <text x="816" y="644" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">• 交互作为操演性事件（Jacucci）与产用</text>
+  <text x="828" y="668" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">合一的协作媒介基础设施（Löwgren）</text>
+  <text x="816" y="700" fill="#d3deed" font-family="'PingFang SC', sans-serif" font-size="14">• 大数据与高频交易（HFT）亚毫秒算法</text>
+  <text x="828" y="724" fill="#f5bfb3" font-family="'PingFang SC', sans-serif" font-size="13.5">复杂事件群与金融龙王事件（Johnston）</text>
+
+  <text x="600" y="814" text-anchor="middle" fill="#7c8fa8" font-family="Georgia, serif" font-size="16" letter-spacing="3.2">UBIQUITOUS COMPUTING, COMPLEXITY, AND CULTURE (ROUTLEDGE, 2016) · PLAY / GAME ARCHIVE</text>
+</svg>

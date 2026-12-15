@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#14181F"/>
+  <rect x="42" y="42" width="1116" height="816" rx="6" fill="none" stroke="#D94E34" stroke-width="3" opacity="0.9"/>
+  <rect x="62" y="62" width="1076" height="776" rx="3" fill="none" stroke="#8A96A6" stroke-width="1.2" opacity="0.42"/>
+  <g transform="translate(600,278)" fill="none">
+    <line x1="-260" y1="-44" x2="-42" y2="-44" stroke="#E8ECEF" stroke-width="3.2"/>
+    <line x1="42" y1="44" x2="260" y2="44" stroke="#E8ECEF" stroke-width="3.2"/>
+    <polyline points="-42,-44 18,-44 -26,44 42,44" stroke="#D94E34" stroke-width="4.2"/>
+    <circle cx="-42" cy="-44" r="7.5" fill="#E8ECEF"/>
+    <circle cx="42" cy="44" r="7.5" fill="#E8ECEF"/>
+    <circle cx="-4" cy="0" r="98" stroke="#D94E34" stroke-width="1.8" stroke-dasharray="9,7" opacity="0.78"/>
+    <circle cx="14" cy="0" r="98" stroke="#8A96A6" stroke-width="1.5" opacity="0.55"/>
+  </g>
+  <text x="600" y="505" text-anchor="middle" fill="#F4F6F8" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="48" font-weight="bold" letter-spacing="7">SHORT CIRCUITS</text>
+  <text x="600" y="578" text-anchor="middle" fill="#D94E34" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Heiti SC', sans-serif" font-size="40" letter-spacing="10">短路丛书</text>
+  <line x1="360" y1="625" x2="840" y2="625" stroke="#D94E34" stroke-width="2" opacity="0.62"/>
+  <text x="600" y="680" text-anchor="middle" fill="#A5B0BD" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" letter-spacing="4">THE MIT PRESS · CAMBRIDGE, MA &amp; LONDON</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="rcbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1320"/>
+      <stop offset="52%" stop-color="#17243a"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="rcacc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e59a54"/>
+      <stop offset="50%" stop-color="#f2d685"/>
+      <stop offset="100%" stop-color="#4fc4cf"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#rcbg)"/>
+  <rect x="40" y="40" width="1120" height="820" rx="10" fill="none" stroke="url(#rcacc)" stroke-width="2" stroke-opacity="0.78"/>
+  <text x="600" y="108" text-anchor="middle" fill="#f7f3ea" font-family="'PingFang SC', 'Noto Serif CJK SC', serif" font-size="30" font-weight="bold" letter-spacing="3">字母数字代码与数位重编码：弗卢塞尔媒介认识论范式跃迁图</text>
+  <text x="600" y="144" text-anchor="middle" fill="#9eb8d6" font-family="Georgia, serif" font-size="16" letter-spacing="2.2">ALPHANUMERIC CODE (1D DISCOURSE + 2D NUMBER ISLANDS) → DIGITAL RECODING (0D QUANTA → SYNTHETIC IMAGES)</text>
+
+  <!-- Left Panel: Alphanumeric Code -->
+  <rect x="78" y="192" width="445" height="455" rx="10" fill="#141e30" stroke="#e59a54" stroke-width="2.2"/>
+  <text x="300" y="234" text-anchor="middle" fill="#f5d3a6" font-family="'PingFang SC', sans-serif" font-size="22" font-weight="bold">字母数字代码（Alphanumeric Code）</text>
+  <text x="300" y="262" text-anchor="middle" fill="#d99757" font-family="Georgia, serif" font-size="15">历史意识 · 听觉优先于视觉 · 绕道口头语言</text>
+
+  <rect x="108" y="290" width="385" height="148" rx="7" fill="#0e1624" stroke="#e59a54" stroke-width="1.3"/>
+  <text x="300" y="322" text-anchor="middle" fill="#f7efe3" font-family="'PingFang SC', sans-serif" font-size="18" font-weight="bold">一维字母行（Letters · 逻各斯 / 听觉乐谱）</text>
+  <line x1="132" y1="350" x2="468" y2="350" stroke="#e59a54" stroke-width="2.5"/>
+  <line x1="132" y1="376" x2="250" y2="376" stroke="#e59a54" stroke-width="2.5"/>
+  <rect x="262" y="362" width="76" height="28" rx="4" fill="#1c3548" stroke="#4fc4cf" stroke-width="1.6"/>
+  <text x="300" y="381" text-anchor="middle" fill="#8ee6ee" font-family="monospace" font-size="14">f(x)=∑n</text>
+  <line x1="350" y1="376" x2="468" y2="376" stroke="#e59a54" stroke-width="2.5"/>
+  <text x="300" y="418" text-anchor="middle" fill="#b7c8dc" font-family="'PingFang SC', sans-serif" font-size="15">字母行裹挟并压抑二维“数字/算法岛屿”</text>
+
+  <rect x="108" y="462" width="385" height="156" rx="7" fill="#0e1624" stroke="#c78546" stroke-width="1.3"/>
+  <text x="300" y="495" text-anchor="middle" fill="#f3d6ae" font-family="'PingFang SC', sans-serif" font-size="18" font-weight="bold">内部分裂与张力（哥德尔不完备性界限）</text>
+  <text x="300" y="528" text-anchor="middle" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="15">• 字母 = 语音密码（左向线性推进、因果叙事）</text>
+  <text x="300" y="558" text-anchor="middle" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="15">• 数字 = 观念表意符号（目光盘旋、内在之眼）</text>
+  <text x="300" y="588" text-anchor="middle" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="15">• 逻辑无法彻底还原为数学；脚本沦为前文本</text>
+
+  <!-- Center Leap: Kuhn Paradigm Shift / Recoding -->
+  <polygon points="545,405 632,405 632,385 662,420 632,455 632,435 545,435" fill="url(#rcacc)"/>
+  <text x="602" y="362" text-anchor="middle" fill="#f2d685" font-family="'PingFang SC', sans-serif" font-size="17" font-weight="bold">重编码跃迁</text>
+  <text x="602" y="482" text-anchor="middle" fill="#9eb8d6" font-family="Georgia, serif" font-size="14">RECODING</text>
+  <text x="602" y="504" text-anchor="middle" fill="#9eb8d6" font-family="'PingFang SC', sans-serif" font-size="14">脱离口头语言</text>
+
+  <!-- Right Panel: Binary Digital Code & Synthetic Images -->
+  <rect x="678" y="192" width="445" height="455" rx="10" fill="#132233" stroke="#4fc4cf" stroke-width="2.2"/>
+  <text x="900" y="234" text-anchor="middle" fill="#a8f0f7" font-family="'PingFang SC', sans-serif" font-size="22" font-weight="bold">二进制数位代码（Digital Code 1–0）</text>
+  <text x="900" y="262" text-anchor="middle" fill="#59cbd6" font-family="Georgia, serif" font-size="15">后历史意识 · 视觉与计算合流 · 模拟神经突触跃迁</text>
+
+  <rect x="708" y="290" width="385" height="148" rx="7" fill="#0d1826" stroke="#4fc4cf" stroke-width="1.3"/>
+  <text x="900" y="322" text-anchor="middle" fill="#e9fbfd" font-family="'PingFang SC', sans-serif" font-size="18" font-weight="bold">零维微粒脉冲与聚算（Com-puting）</text>
+  <text x="900" y="356" text-anchor="middle" fill="#6fe3ed" font-family="monospace" font-size="17">1 0 1 1 0 0 1 0  ⇄  SYNAPTIC QUANTA</text>
+  <text x="900" y="388" text-anchor="middle" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="15">超高速加减微粒脉冲 → 投射多维合成技术图像</text>
+  <text x="900" y="418" text-anchor="middle" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="15">“如果—那么”函数命题取代“汝当”祈使诫命</text>
+
+  <rect x="708" y="462" width="385" height="156" rx="7" fill="#0d1826" stroke="#3da7b2" stroke-width="1.3"/>
+  <text x="900" y="495" text-anchor="middle" fill="#b4eff5" font-family="'PingFang SC', sans-serif" font-size="18" font-weight="bold">意义矢量逆转与网状阅读</text>
+  <text x="900" y="528" text-anchor="middle" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="15">• 诗人从“作者”转化为经验模型的“信息设计师”</text>
+  <text x="900" y="558" text-anchor="middle" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="15">• 读者跨编年共时调用数据库，主动编织意义之网</text>
+  <text x="900" y="588" text-anchor="middle" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="15">• 系统分析与再综合取代传统拆解式文本批判</text>
+
+  <!-- Bottom Synthesis Bar -->
+  <rect x="78" y="682" width="1045" height="126" rx="9" fill="#151f31" stroke="#f2d685" stroke-width="1.5" stroke-opacity="0.8"/>
+  <text x="600" y="722" text-anchor="middle" fill="#f5de9c" font-family="'PingFang SC', sans-serif" font-size="19" font-weight="bold">核心命题：数字从字母压抑下解放并迁入人工智能，令“计算（Computation）”与“构图/作曲（Composition）”重新合流</text>
+  <text x="600" y="758" text-anchor="middle" fill="#c5d5e6" font-family="'PingFang SC', sans-serif" font-size="16">唯有建立跨代码的“翻译哲学”，方能避免后字母时代的次生文盲与中心辐射极权，迈向双向网状的主体间创造性博弈</text>
+  <text x="600" y="790" text-anchor="middle" fill="#7c96b3" font-family="Georgia, serif" font-size="14" letter-spacing="3">VILÉM FLUSSER · DOES WRITING HAVE A FUTURE? (1987 / 2011) · PLAY / GAME ARCHIVE</text>
+</svg>

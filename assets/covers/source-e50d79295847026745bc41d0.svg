@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1520"/>
+      <stop offset="55%" stop-color="#162334"/>
+      <stop offset="100%" stop-color="#090e16"/>
+    </linearGradient>
+    <linearGradient id="gacc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#48b2c7"/>
+      <stop offset="50%" stop-color="#ecc777"/>
+      <stop offset="100%" stop-color="#cf7a4c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#gbg)"/>
+  <rect x="42" y="42" width="1116" height="816" rx="10" fill="none" stroke="url(#gacc)" stroke-width="2" stroke-opacity="0.72"/>
+  <!-- Analytical matrix grid: 7x6 = 42 interactive genre cells vs iconographic surface -->
+  <g stroke="#3d5f82" stroke-width="1.2" fill="#132234" fill-opacity="0.72">
+    <rect x="110" y="180" width="125" height="72" rx="5"/><rect x="252" y="180" width="125" height="72" rx="5"/><rect x="394" y="180" width="125" height="72" rx="5"/><rect x="536" y="180" width="125" height="72" rx="5"/><rect x="678" y="180" width="125" height="72" rx="5"/><rect x="820" y="180" width="125" height="72" rx="5"/><rect x="962" y="180" width="125" height="72" rx="5"/>
+    <rect x="110" y="268" width="125" height="72" rx="5"/><rect x="252" y="268" width="125" height="72" rx="5"/><rect x="394" y="268" width="125" height="72" rx="5"/><rect x="536" y="268" width="125" height="72" rx="5"/><rect x="678" y="268" width="125" height="72" rx="5"/><rect x="820" y="268" width="125" height="72" rx="5"/><rect x="962" y="268" width="125" height="72" rx="5"/>
+    <rect x="110" y="356" width="125" height="72" rx="5"/><rect x="252" y="356" width="125" height="72" rx="5"/><rect x="394" y="356" width="125" height="72" rx="5"/><rect x="536" y="356" width="125" height="72" rx="5" stroke="#ecc777" stroke-width="2"/><rect x="678" y="356" width="125" height="72" rx="5"/><rect x="820" y="356" width="125" height="72" rx="5"/><rect x="962" y="356" width="125" height="72" rx="5"/>
+    <rect x="110" y="444" width="125" height="72" rx="5"/><rect x="252" y="444" width="125" height="72" rx="5" stroke="#48b2c7" stroke-width="2"/><rect x="394" y="444" width="125" height="72" rx="5"/><rect x="536" y="444" width="125" height="72" rx="5"/><rect x="678" y="444" width="125" height="72" rx="5"/><rect x="820" y="444" width="125" height="72" rx="5" stroke="#cf7a4c" stroke-width="2"/><rect x="962" y="444" width="125" height="72" rx="5"/>
+    <rect x="110" y="532" width="125" height="72" rx="5"/><rect x="252" y="532" width="125" height="72" rx="5"/><rect x="394" y="532" width="125" height="72" rx="5"/><rect x="536" y="532" width="125" height="72" rx="5"/><rect x="678" y="532" width="125" height="72" rx="5" stroke="#48b2c7" stroke-width="2"/><rect x="820" y="532" width="125" height="72" rx="5"/><rect x="962" y="532" width="125" height="72" rx="5"/>
+    <rect x="110" y="620" width="125" height="72" rx="5"/><rect x="252" y="620" width="125" height="72" rx="5"/><rect x="394" y="620" width="125" height="72" rx="5" stroke="#ecc777" stroke-width="2"/><rect x="536" y="620" width="125" height="72" rx="5"/><rect x="678" y="620" width="125" height="72" rx="5"/><rect x="820" y="620" width="125" height="72" rx="5"/><rect x="962" y="620" width="125" height="72" rx="5"/>
+  </g>
+  <!-- Cross-genre ludic action vectors linking cells -->
+  <g stroke="#ecc777" stroke-width="2" fill="none" opacity="0.78">
+    <path d="M 314 480 Q 455 392 598 392"/>
+    <path d="M 598 392 Q 740 480 882 480"/>
+    <path d="M 456 656 Q 600 568 740 568"/>
+    <circle cx="598" cy="392" r="7" fill="#ecc777"/>
+    <circle cx="314" cy="480" r="7" fill="#48b2c7"/>
+    <circle cx="882" cy="480" r="7" fill="#cf7a4c"/>
+    <circle cx="740" cy="568" r="7" fill="#48b2c7"/>
+    <circle cx="456" cy="656" r="7" fill="#ecc777"/>
+  </g>
+  <text x="600" y="112" text-anchor="middle" fill="#f3efe4" font-family="'PingFang SC', 'Noto Serif CJK SC', serif" font-size="32" font-weight="bold" letter-spacing="4">电子游戏交互类型学 · 42类交互动作矩阵图式</text>
+  <text x="600" y="148" text-anchor="middle" fill="#8bb4d8" font-family="Georgia, serif" font-size="18" letter-spacing="3">INTERACTIVITY-BASED TAXONOMY (MARK J. P. WOLF) · LUDIC OBJECTIVE &amp; ACTION STRUCTURE</text>
+  <text x="600" y="758" text-anchor="middle" fill="#cbd8e6" font-family="'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="20" letter-spacing="2">以“玩家交互动作—目标机制”取代传统电影“视觉图像学—母题背景”分类范式</text>
+  <text x="600" y="798" text-anchor="middle" fill="#6f89a6" font-family="Georgia, serif" font-size="16" letter-spacing="3.5">7 × 6 = 42 INTERACTIVE GENRES · HYBRID COMBINATORICS · PLAY / GAME ARCHIVE</text>
+</svg>

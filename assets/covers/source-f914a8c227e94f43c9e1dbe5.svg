@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="ahlbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1722"/>
+      <stop offset="52%" stop-color="#182738"/>
+      <stop offset="100%" stop-color="#0a1018"/>
+    </linearGradient>
+    <linearGradient id="ahlline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#53b3cb"/>
+      <stop offset="50%" stop-color="#e8c87d"/>
+      <stop offset="100%" stop-color="#4e9bb8"/>
+    </linearGradient>
+    <radialGradient id="ahlglow" cx="50%" cy="44%" r="50%">
+      <stop offset="0%" stop-color="#284b6e" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#0f1722" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#ahlbg)"/>
+  <rect width="1200" height="900" fill="url(#ahlglow)"/>
+  <rect x="46" y="46" width="1108" height="808" rx="8" fill="none" stroke="url(#ahlline)" stroke-width="2" stroke-opacity="0.74"/>
+  <rect x="60" y="60" width="1080" height="780" rx="4" fill="none" stroke="#537799" stroke-width="1" stroke-opacity="0.38"/>
+  <g opacity="0.20" stroke="#7bc6dc" fill="none">
+    <rect x="130" y="140" width="940" height="68" rx="4" stroke-width="1.4"/>
+    <line x1="155" y1="164" x2="1045" y2="164" stroke-width="1" stroke-dasharray="10 8"/>
+    <line x1="155" y1="186" x2="1045" y2="186" stroke-width="1" stroke-dasharray="16 10"/>
+    <circle cx="600" cy="450" r="245" stroke="#dfb96f" stroke-width="1.1" stroke-dasharray="7 9"/>
+  </g>
+  <text x="600" y="264" text-anchor="middle" fill="#8bb7dc" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="5.5">PIONEER ARCHIVE · MAINFRAME &amp; PERSONAL COMPUTING GAMES</text>
+  <line x1="365" y1="302" x2="835" y2="302" stroke="url(#ahlline)" stroke-width="2"/>
+  <text x="600" y="405" text-anchor="middle" fill="#f7f5ee" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="bold" letter-spacing="2">David H. Ahl</text>
+  <text x="600" y="488" text-anchor="middle" fill="#e8c478" font-family="'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif" font-size="40" letter-spacing="6">大卫·阿尔</text>
+  <text x="600" y="542" text-anchor="middle" fill="#a8c3dd" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="3">1939–</text>
+  <line x1="410" y1="580" x2="790" y2="580" stroke="#537799" stroke-width="1.2" stroke-opacity="0.72"/>
+  <text x="600" y="638" text-anchor="middle" fill="#cbd9e8" font-family="Georgia, 'Times New Roman', serif" font-size="23">Digital Equipment Corporation · Creative Computing Magazine (1974)</text>
+  <text x="600" y="688" text-anchor="middle" fill="#90a9c3" font-family="'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="20" letter-spacing="2">《BASIC计算机游戏》编著者 · 早期大型机与微型机游戏开源共享文化奠基人</text>
+  <text x="600" y="774" text-anchor="middle" fill="#6a839e" font-family="Georgia, serif" font-size="17" letter-spacing="4">CORNELL · CARNEGIE MELLON · MORRISTOWN · PLAY / GAME ARCHIVE</text>
+</svg>

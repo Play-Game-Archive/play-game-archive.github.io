@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#11161d"/>
+      <stop offset="55%" stop-color="#1a222d"/>
+      <stop offset="100%" stop-color="#0b0e13"/>
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4943a" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#e5aa52" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#56b6c2" stop-opacity="0.20"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bgGrad)"/>
+  <g stroke="#2c3a4b" stroke-width="1" opacity="0.45">
+    <line x1="120" y1="140" x2="1080" y2="140"/>
+    <line x1="120" y1="760" x2="1080" y2="760"/>
+    <line x1="120" y1="140" x2="120" y2="760"/>
+    <line x1="1080" y1="140" x2="1080" y2="760"/>
+    <circle cx="600" cy="450" r="290" fill="none" stroke="#3c4f65" stroke-dasharray="6,10"/>
+    <circle cx="600" cy="450" r="220" fill="none" stroke="#d4943a" stroke-opacity="0.28"/>
+  </g>
+  <rect x="220" y="458" width="760" height="3" fill="url(#accentLine)"/>
+  <text x="600" y="412" text-anchor="middle" fill="#f2ece1" font-family="PingFang SC, Hiragino Sans GB, Noto Serif CJK SC, serif" font-size="74" font-weight="600" letter-spacing="8">埃德·凯勒</text>
+  <text x="600" y="528" text-anchor="middle" fill="#d9a45b" font-family="Optima, Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="500" letter-spacing="5">Ed Keller</text>
+  <text x="600" y="608" text-anchor="middle" fill="#8fa3b8" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" letter-spacing="3">ARCHITECT · MEDIA THEORIST · PARSONS / AUM STUDIO</text>
+</svg>

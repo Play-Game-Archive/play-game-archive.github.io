@@ -173,19 +173,58 @@
     content = node('section', undefined, 'lib-main');
     panel.append(sidebar, content);
 
+    let settingsOpener = null;
     settings = node('dialog', undefined, 'lib-settings');
     settings.setAttribute('aria-label', '馆员面板');
     sheet = node('div', undefined, 'lib-sheet');
     settings.append(sheet);
+    settings.addEventListener('cancel', ev => {
+      if (document.querySelector('.pga-confirm-dialog[open]')) { ev.preventDefault(); return; }
+      const openProvider = settings.querySelector('.lib-provider.is-open');
+      if (openProvider) {
+        ev.preventDefault();
+        const menu = openProvider.querySelector('.lib-provider-menu');
+        const trig = openProvider.querySelector('.lib-provider-trigger');
+        if (menu) menu.hidden = true;
+        if (trig) { trig.setAttribute('aria-expanded', 'false'); trig.focus(); }
+        openProvider.classList.remove('is-open');
+      }
+    });
+    settings.addEventListener('keydown', ev => {
+      if (ev.key !== 'Escape' || !settings.open) return;
+      if (document.querySelector('.pga-confirm-dialog[open]')) return;
+      const openProvider = settings.querySelector('.lib-provider.is-open');
+      if (openProvider) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const menu = openProvider.querySelector('.lib-provider-menu');
+        const trig = openProvider.querySelector('.lib-provider-trigger');
+        if (menu) menu.hidden = true;
+        if (trig) { trig.setAttribute('aria-expanded', 'false'); trig.focus(); }
+        openProvider.classList.remove('is-open');
+        return;
+      }
+      ev.preventDefault();
+      ev.stopPropagation();
+      settings.close();
+    });
     settings.addEventListener('close', () => {
       modelRequest?.abort();
       sheet.replaceChildren();
       delete settings.dataset.kind;
       tab = 'research';
+      window.LibraryModal?.syncScrollLock?.();
+      if (settingsOpener?.isConnected && typeof settingsOpener.focus === 'function') {
+        try { settingsOpener.focus({ preventScroll: true }); } catch {}
+      }
+      settingsOpener = null;
     });
     settings.addEventListener('click', ev => {
-      if (ev.target === settings) settings.close();
+      if (ev.target !== settings) return;
+      const b = settings.getBoundingClientRect();
+      if (ev.clientX < b.left || ev.clientX > b.right || ev.clientY < b.top || ev.clientY > b.bottom) settings.close();
     });
+    settings._rememberOpener = () => { settingsOpener = document.activeElement; };
 
     drawerBackdrop = node('div', undefined, 'lib-drawer-backdrop');
     drawerBackdrop.hidden = true;
@@ -196,7 +235,32 @@
     drawerBody = node('div', undefined, 'lib-drawer-body');
     drawer.append(drawerBody);
     document.addEventListener('keydown', ev => {
-      if (ev.key === 'Escape' && !drawer.hidden) closeDrawer();
+      if (ev.key !== 'Escape' || ev.defaultPrevented) return;
+      if (document.querySelector('dialog[open]')) return;
+      const openPop = page.querySelector('.lib-scope-popover:not([hidden])');
+      if (openPop) {
+        ev.preventDefault();
+        openPop.hidden = true;
+        openPop.closest('.lib-scope-picker-wrap')?.querySelector('.lib-scope-add')?.focus();
+        return;
+      }
+      const openMenu = page.querySelector('details.lib-thread-options[open]');
+      if (openMenu) {
+        ev.preventDefault();
+        openMenu.open = false;
+        openMenu.querySelector('summary')?.focus();
+        return;
+      }
+      if (!drawer.hidden) {
+        ev.preventDefault();
+        closeDrawer();
+        return;
+      }
+      if (sidebar?.classList.contains('show-history')) {
+        ev.preventDefault();
+        sidebar.classList.remove('show-history');
+        sidebar.querySelector('.lib-history-toggle')?.setAttribute('aria-expanded', 'false');
+      }
     });
 
     status = node('p', undefined, 'lib-status');
@@ -209,6 +273,7 @@
     drawerBackdrop.hidden = true;
     drawer.classList.remove('is-open');
     document.body.classList.remove('lib-drawer-open');
+    window.LibraryModal?.syncScrollLock?.();
   }
 
   function signIn() {
@@ -245,14 +310,19 @@
 
   // Each of the three panels (api / memory / mcp) opens its OWN dedicated separate dialog with ZERO glued tab bar!
   function openModal(kind) {
+    if (!user) { signIn(); return; }
     if (job && kind !== 'mcp') { notify('请先停止当前生成，或等回答保存后切换。'); return; }
-    if (kind !== 'mcp' && !user) { signIn(); return; }
     tab = kind;
     notify('');
     settings.dataset.kind = kind;
     settings.setAttribute('aria-label', kind === 'mcp' ? '本地 MCP 配置' : kind === 'memory' ? '个人记忆' : '连接模型');
     drawSheet();
-    if (!settings.open) settings.showModal();
+    if (!settings.open) {
+      settings._rememberOpener?.();
+      settings.showModal();
+      settings.scrollTop = 0;
+      window.LibraryModal?.syncScrollLock?.();
+    }
   }
 
   async function fetchMCPInfo() {
@@ -268,7 +338,6 @@
     const ticket = ++epoch;
     panel.hidden = true;
     notify('正在读取个人研究室…');
-    fetchMCPInfo();
     try {
       let acc = null;
       if (window.LibraryLibrarianStore?.request) {
@@ -293,6 +362,7 @@
       if (epoch !== ticket) return;
       if (!user || user.id !== acc.id) { config = null; active = ''; tab = 'research'; }
       user = acc;
+      fetchMCPInfo();
       try { localStorage.removeItem('play-game-archive:librarian:key:v1:github-' + String(acc.id).replace(/^github-/, '')); } catch {}
       try {
         const key = 'pga-librarian-pending-input', pending = JSON.parse(sessionStorage.getItem(key));
@@ -317,6 +387,7 @@
 
   function drawSheet() {
     sheet.replaceChildren();
+    if (!user) return;
     if (tab === 'api') drawAPI(sheet);
     else if (tab === 'memory') drawMemory(sheet);
     else if (tab === 'mcp') drawMCP(sheet);
@@ -352,13 +423,10 @@
     if (!user) {
       const gate = node('div', undefined, 'lib-login-gate');
       const actions = node('div', undefined, 'lib-gate-actions');
-      actions.append(
-        button('登入', signIn, 'lib-primary'),
-        makeMcpTriggerButton(() => openModal('mcp'))
-      );
+      actions.append(button('登入', signIn, 'lib-primary'));
       gate.append(
         node('h2', '玩/游戏资料馆 · 馆员', 'lib-gate-title'),
-        node('p', '登入后可在网页端接入个人API进行流式原典研读，或直接点击“本地MCP”将全馆原典接入你的本地AI Agent。'),
+        node('p', '此页面须先登入方可使用。'),
         actions
       );
       content.append(gate);
@@ -561,7 +629,15 @@
           notify('记忆已更新。');
         }),
         button('删除', async () => {
-          if (!confirm('删除这条个人记忆？')) return;
+          const ok = window.LibraryModal
+            ? await window.LibraryModal.confirm({
+                title: '确认删除这条个人记忆？',
+                message: '删除后该条记忆将不再参与馆员研读参考。',
+                confirmLabel: '删除',
+                danger: true
+              })
+            : confirm('删除这条个人记忆？');
+          if (!ok) return;
           await request('memory.delete', { id: item.id, expectedVersion: item.version });
           memories = memories.filter(x => x.id !== item.id);
           drawSheet();
@@ -617,7 +693,7 @@
       }
     }, null, 2);
     const makePrompt = tok => [
-      '请帮我配置并接入我的私人学术资料馆「玩/游戏资料馆（Play/Game Archive）」本地MCP服务（支持全馆3,200+条目与270,000+双语／三语对照原典段落的毫秒级BM25检索、真实印刷页码核验、知识图谱遍历、芝加哥引文生成及只读检索个人本地笔记）。',
+      '请帮我配置并接入我的私人学术资料馆「玩/游戏资料馆（Play/Game Archive）」本地MCP服务（支持全馆3,600+条目与405,000+双语／三语对照原典段落的毫秒级BM25检索、真实印刷页码核验、知识图谱遍历、芝加哥引文生成及只读检索个人本地笔记）。',
       '',
       '【首选方式：Streamable HTTP（本机常驻极速缓存）】',
       '- MCP服务名称：play-game-archive',
@@ -719,30 +795,47 @@
 
     revealBtn.addEventListener('click', () => { tokenVisible = !tokenVisible; syncView(); });
     copyKeyBtn.addEventListener('click', () => copyText(currentToken, copyKeyBtn, '已复制密钥'));
+    let resettingKey = false;
     resetKeyBtn.addEventListener('click', async () => {
-      if (!confirm('重置后需在已接入的本地AI Agent中同步更新密钥，是否继续？')) return;
-      if (isLocalHost) {
-        try {
-          const res = await fetch(new URL('api/mcp-token-reset', root), {
-            method: 'POST', credentials: 'same-origin', cache: 'no-store',
-            headers: { 'Content-Type': 'application/json' }, body: '{}'
-          });
-          if (res.ok) {
-            const data = await res.json();
-            if (data.token) {
-              currentToken = data.token;
-              if (mcpInfo) mcpInfo.token = data.token;
-              syncView();
-              notify('已重置本机MCP专属Token Key。');
-              return;
+      if (resettingKey) return;
+      resettingKey = true;
+      resetKeyBtn.disabled = true;
+      try {
+        const ok = window.LibraryModal
+          ? await window.LibraryModal.confirm({
+              title: '确认重置MCP密钥？',
+              message: '重置后旧的MCP密钥将失效，已接入的本地AI Agent需更新为新密钥。',
+              confirmLabel: '重置密钥',
+              danger: true
+            })
+          : confirm('重置后需在已接入的本地AI Agent中同步更新密钥，是否继续？');
+        if (!ok) return;
+        if (isLocalHost) {
+          try {
+            const res = await fetch(new URL('api/mcp-token-reset', root), {
+              method: 'POST', credentials: 'same-origin', cache: 'no-store',
+              headers: { 'Content-Type': 'application/json' }, body: '{}'
+            });
+            if (res.ok) {
+              const data = await res.json();
+              if (data.token) {
+                currentToken = data.token;
+                if (mcpInfo) mcpInfo.token = data.token;
+                syncView();
+                notify('已重置本机MCP专属Token Key。');
+                return;
+              }
             }
-          }
-        } catch {}
+          } catch {}
+        }
+        currentToken = generateClientToken();
+        try { localStorage.setItem(MCP_TOKEN_STORAGE_KEY, currentToken); } catch {}
+        syncView();
+        notify('已重置专属Token Key。');
+      } finally {
+        resettingKey = false;
+        if (resetKeyBtn.isConnected) resetKeyBtn.disabled = false;
       }
-      currentToken = generateClientToken();
-      try { localStorage.setItem(MCP_TOKEN_STORAGE_KEY, currentToken); } catch {}
-      syncView();
-      notify('已重置专属Token Key。');
     });
     copyPromptBtn.addEventListener('click', () => copyText(artifacts.promptCopy, copyPromptBtn, '✓ 已复制配置提示词'));
     copyHttpBtn.addEventListener('click', () => copyText(artifacts.httpJson, copyHttpBtn, '✓ 已复制HTTP JSON'));
@@ -954,6 +1047,7 @@
     drawerBackdrop.hidden = false;
     requestAnimationFrame(() => drawer.classList.add('is-open'));
     document.body.classList.add('lib-drawer-open');
+    window.LibraryModal?.syncScrollLock?.();
 
     // Hydrate full unclipped passage + adjacent paragraphs from the real built entry HTML!
     fetchLivePassageFromEntry(src).then(live => {
@@ -1301,7 +1395,17 @@
       actions.append(
         button('导出研究稿', () => { menu.open = false; exportThread(thread); }),
         button('删除对话', async () => {
-          if (job || !confirm('从个人历史中删除这段对话？')) return;
+          if (job) return;
+          menu.open = false;
+          const ok = window.LibraryModal
+            ? await window.LibraryModal.confirm({
+                title: '确认删除这段对话？',
+                message: '删除后这段研究对话将从个人历史列表中移除。',
+                confirmLabel: '删除',
+                danger: true
+              })
+            : confirm('从个人历史中删除这段对话？');
+          if (!ok || job) return;
           await request('research.delete', { id: thread.id, expectedVersion: thread.version });
           threads = threads.filter(x => x.id !== thread.id);
           active = '';

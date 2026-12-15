@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="label-mp">
+<title id="label-mp">Mark Poster · 马克·波斯特</title>
+<rect width="1200" height="900" rx="68" fill="#eaeef2"/>
+<g transform="translate(600 0)" fill="#243b55" text-anchor="middle">
+<path d="M-456 300h228m456 0h228" stroke="#243b55" opacity=".40" stroke-width="3"/>
+<circle cy="300" r="158" fill="#243b55"/>
+<text y="350" fill="#eaeef2" font-size="136" font-family="Georgia,Times New Roman,Songti SC,serif">MP</text>
+<text y="595" font-size="86" font-family="Georgia,Times New Roman,Songti SC,serif">Mark Poster</text>
+<text y="700" font-size="64" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">马克·波斯特</text></g></svg>

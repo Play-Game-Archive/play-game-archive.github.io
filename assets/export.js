@@ -89,6 +89,8 @@
   dialog.querySelectorAll('[name]:not([name=sectionMode])').forEach(n=>n.addEventListener('change',()=>{invalidate();syncFormat();}));
   download.addEventListener('click',save);
   q('[data-export-close]').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',invalidate);
+  dialog.addEventListener('cancel',e=>{if(document.querySelector('.pga-confirm-dialog[open]')){e.preventDefault();return;}e.stopPropagation();});
+  dialog.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.open&&!document.querySelector('.pga-confirm-dialog[open]')){e.preventDefault();e.stopPropagation();dialog.close();}});
   window.LibraryAccount?.onChange(()=>{invalidate();selected.clear();selectedSections.clear();sections.innerHTML='';if(dialog.open)dialog.close();});
   dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();}});
   document.addEventListener('click',e=>{const button=e.target.closest('[data-export]');if(button)open(button).catch(error=>{status.textContent=error.message;});});

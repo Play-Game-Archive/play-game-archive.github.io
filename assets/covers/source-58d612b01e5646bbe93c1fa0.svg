@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="inbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16131d"/>
+      <stop offset="52%" stop-color="#251f30"/>
+      <stop offset="100%" stop-color="#0d0b12"/>
+    </linearGradient>
+    <linearGradient id="inacc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d48856"/>
+      <stop offset="50%" stop-color="#eed38a"/>
+      <stop offset="100%" stop-color="#76b8d6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#inbg)"/>
+  <rect x="40" y="40" width="1120" height="820" rx="10" fill="none" stroke="url(#inacc)" stroke-width="2" stroke-opacity="0.78"/>
+  <text x="600" y="108" text-anchor="middle" fill="#f7f2e8" font-family="'PingFang SC', 'Noto Serif CJK SC', serif" font-size="30" font-weight="bold" letter-spacing="3">铭刻与记谱：书写的物质技术谱系与时间现象学对比图</text>
+  <text x="600" y="144" text-anchor="middle" fill="#b9aecf" font-family="Georgia, serif" font-size="16" letter-spacing="2.2">IN-SCRIPTION (STYLUS · MONUMENT · NEGENTROPY) VS. NOTATION (BRUSH / QUILL / TYPEWRITER · DOCUMENT · SPEED)</text>
+
+  <!-- Column 1: Inscription -->
+  <rect x="76" y="190" width="325" height="470" rx="10" fill="#211a26" stroke="#d48856" stroke-width="2.2"/>
+  <text x="238" y="232" text-anchor="middle" fill="#f5cca8" font-family="'PingFang SC', sans-serif" font-size="22" font-weight="bold">1. 内向铭刻（Inscription）</text>
+  <text x="238" y="260" text-anchor="middle" fill="#d48856" font-family="Georgia, serif" font-size="15">scribere / graphein · 楔入质料内部</text>
+  <line x1="110" y1="282" x2="366" y2="282" stroke="#d48856" stroke-width="1.2" stroke-opacity="0.6"/>
+  <text x="238" y="320" text-anchor="middle" fill="#efe6dc" font-family="'PingFang SC', sans-serif" font-size="16">• 器具：楔形尖笔 / 刻刀（Stylus）</text>
+  <text x="238" y="358" text-anchor="middle" fill="#efe6dc" font-family="'PingFang SC', sans-serif" font-size="16">• 载体：湿泥板先刻后烧、青铜、石碑</text>
+  <text x="238" y="396" text-anchor="middle" fill="#efe6dc" font-family="'PingFang SC', sans-serif" font-size="16">• 本体姿态：撕裂神圣图像（破坏圣像）</text>
+  <text x="238" y="434" text-anchor="middle" fill="#efe6dc" font-family="'PingFang SC', sans-serif" font-size="16">• 热力学：以低概率负熵抵抗客体热寂</text>
+  <text x="238" y="472" text-anchor="middle" fill="#efe6dc" font-family="'PingFang SC', sans-serif" font-size="16">• 文体品格：纪念碑（Monument / 省思）</text>
+  <rect x="106" y="510" width="265" height="118" rx="7" fill="#151019" stroke="#d48856" stroke-width="1.2"/>
+  <text x="238" y="546" text-anchor="middle" fill="#f2cfa6" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">时间体验：缓慢而宜居的历史早期</text>
+  <text x="238" y="580" text-anchor="middle" fill="#cbbeb2" font-family="'PingFang SC', sans-serif" font-size="14">劳作艰辛、静观庄重，历史思维</text>
+  <text x="238" y="606" text-anchor="middle" fill="#cbbeb2" font-family="'PingFang SC', sans-serif" font-size="14">内在的加速疯狂尚处于潜伏状态</text>
+
+  <!-- Column 2: Notation -->
+  <rect x="438" y="190" width="325" height="470" rx="10" fill="#212234" stroke="#eed38a" stroke-width="2.2"/>
+  <text x="600" y="232" text-anchor="middle" fill="#faeaaf" font-family="'PingFang SC', sans-serif" font-size="22" font-weight="bold">2. 表层记谱（Notation）</text>
+  <text x="600" y="260" text-anchor="middle" fill="#eed38a" font-family="Georgia, serif" font-size="15">on-scription · 敷墨于平面之上</text>
+  <line x1="472" y1="282" x2="728" y2="282" stroke="#eed38a" stroke-width="1.2" stroke-opacity="0.6"/>
+  <text x="600" y="320" text-anchor="middle" fill="#f3f0e6" font-family="'PingFang SC', sans-serif" font-size="16">• 器具：毛笔 → 倒转鹅毛笔 → 打字机</text>
+  <text x="600" y="358" text-anchor="middle" fill="#f3f0e6" font-family="'PingFang SC', sans-serif" font-size="16">• 载体：纸草、羊皮纸、印刷纸页洪流</text>
+  <text x="600" y="396" text-anchor="middle" fill="#f3f0e6" font-family="'PingFang SC', sans-serif" font-size="16">• 视觉设计：黑白高反差单义清晰符号</text>
+  <text x="600" y="434" text-anchor="middle" fill="#f3f0e6" font-family="'PingFang SC', sans-serif" font-size="16">• 节奏结构：急促速写 + 喘息中断（断奏）</text>
+  <text x="600" y="472" text-anchor="middle" fill="#f3f0e6" font-family="'PingFang SC', sans-serif" font-size="16">• 文体品格：文献（Document / 训导教习）</text>
+  <rect x="468" y="510" width="265" height="118" rx="7" fill="#141522" stroke="#eed38a" stroke-width="1.2"/>
+  <text x="600" y="546" text-anchor="middle" fill="#faeaaf" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">时间体验：疾驰掠过当下的危机</text>
+  <text x="600" y="580" text-anchor="middle" fill="#cacbe0" font-family="'PingFang SC', sans-serif" font-size="14">从过去狂奔向未来，因换气停顿</text>
+  <text x="600" y="606" text-anchor="middle" fill="#cacbe0" font-family="'PingFang SC', sans-serif" font-size="14">产生“批判（Crisis / Criterion）”</text>
+
+  <!-- Column 3: Apparatus Automation -->
+  <rect x="800" y="190" width="325" height="470" rx="10" fill="#172636" stroke="#76b8d6" stroke-width="2.2"/>
+  <text x="962" y="232" text-anchor="middle" fill="#bce6f7" font-family="'PingFang SC', sans-serif" font-size="22" font-weight="bold">3. 电磁编程（Apparatus）</text>
+  <text x="962" y="260" text-anchor="middle" fill="#76b8d6" font-family="Georgia, serif" font-size="15">electromagnetic fields · 无基底脉冲</text>
+  <line x1="834" y1="282" x2="1090" y2="282" stroke="#76b8d6" stroke-width="1.2" stroke-opacity="0.6"/>
+  <text x="962" y="320" text-anchor="middle" fill="#e6f3f8" font-family="'PingFang SC', sans-serif" font-size="16">• 器具：电传终端、文字处理机、计算机</text>
+  <text x="962" y="358" text-anchor="middle" fill="#e6f3f8" font-family="'PingFang SC', sans-serif" font-size="16">• 载体：无纸化电磁场与微缩人工存储器</text>
+  <text x="962" y="396" text-anchor="middle" fill="#e6f3f8" font-family="'PingFang SC', sans-serif" font-size="16">• 运作特征：无生存论制动器，无需换气</text>
+  <text x="962" y="434" text-anchor="middle" fill="#e6f3f8" font-family="'PingFang SC', sans-serif" font-size="16">• 历史移交：由自动机接管加速历史进程</text>
+  <text x="962" y="472" text-anchor="middle" fill="#e6f3f8" font-family="'PingFang SC', sans-serif" font-size="16">• 文体品格：程序（Program / 功能控制）</text>
+  <rect x="830" y="510" width="265" height="118" rx="7" fill="#0f1924" stroke="#76b8d6" stroke-width="1.2"/>
+  <text x="962" y="546" text-anchor="middle" fill="#bce6f7" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">时间体验：后历史的具体当下</text>
+  <text x="962" y="580" text-anchor="middle" fill="#bfd4e3" font-family="'PingFang SC', sans-serif" font-size="14">人类卸下线性记谱重负，在技术</text>
+  <text x="962" y="606" text-anchor="middle" fill="#bfd4e3" font-family="'PingFang SC', sans-serif" font-size="14">图像界面上重获对当下的具体经验</text>
+
+  <!-- Bottom Law Bar -->
+  <rect x="76" y="690" width="1049" height="118" rx="9" fill="#1c1926" stroke="#eed38a" stroke-width="1.5" stroke-opacity="0.8"/>
+  <text x="600" y="730" text-anchor="middle" fill="#f7e2a4" font-family="'PingFang SC', sans-serif" font-size="19" font-weight="bold">弗卢塞尔技术进化律：器具在“结构上”变得越来越复杂（楔形刻刀 → 毛笔墨滴 → 半导体），以便在“功能上”越来越省力高速</text>
+  <text x="600" y="765" text-anchor="middle" fill="#cfc7dc" font-family="'PingFang SC', sans-serif" font-size="16">从“写进质料里（Writing-in）”到“写在平面上（Writing-on）”再到“写入电磁场”，每一次提速都重塑了主体的时间性与自由形态</text>
+  <text x="600" y="794" text-anchor="middle" fill="#8d84a3" font-family="Georgia, serif" font-size="14" letter-spacing="3">VILÉM FLUSSER · INSCRIPTIONS &amp; NOTATION (CHAPTERS 2–3) · PLAY / GAME ARCHIVE</text>
+</svg>

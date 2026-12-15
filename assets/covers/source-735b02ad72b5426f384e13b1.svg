@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1614"/>
+      <stop offset="52%" stop-color="#132824"/>
+      <stop offset="100%" stop-color="#08100f"/>
+    </linearGradient>
+    <linearGradient id="btrace" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e05a47"/>
+      <stop offset="50%" stop-color="#ecc76d"/>
+      <stop offset="100%" stop-color="#4bc4a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bbg)"/>
+  <rect x="44" y="44" width="1112" height="812" rx="10" fill="none" stroke="url(#btrace)" stroke-width="2" stroke-opacity="0.74"/>
+  <!-- Arcade PCB architecture schematic: Lithium Battery -> Volatile Key SRAM -> Custom Encrypted CPU -> Mask ROMs -->
+  <rect x="105" y="235" width="210" height="290" rx="12" fill="#1b2c2a" stroke="#e05a47" stroke-width="2.5"/>
+  <circle cx="210" cy="340" r="56" fill="#291a1a" stroke="#e05a47" stroke-width="2.2"/>
+  <line x1="186" y1="340" x2="234" y2="340" stroke="#f28b7b" stroke-width="4"/>
+  <line x1="210" y1="316" x2="210" y2="364" stroke="#f28b7b" stroke-width="4"/>
+  <text x="210" y="442" text-anchor="middle" fill="#f5d9d4" font-family="'PingFang SC', sans-serif" font-size="21" font-weight="bold">3.6V 锂亚电池</text>
+  <text x="210" y="474" text-anchor="middle" fill="#d98b7e" font-family="Georgia, serif" font-size="16">SUICIDE BATTERY</text>
+
+  <rect x="395" y="235" width="210" height="290" rx="12" fill="#1a2c30" stroke="#ecc76d" stroke-width="2.5"/>
+  <rect x="435" y="295" width="130" height="90" rx="6" fill="#101c1f" stroke="#ecc76d" stroke-width="1.8"/>
+  <text x="500" y="348" text-anchor="middle" fill="#ecc76d" font-family="monospace" font-size="22">KEY SRAM</text>
+  <text x="500" y="442" text-anchor="middle" fill="#f4ebd2" font-family="'PingFang SC', sans-serif" font-size="21" font-weight="bold">易失性密钥RAM</text>
+  <text x="500" y="474" text-anchor="middle" fill="#cbb06d" font-family="Georgia, serif" font-size="16">VOLATILE KEY TABLE</text>
+
+  <rect x="685" y="235" width="210" height="290" rx="12" fill="#162a28" stroke="#4bc4a6" stroke-width="2.5"/>
+  <rect x="725" y="295" width="130" height="90" rx="6" fill="#0d1a19" stroke="#4bc4a6" stroke-width="1.8"/>
+  <text x="790" y="348" text-anchor="middle" fill="#6ee2c5" font-family="monospace" font-size="20">FD1094/CPS2</text>
+  <text x="790" y="442" text-anchor="middle" fill="#d8f5ee" font-family="'PingFang SC', sans-serif" font-size="21" font-weight="bold">定制解密处理器</text>
+  <text x="790" y="474" text-anchor="middle" fill="#68bba5" font-family="Georgia, serif" font-size="16">ON-THE-FLY DECODE</text>
+
+  <rect x="960" y="235" width="145" height="290" rx="12" fill="#16232b" stroke="#6aa6c9" stroke-width="2.2"/>
+  <text x="1032" y="352" text-anchor="middle" fill="#9fd0ed" font-family="monospace" font-size="20">EPROM</text>
+  <text x="1032" y="442" text-anchor="middle" fill="#d8eaf5" font-family="'PingFang SC', sans-serif" font-size="20" font-weight="bold">加密游戏ROM</text>
+  <text x="1032" y="474" text-anchor="middle" fill="#7aa9c7" font-family="Georgia, serif" font-size="15">CIPHERTEXT</text>
+
+  <!-- Circuit bus traces -->
+  <g stroke-width="3.5" fill="none">
+    <line x1="315" y1="380" x2="395" y2="380" stroke="#e05a47" stroke-dasharray="9 6"/>
+    <line x1="605" y1="380" x2="685" y2="380" stroke="#ecc76d"/>
+    <line x1="895" y1="380" x2="960" y2="380" stroke="#4bc4a6"/>
+  </g>
+  <rect x="105" y="585" width="1000" height="105" rx="8" fill="#12211f" stroke="#3e6b63" stroke-width="1.5"/>
+  <text x="605" y="630" text-anchor="middle" fill="#e9dfc7" font-family="'PingFang SC', sans-serif" font-size="20" letter-spacing="1.5">断电链式失效：电池耗竭 → SRAM零化清表 → 指令流解码锁死 → 原装街机基板永久停摆</text>
+  <text x="605" y="666" text-anchor="middle" fill="#7fb8aa" font-family="Georgia, serif" font-size="16" letter-spacing="2">HARDWARE CRYPTOGRAPHY · PLANNED/ACCIDENTAL OBSOLESCENCE · ARCHIVAL PRESERVATION</text>
+  <text x="600" y="128" text-anchor="middle" fill="#f3f2eb" font-family="'PingFang SC', 'Noto Serif CJK SC', serif" font-size="32" font-weight="bold" letter-spacing="4">街机“自杀电池”硬件加密与保存架构图</text>
+  <text x="600" y="166" text-anchor="middle" fill="#82bfb0" font-family="Georgia, serif" font-size="18" letter-spacing="3">ARCADE PCB BATTERY-BACKED SRAM CRYPTOGRAPHY (SEGA FD1089/1094 · CAPCOM KABUKI/CPS-2)</text>
+  <text x="600" y="786" text-anchor="middle" fill="#5f8c82" font-family="Georgia, serif" font-size="16" letter-spacing="3.5">HARDWARE ARCHAEOLOGY · DEAD BATTERY SOCIETY &amp; MAME · PLAY / GAME ARCHIVE</text>
+</svg>

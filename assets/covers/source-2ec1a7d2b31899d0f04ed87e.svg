@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#EAE6DF"/>
+  <rect x="48" y="48" width="1104" height="804" rx="12" fill="none" stroke="#2E261D" stroke-width="2" opacity="0.18"/>
+  <circle cx="600" cy="310" r="112" fill="#2E261D"/>
+  <text x="600" y="342" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="bold" letter-spacing="4">BM</text>
+  <text x="600" y="535" text-anchor="middle" fill="#2E261D" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="bold">Brent Mittelstadt</text>
+  <text x="600" y="618" text-anchor="middle" fill="#2E261D" font-family="'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif" font-size="42" opacity="0.88">布伦特·米特尔施塔特</text>
+</svg>

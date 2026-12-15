@@ -115,10 +115,26 @@
     }
   }
 
+  let loggingOut = false;
   button.addEventListener('click', async () => {
+    if (loggingOut) return;
     await window.LibraryAccount.ready.catch(() => {});
     if (!session) { open(); return; }
-    if (!window.confirm('确认登出玩/游戏资料馆？')) return;
+    loggingOut = true;
+    let confirmed = false;
+    try {
+      confirmed = window.LibraryModal
+        ? await window.LibraryModal.confirm({
+            title: '确认登出玩/游戏资料馆？',
+            message: '登出后将清除本机登入状态，需重新使用GitHub登入。',
+            confirmLabel: '登出',
+            danger: true
+          })
+        : window.confirm('确认登出玩/游戏资料馆？');
+    } catch {
+      confirmed = false;
+    }
+    if (!confirmed || !session) { loggingOut = false; return; }
     button.disabled = true;
     const active = session;
     try {
@@ -128,9 +144,13 @@
       channel?.postMessage({type:'logout', id:String(active.userId)});
     } catch {
       await restore();
-      if (session) window.alert('暂时无法登出，请重试。');
+      if (session) {
+        if (window.LibraryModal) await window.LibraryModal.alert({ title: '暂时无法登出', message: '暂时无法登出，请重试。', okLabel: '知道了' });
+        else window.alert('暂时无法登出，请重试。');
+      }
     } finally {
       button.disabled = false;
+      loggingOut = false;
     }
   });
 

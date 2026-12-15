@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="label">
+<title id="label">Alexander Chizhevsky · 亚历山大·奇热夫斯基</title>
+<rect width="1200" height="900" rx="68" fill="#efe9dd"/>
+<g transform="translate(600 0)" fill="#5c341d" text-anchor="middle">
+<path d="M-452 300h226m452 0h226" stroke="#5c341d" opacity=".42" stroke-width="3"/>
+<circle cy="300" r="158" fill="#5c341d"/>
+<text y="351" fill="#efe9dd" font-size="136" font-family="Georgia,Times New Roman,Songti SC,serif">AC</text>
+<text y="595" font-size="82" font-family="Georgia,Times New Roman,Songti SC,serif">Alexander Chizhevsky</text>
+<text y="700" font-size="64" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">亚历山大·奇热夫斯基</text></g></svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="vbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101521"/>
+      <stop offset="54%" stop-color="#192338"/>
+      <stop offset="100%" stop-color="#090c14"/>
+    </linearGradient>
+    <linearGradient id="vacc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e07a5f"/>
+      <stop offset="50%" stop-color="#f2cc8f"/>
+      <stop offset="100%" stop-color="#81b29a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#vbg)"/>
+  <rect x="42" y="42" width="1116" height="816" rx="10" fill="none" stroke="url(#vacc)" stroke-width="2" stroke-opacity="0.82"/>
+  <text x="600" y="106" text-anchor="middle" fill="#f7f4ec" font-family="'PingFang SC', 'Noto Serif CJK SC', serif" font-size="30" font-weight="bold" letter-spacing="3">媒介变体学与媒介（无政府）考古学的深层时间研究矩阵</text>
+  <text x="600" y="142" text-anchor="middle" fill="#b4c0d9" font-family="Georgia, serif" font-size="17" letter-spacing="2.5">SIEGFRIED ZIELINSKI · DEEP TIME · ANARCHAEOLOGY · VARIANTOLOGY · EXPANDED HERMENEUTICS</text>
+
+  <!-- Left Column: Methodological Critique & Anarchaeology -->
+  <rect x="76" y="182" width="496" height="552" rx="10" fill="#151e30" stroke="#e07a5f" stroke-width="2"/>
+  <text x="324" y="224" text-anchor="middle" fill="#f5c0b0" font-family="'PingFang SC', sans-serif" font-size="21" font-weight="bold">一、从媒介考古学到“无政府考古学”</text>
+  <text x="324" y="252" text-anchor="middle" fill="#c98e7b" font-family="Georgia, serif" font-size="14">AGAINST TELEOLOGICAL PSYCHOPATHIA MEDIALIS</text>
+
+  <rect x="104" y="276" width="440" height="98" rx="6" fill="#212338" stroke="#e07a5f" stroke-width="1.4"/>
+  <text x="122" y="306" fill="#fad4c8" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">1. 批判线性进化论与“媒介精神病理学”</text>
+  <text x="122" y="334" fill="#cbd3e6" font-family="'PingFang SC', sans-serif" font-size="13.5">拒斥从原始暗箱向通用数字机器单向收敛的目的论叙事；</text>
+  <text x="122" y="358" fill="#cbd3e6" font-family="'PingFang SC', sans-serif" font-size="13.5">恢复技术史中的断裂、异端实验、未竟构想与奇异切口。</text>
+
+  <rect x="104" y="392" width="440" height="98" rx="6" fill="#1f273b" stroke="#f2cc8f" stroke-width="1.4"/>
+  <text x="122" y="422" fill="#faebc8" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">2. 无统摄之源（An-arche）与惊奇发生器</text>
+  <text x="122" y="450" fill="#cbd3e6" font-family="'PingFang SC', sans-serif" font-size="13.5">借福柯谱系学与巴塔耶异质学，悬置中心化法则（archē）；</text>
+  <text x="122" y="474" fill="#cbd3e6" font-family="'PingFang SC', sans-serif" font-size="13.5">发掘将艺术、科学与技术化作“惊奇发生器”的实验现场。</text>
+
+  <rect x="104" y="508" width="440" height="98" rx="6" fill="#1c2b38" stroke="#81b29a" stroke-width="1.4"/>
+  <text x="122" y="538" fill="#c7f0dc" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">3. 扩展阐释学与双向时间之箭</text>
+  <text x="122" y="566" fill="#cbd3e6" font-family="'PingFang SC', sans-serif" font-size="13.5">兼顾硬件物质性与文本／图像微缩解读（克尼利传统）；</text>
+  <text x="122" y="590" fill="#cbd3e6" font-family="'PingFang SC', sans-serif" font-size="13.5">不为在旧物中找今物，而在今物中照见未穷尽的过往潜能。</text>
+
+  <text x="324" y="662" text-anchor="middle" fill="#f2cc8f" font-family="'PingFang SC', sans-serif" font-size="15" font-weight="bold">地质学隐喻：赫顿／古尔德“深层时间（Deep Time）”</text>
+  <text x="324" y="692" text-anchor="middle" fill="#9fb0cc" font-family="'PingFang SC', sans-serif" font-size="13.5">在沉积岩层的不规则褶皱与局部高温热点中勘探媒介现象</text>
+
+  <!-- Right Column: Variantology & Polycentric Deep-Time Constellations -->
+  <rect x="604" y="182" width="520" height="552" rx="10" fill="#162130" stroke="#81b29a" stroke-width="2"/>
+  <text x="864" y="224" text-anchor="middle" fill="#c7f0dc" font-family="'PingFang SC', sans-serif" font-size="21" font-weight="bold">二、变体学：去欧洲中心的多中心深层星丛</text>
+  <text x="864" y="252" text-anchor="middle" fill="#7fb59b" font-family="Georgia, serif" font-size="14">POLYCENTRIC MODERNITIES &amp; TRANSCULTURAL GENEALOGIES</text>
+
+  <rect x="632" y="276" width="464" height="96" rx="6" fill="#1d2c3b" stroke="#81b29a" stroke-width="1.4"/>
+  <text x="650" y="306" fill="#ccf2df" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">阿拉伯—伊斯兰黄金时代（第一次文艺复兴，800–1200）</text>
+  <text x="650" y="334" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="13.5">伊本·海赛姆点状光接收视觉模型；巴格达智慧宫穆萨兄弟</text>
+  <text x="650" y="356" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="13.5">可编程旋转销钉圆筒音乐自动机；贾扎里与穆拉迪水钟。</text>
+
+  <rect x="632" y="388" width="464" height="96" rx="6" fill="#1f293b" stroke="#f2cc8f" stroke-width="1.4"/>
+  <text x="650" y="418" fill="#faebc8" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">古代中国声学、光学与律学（Lüology）传统</text>
+  <text x="650" y="446" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="13.5">贾湖八千年新石器骨笛与先秦律管社会调律技术；墨家与沈括</text>
+  <text x="650" y="468" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="13.5">暗箱飞鸟光学实验；苏颂开封水运仪象台擒纵报时机构。</text>
+
+  <rect x="632" y="500" width="464" height="96" rx="6" fill="#23243b" stroke="#e07a5f" stroke-width="1.4"/>
+  <text x="650" y="530" fill="#fad4c8" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">早期现代自然哲学、炼金术与电气神学家</text>
+  <text x="650" y="558" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="13.5">尤尔符号组合圆盘；德拉·波尔塔、弗拉德与基歇尔视听幻术剧场；</text>
+  <text x="650" y="580" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="13.5">弗雷克、厄廷格、里特与利希滕贝格的电之神学与火之书写。</text>
+
+  <rect x="632" y="612" width="464" height="96" rx="6" fill="#1b2638" stroke="#63b5c7" stroke-width="1.4"/>
+  <text x="650" y="642" fill="#bfeef7" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">20世纪先锋实验与政治抗争媒介</text>
+  <text x="650" y="670" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="13.5">德国工人广播运动（“致所有人！”）；阿夫拉莫夫城市《汽笛交响曲》；</text>
+  <text x="650" y="692" fill="#cbd8e6" font-family="'PingFang SC', sans-serif" font-size="13.5">加斯捷夫时间同盟、戈达尔《电影史》与弗卢塞尔技术想象力。</text>
+
+  <text x="600" y="796" text-anchor="middle" fill="#7c8aa6" font-family="Georgia, serif" font-size="16" letter-spacing="3.5">VARIATIONS ON MEDIA THINKING (2019) · POSTHUMANITIES VOL. 52 · PLAY / GAME ARCHIVE</text>
+</svg>

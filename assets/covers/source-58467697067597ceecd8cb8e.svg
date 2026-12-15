@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="label">
+<title id="label">Alice Jardine · 爱丽丝·雅丁</title>
+<rect width="1200" height="900" rx="68" fill="#ece5e2"/>
+<g transform="translate(600 0)" fill="#4a272b" text-anchor="middle">
+<path d="M-452 300h226m452 0h226" stroke="#4a272b" opacity=".42" stroke-width="3"/>
+<circle cy="300" r="158" fill="#4a272b"/>
+<text y="351" fill="#ece5e2" font-size="136" font-family="Georgia,Times New Roman,Songti SC,serif">AJ</text>
+<text y="595" font-size="82" font-family="Georgia,Times New Roman,Songti SC,serif">Alice Jardine</text>
+<text y="700" font-size="64" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">爱丽丝·雅丁</text></g></svg>

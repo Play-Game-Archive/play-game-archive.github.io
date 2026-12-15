@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="label">
+<title id="label">Nam June Paik · 白南准</title>
+<rect width="1200" height="900" rx="68" fill="#1f2836"/>
+<g transform="translate(600 0)" fill="#ece4d3" text-anchor="middle">
+<path d="M-452 300h226m452 0h226" stroke="#ece4d3" opacity=".42" stroke-width="3"/>
+<circle cy="300" r="158" fill="#ece4d3"/>
+<text y="351" fill="#1f2836" font-size="132" font-family="Georgia,Times New Roman,Songti SC,serif">NP</text>
+<text y="595" font-size="86" font-family="Georgia,Times New Roman,Songti SC,serif">Nam June Paik</text>
+<text y="700" font-size="74" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">白南准</text></g></svg>

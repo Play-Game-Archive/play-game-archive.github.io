@@ -73,7 +73,7 @@
 <div class="reading-block" id="p-93d6367d79c"><p>这一基准方向为通用代理提出了更严格的问题：方法是否真正减少了环境专门设计，还是只是把这些设计隐藏在数据处理和接口中。跨环境测试应包括未见规则与实体，而不只更换表面文本。</p>
 </div>
 <h2 id="h-540d3bc4a96" data-heading><span class="anchor-alias" id="p-62de8a209dc" data-alias-for="h-540d3bc4a96" data-alias-scope="section"></span><span class="anchor-alias" id="s-9" data-alias-for="h-540d3bc4a96"></span><span class="heading-chinese">九、生成式预训练与语言表示</span></h2>
-<div class="reading-block" id="p-c0a1fcf82d5"><span class="anchor-alias" id="p-d69cdf8e942" data-alias-for="p-c0a1fcf82d5" data-alias-scope="paragraph"></span><p>卡尔蒂克·纳拉西姆汉是2018年《Improving Language Understanding by Generative Pre-Training》的四位作者之一，与Alec Radford、Tim Salimans和Ilya Sutskever共同署名。论文以语言建模进行无监督预训练，再针对具体理解任务进行监督微调，采用Transformer解码器并通过输入转换适配不同任务。<a href="https://karthiknarasimhan.com/assets/pdf/gpt.pdf">作者提供的原始论文</a></p>
+<div class="reading-block" id="p-c0a1fcf82d5"><span class="anchor-alias" id="p-d69cdf8e942" data-alias-for="p-c0a1fcf82d5" data-alias-scope="paragraph"></span><p>卡尔蒂克·纳拉西姆汉是2018年《Improving Language Understanding by Generative Pre-Training》的四位作者之一，与Alec Radford、Tim Salimans和<a class="auto-entity-link" href="../../entry/b4ba2cc5099954/">Ilya Sutskever</a>共同署名。论文以语言建模进行无监督预训练，再针对具体理解任务进行监督微调，采用Transformer解码器并通过输入转换适配不同任务。<a href="https://karthiknarasimhan.com/assets/pdf/gpt.pdf">作者提供的原始论文</a></p>
 </div>
 <div class="reading-block" id="p-7e3123494ee"><p>2018年的生成式预训练论文以预训练和任务迁移改进语言理解，为后来GPT系列提供了技术起点。后续系统继续发展训练方式、交互界面和产品结构，使研究方法逐步进入新的任务与使用关系。</p>
 </div>
@@ -98,7 +98,7 @@
 <div class="reading-block" id="p-4df8e63e3bd"><p>内部搜索推演可能的后续状态，运行时行动则会改变实际环境。程序可以回退尚未执行的推理分支；已经发生的行动，尤其是不可逆选择，会成为后续决策必须处理的新条件。</p>
 </div>
 <h2 id="h-19d85449ad7" data-heading><span class="anchor-alias" id="h-fd7d0cd952f" data-alias-for="h-19d85449ad7" data-alias-scope="heading"></span><span class="anchor-alias" id="p-b8909075e3e" data-alias-for="h-19d85449ad7" data-alias-scope="section"></span><span class="anchor-alias" id="p-1de4927f2fb" data-alias-for="h-19d85449ad7" data-alias-scope="section"></span><span class="anchor-alias" id="s-12" data-alias-for="h-19d85449ad7"></span><span class="heading-chinese">十二、Reflexion与语言经验记忆</span></h2>
-<div class="reading-block" id="p-4e50b8d8fff"><span class="anchor-alias" id="p-c19d8ef5466" data-alias-for="p-4e50b8d8fff" data-alias-scope="paragraph"></span><p>Reflexion由诺亚·希恩等于2023年提出，卡尔蒂克·纳拉西姆汉为共同作者。它将失败轨迹与评价信号转化为语言反思，保存在后续尝试可访问的记忆中，研究对象包含ALFWorld、问答与编程任务。方法不依赖每轮更新基础模型权重。<a href="https://arxiv.org/abs/2303.11366v4">论文原文</a></p>
+<div class="reading-block" id="p-4e50b8d8fff"><span class="anchor-alias" id="p-c19d8ef5466" data-alias-for="p-4e50b8d8fff" data-alias-scope="paragraph"></span><p>Reflexion由诺亚·希恩等于2023年提出，卡尔蒂克·纳拉西姆汉为共同作者。它将失败轨迹与评价信号转化为语言反思，保存在后续尝试可访问的记忆中，研究对象包含ALFWorld、问答与编程任务。方法不依赖每轮更新<a class="auto-entity-link" href="../../entry/95564c3ed70c15/">基础模型</a>权重。<a href="https://arxiv.org/abs/2303.11366v4">论文原文</a></p>
 </div>
 <div class="reading-block" id="p-701f5dd3237"><p>系统区分执行者、评价者与自我反思模块。失败可以由环境信号、启发式或模型评价发现，反思则尝试说明错误来源和下次怎样改变。短期轨迹与跨尝试保存的经验承担不同功能。</p>
 </div>

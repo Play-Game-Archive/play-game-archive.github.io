@@ -39,7 +39,8 @@ function openImage(source){
   if(animation)animation.finished.catch(()=>{}).then(finish);else finish();
  }
  function resize(){if(closing)return;animation?.cancel();place();}
- dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
+ dialog.addEventListener('cancel',event=>{event.preventDefault();event.stopPropagation();if(!document.querySelector('.pga-confirm-dialog[open]'))close();});
+ dialog.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.querySelector('.pga-confirm-dialog[open]')){event.preventDefault();event.stopPropagation();close();}});
  dialog.addEventListener('click',event=>{if(event.target!==image)close();});
  dialog.addEventListener('wheel',event=>event.preventDefault(),{passive:false});
  dialog.addEventListener('touchmove',event=>{if(event.target!==image)event.preventDefault();},{passive:false});

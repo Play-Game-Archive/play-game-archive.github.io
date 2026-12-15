@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="ntbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1324"/>
+      <stop offset="52%" stop-color="#152442"/>
+      <stop offset="100%" stop-color="#070c17"/>
+    </linearGradient>
+    <linearGradient id="ntline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4bc4d9"/>
+      <stop offset="50%" stop-color="#f0c975"/>
+      <stop offset="100%" stop-color="#7b8ef0"/>
+    </linearGradient>
+    <radialGradient id="ntglow" cx="50%" cy="44%" r="52%">
+      <stop offset="0%" stop-color="#29487d" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#0b1324" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#ntbg)"/>
+  <rect width="1200" height="900" fill="url(#ntglow)"/>
+  <rect x="46" y="46" width="1108" height="808" rx="8" fill="none" stroke="url(#ntline)" stroke-width="2" stroke-opacity="0.78"/>
+  <rect x="60" y="60" width="1080" height="780" rx="4" fill="none" stroke="#4f6d9e" stroke-width="1" stroke-opacity="0.40"/>
+  <g opacity="0.22" stroke="#4bc4d9" fill="none">
+    <ellipse cx="600" cy="450" rx="390" ry="150" stroke-width="1.2" stroke-dasharray="9 7"/>
+    <ellipse cx="600" cy="450" rx="260" ry="260" stroke="#f0c975" stroke-width="1.1" stroke-dasharray="5 9"/>
+    <circle cx="290" cy="360" r="5" fill="#4bc4d9"/>
+    <circle cx="915" cy="535" r="6" fill="#f0c975"/>
+  </g>
+  <text x="600" y="258" text-anchor="middle" fill="#8ec7e8" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="5">ASTROPHYSICIST · VIDEOGAME DEVELOPER · SF ENCYCLOPEDIST</text>
+  <line x1="345" y1="298" x2="855" y2="298" stroke="url(#ntline)" stroke-width="2"/>
+  <text x="600" y="406" text-anchor="middle" fill="#f7f6f0" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="bold" letter-spacing="2">Neal Tringham</text>
+  <text x="600" y="488" text-anchor="middle" fill="#f0c975" font-family="'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif" font-size="40" letter-spacing="6">尼尔·特林厄姆</text>
+  <text x="600" y="542" text-anchor="middle" fill="#acc5e6" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="3">FRAS · HUGO AWARD CONTRIBUTING EDITOR (SFE, 2012)</text>
+  <line x1="395" y1="580" x2="805" y2="580" stroke="#4f6d9e" stroke-width="1.2" stroke-opacity="0.72"/>
+  <text x="600" y="638" text-anchor="middle" fill="#d3e2f5" font-family="Georgia, 'Times New Roman', serif" font-size="21">Starship Titanic (1998) · Aliens versus Predator (1999) · Science Fiction Video Games (2015)</text>
+  <text x="600" y="688" text-anchor="middle" fill="#98b4d6" font-family="'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="20" letter-spacing="2">英国皇家天文学会会士 · 《科幻百科全书》游戏主编 · 《科幻电子游戏》著者</text>
+  <text x="600" y="774" text-anchor="middle" fill="#6884ab" font-family="Georgia, serif" font-size="17" letter-spacing="4">UNITED KINGDOM · SFE · A K PETERS / CRC PRESS · PLAY / GAME ARCHIVE</text>
+</svg>

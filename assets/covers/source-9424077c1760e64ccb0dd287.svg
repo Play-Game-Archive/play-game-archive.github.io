@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121020"/>
+      <stop offset="52%" stop-color="#1e1b36"/>
+      <stop offset="100%" stop-color="#090812"/>
+    </linearGradient>
+    <linearGradient id="pacc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60c2d4"/>
+      <stop offset="50%" stop-color="#f2cd7c"/>
+      <stop offset="100%" stop-color="#d9738a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#pbg)"/>
+  <rect x="42" y="42" width="1116" height="816" rx="10" fill="none" stroke="url(#pacc)" stroke-width="2" stroke-opacity="0.82"/>
+  <text x="600" y="106" text-anchor="middle" fill="#f7f4ee" font-family="'PingFang SC', 'Noto Serif CJK SC', serif" font-size="30" font-weight="bold" letter-spacing="3">投射谱系学、界面二分与视听时间机器理论图式</text>
+  <text x="600" y="142" text-anchor="middle" fill="#b4add9" font-family="Georgia, serif" font-size="17" letter-spacing="2.5">DIOPTRICS VS. CATOPTRICS · FLUSSER &amp; HEIDEGGER · AUDIOVISUAL APPARATUS &amp; TIME MACHINE</text>
+
+  <!-- Top Section: Genealogy of Projection & Design/Revealing -->
+  <rect x="78" y="180" width="1044" height="264" rx="10" fill="#191730" stroke="#60c2d4" stroke-width="1.8"/>
+  <text x="600" y="218" text-anchor="middle" fill="#b8eef7" font-family="'PingFang SC', sans-serif" font-size="20" font-weight="bold">一、投射（Proiectio）的双极张力：光学二分、炼金嬗变与“设计—解蔽”居间场域</text>
+
+  <rect x="106" y="242" width="308" height="176" rx="7" fill="#22203d" stroke="#60c2d4" stroke-width="1.3"/>
+  <text x="260" y="274" text-anchor="middle" fill="#c2f2fc" font-family="'PingFang SC', sans-serif" font-size="16.5" font-weight="bold">折光学 vs. 反射光学二分</text>
+  <text x="260" y="304" text-anchor="middle" fill="#bdc4e3" font-family="'PingFang SC', sans-serif" font-size="13.5">折光学（Dioptrics）：透镜／望远镜</text>
+  <text x="260" y="328" text-anchor="middle" fill="#bdc4e3" font-family="'PingFang SC', sans-serif" font-size="13.5">“看穿”（looking through）与视觉义肢</text>
+  <text x="260" y="358" text-anchor="middle" fill="#f2cd7c" font-family="'PingFang SC', sans-serif" font-size="13.5">反射光学（Catoptrics）：镜面／暗箱</text>
+  <text x="260" y="382" text-anchor="middle" fill="#f2cd7c" font-family="'PingFang SC', sans-serif" font-size="13.5">“注视表面”（looking at）与图像幻术剧场</text>
+
+  <rect x="446" y="242" width="308" height="176" rx="7" fill="#25203b" stroke="#f2cd7c" stroke-width="1.3"/>
+  <text x="600" y="274" text-anchor="middle" fill="#fcf0c7" font-family="'PingFang SC', sans-serif" font-size="16.5" font-weight="bold">不纯之物与不可见之物的投射</text>
+  <text x="600" y="304" text-anchor="middle" fill="#bdc4e3" font-family="'PingFang SC', sans-serif" font-size="13.5">炼金术“投射之粉”（哲人石质变）</text>
+  <text x="600" y="328" text-anchor="middle" fill="#bdc4e3" font-family="'PingFang SC', sans-serif" font-size="13.5">沙伊纳步入式观日镜与太阳黑子测绘</text>
+  <text x="600" y="356" text-anchor="middle" fill="#bdc4e3" font-family="'PingFang SC', sans-serif" font-size="13.5">利希滕贝格静电星图、X射线、广岛核影</text>
+  <text x="600" y="382" text-anchor="middle" fill="#bdc4e3" font-family="'PingFang SC', sans-serif" font-size="13.5">与切尔诺贝利辐射底片自显影</text>
+
+  <rect x="786" y="242" width="308" height="176" rx="7" fill="#291e38" stroke="#d9738a" stroke-width="1.3"/>
+  <text x="940" y="274" text-anchor="middle" fill="#fac8d4" font-family="'PingFang SC', sans-serif" font-size="16.5" font-weight="bold">弗卢塞尔 × 海德格尔哲学对话</text>
+  <text x="940" y="304" text-anchor="middle" fill="#bdc4e3" font-family="'PingFang SC', sans-serif" font-size="13.5">弗卢塞尔：零维计算→合成图像投射</text>
+  <text x="940" y="328" text-anchor="middle" fill="#bdc4e3" font-family="'PingFang SC', sans-serif" font-size="13.5">从“事物的臣属主体”转向“投射筹划”</text>
+  <text x="940" y="356" text-anchor="middle" fill="#f5c1cd" font-family="'PingFang SC', sans-serif" font-size="13.5">海德格尔：作为创制（poiesis）的解蔽</text>
+  <text x="940" y="382" text-anchor="middle" fill="#f5c1cd" font-family="'PingFang SC', sans-serif" font-size="13.5">齐林斯基综合：潜能空间的双向敞开</text>
+
+  <!-- Bottom Section: Four Historic Modes of Audiovisual Apparatus & Time Machine -->
+  <rect x="78" y="472" width="1044" height="268" rx="10" fill="#171a30" stroke="#f2cd7c" stroke-width="1.8"/>
+  <text x="600" y="510" text-anchor="middle" fill="#fae6b4" font-family="'PingFang SC', sans-serif" font-size="20" font-weight="bold">二、视听装置的四种历史模式与“视听时间机器”（录像机／剪辑台／网络间歇）</text>
+
+  <g font-family="'PingFang SC', sans-serif">
+    <rect x="104" y="534" width="234" height="122" rx="6" fill="#20243d" stroke="#60c2d4" stroke-width="1.3"/>
+    <text x="221" y="564" text-anchor="middle" fill="#c2f2fc" font-size="15.5" font-weight="bold">1. 暗室／窥视奇观装置</text>
+    <text x="221" y="592" text-anchor="middle" fill="#b4bedb" font-size="13">基歇尔反射幻灯剧场与爱迪生</text>
+    <text x="221" y="614" text-anchor="middle" fill="#b4bedb" font-size="13">活动电影放映机（个体偷窥与奇巧）</text>
+    <text x="221" y="638" text-anchor="middle" fill="#7fc8d6" font-size="12.5">前工业视听异质性实验场</text>
+
+    <rect x="356" y="534" width="234" height="122" rx="6" fill="#20243d" stroke="#85a6f2" stroke-width="1.3"/>
+    <text x="473" y="564" text-anchor="middle" fill="#cedbff" font-size="15.5" font-weight="bold">2. 影院黑匣集体幻觉装置</text>
+    <text x="473" y="592" text-anchor="middle" fill="#b4bedb" font-size="13">卢米埃尔／博德里基础装置：</text>
+    <text x="473" y="614" text-anchor="middle" fill="#b4bedb" font-size="13">幽闭空间、固定座椅与背后投射</text>
+    <text x="473" y="638" text-anchor="middle" fill="#99b4f2" font-size="12.5">规训身体以生产先验电影主体</text>
+
+    <rect x="608" y="534" width="234" height="122" rx="6" fill="#24233d" stroke="#f2cd7c" stroke-width="1.3"/>
+    <text x="725" y="564" text-anchor="middle" fill="#fcf0c7" font-size="15.5" font-weight="bold">3. 电视家庭流动日常装置</text>
+    <text x="725" y="592" text-anchor="middle" fill="#b4bedb" font-size="13">威廉斯“计划流”与私密客厅终端</text>
+    <text x="725" y="614" text-anchor="middle" fill="#b4bedb" font-size="13">同步广播节律对日常起居的殖民</text>
+    <text x="725" y="638" text-anchor="middle" fill="#dec078" font-size="12.5">录像机“时移／快进／擦写”时间机器破局</text>
+
+    <rect x="860" y="534" width="236" height="122" rx="6" fill="#291f3a" stroke="#d9738a" stroke-width="1.3"/>
+    <text x="978" y="564" text-anchor="middle" fill="#fac8d4" font-size="15.5" font-weight="bold">4. 远程信息网络界面装置</text>
+    <text x="978" y="592" text-anchor="middle" fill="#b4bedb" font-size="13">计算界面（切口／分界）与算法拟真</text>
+    <text x="978" y="614" text-anchor="middle" fill="#b4bedb" font-size="13">从空间领土政治转向时间间歇经济学</text>
+    <text x="978" y="638" text-anchor="middle" fill="#e0899d" font-size="12.5">戈达尔《电影史》视觉义肢与差异戏剧学</text>
+  </g>
+
+  <text x="600" y="704" text-anchor="middle" fill="#ded7c8" font-family="'PingFang SC', sans-serif" font-size="14.5">时间机器双重潜能：既是工业“时间统治（Chronocracy）”同步规训工具，亦是储存记忆、拆解连续流、制造机缘切口（Kairos）的文化技术</text>
+  <text x="600" y="796" text-anchor="middle" fill="#7c75a6" font-family="Georgia, serif" font-size="16" letter-spacing="3.5">GENEALOGY OF PROJECTION · CULTURAL TECHNIQUES OF TIME · PLAY / GAME ARCHIVE</text>
+</svg>

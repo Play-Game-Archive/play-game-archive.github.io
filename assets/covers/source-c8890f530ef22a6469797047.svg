@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="uebg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1724"/>
+      <stop offset="52%" stop-color="#18273d"/>
+      <stop offset="100%" stop-color="#080d16"/>
+    </linearGradient>
+    <linearGradient id="ueline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4fc3dc"/>
+      <stop offset="50%" stop-color="#f0c97d"/>
+      <stop offset="100%" stop-color="#e07b67"/>
+    </linearGradient>
+    <radialGradient id="ueglow" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#284669" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#0f1724" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#uebg)"/>
+  <rect width="1200" height="900" fill="url(#ueglow)"/>
+  <rect x="46" y="46" width="1108" height="808" rx="8" fill="none" stroke="url(#ueline)" stroke-width="2" stroke-opacity="0.82"/>
+  <rect x="60" y="60" width="1080" height="780" rx="4" fill="none" stroke="#5b7396" stroke-width="1" stroke-opacity="0.42"/>
+  <g opacity="0.22" stroke="#4fc3dc" fill="none">
+    <circle cx="600" cy="450" r="306" stroke-width="1.2" stroke-dasharray="9 6"/>
+    <circle cx="600" cy="450" r="218" stroke="#f0c97d" stroke-width="1.1" stroke-dasharray="4 8"/>
+    <line x1="170" y1="450" x2="1030" y2="450" stroke="#e07b67" stroke-width="1" stroke-dasharray="6 10"/>
+  </g>
+  <text x="600" y="250" text-anchor="middle" fill="#8ad8eb" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="4.5">CULTURAL THEORIST · UBICOMP &amp; COMPLEXITY SCHOLAR</text>
+  <line x1="325" y1="290" x2="875" y2="290" stroke="url(#ueline)" stroke-width="2"/>
+  <text x="600" y="402" text-anchor="middle" fill="#f7f6f0" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="bold" letter-spacing="2.5">Ulrik Ekman</text>
+  <text x="600" y="484" text-anchor="middle" fill="#f0c97d" font-family="'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif" font-size="42" letter-spacing="5">乌尔里克·埃克曼</text>
+  <text x="600" y="542" text-anchor="middle" fill="#9fd6e6" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="2.8">UNIVERSITY OF COPENHAGEN · DEPT. OF ARTS AND CULTURAL STUDIES</text>
+  <line x1="375" y1="580" x2="825" y2="580" stroke="#5b7396" stroke-width="1.2" stroke-opacity="0.74"/>
+  <text x="600" y="634" text-anchor="middle" fill="#dfe4ee" font-family="Georgia, 'Times New Roman', serif" font-size="20">Throughout: Art and Culture Emerging with Ubiquitous Computing (MIT Press, 2013)</text>
+  <text x="600" y="672" text-anchor="middle" fill="#dfe4ee" font-family="Georgia, 'Times New Roman', serif" font-size="20">Ubiquitous Computing, Complexity, and Culture (Routledge, 2016)</text>
+  <text x="600" y="720" text-anchor="middle" fill="#b7c6db" font-family="'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="19.5" letter-spacing="2">哥本哈根大学艺术与文化研究系副教授 · 普适计算文化与复杂性美学研究计划主持人</text>
+  <text x="600" y="782" text-anchor="middle" fill="#778aa8" font-family="Georgia, serif" font-size="17" letter-spacing="4">COPENHAGEN · UBICOMP CULTURES · PLAY / GAME ARCHIVE</text>
+</svg>

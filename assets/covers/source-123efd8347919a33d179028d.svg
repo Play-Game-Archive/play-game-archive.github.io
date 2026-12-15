@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1722"/>
+      <stop offset="55%" stop-color="#172434"/>
+      <stop offset="100%" stop-color="#0b1119"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c99a45"/>
+      <stop offset="50%" stop-color="#efd089"/>
+      <stop offset="100%" stop-color="#b58331"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#2a486b" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#0f1722" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <rect x="44" y="44" width="1112" height="812" rx="8" fill="none" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.72"/>
+  <rect x="58" y="58" width="1084" height="784" rx="4" fill="none" stroke="#5c7899" stroke-width="1" stroke-opacity="0.38"/>
+  <!-- Abstract filmstrip & cathode raster motif -->
+  <g opacity="0.22" stroke="#d8b56a" fill="none">
+    <rect x="110" y="130" width="980" height="84" rx="4" stroke-width="1.5"/>
+    <line x1="110" y1="152" x2="1090" y2="152" stroke-width="1" stroke-dasharray="14 10"/>
+    <line x1="110" y1="192" x2="1090" y2="192" stroke-width="1" stroke-dasharray="14 10"/>
+    <circle cx="600" cy="450" r="250" stroke="#4f759e" stroke-width="1.2"/>
+    <circle cx="600" cy="450" r="195" stroke="#d8b56a" stroke-width="1" stroke-dasharray="6 8"/>
+  </g>
+  <text x="600" y="270" text-anchor="middle" fill="#8fb0d4" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="6">WAYNE STATE UNIVERSITY PRESS · ACADEMIC SERIES</text>
+  <line x1="360" y1="305" x2="840" y2="305" stroke="url(#gold)" stroke-width="2"/>
+  <text x="600" y="395" text-anchor="middle" fill="#f5efe2" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold" letter-spacing="1.5">Contemporary Approaches</text>
+  <text x="600" y="455" text-anchor="middle" fill="#f5efe2" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold" letter-spacing="1.5">to Film and Media Series</text>
+  <text x="600" y="538" text-anchor="middle" fill="#e5c47a" font-family="'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif" font-size="34" letter-spacing="4">电影与媒介当代进路丛书</text>
+  <line x1="420" y1="585" x2="780" y2="585" stroke="#5c7899" stroke-width="1.2" stroke-opacity="0.7"/>
+  <text x="600" y="645" text-anchor="middle" fill="#c7d5e5" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="1.5">General Editor: Barry Keith Grant (Brock University)</text>
+  <text x="600" y="692" text-anchor="middle" fill="#8ea5be" font-family="'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="20" letter-spacing="2">跨媒介史 · 类型理论 · 电视与早期电子游戏研究</text>
+  <text x="600" y="780" text-anchor="middle" fill="#6f87a2" font-family="Georgia, serif" font-size="17" letter-spacing="4">DETROIT · MICHIGAN · EST. 1990s</text>
+</svg>

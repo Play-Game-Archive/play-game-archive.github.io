@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bkbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111524"/>
+      <stop offset="52%" stop-color="#1b233c"/>
+      <stop offset="100%" stop-color="#0b0e18"/>
+    </linearGradient>
+    <linearGradient id="bkline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e3824f"/>
+      <stop offset="50%" stop-color="#f0cb75"/>
+      <stop offset="100%" stop-color="#5ab4cf"/>
+    </linearGradient>
+    <radialGradient id="bkglow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#33436e" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#111524" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bkbg)"/>
+  <rect width="1200" height="900" fill="url(#bkglow)"/>
+  <rect x="46" y="46" width="1108" height="808" rx="8" fill="none" stroke="url(#bkline)" stroke-width="2" stroke-opacity="0.76"/>
+  <rect x="60" y="60" width="1080" height="780" rx="4" fill="none" stroke="#5c6f9e" stroke-width="1" stroke-opacity="0.38"/>
+  <g opacity="0.22" stroke="#f0cb75" fill="none">
+    <rect x="140" y="136" width="920" height="64" rx="5" stroke-width="1.3"/>
+    <line x1="170" y1="160" x2="1030" y2="160" stroke-width="1" stroke-dasharray="12 8"/>
+    <line x1="170" y1="180" x2="1030" y2="180" stroke-width="1" stroke-dasharray="18 10"/>
+    <circle cx="600" cy="452" r="248" stroke="#5ab4cf" stroke-width="1.2" stroke-dasharray="6 9"/>
+  </g>
+  <text x="600" y="262" text-anchor="middle" fill="#97b6de" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="5">FOUNDER OF VIDEO GAME JOURNALISM · “THE GAME DOCTOR”</text>
+  <line x1="355" y1="300" x2="845" y2="300" stroke="url(#bkline)" stroke-width="2"/>
+  <text x="600" y="406" text-anchor="middle" fill="#f8f5ec" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="bold" letter-spacing="2">Bill Kunkel</text>
+  <text x="600" y="488" text-anchor="middle" fill="#f0cb75" font-family="'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif" font-size="40" letter-spacing="6">比尔·昆克尔</text>
+  <text x="600" y="542" text-anchor="middle" fill="#b4c6e3" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="3">1950–2011</text>
+  <line x1="405" y1="580" x2="795" y2="580" stroke="#5c6f9e" stroke-width="1.2" stroke-opacity="0.72"/>
+  <text x="600" y="638" text-anchor="middle" fill="#d3def0" font-family="Georgia, 'Times New Roman', serif" font-size="22">Arcade Alley (1978) · Electronic Games Magazine (1981) · Confessions of the Game Doctor</text>
+  <text x="600" y="688" text-anchor="middle" fill="#9bb0cf" font-family="'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="20" letter-spacing="2">电子游戏新闻评论开山鼻祖 · 《电子游戏》杂志联合创办人 · 游戏设计师与媒介批评家</text>
+  <text x="600" y="774" text-anchor="middle" fill="#6d81a3" font-family="Georgia, serif" font-size="17" letter-spacing="4">NEW YORK · LAS VEGAS · ARKIE AWARDS · PLAY / GAME ARCHIVE</text>
+</svg>

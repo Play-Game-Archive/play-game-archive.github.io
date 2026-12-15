@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="label">
+<title id="label">Peter Eisenman · 彼得·艾森曼</title>
+<rect width="1200" height="900" rx="68" fill="#e6e9ef"/>
+<g transform="translate(600 0)" fill="#23354d" text-anchor="middle">
+<path d="M-452 300h226m452 0h226" stroke="#23354d" opacity=".42" stroke-width="3"/>
+<circle cy="300" r="158" fill="#23354d"/>
+<text y="351" fill="#e6e9ef" font-size="136" font-family="Georgia,Times New Roman,Songti SC,serif">PE</text>
+<text y="595" font-size="82" font-family="Georgia,Times New Roman,Songti SC,serif">Peter Eisenman</text>
+<text y="700" font-size="64" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">彼得·艾森曼</text></g></svg>

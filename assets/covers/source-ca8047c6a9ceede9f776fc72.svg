@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="tbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#12101f"/>
+      <stop offset="52%" stop-color="#1f1b36"/>
+      <stop offset="100%" stop-color="#0a0912"/>
+    </linearGradient>
+    <linearGradient id="tacc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c8cf2"/>
+      <stop offset="50%" stop-color="#4bc4d9"/>
+      <stop offset="100%" stop-color="#f0c975"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#tbg)"/>
+  <rect x="42" y="42" width="1116" height="816" rx="10" fill="none" stroke="url(#tacc)" stroke-width="2" stroke-opacity="0.78"/>
+  <text x="600" y="108" text-anchor="middle" fill="#f7f4ee" font-family="'PingFang SC', 'Noto Serif CJK SC', serif" font-size="30" font-weight="bold" letter-spacing="3">科幻跨媒介生态与电子游戏核心类型共生演化矩阵</text>
+  <text x="600" y="144" text-anchor="middle" fill="#b0a9d6" font-family="Georgia, serif" font-size="17" letter-spacing="2.5">LITERARY SF · TABLETOP RPGs &amp; WARGAMES · MAINFRAME HACKERS · DIGITAL GENRE TAXONOMY</text>
+
+  <!-- Top Row: Three Non-Digital Ancestral Streams -->
+  <rect x="82" y="184" width="320" height="156" rx="8" fill="#1c1933" stroke="#7c8cf2" stroke-width="2"/>
+  <text x="242" y="220" text-anchor="middle" fill="#d2d8fc" font-family="'PingFang SC', sans-serif" font-size="19" font-weight="bold">纸质科幻文学母题库</text>
+  <text x="242" y="252" text-anchor="middle" fill="#b7bfeb" font-family="'PingFang SC', sans-serif" font-size="14">史密斯《透镜人》／海因莱因动力装甲</text>
+  <text x="242" y="280" text-anchor="middle" fill="#b7bfeb" font-family="'PingFang SC', sans-serif" font-size="14">赫伯特《沙丘》／吉布森赛博朋克</text>
+  <text x="242" y="308" text-anchor="middle" fill="#b7bfeb" font-family="'PingFang SC', sans-serif" font-size="14">莱姆《赛博利亚达》／斯特金微缩神明</text>
+
+  <rect x="440" y="184" width="320" height="156" rx="8" fill="#192736" stroke="#4bc4d9" stroke-width="2"/>
+  <text x="600" y="220" text-anchor="middle" fill="#bdf2fc" font-family="'PingFang SC', sans-serif" font-size="19" font-weight="bold">桌面兵棋与纸笔RPG规则化</text>
+  <text x="600" y="252" text-anchor="middle" fill="#9ed8e3" font-family="'PingFang SC', sans-serif" font-size="14">《星际征服》（1974）→ 4X战略雏形</text>
+  <text x="600" y="280" text-anchor="middle" fill="#9ed8e3" font-family="'PingFang SC', sans-serif" font-size="14">《旅行者》（1977）→ 太空沙盒参数</text>
+  <text x="600" y="308" text-anchor="middle" fill="#9ed8e3" font-family="'PingFang SC', sans-serif" font-size="14">《战锤40,000》《赛博朋克2020》跨媒宇宙</text>
+
+  <rect x="798" y="184" width="320" height="156" rx="8" fill="#262333" stroke="#f0c975" stroke-width="2"/>
+  <text x="958" y="220" text-anchor="middle" fill="#fcf0c7" font-family="'PingFang SC', sans-serif" font-size="19" font-weight="bold">高校大型机黑客与影视科幻</text>
+  <text x="958" y="252" text-anchor="middle" fill="#e0d2a6" font-family="'PingFang SC', sans-serif" font-size="14">MIT《太空大战》（1962）惯性格斗</text>
+  <text x="958" y="280" text-anchor="middle" fill="#e0d2a6" font-family="'PingFang SC', sans-serif" font-size="14">1971《星际迷航》电传星图能量调配</text>
+  <text x="958" y="308" text-anchor="middle" fill="#e0d2a6" font-family="'PingFang SC', sans-serif" font-size="14">《星球大战》《异形》视听空间语法</text>
+
+  <!-- Arrows downward -->
+  <g stroke="#4bc4d9" stroke-width="2.4">
+    <line x1="242" y1="340" x2="242" y2="386"/>
+    <line x1="600" y1="340" x2="600" y2="386"/>
+    <line x1="958" y1="340" x2="958" y2="386"/>
+  </g>
+
+  <!-- Bottom Grid: Nine SF Digital Game Forms (Chapters 4-13) -->
+  <rect x="82" y="386" width="1036" height="360" rx="10" fill="#161428" stroke="#5d689c" stroke-width="1.8"/>
+  <text x="600" y="424" text-anchor="middle" fill="#f0c975" font-family="'PingFang SC', sans-serif" font-size="20" font-weight="bold">科幻电子游戏九大体裁演化矩阵与双向反哺闭环（《科幻电子游戏》第4–13章）</text>
+
+  <g font-family="'PingFang SC', sans-serif">
+    <rect x="108" y="446" width="312" height="82" rx="6" fill="#211e38" stroke="#7c8cf2" stroke-width="1.3"/>
+    <text x="264" y="476" text-anchor="middle" fill="#d9dffc" font-size="16" font-weight="bold">冒险游戏 &amp; 视觉小说（第4–5章）</text>
+    <text x="264" y="506" text-anchor="middle" fill="#aab3db" font-size="13">《银河系漫游指南》《神秘岛》《命运石之门》</text>
+
+    <rect x="444" y="446" width="312" height="82" rx="6" fill="#211e38" stroke="#7c8cf2" stroke-width="1.3"/>
+    <text x="600" y="476" text-anchor="middle" fill="#d9dffc" font-size="16" font-weight="bold">电脑／主机RPG &amp; MMORPG（第6–7章）</text>
+    <text x="600" y="506" text-anchor="middle" fill="#aab3db" font-size="13">《废土》《辐射》《质量效应》《最终幻想VII》《EVE》</text>
+
+    <rect x="780" y="446" width="312" height="82" rx="6" fill="#211e38" stroke="#7c8cf2" stroke-width="1.3"/>
+    <text x="936" y="476" text-anchor="middle" fill="#d9dffc" font-size="16" font-weight="bold">FPS／TPS／生存恐怖（第8章）</text>
+    <text x="936" y="506" text-anchor="middle" fill="#aab3db" font-size="13">《毁灭战士》《半条命》《杀出重围》《死亡空间》</text>
+
+    <rect x="108" y="546" width="312" height="82" rx="6" fill="#1b2838" stroke="#4bc4d9" stroke-width="1.3"/>
+    <text x="264" y="576" text-anchor="middle" fill="#c2f2fc" font-size="16" font-weight="bold">电脑兵棋与即时战略RTS（第9章）</text>
+    <text x="264" y="606" text-anchor="middle" fill="#9bcad4" font-size="13">《沙丘II》《家园》《星际争霸》《幽浮》</text>
+
+    <rect x="444" y="546" width="312" height="82" rx="6" fill="#1b2838" stroke="#4bc4d9" stroke-width="1.3"/>
+    <text x="600" y="576" text-anchor="middle" fill="#c2f2fc" font-size="16" font-weight="bold">4X星际帝国战略（第10章）</text>
+    <text x="600" y="606" text-anchor="middle" fill="#9bcad4" font-size="13">《猎户座之王》《半人马座阿尔法星》《银河文明》</text>
+
+    <rect x="780" y="546" width="312" height="82" rx="6" fill="#1b2838" stroke="#4bc4d9" stroke-width="1.3"/>
+    <text x="936" y="576" text-anchor="middle" fill="#c2f2fc" font-size="16" font-weight="bold">上帝模拟与软件玩具（第11–12章）</text>
+    <text x="936" y="606" text-anchor="middle" fill="#9bcad4" font-size="13">《世界命运》《孢子》《模拟地球》《坎巴拉太空计划》</text>
+
+    <rect x="108" y="646" width="984" height="76" rx="6" fill="#262436" stroke="#f0c975" stroke-width="1.4"/>
+    <text x="600" y="676" text-anchor="middle" fill="#fcf0c7" font-size="16" font-weight="bold">空战／探索太空模拟（第13章）与反向输出至科幻小说、影视及科学公民模拟</text>
+    <text x="600" y="704" text-anchor="middle" fill="#d9cca3" font-size="14">《精英》《银河飞将》《自由枪骑兵》《X系列》→ 衍生小说群（班克斯、雷诺兹太空歌剧复兴与众筹复兴）</text>
+  </g>
+
+  <text x="600" y="798" text-anchor="middle" fill="#7c75a6" font-family="Georgia, serif" font-size="16" letter-spacing="3.5">SCIENCE FICTION STUDIES · TRANSMEDIA ARCHAEOLOGY · PLAY / GAME ARCHIVE</text>
+</svg>

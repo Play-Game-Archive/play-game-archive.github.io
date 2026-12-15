@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1422"/>
+      <stop offset="54%" stop-color="#1a2238"/>
+      <stop offset="100%" stop-color="#090c14"/>
+    </linearGradient>
+    <linearGradient id="gacc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#52c7b8"/>
+      <stop offset="50%" stop-color="#f2cc74"/>
+      <stop offset="100%" stop-color="#e06d6d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#gbg)"/>
+  <rect x="42" y="42" width="1116" height="816" rx="10" fill="none" stroke="url(#gacc)" stroke-width="2" stroke-opacity="0.78"/>
+  <text x="600" y="108" text-anchor="middle" fill="#f7f4ec" font-family="'PingFang SC', 'Noto Serif CJK SC', serif" font-size="30" font-weight="bold" letter-spacing="3">交互式叙事谱系与游戏－戏剧－模拟（GDS）三角分析模型</text>
+  <text x="600" y="144" text-anchor="middle" fill="#a8b7d9" font-family="Georgia, serif" font-size="17" letter-spacing="2.5">NEAL TRINGHAM (2015) · GDS DESIGN TRIAD &amp; FIVE-TIER INTERACTIVE NARRATIVE TAXONOMY</text>
+
+  <!-- Left Panel: GDS Triangle -->
+  <rect x="78" y="186" width="460" height="546" rx="10" fill="#151d30" stroke="#52c7b8" stroke-width="2"/>
+  <text x="308" y="228" text-anchor="middle" fill="#aef0e6" font-family="'PingFang SC', sans-serif" font-size="21" font-weight="bold">一、GDS三维设计张力三角</text>
+  <text x="308" y="256" text-anchor="middle" fill="#77bdb3" font-family="Georgia, serif" font-size="14">ADAPTED FROM THREEFOLD / GNS THEORY</text>
+  <polygon points="308,300 148,566 468,566" fill="#1d2942" fill-opacity="0.65" stroke="#f2cc74" stroke-width="2.2"/>
+  <circle cx="308" cy="300" r="10" fill="#e06d6d"/>
+  <circle cx="148" cy="566" r="10" fill="#52c7b8"/>
+  <circle cx="468" cy="566" r="10" fill="#f2cc74"/>
+  <text x="308" y="282" text-anchor="middle" fill="#f7bcbc" font-family="'PingFang SC', sans-serif" font-size="17" font-weight="bold">戏剧维度 Drama (Narrativist)</text>
+  <text x="168" y="598" text-anchor="middle" fill="#a8f0e6" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">游戏维度 Game</text>
+  <text x="168" y="622" text-anchor="middle" fill="#7abdb4" font-family="'PingFang SC', sans-serif" font-size="13">规则博弈／胜负挑战</text>
+  <text x="448" y="598" text-anchor="middle" fill="#fae2a5" font-family="'PingFang SC', sans-serif" font-size="16" font-weight="bold">模拟维度 Simulation</text>
+  <text x="448" y="622" text-anchor="middle" fill="#c7b079" font-family="'PingFang SC', sans-serif" font-size="13">世界物理／生态自洽</text>
+  <text x="308" y="468" text-anchor="middle" fill="#dce6fa" font-family="'PingFang SC', sans-serif" font-size="15">代理权（Agency）与作者控制权博弈</text>
+  <text x="308" y="676" text-anchor="middle" fill="#b4c4e0" font-family="'PingFang SC', sans-serif" font-size="14">冒险游戏偏“戏剧＋解谜”；4X／太空沙盒偏“模拟＋游戏”</text>
+  <text x="308" y="704" text-anchor="middle" fill="#8ea1c4" font-family="'PingFang SC', sans-serif" font-size="13">沉浸式模拟与CRPG追求三角动态耦合</text>
+
+  <!-- Right Panel: Five-Tier Narrative Spectrum -->
+  <rect x="572" y="186" width="550" height="546" rx="10" fill="#181d2e" stroke="#f2cc74" stroke-width="2"/>
+  <text x="847" y="228" text-anchor="middle" fill="#fae5b1" font-family="'PingFang SC', sans-serif" font-size="21" font-weight="bold">二、电子游戏五阶交互式叙事形态谱系</text>
+  <text x="847" y="256" text-anchor="middle" fill="#c7b079" font-family="Georgia, serif" font-size="14">FROM AUTHORED SEQUENCE TO SYSTEMIC EMERGENCE</text>
+
+  <rect x="602" y="278" width="490" height="72" rx="6" fill="#232238" stroke="#e06d6d" stroke-width="1.5"/>
+  <text x="622" y="308" fill="#f7c1c1" font-family="'PingFang SC', sans-serif" font-size="17" font-weight="bold">1. 线性叙事（Linear Narrative）＋框架故事（Framing）</text>
+  <text x="622" y="334" fill="#cbd4eb" font-family="'PingFang SC', sans-serif" font-size="14">单向串珠关卡结构（《半条命》《星际争霸》《自由空间》）</text>
+
+  <rect x="602" y="366" width="490" height="72" rx="6" fill="#23263b" stroke="#e89a5e" stroke-width="1.5"/>
+  <text x="622" y="396" fill="#fad2b4" font-family="'PingFang SC', sans-serif" font-size="17" font-weight="bold">2. 多线性／分叉叙事（Multilinear &amp; Branching）</text>
+  <text x="622" y="422" fill="#cbd4eb" font-family="'PingFang SC', sans-serif" font-size="14">树状胜败分流与收束瓶颈（《银河飞将》《杀出重围》《质量效应》）</text>
+
+  <rect x="602" y="454" width="490" height="72" rx="6" fill="#20293d" stroke="#f2cc74" stroke-width="1.5"/>
+  <text x="622" y="484" fill="#fcf0c7" font-family="'PingFang SC', sans-serif" font-size="17" font-weight="bold">3. 模块化叙事（Modular Narrative）</text>
+  <text x="622" y="510" fill="#cbd4eb" font-family="'PingFang SC', sans-serif" font-size="14">非线性自由遍历叙事拼图簇（《星际飞行》《星际控制II》《辐射》）</text>
+
+  <rect x="602" y="542" width="490" height="72" rx="6" fill="#1b2b38" stroke="#52c7b8" stroke-width="1.5"/>
+  <text x="622" y="572" fill="#baF5ed" font-family="'PingFang SC', sans-serif" font-size="17" font-weight="bold">4. 环境叙事（Environmental Narrative）</text>
+  <text x="622" y="598" fill="#cbd4eb" font-family="'PingFang SC', sans-serif" font-size="14">空间建筑遗迹与音频日志考古重构（《神秘岛》《网络奇兵》《银河战士Prime》）</text>
+
+  <rect x="602" y="630" width="490" height="76" rx="6" fill="#19293b" stroke="#7b8ef0" stroke-width="1.5"/>
+  <text x="622" y="660" fill="#cad3fc" font-family="'PingFang SC', sans-serif" font-size="17" font-weight="bold">5. 涌现式叙事（Emergent Narrative）</text>
+  <text x="622" y="688" fill="#cbd4eb" font-family="'PingFang SC', sans-serif" font-size="14">复杂模拟机制生成独特历史（《半人马座阿尔法星》《幽浮》《星战前夜》）</text>
+
+  <text x="600" y="796" text-anchor="middle" fill="#7789ab" font-family="Georgia, serif" font-size="16" letter-spacing="3.5">GAME NARRATOLOGY · SYSTEMIC SIMULATION · PLAY / GAME ARCHIVE</text>
+</svg>

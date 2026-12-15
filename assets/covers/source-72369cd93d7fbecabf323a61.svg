@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#1E1F24"/>
+  <rect x="44" y="44" width="1112" height="812" rx="10" fill="none" stroke="#C9A25B" stroke-width="3" opacity="0.88"/>
+  <g transform="translate(600,295)" fill="none" stroke="#C9A25B">
+    <rect x="-150" y="-85" width="300" height="170" stroke-width="3.2" opacity="0.92"/>
+    <line x1="-150" y1="-85" x2="150" y2="85" stroke-width="2" stroke-dasharray="7,6" opacity="0.7"/>
+    <line x1="150" y1="-85" x2="-150" y2="85" stroke-width="2" stroke-dasharray="7,6" opacity="0.7"/>
+    <line x1="-190" y1="-28" x2="190" y2="-28" stroke="#E4D4B4" stroke-width="1.8" opacity="0.55"/>
+    <line x1="-190" y1="28" x2="190" y2="28" stroke="#E4D4B4" stroke-width="1.8" opacity="0.55"/>
+    <circle cx="-150" cy="-85" r="7" fill="#C9A25B"/>
+    <circle cx="150" cy="-85" r="7" fill="#C9A25B"/>
+    <circle cx="-150" cy="85" r="7" fill="#C9A25B"/>
+    <circle cx="150" cy="85" r="7" fill="#C9A25B"/>
+  </g>
+  <text x="600" y="520" text-anchor="middle" fill="#F4F1EA" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="bold" letter-spacing="3">THE POETICS OF SOCIAL FORMS</text>
+  <text x="600" y="588" text-anchor="middle" fill="#C9A25B" font-family="'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif" font-size="40" letter-spacing="8">社会形式诗学</text>
+  <line x1="380" y1="634" x2="820" y2="634" stroke="#C9A25B" stroke-width="2" opacity="0.58"/>
+  <text x="600" y="686" text-anchor="middle" fill="#B9BCC4" font-family="Georgia, serif" font-size="23" letter-spacing="4">FREDRIC JAMESON · VERSO BOOKS · SIX VOLUMES</text>
+</svg>

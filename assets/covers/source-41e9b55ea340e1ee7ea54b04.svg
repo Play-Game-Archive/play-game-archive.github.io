@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#13111c"/>
+      <stop offset="52%" stop-color="#221d33"/>
+      <stop offset="100%" stop-color="#0b0a12"/>
+    </linearGradient>
+    <linearGradient id="lacc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e35b5b"/>
+      <stop offset="50%" stop-color="#efd077"/>
+      <stop offset="100%" stop-color="#53c2b3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#lbg)"/>
+  <rect x="42" y="42" width="1116" height="816" rx="10" fill="none" stroke="url(#lacc)" stroke-width="2" stroke-opacity="0.76"/>
+  <text x="600" y="114" text-anchor="middle" fill="#f7f3eb" font-family="'PingFang SC', 'Noto Serif CJK SC', serif" font-size="31" font-weight="bold" letter-spacing="3.5">任天堂权利金制度与10NES锁区芯片：双轨平台治理架构图</text>
+  <text x="600" y="150" text-anchor="middle" fill="#b3a8d4" font-family="Georgia, serif" font-size="17" letter-spacing="2.5">10NES CHECKING INTEGRATED CIRCUIT (SHARP SM590) · SEAL OF QUALITY · UNLICENSED COUNTER-CIRCUITS</text>
+
+  <!-- Left Box: NES Console Master CIC -->
+  <rect x="85" y="205" width="310" height="270" rx="10" fill="#1d182e" stroke="#e35b5b" stroke-width="2.4"/>
+  <text x="240" y="246" text-anchor="middle" fill="#f7d5d5" font-family="'PingFang SC', sans-serif" font-size="21" font-weight="bold">NES主机端：10NES主锁芯片</text>
+  <text x="240" y="274" text-anchor="middle" fill="#e38181" font-family="monospace" font-size="16">MASTER CIC (LOCK · 4-BIT MCU)</text>
+  <rect x="120" y="298" width="240" height="72" rx="6" fill="#120e1d" stroke="#e35b5b" stroke-width="1.4"/>
+  <text x="240" y="328" text-anchor="middle" fill="#f2b6b6" font-family="'PingFang SC', sans-serif" font-size="16">4MHz同步伪随机种子握手流</text>
+  <text x="240" y="354" text-anchor="middle" fill="#c98989" font-family="Georgia, serif" font-size="14">失配即触发1Hz硬件复位红灯闪烁</text>
+  <text x="240" y="414" text-anchor="middle" fill="#d9cee8" font-family="'PingFang SC', sans-serif" font-size="16">美国专利 US4799635 + 代码著作权</text>
+  <text x="240" y="444" text-anchor="middle" fill="#9c8fb8" font-family="Georgia, serif" font-size="14">HARDWARE + IP DUAL LOCK-IN</text>
+
+  <!-- Center Box: Institutional Licensing Regime -->
+  <rect x="445" y="205" width="310" height="270" rx="10" fill="#232030" stroke="#efd077" stroke-width="2.4"/>
+  <text x="600" y="246" text-anchor="middle" fill="#fcf2d4" font-family="'PingFang SC', sans-serif" font-size="21" font-weight="bold">第三方权利金与准入规制</text>
+  <text x="600" y="274" text-anchor="middle" fill="#efd077" font-family="Georgia, serif" font-size="15">NOA PLATFORM GOVERNANCE</text>
+  <g fill="#e6dec8" font-family="'PingFang SC', sans-serif" font-size="16">
+    <text x="472" y="315">• 官方质量封印（Seal of Quality）</text>
+    <text x="472" y="348">• 每厂每年限发5作 → 催生Ultra/LJN副牌</text>
+    <text x="472" y="381">• 两年独占期 → 封锁7800与SMS第三方库</text>
+    <text x="472" y="414">• 任天堂独家代工卡带与最低1万盒起订量</text>
+    <text x="472" y="447">• 世俗化内容审查（宗教符号／血腥剔除）</text>
+  </g>
+
+  <!-- Right Box: Authorized Cartridge Key CIC -->
+  <rect x="805" y="205" width="310" height="270" rx="10" fill="#17292b" stroke="#53c2b3" stroke-width="2.4"/>
+  <text x="960" y="246" text-anchor="middle" fill="#d7f7f2" font-family="'PingFang SC', sans-serif" font-size="21" font-weight="bold">授权卡带端：10NES从属钥匙</text>
+  <text x="960" y="274" text-anchor="middle" fill="#6cd4c6" font-family="monospace" font-size="16">SLAVE CIC (KEY · 72-PIN CART)</text>
+  <rect x="840" y="298" width="240" height="72" rx="6" fill="#0e1a1c" stroke="#53c2b3" stroke-width="1.4"/>
+  <text x="960" y="328" text-anchor="middle" fill="#a8ebe1" font-family="'PingFang SC', sans-serif" font-size="16">原厂垄断封装ROM + 钥匙芯片</text>
+  <text x="960" y="354" text-anchor="middle" fill="#73bfb4" font-family="Georgia, serif" font-size="14">双向比特流实时同构校验放行2A03</text>
+  <text x="960" y="414" text-anchor="middle" fill="#d0ebe7" font-family="'PingFang SC', sans-serif" font-size="16">终结1983年雅达利式劣作倾销危机</text>
+  <text x="960" y="444" text-anchor="middle" fill="#82b5ae" font-family="Georgia, serif" font-size="14">CONTROLLED SOFTWARE ECOSYSTEM</text>
+
+  <!-- Connecting arrows -->
+  <g stroke-width="3" fill="none">
+    <line x1="395" y1="340" x2="445" y2="340" stroke="#efd077"/>
+    <line x1="755" y1="340" x2="805" y2="340" stroke="#53c2b3"/>
+  </g>
+
+  <!-- Bottom Row: Three Unlicensed Counter-Strategies -->
+  <rect x="85" y="530" width="1030" height="210" rx="10" fill="#181626" stroke="#6d6394" stroke-width="1.8"/>
+  <text x="600" y="568" text-anchor="middle" fill="#efd077" font-family="'PingFang SC', sans-serif" font-size="20" font-weight="bold">非授权厂商（Unlicensed）三大技术反制路线与版权判例演进（1988–1994）</text>
+  <rect x="112" y="592" width="310" height="124" rx="7" fill="#221c33" stroke="#e3824f" stroke-width="1.5"/>
+  <text x="267" y="622" text-anchor="middle" fill="#f7c8ad" font-family="'PingFang SC', sans-serif" font-size="17" font-weight="bold">1. Tengen “兔子芯片（Rabbit）”克隆</text>
+  <text x="267" y="652" text-anchor="middle" fill="#d4c7e3" font-family="'PingFang SC', sans-serif" font-size="14">逆向工程+版权局源码调取构建兼容锁芯</text>
+  <text x="267" y="680" text-anchor="middle" fill="#b3a3c9" font-family="'PingFang SC', sans-serif" font-size="14">引发Atari Games诉任天堂案与《俄罗斯方块》召回</text>
+
+  <rect x="445" y="592" width="310" height="124" rx="7" fill="#221c33" stroke="#e35b5b" stroke-width="1.5"/>
+  <text x="600" y="622" text-anchor="middle" fill="#f7bABA" font-family="'PingFang SC', sans-serif" font-size="17" font-weight="bold">2. Color Dreams / Wisdom Tree高压致眩</text>
+  <text x="600" y="652" text-anchor="middle" fill="#d4c7e3" font-family="'PingFang SC', sans-serif" font-size="14">电荷泵向CIC注入-5V负电压脉冲冻结主芯片</text>
+  <text x="600" y="680" text-anchor="middle" fill="#b3a3c9" font-family="'PingFang SC', sans-serif" font-size="14">开辟基督教书店免审查发行渠道（《圣经大冒险》）</text>
+
+  <rect x="778" y="592" width="310" height="124" rx="7" fill="#221c33" stroke="#53c2b3" stroke-width="1.5"/>
+  <text x="933" y="622" text-anchor="middle" fill="#b6f2e9" font-family="'PingFang SC', sans-serif" font-size="17" font-weight="bold">3. Camerica / Galoob桥接与卡座增强</text>
+  <text x="933" y="652" text-anchor="middle" fill="#d4c7e3" font-family="'PingFang SC', sans-serif" font-size="14">阿拉丁卡座增强器（Aladdin）与Game Genie金手指</text>
+  <text x="933" y="680" text-anchor="middle" fill="#b3a3c9" font-family="'PingFang SC', sans-serif" font-size="14">Galoob诉任天堂案确立用户实时修改非侵权判例</text>
+
+  <text x="600" y="800" text-anchor="middle" fill="#7c739e" font-family="Georgia, serif" font-size="16" letter-spacing="3.5">PLATFORM STUDIES · HARDWARE DRM &amp; ANTITRUST HISTORY · PLAY / GAME ARCHIVE</text>
+</svg>

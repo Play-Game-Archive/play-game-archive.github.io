@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="tebg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e1622"/>
+      <stop offset="50%" stop-color="#172638"/>
+      <stop offset="100%" stop-color="#090e16"/>
+    </linearGradient>
+    <linearGradient id="teline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4ba3c3"/>
+      <stop offset="50%" stop-color="#cbe7f2"/>
+      <stop offset="100%" stop-color="#dfa857"/>
+    </linearGradient>
+    <radialGradient id="teglow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#244669" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#0e1622" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#tebg)"/>
+  <rect width="1200" height="900" fill="url(#teglow)"/>
+  <rect x="44" y="44" width="1112" height="812" rx="8" fill="none" stroke="url(#teline)" stroke-width="2" stroke-opacity="0.75"/>
+  <rect x="58" y="58" width="1084" height="784" rx="4" fill="none" stroke="#53779b" stroke-width="1" stroke-opacity="0.38"/>
+  <!-- Camera obscura & stereoscope optical cones -->
+  <g opacity="0.20" stroke="#85cce4" fill="none">
+    <circle cx="465" cy="450" r="190" stroke-width="1.3"/>
+    <circle cx="735" cy="450" r="190" stroke="#dfa857" stroke-width="1.3"/>
+    <line x1="210" y1="450" x2="990" y2="450" stroke-width="1" stroke-dasharray="7 7"/>
+    <line x1="600" y1="170" x2="600" y2="730" stroke-width="1" stroke-dasharray="7 7"/>
+  </g>
+  <text x="600" y="258" text-anchor="middle" fill="#8cb6dc" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="6">FILM HISTORY · MEDIA ARCHAEOLOGY · FILM PHILOSOPHY</text>
+  <line x1="365" y1="296" x2="835" y2="296" stroke="url(#teline)" stroke-width="2"/>
+  <text x="600" y="396" text-anchor="middle" fill="#f6f8fb" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="bold" letter-spacing="2">Thomas Elsaesser</text>
+  <text x="600" y="478" text-anchor="middle" fill="#e9c47a" font-family="'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif" font-size="38" letter-spacing="5">托马斯·埃尔塞瑟</text>
+  <text x="600" y="534" text-anchor="middle" fill="#a8c3dd" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="3">1943–2019</text>
+  <line x1="420" y1="574" x2="780" y2="574" stroke="#53779b" stroke-width="1.2" stroke-opacity="0.72"/>
+  <text x="600" y="634" text-anchor="middle" fill="#cbd9e8" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="1.2">University of Amsterdam · Yale University · Columbia University</text>
+  <text x="600" y="684" text-anchor="middle" fill="#8fa8c2" font-family="'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="20" letter-spacing="2">情节剧与魏玛电影 · 作为媒介考古学的电影史 · 烧脑游戏电影与过时诗学</text>
+  <text x="600" y="772" text-anchor="middle" fill="#6b85a1" font-family="Georgia, serif" font-size="17" letter-spacing="4">BERLIN · BRIGHTON · AMSTERDAM · NEW YORK</text>
+</svg>

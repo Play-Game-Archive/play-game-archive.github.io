@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="szbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11131c"/>
+      <stop offset="50%" stop-color="#1d2233"/>
+      <stop offset="100%" stop-color="#090a10"/>
+    </linearGradient>
+    <linearGradient id="szline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d97a54"/>
+      <stop offset="50%" stop-color="#f2cf7e"/>
+      <stop offset="100%" stop-color="#5ab8c9"/>
+    </linearGradient>
+    <radialGradient id="szglow" cx="50%" cy="45%" r="54%">
+      <stop offset="0%" stop-color="#3a3352" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#11131c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#szbg)"/>
+  <rect width="1200" height="900" fill="url(#szglow)"/>
+  <rect x="46" y="46" width="1108" height="808" rx="8" fill="none" stroke="url(#szline)" stroke-width="2" stroke-opacity="0.80"/>
+  <rect x="60" y="60" width="1080" height="780" rx="4" fill="none" stroke="#666e8f" stroke-width="1" stroke-opacity="0.42"/>
+  <g opacity="0.22" stroke="#f2cf7e" fill="none">
+    <circle cx="600" cy="450" r="300" stroke-width="1.2" stroke-dasharray="8 6"/>
+    <circle cx="600" cy="450" r="215" stroke="#5ab8c9" stroke-width="1.1" stroke-dasharray="4 8"/>
+    <line x1="180" y1="450" x2="1020" y2="450" stroke="#d97a54" stroke-width="1" stroke-dasharray="6 10"/>
+  </g>
+  <text x="600" y="252" text-anchor="middle" fill="#e6b88a" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="5">MEDIA ANARCHAEOLOGIST · VARIANTOLOGIST · ARCHIVE DIRECTOR</text>
+  <line x1="330" y1="292" x2="870" y2="292" stroke="url(#szline)" stroke-width="2"/>
+  <text x="600" y="402" text-anchor="middle" fill="#f7f5ef" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="bold" letter-spacing="2">Siegfried Zielinski</text>
+  <text x="600" y="484" text-anchor="middle" fill="#f2cf7e" font-family="'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif" font-size="40" letter-spacing="5">西格弗里德·齐林斯基</text>
+  <text x="600" y="540" text-anchor="middle" fill="#9fd6e0" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="3">BORN 1951 · KHM COLOGNE · UdK BERLIN · HfG KARLSRUHE · EGS</text>
+  <line x1="385" y1="578" x2="815" y2="578" stroke="#666e8f" stroke-width="1.2" stroke-opacity="0.74"/>
+  <text x="600" y="634" text-anchor="middle" fill="#ded9cf" font-family="Georgia, 'Times New Roman', serif" font-size="20">Audiovisions (1989) · Deep Time of the Media (2002/2006) · Variantology 1–5 · Variations on Media Thinking (2019)</text>
+  <text x="600" y="686" text-anchor="middle" fill="#b7c2d9" font-family="'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="20" letter-spacing="2">科隆媒介艺术学院创院院长 · 柏林艺术大学荣休讲席教授 · 弗卢塞尔档案馆前馆长</text>
+  <text x="600" y="774" text-anchor="middle" fill="#7c85a3" font-family="Georgia, serif" font-size="17" letter-spacing="4">BERLIN · COLOGNE · KARLSRUHE · SAAS-FEE · PLAY / GAME ARCHIVE</text>
+</svg>

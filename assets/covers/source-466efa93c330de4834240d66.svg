@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="ambg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111622"/>
+      <stop offset="52%" stop-color="#1b2638"/>
+      <stop offset="100%" stop-color="#090c14"/>
+    </linearGradient>
+    <linearGradient id="amacc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#69c9a8"/>
+      <stop offset="50%" stop-color="#f2cd83"/>
+      <stop offset="100%" stop-color="#cf7b93"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#ambg)"/>
+  <rect x="40" y="40" width="1120" height="820" rx="10" fill="none" stroke="url(#amacc)" stroke-width="2" stroke-opacity="0.84"/>
+  <text x="600" y="102" text-anchor="middle" fill="#f7f5ef" font-family="'PingFang SC', 'Noto Serif CJK SC', serif" font-size="30" font-weight="bold" letter-spacing="3">环境智能与情境感知：技术架构、认识论批判与审美反制矩阵</text>
+  <text x="600" y="136" text-anchor="middle" fill="#a8c2bd" font-family="Georgia, serif" font-size="16.5" letter-spacing="2.4">AMBIENT INTELLIGENCE (AmI) · CONTEXT-AWARENESS · EMBODIED INTERACTION · SOUSVEILLANCE</text>
+
+  <!-- Quadrant 1: Engineering Paradigm -->
+  <rect x="76" y="176" width="504" height="286" rx="10" fill="#152430" stroke="#69c9a8" stroke-width="1.8"/>
+  <text x="328" y="214" text-anchor="middle" fill="#b4f2dc" font-family="'PingFang SC', sans-serif" font-size="19.5" font-weight="bold">1. 环境智能（AmI）工程范式与传感闭环</text>
+  <text x="102" y="252" fill="#d2e3de" font-family="'PingFang SC', sans-serif" font-size="14.5">• 超越桌面WIMP范式：RFID、GPS、无线传感网、</text>
+  <text x="114" y="278" fill="#d2e3de" font-family="'PingFang SC', sans-serif" font-size="14.5">微机电执行器与生物识别织入日常建筑与器物表面</text>
+  <text x="102" y="314" fill="#d2e3de" font-family="'PingFang SC', sans-serif" font-size="14.5">• 五大工程承诺：嵌入式（embedded）、情境感知</text>
+  <text x="114" y="340" fill="#d2e3de" font-family="'PingFang SC', sans-serif" font-size="14.5">（context-aware）、个性化、自适应与前瞻预期</text>
+  <text x="102" y="376" fill="#f2cd83" font-family="'PingFang SC', sans-serif" font-size="14.5">• 核心张力：试图在不打扰有意识注意力的后台隐形运</text>
+  <text x="114" y="402" fill="#f2cd83" font-family="'PingFang SC', sans-serif" font-size="14.5">作中预先建模人类意图（Weiser / Schmidt / Abowd）</text>
+  <text x="328" y="440" text-anchor="middle" fill="#7fc7ae" font-family="Georgia, serif" font-size="13">SENSING → CONTEXT MODELING → ANTICIPATORY ACTUATION</text>
+
+  <!-- Quadrant 2: Epistemological Critique -->
+  <rect x="620" y="176" width="504" height="286" rx="10" fill="#1f2336" stroke="#f2cd83" stroke-width="1.8"/>
+  <text x="872" y="214" text-anchor="middle" fill="#fae6b4" font-family="'PingFang SC', sans-serif" font-size="19.5" font-weight="bold">2. “情境”的认识论危机与具身现象学批判</text>
+  <text x="646" y="252" fill="#dce0ed" font-family="'PingFang SC', sans-serif" font-size="14.5">• 杜里什（Dourish 2004）：拒斥实证主义“表征性情</text>
+  <text x="658" y="278" fill="#dce0ed" font-family="'PingFang SC', sans-serif" font-size="14.5">境”静态容器观，转向涌现的“交互性情境化”过程</text>
+  <text x="646" y="314" fill="#dce0ed" font-family="'PingFang SC', sans-serif" font-size="14.5">• 萨奇曼（Suchman）情境行动论与彭尼（Penny）对</text>
+  <text x="658" y="340" fill="#dce0ed" font-family="'PingFang SC', sans-serif" font-size="14.5">早期符号AI离身表征主义的具身感觉运动批判</text>
+  <text x="646" y="376" fill="#f5c6d3" font-family="'PingFang SC', sans-serif" font-size="14.5">• 全喜卿（Chun）与汉森（Hansen）：内隐习惯捕捉、</text>
+  <text x="658" y="402" fill="#f5c6d3" font-family="'PingFang SC', sans-serif" font-size="14.5">前意识“前馈”操纵与非表征数据库拓扑生产</text>
+  <text x="872" y="440" text-anchor="middle" fill="#ccb072" font-family="Georgia, serif" font-size="13">REPRESENTATIONAL CONTAINER VS. RELATIONAL EMERGENCE</text>
+
+  <!-- Quadrant 3: Aesthetic & Indexical Reconfigurations -->
+  <rect x="76" y="492" width="504" height="286" rx="10" fill="#1a2236" stroke="#78b6eb" stroke-width="1.8"/>
+  <text x="328" y="530" text-anchor="middle" fill="#c2dffc" font-family="'PingFang SC', sans-serif" font-size="19.5" font-weight="bold">3. 媒介艺术、微弱姿态与环境公地重构</text>
+  <text x="102" y="568" fill="#dce3f0" font-family="'PingFang SC', sans-serif" font-size="14.5">• 罗克比（Rokeby）《极度敏感神经系统》《n重吟诵》：</text>
+  <text x="114" y="594" fill="#dce3f0" font-family="'PingFang SC', sans-serif" font-size="14.5">暴露人机耦合与机器群落共识中的误读、摩擦与张力</text>
+  <text x="102" y="630" fill="#dce3f0" font-family="'PingFang SC', sans-serif" font-size="14.5">• 鲁布（Rueb）《岩芯样本》GPS声音漫步与曼宁</text>
+  <text x="114" y="656" fill="#dce3f0" font-family="'PingFang SC', sans-serif" font-size="14.5">（Manning）超越预编程交互的“微弱姿态”关系场</text>
+  <text x="102" y="692" fill="#b4f2dc" font-family="'PingFang SC', sans-serif" font-size="14.5">• 麦卡洛“环境公地”与奥芬胡贝尔／特尔汉“指示性可</text>
+  <text x="114" y="718" fill="#b4f2dc" font-family="'PingFang SC', sans-serif" font-size="14.5">视化”（以苔藓／细菌物理因果痕迹替代符号抽象）</text>
+  <text x="328" y="756" text-anchor="middle" fill="#7aa6d4" font-family="Georgia, serif" font-size="13">AMBIENT COMMONS · MINOR GESTURES · INDEXICALITY</text>
+
+  <!-- Quadrant 4: Surveillance Politics & Citizen Counter-Design -->
+  <rect x="620" y="492" width="504" height="286" rx="10" fill="#241e33" stroke="#cf7b93" stroke-width="1.8"/>
+  <text x="872" y="530" text-anchor="middle" fill="#fac8d7" font-family="'PingFang SC', sans-serif" font-size="19.5" font-weight="bold">4. 监控政治、道德无涉化与公民参与式反制</text>
+  <text x="646" y="568" fill="#e6dce8" font-family="'PingFang SC', sans-serif" font-size="14.5">• 流动监控与盲点（Díaz）：卢曼二阶观察悖论、鲍曼</text>
+  <text x="658" y="594" fill="#e6dce8" font-family="'PingFang SC', sans-serif" font-size="14.5">算法画像“道德无涉化”与后斯诺登国安局全域监听</text>
+  <text x="646" y="630" fill="#e6dce8" font-family="'PingFang SC', sans-serif" font-size="14.5">• 伊拉希《追踪短暂存在》：以海量自拍定位数据主动</text>
+  <text x="658" y="656" fill="#e6dce8" font-family="'PingFang SC', sans-serif" font-size="14.5">稀释情报稀缺价值的艺术反向监控（Sousveillance）</text>
+  <text x="646" y="692" fill="#fae6b4" font-family="'PingFang SC', sans-serif" font-size="14.5">• 公民传感与可配置元设计：阿巴德残障群体《无障碍</text>
+  <text x="658" y="718" fill="#fae6b4" font-family="'PingFang SC', sans-serif" font-size="14.5">日内瓦》与终端用户可拆解的透明智能物件（Mavrommati）</text>
+  <text x="872" y="756" text-anchor="middle" fill="#c97b92" font-family="Georgia, serif" font-size="13">LIQUID SURVEILLANCE · CITIZEN SENSING · META-DESIGN</text>
+
+  <text x="600" y="816" text-anchor="middle" fill="#7f8ea3" font-family="Georgia, serif" font-size="16" letter-spacing="3.2">AMBIENT INTELLIGENCE &amp; CONTEXT-AWARENESS · EKMAN ET AL. (2016) · PLAY / GAME ARCHIVE</text>
+</svg>

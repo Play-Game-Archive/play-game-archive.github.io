@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="abBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14181f"/>
+      <stop offset="52%" stop-color="#1e2530"/>
+      <stop offset="100%" stop-color="#0d1015"/>
+    </linearGradient>
+    <linearGradient id="abRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0a958" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#f0be6e" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#4ec5cf" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#abBg)"/>
+  <g fill="#d8cfc0" opacity="0.22">
+    <rect x="72" y="130" width="44" height="10"/>
+    <rect x="72" y="166" width="24" height="10"/>
+    <rect x="72" y="202" width="64" height="10"/>
+    <rect x="72" y="238" width="32" height="10"/>
+    <rect x="72" y="274" width="52" height="10"/>
+    <rect x="72" y="310" width="24" height="10"/>
+    <rect x="72" y="346" width="64" height="10"/>
+    <rect x="72" y="382" width="40" height="10"/>
+    <rect x="72" y="418" width="24" height="10"/>
+    <rect x="72" y="454" width="64" height="10"/>
+    <rect x="72" y="490" width="36" height="10"/>
+    <rect x="72" y="526" width="54" height="10"/>
+    <rect x="72" y="562" width="24" height="10"/>
+    <rect x="72" y="598" width="64" height="10"/>
+    <rect x="72" y="634" width="32" height="10"/>
+    <rect x="72" y="670" width="48" height="10"/>
+    <rect x="72" y="706" width="24" height="10"/>
+    <rect x="72" y="742" width="64" height="10"/>
+  </g>
+  <g stroke="#39495c" stroke-width="1.2" opacity="0.5">
+    <rect x="168" y="140" width="884" height="620" fill="none"/>
+    <line x1="610" y1="140" x2="610" y2="760" stroke-dasharray="5,9"/>
+    <circle cx="610" cy="450" r="248" fill="none" stroke="#4ec5cf" stroke-opacity="0.24"/>
+  </g>
+  <rect x="240" y="458" width="740" height="3" fill="url(#abRule)"/>
+  <text x="610" y="412" text-anchor="middle" fill="#f4efe6" font-family="PingFang SC, Hiragino Sans GB, Noto Serif CJK SC, serif" font-size="72" font-weight="600" letter-spacing="8">安妮·伯迪克</text>
+  <text x="610" y="528" text-anchor="middle" fill="#e8b563" font-family="Optima, Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="500" letter-spacing="5">Anne Burdick</text>
+  <text x="610" y="608" text-anchor="middle" fill="#8ea6bc" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="21" letter-spacing="3">MEDIA DESIGNER · DIGITAL HUMANITIES · WRITING MACHINES</text>
+</svg>

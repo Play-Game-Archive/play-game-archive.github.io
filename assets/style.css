@@ -126,6 +126,10 @@ html[data-language=zh] .reading-body .bilingual-pair:has(.original img)>.origina
 html[data-show-original="0"] .reading-body .bilingual-pair:has(.original img)>.original{display:block}
 html[data-language=zh] .reading-body .bilingual-pair:has(.original img)>.original>*:not(:has(img)),
 html[data-show-original="0"] .reading-body .bilingual-pair:has(.original img)>.original>*:not(:has(img)){display:none}
+html[data-language=zh] .reading-body .bilingual-pair:not(:has(.original img)):has(.translation-en img)>.translation-en,
+html[data-show-en="0"] .reading-body .bilingual-pair:not(:has(.original img)):has(.translation-en img)>.translation-en{display:block}
+html[data-language=zh] .reading-body .bilingual-pair:not(:has(.original img)):has(.translation-en img)>.translation-en>*:not(:has(img)),
+html[data-show-en="0"] .reading-body .bilingual-pair:not(:has(.original img)):has(.translation-en img)>.translation-en>*:not(:has(img)){display:none}
 .reading-body .bilingual-pair .translation .is-duplicate-source-image,
 .reading-body .bilingual-pair .translation-en .is-duplicate-source-image{display:none!important}
 
@@ -664,3 +668,110 @@ html[data-theme="dark"] .image-viewer-image{box-shadow:0 16px 70px #00000099}
 html[data-theme="dark"] .reading-access-fade span{background:linear-gradient(90deg,#524e4552,#524e4528 75%,transparent)}
 html[data-theme="dark"] .archive-footer{color:#8e887c}
 html[data-theme="dark"] .archive-license img{filter:invert(.85) opacity(.75)}
+
+/* Site-wide scroll containment & Log-style unified confirmation modal (Day & Night) */
+html:has(dialog[open]),
+html:has(body.lib-drawer-open),
+html.pga-scroll-locked{overflow:hidden;overscroll-behavior:none}
+.notes-panel,
+.notes-editor blockquote,
+.note-card blockquote,
+.export-dialog,
+.export-settings,
+.export-entry-list,
+.export-sections,
+.toc-list{overscroll-behavior:contain}
+.pga-confirm-dialog{
+  width:min(440px,calc(100vw - 32px));
+  max-height:calc(100dvh - 32px);
+  margin:auto;
+  padding:0;
+  border:1px solid #d8d1c2;
+  border-radius:18px;
+  background:#faf8f3;
+  color:var(--ink);
+  box-shadow:0 24px 64px rgba(32,26,18,.26),0 4px 16px rgba(32,26,18,.12);
+  overflow:auto;
+  overscroll-behavior:contain;
+  font-family:var(--font);
+}
+.pga-confirm-dialog::backdrop{
+  background:rgba(34,30,23,.42);
+  backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);
+}
+.pga-confirm-body{padding:26px 26px 22px}
+.pga-confirm-title{
+  margin:0 0 12px;
+  font-size:1.25rem;
+  font-weight:600;
+  line-height:1.4;
+  color:var(--ink);
+}
+.pga-confirm-message{
+  margin:0 0 24px;
+  font-size:.97rem;
+  line-height:1.72;
+  color:#3a362f;
+}
+.pga-confirm-actions{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:11px;
+}
+.pga-confirm-cancel,
+.pga-confirm-submit{
+  min-width:78px;
+  padding:9px 19px;
+  border-radius:10px;
+  font-size:.94rem;
+  line-height:1.35;
+  font-weight:500;
+  transition:background-color .15s ease,border-color .15s ease,transform .12s ease;
+  touch-action:manipulation;
+}
+.pga-confirm-cancel:active,
+.pga-confirm-submit:active{transform:scale(.97)}
+.pga-confirm-cancel:disabled,
+.pga-confirm-submit:disabled{opacity:.55;cursor:wait}
+.pga-confirm-cancel{
+  border:1px solid #cbc3b2;
+  background:#faf8f3;
+  color:var(--ink);
+}
+.pga-confirm-cancel:hover:not(:disabled){background:#efebe0;border-color:#b5ab98}
+.pga-confirm-cancel:focus,
+.pga-confirm-cancel:focus-visible{outline:2px solid #8a7f6c;outline-offset:2px}
+.pga-confirm-submit{
+  border:1px solid transparent;
+  background:var(--accent);
+  color:#faf8f3;
+  font-weight:550;
+}
+.pga-confirm-submit:hover:not(:disabled){background:var(--accent-hover)}
+.pga-confirm-submit.is-danger{background:#b42c28;color:#faf8f3}
+.pga-confirm-submit.is-danger:hover:not(:disabled){background:#97221f}
+.pga-confirm-submit.is-danger:focus-visible{outline:2px solid #b42c28;outline-offset:2px}
+html[data-theme="dark"] .pga-confirm-dialog{
+  background:#252522;
+  border-color:var(--line-strong);
+  color:var(--ink);
+  box-shadow:0 28px 72px rgba(0,0,0,.68),0 6px 20px rgba(0,0,0,.4);
+}
+html[data-theme="dark"] .pga-confirm-dialog::backdrop{background:rgba(8,8,7,.64)}
+html[data-theme="dark"] .pga-confirm-message{color:#d0cabf}
+html[data-theme="dark"] .pga-confirm-cancel{
+  background:#1d1d1a;
+  border-color:#4a4840;
+  color:var(--ink);
+}
+html[data-theme="dark"] .pga-confirm-cancel:hover:not(:disabled){background:#131311;border-color:#636055}
+html[data-theme="dark"] .pga-confirm-cancel:focus,
+html[data-theme="dark"] .pga-confirm-cancel:focus-visible{outline:2px solid #a8a090;outline-offset:2px}
+html[data-theme="dark"] .pga-confirm-submit{background:var(--accent);color:#161614;font-weight:600}
+html[data-theme="dark"] .pga-confirm-submit:hover:not(:disabled){background:var(--accent-hover)}
+html[data-theme="dark"] .pga-confirm-submit.is-danger{background:#c9403b;color:#faf8f3;font-weight:550}
+html[data-theme="dark"] .pga-confirm-submit.is-danger:hover:not(:disabled){background:#dc524d}
+html[data-theme="dark"] .pga-confirm-submit.is-danger:focus-visible{outline:2px solid #e6726e;outline-offset:2px}
+@media(max-width:480px){.pga-confirm-body{padding:22px 20px 18px}}

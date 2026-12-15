@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="label">
+<title id="label">Roger F. Malina · 罗杰·F.马利纳</title>
+<rect width="1200" height="900" rx="68" fill="#e5ebe9"/>
+<g transform="translate(600 0)" fill="#1d3c3a" text-anchor="middle">
+<path d="M-452 300h226m452 0h226" stroke="#1d3c3a" opacity=".42" stroke-width="3"/>
+<circle cy="300" r="158" fill="#1d3c3a"/>
+<text y="351" fill="#e5ebe9" font-size="136" font-family="Georgia,Times New Roman,Songti SC,serif">RM</text>
+<text y="595" font-size="82" font-family="Georgia,Times New Roman,Songti SC,serif">Roger F. Malina</text>
+<text y="700" font-size="64" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">罗杰·F.马利纳</text></g></svg>
