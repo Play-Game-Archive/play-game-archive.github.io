@@ -7,7 +7,7 @@ const vaultOwner = 'Play-Game-Archive-Vault';
 const vaultOwnerId = 365955276;
 const authorizedAccounts = new Map([[ownerId, owner] ,[242607956,"ailanwhite010-svg"]]);
 const repo = 'repos/' + vaultOwner + '/play-game-archive-notes';
-const revision = 'f38201899979571980baa5e226156e68c4bfc94b';
+const revision = 'd5d090a080e60a3321c5ba7867de6f4b4a456c51';
 const oauthKeyPath = 'contents/reading-envelope.json?ref=owner-access';
 const publicFiles = new Set([
   '/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png',
@@ -262,8 +262,14 @@ async function readVaultPayload(active, [object, , , chunks]) {
   }
   if (chunks === undefined) return readPart(object);
   if (!Array.isArray(chunks) || !chunks.length) throw new Error('资料馆分块索引无效。');
-  const parts = [];
-  for (const id of chunks) parts.push(await readPart(id));
+  const parts = new Array(chunks.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(6, chunks.length) }, async () => {
+    while (next < chunks.length) {
+      const idx = next++;
+      parts[idx] = await readPart(chunks[idx]);
+    }
+  }));
   const data = await new Blob(parts).arrayBuffer();
   const verified = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)), b => b.toString(16).padStart(2, '0')).join('');
   if (verified !== object) throw new Error('资料馆文件完整性校验失败。');
@@ -284,7 +290,7 @@ async function openFile(active, path, change) {
     if (change !== generation || (await session()) !== active) return null;
     // Large search indexes are not retained alongside long reading pages.
     if (body.byteLength <= 6 * 1024 * 1024) {
-      while (clearFiles.size && (clearFiles.size >= 12 || clearBytes + body.byteLength > 16 * 1024 * 1024)) {
+      while (clearFiles.size && (clearFiles.size >= 48 || clearBytes + body.byteLength > 24 * 1024 * 1024)) {
         const first = clearFiles.keys().next().value;
         clearBytes -= clearFiles.get(first).byteLength; clearFiles.delete(first);
       }
