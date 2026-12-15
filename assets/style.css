@@ -99,8 +99,8 @@ html[data-show-original="0"] .reading-body .source-figure-pair .original>*:not(:
 .reading-body .original-source{color:var(--ink-soft)}
 
 .source-figure-pair .translation p{white-space:pre-line}
-.kind-diagram .media-frame img,.kind-document .media-frame img{object-fit:contain;padding:22px;background:#ece8dd}
-.entry-media.kind-diagram img,.entry-media.kind-document img{border-radius:8px}
+.kind-diagram .media-frame img,.kind-document .media-frame img,.kind-article-heading .media-frame img,.kind-article .media-frame img{object-fit:contain;padding:18px;background:#ece8dd}
+.entry-media.kind-diagram img,.entry-media.kind-document img,.entry-media.kind-article-heading img,.entry-media.kind-article img{border-radius:8px}
 
 .bubble-card.layout-tall .bubble-visual{mask-image:linear-gradient(#000 0%,#000 64%,#000a 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 64%,#000a 100%)}
 .kind-portrait .media-frame img,.bubble-card.kind-portrait .bubble-visual img,.entry-media.kind-portrait img{filter:grayscale(1) contrast(1.02)}
@@ -515,7 +515,9 @@ html[data-theme="dark"] .surface-dark.kind-logo .media-frame,
 html[data-theme="dark"] .entry-media.kind-logo.surface-dark img,
 html[data-theme="dark"] .bubble-card.surface-dark.kind-logo .bubble-visual{background:#111110}
 html[data-theme="dark"] .kind-diagram .media-frame img,
-html[data-theme="dark"] .kind-document .media-frame img{background:#dbd6ca;border-radius:8px}
+html[data-theme="dark"] .kind-document .media-frame img,
+html[data-theme="dark"] .kind-article-heading .media-frame img,
+html[data-theme="dark"] .kind-article .media-frame img{background:#dbd6ca;border-radius:8px}
 
 /* Reader sidebar, toolbar, checkboxes, prose & language hairlines */
 html[data-theme="dark"] .back-link,
