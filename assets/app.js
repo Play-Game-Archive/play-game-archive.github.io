@@ -229,7 +229,7 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   return {original:true,en:true,zh:true};
  }
  let layers=initialLayers();
- let geometryDirty=true,geometry=null,scheduled=false,lastSave=0,lastOffset=0,activeLink=null,pinned=null,jumpSerial=0,jumpFrame=0,heldPlace=null;
+ let geometryDirty=true,geometry=null,scheduled=false,lastSave=0,lastOffset=0,activeLink=null,pinned=null,jumpSerial=0,jumpFrame=0,heldPlace=null,restoredTop=null;
  const headings=[...document.querySelectorAll('[data-heading]')],toolbar=reading.querySelector?.('.reading-toolbar')||document.querySelector('.reading-toolbar');
  function requestUpdate(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
  function invalidate(){geometryDirty=true;if(heldPlace&&heldPlace.serial===jumpSerial&&Date.now()<heldPlace.until)restoreReadingPlace(heldPlace.place,heldPlace.serial,heldPlace.exact);requestUpdate();}
@@ -247,31 +247,51 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   langButtons.forEach(b=>b.setAttribute('aria-checked',String(!!layers[b.dataset.langLayer])));
  }
  applyLanguage();
- function readingPlace(){
-  const line=readerOffset(),box=body.getBoundingClientRect();if(box.top>line||box.bottom<line)return null;
-  const selector='.bilingual-pair,.reading-block,[data-heading],.book-illustration';
+ function captureCaretAt(layer,rect,anchorX,line){
+  if(!document.createRange||(!document.caretPositionFromPoint&&!document.caretRangeFromPoint))return null;
+  const xs=[anchorX,rect.left+Math.min(rect.width*.25,90),rect.left+Math.min(rect.width*.65,300),rect.left+12].map(v=>Math.max(rect.left+3,Math.min(rect.right-3,v)));
+  const ys=[line+4,line+12,line+22,line-2].filter(y=>y>=rect.top+1&&y<=rect.bottom-1);
+  if(!ys.length)ys.push(Math.max(rect.top+2,Math.min(rect.bottom-2,line+4)));
+  for(const y of ys){
+   for(const x of xs){
+    let caret=document.caretPositionFromPoint?.(x,y);
+    if(!caret){const range=document.caretRangeFromPoint?.(x,y);if(range)caret={offsetNode:range.startContainer,offset:range.startOffset};}
+    if(caret?.offsetNode?.nodeType===3&&layer.contains(caret.offsetNode)&&caret.offsetNode.length>0){
+     const before=document.createRange();before.selectNodeContents(layer);before.setEnd(caret.offsetNode,caret.offset);
+     const length=caret.offsetNode.length,from=Math.max(0,Math.min(caret.offset,length-1)),glyph=document.createRange();glyph.setStart(caret.offsetNode,from);glyph.setEnd(caret.offsetNode,Math.min(length,from+1));
+     const g=glyph.getBoundingClientRect();
+     if(g.height>0)return{character:before.toString().length-(caret.offset-from),characterTop:g.top-line,viewportY:g.top};
+    }
+   }
+  }
+  return null;
+ }
+ function readingPlace(forPersist=false){
+  const line=readerOffset(),box=body.getBoundingClientRect();
+  if(!forPersist&&scrollY<=4)return{atTop:true,node:body,layer:body,language:'zh',fraction:0,gap:0};
+  if(box.bottom<line)return null;
+  if(box.top>line){
+   if(forPersist)return null;
+   const introFirst=body.querySelector?.('#entry-intro p,#entry-intro h2,.bilingual-pair,.reading-block,[data-heading]')||body;
+   const r=introFirst.getBoundingClientRect();
+   return{node:introFirst,layer:introFirst,language:'zh',fraction:0,gap:r.top-line,viewportY:r.top};
+  }
+  const selector=forPersist?'.bilingual-pair,.reading-block,[data-heading],.book-illustration':'.bilingual-pair,#entry-intro>p,#entry-intro>ul>li,#entry-intro>ol>li,#entry-intro>blockquote,.reading-block>p,.reading-block>ul>li,.reading-block>ol>li,.reading-block>blockquote,.reading-block,[data-heading],.book-illustration';
   const x=Math.max(box.left+4,Math.min(box.right-4,box.left+Math.min(box.width*.45,220))),point=document.elementFromPoint?.(x,line+2);
   let node=point?.closest?.(selector);
   if(!node||!body.contains(node)){
-   const blocks=[...body.querySelectorAll(selector)].filter(n=>!n.closest('details:not([open])'));
+   const blocks=[...body.querySelectorAll(selector)].filter(n=>!n.closest('details:not([open])')&&n.getBoundingClientRect().height>0);
    let lo=0,hi=blocks.length;while(lo<hi){const mid=(lo+hi)>>1;if(blocks[mid].getBoundingClientRect().bottom<=line)lo=mid+1;else hi=mid;}node=blocks[lo];
   }
   if(!node)return null;
-  const childLayers=[...node.children].filter(n=>n.matches('.original,.translation-en,.translation,.heading-original,.heading-en,.heading-chinese'));
+  const childLayers=[...(node.children||[])].filter(n=>n.matches?.('.original,.translation-en,.translation,.heading-original,.heading-en,.heading-chinese'));
   const visible=childLayers.filter(n=>n.getBoundingClientRect().height>0),layer=visible.find(n=>n.getBoundingClientRect().bottom>line)||visible.at(-1)||node;
   const rect=layer.getBoundingClientRect(),within=rect.top<line;
-  const layerKind=layer.matches('.translation,.heading-chinese')?'zh':layer.matches('.translation-en,.heading-en')?'en':'original';
-  const place={node,layer,language:layerKind,fraction:within?Math.max(0,Math.min(1,(line-rect.top)/Math.max(1,rect.height))):0,gap:within?0:rect.top-line};
-  if(within&&document.createRange){
-   // Save an offset within the visible language layer, not its old pixel height.
-   const targetY=line+2,anchorX=Math.max(rect.left+3,Math.min(rect.right-3,x));
-   let caret=document.caretPositionFromPoint?.(anchorX,targetY);
-   if(!caret){const range=document.caretRangeFromPoint?.(anchorX,targetY);if(range)caret={offsetNode:range.startContainer,offset:range.startOffset};}
-   if(caret?.offsetNode?.nodeType===3&&layer.contains(caret.offsetNode)){
-    const before=document.createRange();before.selectNodeContents(layer);before.setEnd(caret.offsetNode,caret.offset);
-    const length=caret.offsetNode.length,from=Math.max(0,Math.min(caret.offset,length-1)),glyph=document.createRange();glyph.setStart(caret.offsetNode,from);glyph.setEnd(caret.offsetNode,Math.min(length,from+1));
-    const g=glyph.getBoundingClientRect();if(g.height>0){place.character=before.toString().length-(caret.offset-from);place.characterTop=g.top-line;}
-   }
+  const layerKind=layer.matches?.('.translation,.heading-chinese')?'zh':layer.matches?.('.translation-en,.heading-en')?'en':'original';
+  const place={node,layer,language:layerKind,fraction:within?Math.max(0,Math.min(1,(line-rect.top)/Math.max(1,rect.height))):0,gap:within?0:rect.top-line,viewportY:within?line:rect.top};
+  if(within){
+   const hit=captureCaretAt(layer,rect,Math.max(rect.left+3,Math.min(rect.right-3,x)),line);
+   if(hit){place.character=hit.character;place.characterTop=hit.characterTop;place.viewportY=hit.viewportY;}
   }
   return place;
  }
@@ -279,21 +299,24 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   return kind==='zh'?':scope > .translation,:scope > .heading-chinese':kind==='en'?':scope > .translation-en,:scope > .heading-en':':scope > .original,:scope > .heading-original';
  }
  function restoreReadingPlace(place,serial,exact=false){
-  if(!place||serial!==jumpSerial||!place.node.isConnected)return;
+  if(!place||serial!==jumpSerial)return;
+  if(place.atTop){if(scrollY>0)scrollTo({top:0,behavior:'instant'});geometryDirty=true;requestUpdate();return;}
+  if(!place.node?.isConnected)return;
   const order=[place.language,'zh','en','original'];
   let layer=null;
   for(const k of order){
    if(!layers[k])continue;
-   const cand=place.node.querySelector(layerSelector(k));
+   const cand=place.node.querySelector?.(layerSelector(k));
    if(cand&&cand.getBoundingClientRect().height){layer=cand;break;}
   }
-  const target=layer||place.node,rect=target.getBoundingClientRect();
-  let top=scrollY+rect.top+rect.height*place.fraction-readerOffset()-place.gap;
-  if(exact&&target===place.layer&&Number.isInteger(place.character)){
+  const target=layer||place.node,rect=target.getBoundingClientRect(),offset=readerOffset();
+  let top=scrollY+rect.top+rect.height*place.fraction-offset-place.gap;
+  if(exact&&target===place.layer&&Number.isInteger(place.character)&&document.createTreeWalker&&document.createRange){
    const w=document.createTreeWalker(target,NodeFilter.SHOW_TEXT);let text,remaining=place.character;
-   while(text=w.nextNode()){if(remaining<text.length){const range=document.createRange();range.setStart(text,remaining);range.setEnd(text,remaining+1);const g=range.getBoundingClientRect();if(g.height>0)top=scrollY+g.top-readerOffset()-place.characterTop;break;}remaining-=text.length;}
+   while(text=w.nextNode()){if(remaining<text.length){const range=document.createRange();range.setStart(text,remaining);range.setEnd(text,remaining+1);const g=range.getBoundingClientRect();if(g.height>0)top=scrollY+g.top-offset-place.characterTop;break;}remaining-=text.length;}
   }
-  scrollTo({top:Math.max(0,top),behavior:'instant'});geometryDirty=true;requestUpdate();
+  const nextTop=Math.max(0,top);
+  scrollTo({top:nextTop,behavior:'instant'});restoredTop=scrollY;geometryDirty=true;requestUpdate();
  }
  langButtons.forEach(b=>b.addEventListener('pointerdown',ev=>{if(ev.button===0)ev.preventDefault();}));
  langButtons.forEach(b=>b.addEventListener('click',()=>{
@@ -309,8 +332,9 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   applyLanguage();
   if(!place){invalidate();return;}
   restoreReadingPlace(place,serial);
-  let until=Date.now()+300;
-  function settle(){restoreReadingPlace(place,serial);if(serial===jumpSerial&&Date.now()<until)requestAnimationFrame(settle);}
+  if(place.atTop)return;
+  let until=Date.now()+300,frames=0;
+  function settle(){restoreReadingPlace(place,serial);if(serial===jumpSerial&&++frames<12&&Date.now()<until)requestAnimationFrame(settle);}
   requestAnimationFrame(settle);
  }));
  let size=Number(readStorage('markdown-library:font',19));const font=()=>document.documentElement.style.setProperty('--body-size',size+'px');font();
@@ -330,16 +354,17 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   if(link!==activeLink){activeLink?.classList.remove('is-active');activeLink?.removeAttribute('aria-current');link?.classList.add('is-active');link?.setAttribute('aria-current','location');activeLink=link;}
   if(Date.now()-lastSave>1200&&scrollY>geometry.top){lastSave=Date.now();writeStorage(key,{id,anchor:active?.id||'',y:Math.round(scrollY),progress:percent,updated:Date.now(),place:window.LibraryReader?.capture?.()||null});}
  }
- function stopJump(){jumpSerial++;heldPlace=null;if(jumpFrame)cancelAnimationFrame(jumpFrame);jumpFrame=0;pinned=null;}
+ function stopJump(){jumpSerial++;heldPlace=null;restoredTop=null;if(jumpFrame)cancelAnimationFrame(jumpFrame);jumpFrame=0;pinned=null;}
  function preserveLayout(change){
   const place=readingPlace();stopJump();const serial=jumpSerial;
-  change();geometryDirty=true;
+  change();geometryDirty=true;void reading.offsetHeight;
   if(!place){requestUpdate();return;}
-  heldPlace={place,serial,exact:true,until:Date.now()+850};
+  heldPlace={place,serial,exact:true,until:Date.now()+400};
   restoreReadingPlace(place,serial,true);
-  // A resized body and pending image/font layout can settle on later frames.
-  requestAnimationFrame(()=>restoreReadingPlace(place,serial,true));
-  [80,220,500].forEach(ms=>setTimeout(()=>restoreReadingPlace(place,serial,true),ms));
+  const settle=()=>{if(serial!==jumpSerial)return;if(restoredTop!==null&&Math.abs(scrollY-restoredTop)>12){stopJump();return;}restoreReadingPlace(place,serial,true);};
+  // A resized body and pending image/font layout can settle on the next frames.
+  requestAnimationFrame(settle);
+  [60,180].forEach(ms=>setTimeout(settle,ms));
  }
  function jump(anchor,initial=false,matchQuery=true){let target;if(typeof anchor==='string'){let key;try{key=decodeURIComponent(anchor);}catch{return;}target=document.getElementById(key);}else if(anchor?.nodeType===1)target=anchor;if(!target)return;if(target.classList.contains('anchor-alias'))target=target.parentElement;if(target.classList.contains('source-continuation')&&params.get('l')==='zh'&&matchQuery)target=document.getElementById(target.id+'--zh')||target;
   stopJump();const serial=jumpSerial;openParents(target);if(target.tagName==='DETAILS')target.open=true;pinned=linksById.has(target.id)?target.id:null;
@@ -365,7 +390,7 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
  const saved=readStorage(key);let returningFromLogin=false;try{const pending=JSON.parse(sessionStorage.getItem('play-game-archive:return-to-reading:v1')||'null');const target=pending&&new URL(pending.url);returningFromLogin=!previewReading&&pending?.version===1&&target?.origin===location.origin&&target.pathname===location.pathname&&target.search===location.search&&Date.now()-pending.date<86400000;}catch{}if(returningFromLogin){/* The explicit login return will restore its stable position after authentication. */}else if(location.hash){const ready=document.fonts?.ready||Promise.resolve();ready.then(()=>jump(location.hash.slice(1),true));}else if(saved?.place){const ready=document.fonts?.ready||Promise.resolve();ready.then(()=>requestAnimationFrame(()=>{if(!window.LibraryReader?.restore(saved.place)&&saved?.y>400)scrollTo({top:saved.y,behavior:'instant'});invalidate();}));}else if(saved?.y>400)requestAnimationFrame(()=>{scrollTo({top:saved.y,behavior:'instant'});invalidate();});addEventListener('scroll',requestUpdate,{passive:true});update();window.LibraryReader={reveal:element=>jump(element,false,false),resumeAnchor:id=>jump(id,true,false),invalidate,preserveLayout,
  persist(){writeStorage(key,{id,anchor:activeLink?.dataset.toc||'',y:Math.round(scrollY),progress:Number(document.querySelector('#progress-percent')?.textContent.replace('%',''))||0,updated:Date.now(),place:window.LibraryReader.capture()});lastSave=Date.now();},
  capture(){
-  const p=readingPlace();if(!p)return null;let plainCharacter;
+  const p=readingPlace(true);if(!p||!p.node?.id)return null;let plainCharacter;
   if(Number.isInteger(p.character)){let remaining=p.character,total=0;const walker=document.createTreeWalker(p.layer,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const take=Math.min(remaining,node.length);if(!node.parentElement?.closest('.page-mark,.source-reference-number,.anchor-alias'))total+=take;remaining-=take;if(remaining<=0)break;}plainCharacter=total;}
   return {id:p.node.id,language:p.language,fraction:p.fraction,gap:p.gap,character:p.character,plainCharacter,characterTop:p.characterTop};
  },
