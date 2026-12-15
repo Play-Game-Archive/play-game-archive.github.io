@@ -9,7 +9,7 @@
   const isLocalHost = document.querySelector('meta[name="archive-reading"]')?.content === 'local'
     && /^(?:127\.0\.0\.1|localhost)$/.test(location.hostname);
   const ONLINE_ORIGIN = 'https://play-game-archive.github.io';
-  const SITE_PATH_KEY = 'pga-local-archive-site-path:v1';
+  const MCP_TOKEN_STORAGE_KEY = 'pga-local-mcp-token:v1';
 
   const TIER_MAP = {
     books: { code: 'primary-book', label: '原著书目' },
@@ -43,8 +43,8 @@
     ['弗卢塞尔', 'flusser'], ['帕里卡', 'parikka'], ['加塔利', 'guattari'], ['德勒兹', 'deleuze']
   ];
   const AGENT_CLIENTS = [
-    'Antigravity（反重力）', 'Claude Code', 'Codex', 'Cursor', 'Windsurf',
-    'Claude Desktop', 'Cherry Studio', 'Cline', 'Trae', 'Zed', 'Continue', 'Roo Code'
+    'Claude Code', 'Codex', 'Antigravity', 'WorkBuddy', '豆包桌面版', 'Cursor',
+    'Windsurf', 'Cherry Studio', 'Claude Desktop', 'Cline', 'Trae'
   ];
   const MCP_TOOLS_INFO = [
     ['archive_search', '毫秒级全馆 BM25 双语／三语全文检索，直接返回原文、英译、汉译、印刷页码与芝加哥引文'],
@@ -175,9 +175,8 @@
 
     settings = node('dialog', undefined, 'lib-settings');
     settings.setAttribute('aria-label', '馆员面板');
-    const close = button('关闭', () => settings.close(), 'lib-close');
     sheet = node('div', undefined, 'lib-sheet');
-    settings.append(close, sheet);
+    settings.append(sheet);
     settings.addEventListener('close', () => {
       modelRequest?.abort();
       sheet.replaceChildren();
@@ -455,9 +454,19 @@
     };
   }
 
+  function makeModalHeader(titleText, kickerText = '') {
+    const head = node('div', undefined, 'lib-modal-head');
+    const left = node('div', undefined, 'lib-modal-head-copy');
+    if (kickerText) left.append(node('p', kickerText, 'lib-mcp-kicker'));
+    left.append(node('h2', titleText));
+    const closeBtn = button('关闭', () => settings.close(), 'lib-close');
+    head.append(left, closeBtn);
+    return head;
+  }
+
   function drawAPI(container) {
     modelRequest?.abort();
-    container.append(node('h2', '连接模型'));
+    container.append(makeModalHeader('连接模型'));
     const service = createProviderPicker(Object.entries(api.providers), config?.provider || 'openai');
     const token = input('password', '此服务商的 API 密钥', config?.token || '');
     const model = node('select'), feedback = node('p', undefined, 'lib-api-status');
@@ -522,7 +531,7 @@
 
   function drawMemory(container) {
     container.append(
-      node('h2', '个人记忆'),
+      makeModalHeader('个人记忆'),
       node('p', '在这里保存长期研究方向、核心概念译法偏好与写作习惯。网页端馆员回答时会自动参考本账号的相关记忆与历史研究。')
     );
     const memo = node('textarea');
@@ -563,8 +572,42 @@
     }
   }
 
-  function buildMCPArtifacts(scriptPath) {
-    const cleanScript = String(scriptPath || '').trim() || '<你的资料馆项目路径>/网站/tools/mcp-server.mjs';
+  function generateClientToken() {
+    const bytes = new Uint8Array(24);
+    crypto.getRandomValues(bytes);
+    const b64 = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return 'pga_mcp__' + b64;
+  }
+  function getStoredToken() {
+    if (mcpInfo?.token) return mcpInfo.token;
+    try {
+      const existing = localStorage.getItem(MCP_TOKEN_STORAGE_KEY);
+      if (existing && /^pga_mcp__[A-Za-z0-9_-]{16,80}$/.test(existing)) return existing;
+      const fresh = generateClientToken();
+      localStorage.setItem(MCP_TOKEN_STORAGE_KEY, fresh);
+      return fresh;
+    } catch {
+      return generateClientToken();
+    }
+  }
+  function maskToken(tok) {
+    const s = String(tok || '');
+    if (s.length <= 16) return s;
+    return s.slice(0, 12) + '••••••' + s.slice(-4);
+  }
+  function buildMCPArtifacts(scriptPath, token, revealInPreview = false) {
+    const cleanScript = String(scriptPath || '').trim() || '<你的玩游戏资料馆项目路径>/网站/tools/mcp-server.mjs';
+    const httpUrl = mcpInfo?.httpUrl || 'http://127.0.0.1:4318/mcp';
+    const shownToken = revealInPreview ? token : maskToken(token);
+    const makeHttpJson = tok => JSON.stringify({
+      mcpServers: {
+        'play-game-archive': {
+          type: 'http',
+          url: httpUrl,
+          headers: { Authorization: 'Bearer ' + tok }
+        }
+      }
+    }, null, 2);
     const stdioJson = JSON.stringify({
       mcpServers: {
         'play-game-archive': {
@@ -573,75 +616,74 @@
         }
       }
     }, null, 2);
-    const httpJson = JSON.stringify({
-      mcpServers: {
-        'play-game-archive': {
-          type: 'http',
-          url: 'http://127.0.0.1:4318/mcp'
-        }
-      }
-    }, null, 2);
-    const prompt = [
-      '请帮我配置并接入我的本地「玩/游戏资料馆（Play/Game Archive）」MCP 服务（支持全馆 3,200+ 条目与 270,000+ 双语／三语对照原典段落的毫秒级 BM25 检索、真实印刷页码核验、知识图谱遍历、芝加哥引文生成及只读检索个人本地笔记）。',
+    const makePrompt = tok => [
+      '请帮我配置并接入我的私人学术资料馆「玩/游戏资料馆（Play/Game Archive）」本地MCP服务（支持全馆3,200+条目与270,000+双语／三语对照原典段落的毫秒级BM25检索、真实印刷页码核验、知识图谱遍历、芝加哥引文生成及只读检索个人本地笔记）。',
       '',
-      '【首选方式：Stdio（零常驻进程・推荐）】',
-      '- MCP 服务名称：play-game-archive',
-      '- 传输协议：stdio',
+      '【首选方式：Streamable HTTP（本机常驻极速缓存）】',
+      '- MCP服务名称：play-game-archive',
+      '- 传输协议：Streamable HTTP (http)',
+      `- 服务地址（URL）：${httpUrl}`,
+      `- 鉴权请求头：Authorization: Bearer ${tok}`,
+      '',
+      '【备选方式：Stdio（零常驻进程）】',
       '- 启动命令：node',
       `- 参数：["${cleanScript}"]`,
-      '',
-      '【配置 JSON（可直接写入你的 MCP 配置文件）】',
-      stdioJson,
-      '',
-      '【备选方式：Streamable HTTP（需先运行 npm run mcp:http）】',
-      '- 服务地址：http://127.0.0.1:4318/mcp',
-      `- 启动命令：node "${cleanScript}" --http --port 4318`,
       '',
       '【接入后请遵守的学术研读规范】',
       '1. 涉及资料馆藏书、论文、概念或原句时，先调用 archive_search / archive_read_passage 核实原语言原文、英译（若有）、汉译与真实印刷页码（原 xx / 英 xx），严禁凭记忆编造原句或页码；',
       '2. 明确区分文献等级：原著书目／学术论文（第一手文献）vs 档案卡片／索引标签／课纲（第二手导读）；',
       '3. 关键引证须调用 archive_cite 输出规范简注或 Chicago 17th ed. 引文，并附上可点击回溯的线上／本地锚点链接。'
     ].join('\n');
-    return { cleanScript, stdioJson, httpJson, prompt };
+    return {
+      httpJson: makeHttpJson(token),
+      stdioJson,
+      promptPreview: makePrompt(shownToken),
+      promptCopy: makePrompt(token)
+    };
   }
 
   function drawMCP(container) {
     container.append(
-      node('p', 'LOCAL MCP · 一次配置，所有本地AI Agent通用', 'lib-mcp-kicker'),
-      node('h2', '接入你的本地AI Agent'),
-      node('p', '无需反复切回网页，直接把玩/游戏资料馆全馆原典（双语／三语对照全文、真实印刷页码、知识图谱与本地笔记）装进你常用的本地AI工具。毫秒级SQLite FTS5检索引擎全程运行于本机，不经过任何第三方服务器。', 'lib-mcp-desc')
+      makeModalHeader('接入你的本地AI Agent', 'LOCAL MCP · 一次配置，所有本地AI Agent通用'),
+      node('p', '无需反复切回网页，直接把玩/游戏资料馆全馆原典、双语／三语对照全文、真实印刷页码与个人本地笔记装进你常用的本地AI工具；毫秒级SQLite FTS5检索引擎与私库密钥全程只留本机，不经过任何第三方服务器。', 'lib-mcp-desc')
     );
 
     const pills = node('div', undefined, 'lib-mcp-clients');
     for (const name of AGENT_CLIENTS) pills.append(node('span', name, 'lib-mcp-pill'));
     container.append(pills);
 
-    const statusBar = node('div', undefined, 'lib-mcp-status');
-    container.append(statusBar);
+    let currentToken = getStoredToken();
+    let currentScript = mcpInfo?.mcpScriptPath || '';
+    let tokenVisible = false;
 
-    let savedSitePath = '';
-    try { savedSitePath = localStorage.getItem(SITE_PATH_KEY) || ''; } catch {}
-    let currentScript = mcpInfo?.mcpScriptPath || (savedSitePath ? savedSitePath.replace(/\/+$/, '') + '/tools/mcp-server.mjs' : '');
-
-    let pathInput = null;
-    if (!mcpInfo?.mcpScriptPath) {
-      pathInput = input('text', '例如：~/Desktop/Play-Game-Archive/网站（仅存本地浏览器）', savedSitePath);
-      container.append(field('本机资料馆“网站”目录路径（选填，用于自动生成绝对路径）', pathInput));
-    }
+    const tokenCard = node('div', undefined, 'lib-mcp-token-card');
+    const tokenTop = node('div', undefined, 'lib-mcp-token-row');
+    const tokenValue = node('code', '', 'lib-mcp-token-value');
+    tokenTop.append(node('span', '专属Token Key', 'lib-mcp-token-label'), tokenValue);
+    const tokenBtns = node('div', undefined, 'lib-mcp-token-btns');
+    const revealBtn = node('button', '显示完整密钥', 'lib-mcp-copy-sub');
+    revealBtn.type = 'button';
+    const copyKeyBtn = node('button', '仅复制密钥', 'lib-mcp-copy-sub');
+    copyKeyBtn.type = 'button';
+    const resetKeyBtn = node('button', '重置密钥', 'lib-mcp-copy-sub');
+    resetKeyBtn.type = 'button';
+    tokenBtns.append(revealBtn, copyKeyBtn, resetKeyBtn);
+    tokenCard.append(tokenTop, tokenBtns);
+    container.append(tokenCard);
 
     const actions = node('div', undefined, 'lib-mcp-actions');
     const copyPromptBtn = node('button', '✦ 一键复制配置提示词（发给本地AI Agent）', 'lib-primary lib-mcp-copy-main');
     copyPromptBtn.type = 'button';
-    const copyStdioBtn = node('button', '复制Stdio JSON', 'lib-mcp-copy-sub');
-    copyStdioBtn.type = 'button';
     const copyHttpBtn = node('button', '复制HTTP JSON', 'lib-mcp-copy-sub');
     copyHttpBtn.type = 'button';
-    actions.append(copyPromptBtn, copyStdioBtn, copyHttpBtn);
+    const copyStdioBtn = node('button', '复制Stdio JSON', 'lib-mcp-copy-sub');
+    copyStdioBtn.type = 'button';
+    actions.append(copyPromptBtn, copyHttpBtn, copyStdioBtn);
     container.append(actions);
 
     const previewBox = node('div', undefined, 'lib-mcp-preview');
     const previewHead = node('div', undefined, 'lib-mcp-preview-head');
-    previewHead.append(node('span', '配置提示词预览'), node('small', '支持直接粘贴给本地Agent自动配置'));
+    previewHead.append(node('span', '配置提示词预览'), node('small', '复制时自动填入完整密钥'));
     const previewPre = node('pre', '', 'lib-mcp-code');
     previewBox.append(previewHead, previewPre);
     container.append(previewBox);
@@ -657,42 +699,54 @@
     toolsDetails.append(toolsList);
     container.append(toolsDetails);
 
-    let artifacts = buildMCPArtifacts(currentScript);
+    let artifacts = buildMCPArtifacts(currentScript, currentToken, tokenVisible);
     const syncView = () => {
-      artifacts = buildMCPArtifacts(currentScript);
-      previewPre.textContent = artifacts.prompt;
-      if (mcpInfo?.ok && mcpInfo.stats) {
-        statusBar.className = 'lib-mcp-status is-ready';
-        statusBar.textContent = `● 本地SQLite FTS5原典引擎已就绪 · ${mcpInfo.stats.entryCount.toLocaleString()}条馆藏 / ${mcpInfo.stats.passageCount.toLocaleString()}段对照原典 · 路径已自动填入`;
-      } else if (isLocalHost) {
-        statusBar.className = 'lib-mcp-status is-warn';
-        statusBar.textContent = '○ 本地检索索引尚未生成，请在网站目录运行 npm run build:fts';
-      } else {
-        statusBar.className = 'lib-mcp-status is-remote';
-        statusBar.textContent = '○ 线上视图：如需自动填入精确路径，可填写本机“网站”目录或在本地资料馆打开此面板';
-      }
+      artifacts = buildMCPArtifacts(currentScript, currentToken, tokenVisible);
+      tokenValue.textContent = tokenVisible ? currentToken : maskToken(currentToken);
+      revealBtn.textContent = tokenVisible ? '隐藏密钥' : '显示完整密钥';
+      previewPre.textContent = artifacts.promptPreview;
     };
     syncView();
 
-    if (isLocalHost && !mcpInfo) {
+    if (isLocalHost && (!mcpInfo || !mcpInfo.token)) {
       fetchMCPInfo().then(info => {
-        if (info?.mcpScriptPath && container.isConnected) {
-          currentScript = info.mcpScriptPath;
-          syncView();
-        }
-      });
-    }
-    if (pathInput) {
-      pathInput.addEventListener('input', () => {
-        const val = pathInput.value.trim();
-        try { if (val) localStorage.setItem(SITE_PATH_KEY, val); else localStorage.removeItem(SITE_PATH_KEY); } catch {}
-        currentScript = val ? (val.endsWith('mcp-server.mjs') ? val : val.replace(/\/+$/, '') + '/tools/mcp-server.mjs') : '';
+        if (!container.isConnected || !info) return;
+        if (info.mcpScriptPath) currentScript = info.mcpScriptPath;
+        if (info.token) currentToken = info.token;
         syncView();
       });
     }
-    copyPromptBtn.addEventListener('click', () => copyText(artifacts.prompt, copyPromptBtn, '✓ 已复制配置提示词'));
-    copyStdioBtn.addEventListener('click', () => copyText(artifacts.stdioJson, copyStdioBtn, '✓ 已复制 Stdio JSON'));
-    copyHttpBtn.addEventListener('click', () => copyText(artifacts.httpJson, copyHttpBtn, '✓ 已复制 HTTP JSON'));
+
+    revealBtn.addEventListener('click', () => { tokenVisible = !tokenVisible; syncView(); });
+    copyKeyBtn.addEventListener('click', () => copyText(currentToken, copyKeyBtn, '已复制密钥'));
+    resetKeyBtn.addEventListener('click', async () => {
+      if (!confirm('重置后需在已接入的本地AI Agent中同步更新密钥，是否继续？')) return;
+      if (isLocalHost) {
+        try {
+          const res = await fetch(new URL('api/mcp-token-reset', root), {
+            method: 'POST', credentials: 'same-origin', cache: 'no-store',
+            headers: { 'Content-Type': 'application/json' }, body: '{}'
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.token) {
+              currentToken = data.token;
+              if (mcpInfo) mcpInfo.token = data.token;
+              syncView();
+              notify('已重置本机MCP专属Token Key。');
+              return;
+            }
+          }
+        } catch {}
+      }
+      currentToken = generateClientToken();
+      try { localStorage.setItem(MCP_TOKEN_STORAGE_KEY, currentToken); } catch {}
+      syncView();
+      notify('已重置专属Token Key。');
+    });
+    copyPromptBtn.addEventListener('click', () => copyText(artifacts.promptCopy, copyPromptBtn, '✓ 已复制配置提示词'));
+    copyHttpBtn.addEventListener('click', () => copyText(artifacts.httpJson, copyHttpBtn, '✓ 已复制HTTP JSON'));
+    copyStdioBtn.addEventListener('click', () => copyText(artifacts.stdioJson, copyStdioBtn, '✓ 已复制Stdio JSON'));
   }
 
   function citeAnchor(src) {

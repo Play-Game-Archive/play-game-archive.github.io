@@ -114,33 +114,38 @@
 .lib-api-note{display:block;color:#686156;line-height:1.5;margin:.5rem 0 .8rem}.lib-api-status:empty{display:none}.lib-sheet .lib-retry[hidden]{display:none}
 .lib-settings{width:min(460px,calc(100% - 26px));max-height:84dvh;overflow:auto;padding:24px;box-sizing:border-box;border:1px solid var(--lib-line);border-radius:16px;color:inherit;background:#f5f2e9;box-shadow:0 18px 50px #2420192e}
 .lib-settings[data-kind="memory"]{width:min(520px,calc(100% - 26px))}
-.lib-settings[data-kind="mcp"]{width:min(640px,calc(100% - 26px))}
+.lib-settings[data-kind="mcp"]{width:min(620px,calc(100% - 26px))}
 .lib-settings::backdrop{background:#24201955}
-.lib-settings h2,.lib-settings h3{margin:.2em 0 .45em;font-size:1.28rem;font-weight:550}
-.lib-settings p,.lib-settings label{font-size:.93rem;line-height:1.6}
+.lib-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:0 0 .55rem}
+.lib-modal-head-copy{min-width:0;flex:1}
+.lib-settings h2,.lib-settings h3{margin:.1em 0 0;font-size:1.3rem;font-weight:600;line-height:1.35}
+.lib-settings p,.lib-settings label{font-size:.93rem;line-height:1.65}
 .lib-sheet{clear:both}
-.librarian-page .lib-close{float:right;border:1px solid var(--lib-line);border-radius:9px;padding:.32em .75em;font-size:.86rem}
+.librarian-page .lib-close{flex:none;border:0;background:transparent;color:#6f685c;border-radius:8px;padding:.3em .65em;font-size:.9rem;margin-top:2px}
+.librarian-page .lib-close:hover{background:#eae4d6;color:var(--ink)}
 .lib-field{display:grid;gap:.3rem;margin:.7rem 0}
 .lib-field :is(input,textarea,select){width:100%;border:1px solid var(--lib-line);border-radius:8px;background:#faf8f2;padding:.54em .72em}
 .lib-memory{border-top:1px solid var(--lib-line);padding:.75rem 0}
 .lib-memory-actions{display:flex;gap:8px;margin-top:.3rem}
 
-/* Local MCP Dedicated Modal */
-.lib-mcp-kicker{margin:0 0 .35rem;font-size:.76rem!important;letter-spacing:.06em;color:#82786a;text-transform:uppercase}
-.lib-mcp-desc{margin:0 0 .9rem;color:#4f4940}
-.lib-mcp-clients{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 .9rem}
-.lib-mcp-pill{padding:3px 10px;border:1px solid var(--lib-line);border-radius:8px;background:#faf8f2;font-size:.8rem;color:#4c463d}
-.lib-mcp-status{padding:.55rem .8rem;border-radius:10px;font-size:.84rem;margin:0 0 .9rem;border:1px solid var(--lib-line);background:#ece8dc;color:#4e483f}
-.lib-mcp-status.is-ready{border-color:#b7ccb9;background:#e8efe8;color:#275234}
-.lib-mcp-status.is-warn{border-color:#d8c4a6;background:#f4ece0;color:#785121}
-.lib-mcp-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 .95rem}
-.librarian-page .lib-mcp-copy-main{padding:.56em 1.05em;border-radius:10px}
-.librarian-page .lib-mcp-copy-sub{border:1px solid var(--lib-line);background:#faf8f2;padding:.52em .88em;border-radius:10px}
+/* Local MCP Dedicated Modal (aligned with Log layout, adapted to Play/Game Archive theme) */
+.lib-mcp-kicker{margin:0 0 .35rem;font-size:.76rem!important;letter-spacing:.05em;color:#82786a;line-height:1.35!important}
+.lib-mcp-desc{margin:0 0 .95rem;color:#524c42}
+.lib-mcp-clients{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 1rem}
+.lib-mcp-pill{padding:4px 11px;border:1px solid var(--lib-line);border-radius:8px;background:#f7f4ec;font-size:.82rem;color:#3f3a32;line-height:1.35}
+.lib-mcp-token-card{padding:14px 16px;border:1px solid var(--lib-line);border-radius:12px;background:#f3efe5;display:grid;gap:10px;margin:0 0 1rem}
+.lib-mcp-token-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lib-mcp-token-label{font-size:.86rem;color:#686156;flex:none}
+.lib-mcp-token-value{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;padding:4px 10px;border:1px solid #d9d2c2;border-radius:7px;background:#faf8f2;color:var(--ink);word-break:break-all;user-select:all}
+.lib-mcp-token-btns{display:flex;flex-wrap:wrap;gap:8px}
+.lib-mcp-actions{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 1rem}
+.librarian-page .lib-mcp-copy-main{padding:.58em 1.15em;border-radius:10px}
+.librarian-page .lib-mcp-copy-sub{border:1px solid var(--lib-line);background:#faf8f2;padding:.5em .9em;border-radius:9px;color:var(--ink)}
 .librarian-page .lib-mcp-copy-sub:hover{background:#ece7da}
 .lib-mcp-preview{border:1px solid var(--lib-line);border-radius:12px;background:#faf8f2;overflow:hidden;margin-bottom:.85rem}
-.lib-mcp-preview-head{display:flex;justify-content:space-between;align-items:center;padding:.5rem .8rem;background:#eee9dc;border-bottom:1px solid var(--lib-line);font-size:.82rem;color:#5a5348}
+.lib-mcp-preview-head{display:flex;justify-content:space-between;align-items:center;padding:.55rem .85rem;background:#eee9dc;border-bottom:1px solid var(--lib-line);font-size:.82rem;color:#5a5348}
 .lib-mcp-preview-head small{font-size:.78rem;color:#7a7266}
-.lib-mcp-code{margin:0;padding:.8rem .9rem;max-height:200px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;line-height:1.58;white-space:pre-wrap;word-break:break-word;color:#2f2b25}
+.lib-mcp-code{margin:0;padding:.85rem .95rem;max-height:200px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;line-height:1.62;white-space:pre-wrap;word-break:break-word;color:#2f2b25}
 .lib-mcp-tools{border-top:1px solid var(--lib-line);padding-top:.65rem;font-size:.88rem}
 .lib-mcp-tools summary{font-weight:550;color:#4c463e}
 .lib-mcp-tool-list{margin:.6rem 0 0;padding-left:1.1rem;display:grid;gap:.4rem;font-size:.84rem;color:#4f4940;line-height:1.55}
@@ -280,9 +285,11 @@ html[data-theme="dark"] .lib-drawer-layer,
 html[data-theme="dark"] .librarian-page .lib-drawer-btn{background:#262622;border-color:var(--line-strong);color:var(--ink)}
 html[data-theme="dark"] .lib-mcp-preview-head{background:#191916;border-bottom-color:#35342e;color:#c8c2b6}
 html[data-theme="dark"] .lib-mcp-code{color:#e6e2d8}
-html[data-theme="dark"] .lib-mcp-status{background:#181816;border-color:#34332d;color:#cdc7bc}
-html[data-theme="dark"] .lib-mcp-status.is-ready{background:#19261d;border-color:#2e5139;color:#93d6a7}
-html[data-theme="dark"] .lib-mcp-status.is-warn{background:#2a2217;border-color:#574324;color:#e5bd7e}
+html[data-theme="dark"] .lib-mcp-token-card{background:#191916;border-color:var(--line-strong)}
+html[data-theme="dark"] .lib-mcp-token-label{color:#a8a296}
+html[data-theme="dark"] .lib-mcp-token-value{background:#252522;border-color:#3a3832;color:var(--ink)}
+html[data-theme="dark"] .librarian-page .lib-close{color:#a8a296}
+html[data-theme="dark"] .librarian-page .lib-close:hover{background:#131311;color:var(--ink)}
 html[data-theme="dark"] .lib-mcp-tool-list{color:#c9c3b8}
 html[data-theme="dark"] .lib-mcp-tool-list code{background:#161614;color:#ea9f7c}
 html[data-theme="dark"] .lib-drawer-pagemark{background:#38221e;color:#e88c7f}
