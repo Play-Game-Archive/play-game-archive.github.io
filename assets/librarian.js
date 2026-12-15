@@ -1367,7 +1367,7 @@
     for (const r of DATA) entryMeta[r.id] = { category: r.category, textualWork: !!r.textualWork };
     return new Promise((resolve, reject) => {
       signal.throwIfAborted();
-      const worker = new Worker(new URL('assets/librarian-search.js', root));
+      const worker = new Worker(new URL('assets/librarian-search.js?v=20261215b', root));
       const finish = (fn, value) => { worker.terminate(); signal.removeEventListener('abort', cancel); fn(value); };
       const cancel = () => finish(reject, new DOMException('停止', 'AbortError'));
       signal.addEventListener('abort', cancel, { once: true });

@@ -156,7 +156,7 @@ const searchPage=document.querySelector('.search-page');if(searchPage){
   const startWorker=()=>{
    receive(metaHits,false);
    if(typeof Worker==='function'){
-    worker=new Worker(url('assets/search-worker.js'));
+    worker=new Worker(url('assets/search-worker.js?v=20261215b'));
     worker.onmessage=event=>{
      const d=event.data||{};
      workerBusy=false;
