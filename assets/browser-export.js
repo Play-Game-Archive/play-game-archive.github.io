@@ -58,17 +58,12 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
 
 
   function filterLanguage(source,options,row){
-    if(options.language==='zh')source.querySelectorAll('.original,.translation-en,.heading-original,.heading-en').forEach(node=>{
-      // Original-language code and figures also belong to the Chinese reading view.
-      if(node.classList.contains('original')){
-        const translation=node.parentElement.querySelector('.translation');
-        for(const visual of node.querySelectorAll('img,pre')){
-          const same=translation&&[...translation.querySelectorAll(visual.localName)].some(other=>visual.localName==='img'?other.src===visual.src:other.textContent===visual.textContent);
-          if(!same)node.before(visual.cloneNode(true));
-        }
-      }
-      node.remove();
+    const both=options.language==='both';
+    window.shareReadingVisuals(source,{original:options.language!=='zh',en:both,zh:options.language!=='original'});
+    if(both)source.querySelectorAll('.is-duplicate-source-image').forEach(n=>{
+      if(!n.querySelector('img[data-inline-pictogram]'))n.remove();
     });
+    if(options.language==='zh')source.querySelectorAll('.original,.translation-en,.heading-original,.heading-en').forEach(n=>n.remove());
     if(options.language==='original'){
       if(['books','articles'].includes(row.category)&&row.language!=='zh'&&row.reading!=='bibliographic')source.querySelectorAll('.editorial-intro').forEach(n=>n.remove());
       source.querySelectorAll('.translation,.translation-en,.heading-chinese,.heading-en').forEach(n=>n.remove());
@@ -85,7 +80,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
       const header=documentCopy.querySelector('.entry-header'),coverRaw=header?.querySelector('.entry-media img')?.getAttribute('src');
       meta={url:url.href,originalTitle:header?.querySelector('.entry-original')?.textContent.trim()||'',citation:header?.querySelector('.citation')?.textContent.trim()||'',cover:coverRaw?new URL(coverRaw,url).href:''};
       source=documentCopy.querySelector('#reading-body')?.cloneNode(true);if(!source)throw Error('条目正文尚未载入。');
-      source.querySelectorAll('script,style,iframe,object,embed,.book-note-index,.source-residual-notes,.source-inline-note-heading,.is-duplicate-source-image,.katex-html').forEach(n=>n.remove());
+      source.querySelectorAll('script,style,iframe,object,embed,.book-note-index,.source-residual-notes,.source-inline-note-heading,.katex-html').forEach(n=>n.remove());
       for(const node of source.querySelectorAll('*'))for(const attribute of [...node.attributes])if(/^on/i.test(attribute.name))node.removeAttribute(attribute.name);
       source.querySelectorAll('img').forEach(img=>{
         const raw=img.getAttribute('src');if(!raw){img.remove();return;}
@@ -269,7 +264,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
     +'.page-mark{font-size:.7em;color:#8a8a8a;vertical-align:super}img{max-width:100%;height:auto}figure,.book-illustration{margin:1.2em 0;text-align:center}figcaption{font-size:.85em;color:#555;text-align:center;margin:.4em 0}'
     +'table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.82em}td,th{border:1px solid #999;padding:.3em .45em;vertical-align:top}th{background:#eee}'
     +'pre{white-space:pre-wrap;word-break:break-all;font-size:.82em;background:#f3f3f3;padding:.7em;margin:1em 0}code,kbd,samp{font-family:monospace;font-size:.92em}'
-    +'blockquote{margin:.9em 1.2em;padding-left:.9em;border-left:2px solid #bbb;color:#333}a{color:#1a4fa0;text-decoration:none}hr{border:0;border-top:1px solid #bbb;margin:1.6em 0}li{margin:.25em 0}sup,sub{font-size:.72em}mark{background:#fff1a0;color:inherit}'
+    +'blockquote{font-style:italic;margin:.9em 1.2em;padding-left:.9em;border-left:2px solid #bbb;color:#333}img[data-inline-pictogram]{display:inline-block;height:1.12em;width:auto;margin:0;vertical-align:middle}a{color:#1a4fa0;text-decoration:none}hr{border:0;border-top:1px solid #bbb;margin:1.6em 0}li{margin:.25em 0}sup,sub{font-size:.72em}mark{background:#fff1a0;color:inherit}'
     +'.epub-cover{text-align:center;padding:0}.epub-cover img{max-width:100%;max-height:100%}.epub-titlepage{margin-top:22%;text-align:center}.epub-titlepage h1{font-size:1.9em}'
     +'.epub-original{color:#444}.epub-citation,.epub-source{font-size:.85em;color:#555}.epub-note{margin:1.2em 0}.epub-note blockquote{margin:.6em 0 .2em}.epub-note-time{font-size:.75em;color:#777}nav ol{list-style:none;padding-left:1em}';
   async function epub(job){

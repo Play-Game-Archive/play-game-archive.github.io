@@ -1,4 +1,38 @@
 (()=>{'use strict';
+// Shared by the reader and export. A hidden edition may own the only figure or
+// code listing. Copy the visual alone, never an ancestor containing prose.
+function shareReadingVisuals(root,active){
+ root.querySelectorAll('.reader-shared-visuals').forEach(n=>n.remove());
+ if(active.original&&active.zh&&active.en)return;
+ const pairs=new Set();
+ for(const node of root.querySelectorAll('.bilingual-pair img,.source-code-pair pre'))pairs.add(node.closest('.bilingual-pair'));
+ for(const pair of pairs){
+  const present=new Set(),missing=new Map();
+  for(const layer of pair.children){
+   const language=layer.classList.contains('original')?'original':layer.classList.contains('translation-en')?'en':layer.classList.contains('translation')?'zh':null;
+   if(!language)continue;
+   for(const node of layer.querySelectorAll('img:not(.source-inline-symbol,[data-inline-pictogram]),pre')){
+    const key=node.localName==='img'?'img:'+node.getAttribute('src'):'pre:'+node.textContent.trim();
+    if(active[language])present.add(key);
+    else if(!missing.has(key))missing.set(key,node);
+   }
+  }
+  let container;
+  for(const [key,node] of missing){
+   if(present.has(key))continue;
+   if(!container){container=document.createElement('div');container.className='reader-shared-visuals';pair.prepend(container);}
+   const copy=node.cloneNode(true);
+   copy.removeAttribute('id');
+   copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+   const link=node.parentElement;
+   if(node.localName==='img'&&link.matches('a.original-image-link')){
+    const a=link.cloneNode(false);
+    a.removeAttribute('id');a.classList.remove('is-duplicate-source-image');a.append(copy);container.append(a);
+   }else container.append(copy);
+  }
+ }
+}
+window.shareReadingVisuals=shareReadingVisuals;
 const DATA=window.LIBRARY_DATA||[];
 const BY_ID=new Map(DATA.map(r=>[r.id,r]));
 const CATS={articles:'文章',books:'书目',works:'作品产品',archives:'档案卡片',concepts:'索引标签',courses:'参考资料'};
@@ -244,6 +278,7 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   rootEl.dataset.showEn=layers.en?'1':'0';
   rootEl.dataset.showZh=layers.zh?'1':'0';
   rootEl.dataset.language=deriveLegacyMode();
+  if(body&&availableLayers.size)shareReadingVisuals(body,layers);
   langButtons.forEach(b=>b.setAttribute('aria-checked',String(!!layers[b.dataset.langLayer])));
  }
  applyLanguage();

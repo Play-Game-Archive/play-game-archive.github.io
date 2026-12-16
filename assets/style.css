@@ -39,9 +39,9 @@ html[data-show-en="0"] .heading-en{display:none}
 html[data-show-zh="0"] .translation,
 html[data-show-zh="0"] .heading-chinese{display:none}
 /* Hide edition-exclusive pairs/headings cleanly when none of their present language layers is checked */
-html[data-show-en="0"][data-show-zh="0"] .bilingual-pair:not(:has(>.original)),
-html[data-show-original="0"][data-show-zh="0"] .bilingual-pair:not(:has(>.translation-en)),
-html[data-show-original="0"][data-show-en="0"] .bilingual-pair:not(:has(>.translation)),
+html[data-show-en="0"][data-show-zh="0"] .bilingual-pair:not(:has(>.original,>.reader-shared-visuals)),
+html[data-show-original="0"][data-show-zh="0"] .bilingual-pair:not(:has(>.translation-en,>.reader-shared-visuals)),
+html[data-show-original="0"][data-show-en="0"] .bilingual-pair:not(:has(>.translation,>.reader-shared-visuals)),
 html[data-show-en="0"][data-show-zh="0"] .reading-body :is(h2,h3,h4,h5,h6):has(.heading-en,.heading-chinese):not(:has(.heading-original)),
 html[data-show-original="0"][data-show-zh="0"] .reading-body :is(h2,h3,h4,h5,h6):has(.heading-original,.heading-chinese):not(:has(.heading-en)),
 html[data-show-original="0"][data-show-en="0"] .reading-body :is(h2,h3,h4,h5,h6):has(.heading-original,.heading-en):not(:has(.heading-chinese)){display:none}
@@ -80,7 +80,7 @@ html[data-show-zh="0"][data-show-original="0"] .bilingual-pair>.translation-en{c
 .bubble-card.is-changing .bubble-copy{animation:content-out .43s ease both}.bubble-card.is-arriving .bubble-copy{animation:content-in 1s ease both}.bubble-card.is-changing .bubble-visual{animation:content-out .43s ease both}.bubble-card.is-arriving .bubble-visual{animation:content-in 1s ease both}@keyframes content-out{to{opacity:0;filter:blur(5px)}}@keyframes content-in{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:blur(0)}}.heading-original:last-child{font:inherit;color:inherit;margin:0}.book-illustration .original-image-link{display:block;border:0}.book-illustration img[alt*=KODANSHA]{max-height:220px}
 
 /* Source mathematics uses native MathML; original program text remains available in Chinese view. */
-.source-math{display:inline-block;max-width:100%;vertical-align:middle}.source-math math{font-size:1em}.source-code-pair pre{white-space:pre;overflow-x:auto}.reading-body table{display:block;max-width:100%;overflow-x:auto}.reading-body th,.reading-body td{vertical-align:top}html[data-language=zh] .reading-body .source-code-pair .original,html[data-show-original="0"] .reading-body .source-code-pair .original{display:block}
+.source-math{display:inline-block;max-width:100%;vertical-align:middle}.source-math math{font-size:1em}.source-code-pair pre{white-space:pre;overflow-x:auto}.reading-body table{display:block;max-width:100%;overflow-x:auto}.reading-body th,.reading-body td{vertical-align:top}
 
 .source-lines-pair .original p,.source-lines-pair .translation-en p,.source-lines-pair .translation p{white-space:pre-line}.bilingual-pair img{display:block;width:auto;max-width:100%;height:auto;max-height:820px;margin:1.5em auto}
 
@@ -90,10 +90,6 @@ html[data-show-zh="0"][data-show-original="0"] .bilingual-pair>.translation-en{c
 @media(max-width:650px){.search-result-group>summary{grid-template-columns:12px 62px minmax(0,1fr) auto;gap:12px}.search-result-image{width:62px;height:62px;border-radius:12px}.search-result-title{font-size:17.5px}.search-match-count{font-size:11.5px}.search-group-hits{margin-left:86px}.search-passage p{font-size:14px}.search-result-group{padding:21px 0}.search-match-language{font-size:12px;margin-top:6px}}
 
 /* Preserve original diagrams and program examples in the Chinese reading view. */
-html[data-language=zh] .reading-body .source-figure-pair .original,
-html[data-show-original="0"] .reading-body .source-figure-pair .original{display:block}
-html[data-language=zh] .reading-body .source-figure-pair .original>*:not(:has(img)),
-html[data-show-original="0"] .reading-body .source-figure-pair .original>*:not(:has(img)){display:none}
 .source-code-pair .translation p{white-space:pre-line}
 .entry-media img{height:auto}
 .reading-body .original-source{color:var(--ink-soft)}
@@ -122,19 +118,12 @@ html[data-show-original="0"] .reading-body .source-figure-pair .original>*:not(:
 
 .home-paging{display:flex;align-items:center;gap:7px;color:#6e675c;font-size:13px}.home-paging[hidden]{display:none}.home-paging button{background:transparent;border:0;color:inherit;font-size:22px;cursor:pointer;padding:0 4px}.home-paging output{min-width:42px;text-align:center}@media(max-width:650px){.home-heading{grid-template-columns:1fr auto 1fr;gap:6px}.home-heading h1{font-size:19px}.home-heading .catalog-actions{gap:7px}.home-heading .view-switch{gap:9px}.home-heading .view-switch a{font-size:13px}.home-heading .graph-entry-button{font-size:12px;padding:9px 10px}.home-paging{gap:0;font-size:11px}.home-paging output{min-width:32px}.home-heading .shuffle-button{width:26px}}
 
-html[data-language=zh] .reading-body .source-code-pair .original,
-html[data-show-original="0"] .reading-body .source-code-pair .original{display:block}
 
-html[data-language=zh] .reading-body .bilingual-pair:has(.original img)>.original,
-html[data-show-original="0"] .reading-body .bilingual-pair:has(.original img)>.original{display:block}
-html[data-language=zh] .reading-body .bilingual-pair:has(.original img)>.original>*:not(:has(img)),
-html[data-show-original="0"] .reading-body .bilingual-pair:has(.original img)>.original>*:not(:has(img)){display:none}
-html[data-language=zh] .reading-body .bilingual-pair:not(:has(.original img)):has(.translation-en img)>.translation-en,
-html[data-show-en="0"] .reading-body .bilingual-pair:not(:has(.original img)):has(.translation-en img)>.translation-en{display:block}
-html[data-language=zh] .reading-body .bilingual-pair:not(:has(.original img)):has(.translation-en img)>.translation-en>*:not(:has(img)),
-html[data-show-en="0"] .reading-body .bilingual-pair:not(:has(.original img)):has(.translation-en img)>.translation-en>*:not(:has(img)){display:none}
-.reading-body .bilingual-pair .translation .is-duplicate-source-image,
-.reading-body .bilingual-pair .translation-en .is-duplicate-source-image{display:none!important}
+
+/* Keep text in its selected language. Standalone plates only need one visible copy. */
+html[data-show-original="1"] .reading-body .bilingual-pair :is(.translation,.translation-en) .is-duplicate-source-image:not(:has(img[data-inline-pictogram])){display:none}
+.reading-body .bilingual-pair .original-image-link:has(>img[data-inline-pictogram]){display:inline;margin:0;padding:0;border:0}
+.reading-body .bilingual-pair img[data-inline-pictogram]{display:inline-block;width:auto;height:1.12em;max-width:4em;max-height:none;object-fit:contain;margin:0 .04em;vertical-align:-.16em;border-radius:0}
 
 .entry-summary>p{font:inherit;line-height:inherit;color:inherit;margin:0 0 .85em}.entry-summary>p:last-child{margin-bottom:0}
 
@@ -178,7 +167,7 @@ html[data-show-zh="0"] .reading-body .editorial-intro.textual-foreign{display:no
 .reading-body :is(h5,h6){margin:1.3em 0 .6em;font-size:1em;font-weight:600;line-height:1.45}
 @media(max-width:600px){.book-note-index dl>div{grid-template-columns:1fr}}
 
-.reading-body blockquote,.reading-body .in-text-quotation{font-style:italic}
+.reading-body blockquote,.reading-body .in-text-quotation{font-style:italic;font-synthesis:style weight}
 
 .header-tools button{white-space:nowrap}
 .archive-account-dialog{width:min(410px,calc(100vw - 30px));padding:0;border:1px solid var(--line);border-radius:15px;background:#f7f5ee;color:var(--ink);box-shadow:0 24px 90px #2b231638}
@@ -317,8 +306,6 @@ html.reader-selection-painted #reading-body::selection,html.reader-selection-pai
 
 /* Reviewed native typographic symbols stay within their source paragraph. */
 .reading-body img.source-inline-symbol{display:inline-block;width:auto;height:var(--source-symbol-height,.75em);max-width:none;max-height:none;margin:0 .06em;padding:0;border:0;border-radius:0;vertical-align:baseline;object-fit:contain}
-html[data-language=zh] .reading-body .bilingual-pair:has(>.original img.source-inline-symbol):not(:has(>.original img:not(.source-inline-symbol)))>.original,
-html[data-show-original="0"] .reading-body .bilingual-pair:has(>.original img.source-inline-symbol):not(:has(>.original img:not(.source-inline-symbol)))>.original{display:none}
 
 /* Random fills the viewport; recent and all use the same complete gallery. */
 .home-body:not(.bubble-view){height:auto;overflow:visible}
