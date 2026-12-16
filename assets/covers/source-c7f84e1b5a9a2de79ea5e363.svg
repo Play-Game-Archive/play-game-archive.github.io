@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#13151a"/>
+      <stop offset="100%" stop-color="#1d212b"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b5925b" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#b5925b" stop-opacity="0.14"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect x="52" y="52" width="1096" height="796" rx="14" fill="none" stroke="#2d3340" stroke-width="2"/>
+  <rect x="100" y="156" width="88" height="88" rx="10" fill="none" stroke="#b5925b" stroke-width="2.4" opacity="0.88"/>
+  <text x="144" y="213" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" letter-spacing="3" fill="#b5925b">JO</text>
+  <text x="100" y="388" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="600" letter-spacing="1.5" fill="#f4f1ea">Jan Overwijk</text>
+  <text x="100" y="474" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', serif" font-size="44" font-weight="500" letter-spacing="3" fill="#d8d3c6">扬·奥弗维克</text>
+  <rect x="100" y="534" width="540" height="2.2" fill="url(#line)"/>
+  <text x="100" y="600" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" letter-spacing="2.5" fill="#9ca3af">SOCIAL &amp; POLITICAL PHILOSOPHER · FRANKFURT / UTRECHT</text>
+  <text x="100" y="772" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" letter-spacing="4" fill="#6b7280">PLAY / GAME ARCHIVE · BIOGRAPHICAL DOSSIER</text>
+</svg>

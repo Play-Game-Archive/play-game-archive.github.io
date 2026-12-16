@@ -765,3 +765,7 @@ html[data-theme="dark"] .pga-confirm-submit.is-danger{background:#c9403b;color:#
 html[data-theme="dark"] .pga-confirm-submit.is-danger:hover:not(:disabled){background:#dc524d}
 html[data-theme="dark"] .pga-confirm-submit.is-danger:focus-visible{outline:2px solid #e6726e;outline-offset:2px}
 @media(max-width:480px){.pga-confirm-body{padding:22px 20px 18px}}
+/* Keep independent links apart in reader prose, including links added at build time. */
+.reading-body a[href*="/entry/"] + a[data-adjacent-entry] {
+  margin-inline-start: .24em;
+}
