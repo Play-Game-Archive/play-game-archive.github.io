@@ -13,7 +13,7 @@
 </div>
 <div class="reading-block" id="p-89276e2333e"><p>字符外观使对象的细节很少，却让位置关系格外突出。同一个怪物字母出现在宽阔房间与狭窄入口，带来的行动条件不同；一瓶药水隔着墙可见其位置，也需要先找到通路才能取得。Rogue由此把视觉简约与空间推理接在一起。识别图例只是开端，熟悉玩家进一步读出的是哪些地方适合停留、交战和撤退。</p>
 </div>
-<div class="reading-block" id="p-37708c0b4e5"><span class="anchor-alias" id="p-0ffff789af8" data-alias-for="p-37708c0b4e5" data-alias-scope="paragraph"></span><p>这种<a class="auto-entity-link" href="../../entry/716ff9f5aa581f/">图形性</a>也说明它与文字冒险的关系。文字可以描述一个世界，字符也可以在屏幕上排列为可行动的世界，两者对应不同的信息组织。《<a href="../../entry/5ca446f25aba41/">计算机游戏研究手册</a>》的类型讨论在第203页以Rogue说明“文本作为图形元素”的情况。Rogue的媒介特点，正体现在字母既可读、又占据一个有规则的位置。</p>
+<div class="reading-block" id="p-37708c0b4e5"><span class="anchor-alias" id="p-0ffff789af8" data-alias-for="p-37708c0b4e5" data-alias-scope="paragraph"></span><p>这种图形性也说明它与文字冒险的关系。文字可以描述一个世界，字符也可以在屏幕上排列为可行动的世界，两者对应不同的信息组织。《<a href="../../entry/5ca446f25aba41/">计算机游戏研究手册</a>》的类型讨论在第203页以Rogue说明“文本作为图形元素”的情况。Rogue的媒介特点，正体现在字母既可读、又占据一个有规则的位置。</p>
 </div>
 <h2 id="h-f26b7b78360" data-heading><span class="anchor-alias" id="s-2" data-alias-for="h-f26b7b78360"></span><span class="heading-chinese">生成房间、连接通道与配置遭遇</span></h2>
 <div class="reading-block" id="p-151c889dc85"><p>Rogue的变化来自受约束的生成。以保存下来的5.4.4代码为例，<code>rooms.c</code>先把屏幕按三列、三行的区域组织起来，再选择房间的位置、大小与状态；部分区域可以省去正常房间，较深层还会改变暗室等配置。<code>passages.c</code>随后处理区域之间的连接。地图的差异发生在一个可以控制尺度和连通关系的结构内。<a href="https://github.com/Davidslv/rogue/blob/f4653c2a2ee6981a73abe9dfda055134285e1e79/rooms.c">房间生成代码</a>、<a href="https://github.com/Davidslv/rogue/blob/f4653c2a2ee6981a73abe9dfda055134285e1e79/passages.c">通道生成代码</a></p>
@@ -33,7 +33,7 @@
 <h2 id="h-4ea4958143c" data-heading><span class="anchor-alias" id="p-ff855a76332" data-alias-for="h-4ea4958143c" data-alias-scope="section"></span><span class="anchor-alias" id="s-3" data-alias-for="h-4ea4958143c"></span><span class="heading-chinese">回合、位置与有限补给</span></h2>
 <div class="reading-block" id="p-8ce9501a640"><p>经典Rogue允许玩家在行动前停下来思考。移动、交战和使用物品使局势向前发展，查看信息则帮助玩家安排下一步。这种节奏把紧张感放在决策后果上：玩家可以充分考虑一瓶未知药水，却仍要在喝下之后承担它的效果。缓慢输入不会消除风险，快速连续输入反而可能把来不及修正的动作交给程序执行。</p>
 </div>
-<div class="reading-block" id="p-78dda460d72"><p>命中与伤害的<a class="auto-entity-link" href="../../entry/4e501af3f87c32/">随机性</a>，使战斗需要保留生命余量。武器、护甲、力量和经验影响生存，玩家还要比较继续攻击、远程应对、使用魔法物品或撤离的机会。优势局面也可能产生意外代价，减少暴露因而成为策略的一部分。</p>
+<div class="reading-block" id="p-78dda460d72"><p>命中与伤害的随机性，使战斗需要保留生命余量。武器、护甲、力量和经验影响生存，玩家还要比较继续攻击、远程应对、使用魔法物品或撤离的机会。优势局面也可能产生意外代价，减少暴露因而成为策略的一部分。</p>
 </div>
 <div class="reading-block" id="p-37370eae706"><p>空间为这些选择提供条件。门口与通道能够限制同时接近的方向，开阔房间则提供更多移动位置。撤退本身也要检查路线：身后是否还有未探索区域，经过的格子是否安全，继续移动会不会走进新的威胁。对位置的判断与对敌人强弱的判断共同构成战术。</p>
 </div>

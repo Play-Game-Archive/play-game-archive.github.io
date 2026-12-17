@@ -24,7 +24,7 @@
 <h2 id="h-e0e59fbc037" data-heading><span class="anchor-alias" id="p-c719dba9261" data-alias-for="h-e0e59fbc037" data-alias-scope="section"></span><span class="anchor-alias" id="p-55a0da7b47c" data-alias-for="h-e0e59fbc037" data-alias-scope="section"></span><span class="anchor-alias" id="h-85811c7e59f" data-alias-for="h-e0e59fbc037" data-alias-scope="heading"></span><span class="anchor-alias" id="s-4" data-alias-for="h-e0e59fbc037"></span><span class="heading-chinese">四、SURREAL与大规模学习系统</span></h2>
 <div class="reading-block" id="p-4a713ced3ee"><p>SURREAL于CoRL2018发表，提供可扩展的分布式强化学习框架及机器人操作基准。它把学习算法、并行环境与研究复现联系起来，Fan列于共同作者前列；正式出版署名还包括朱玉可等合作者。<a href="https://proceedings.mlr.press/v87/fan18a.html">SURREAL正式论文</a></p>
 </div>
-<div class="reading-block" id="p-9f840b77634"><p>这类工作容易在以模型为中心的历史中被忽视。强化学习效果可能受到数据收集速度、训练实现、<a class="auto-entity-link" href="../../entry/4e501af3f87c32/">随机性</a>与环境配置的显著影响。基础设施使研究者能够在较一致的条件下运行不同方法，并扩大经验取得的规模。</p>
+<div class="reading-block" id="p-9f840b77634"><p>这类工作容易在以模型为中心的历史中被忽视。强化学习效果可能受到数据收集速度、训练实现、随机性与环境配置的显著影响。基础设施使研究者能够在较一致的条件下运行不同方法，并扩大经验取得的规模。</p>
 </div>
 <div class="reading-block" id="p-eb1d3517b82"><p>不过，扩大规模不自动解决任务选择和泛化。如果并行系统只是反复经历狭窄场景，代理仍可能只学会狭窄策略。系统工作与算法工作需要共同评价：前者解释经验如何获得，后者解释经验怎样转化为行为。增加吞吐量与提高样本效率也应分别报告。</p>
 </div>
@@ -64,7 +64,7 @@
 <div class="reading-block" id="p-7fa5658bdc6"><span class="anchor-alias" id="p-1d74c3dbf74" data-alias-for="p-7fa5658bdc6" data-alias-scope="paragraph"></span><p>训练与测试共享攻略时，任务成功可能依赖已有知识；要求新规律发现的任务，则更加依赖探索。检索、程序组合与新发现分别体现知识的不同使用方式，资料划分与可见信息决定了实验实际考察的能力。</p>
 </div>
 <h2 id="h-048f3d79df9" data-heading><span class="anchor-alias" id="h-4b13388b7e9" data-alias-for="h-048f3d79df9" data-alias-scope="heading"></span><span class="anchor-alias" id="s-10" data-alias-for="h-048f3d79df9"></span><span class="heading-chinese">十、Voyager与持续能力积累</span></h2>
-<div class="reading-block" id="p-b6c6cb9da1b"><span class="anchor-alias" id="p-29969a4f084" data-alias-for="p-b6c6cb9da1b" data-alias-scope="paragraph"></span><p>Voyager由<a class="auto-entity-link" href="../../entry/7ae84aba481905/">Guanzhi Wang</a>等于2023年提出、2024年正式发表，Fan与<a class="auto-entity-link" href="../../entry/15e9ec41bebe5b/">阿尼玛·阿南德库马尔</a>（Anima Anandkumar）标记为共同指导；正式稿中他列第七位作者、单位为NVIDIA，同时为通讯作者之一。系统通过<a class="auto-entity-link" href="../../entry/d5ceb82f3e94b6/">自动课程</a>提出目标、调用语言模型生成行动程序，并把验证成功的程序存入<a class="auto-entity-link" href="../../entry/157ce1b13eda53/">技能库</a>。其持续学习主要通过上下文和外部记忆实现。<a href="https://voyager.minedojo.org/">Voyager项目</a></p>
+<div class="reading-block" id="p-b6c6cb9da1b"><span class="anchor-alias" id="p-29969a4f084" data-alias-for="p-b6c6cb9da1b" data-alias-scope="paragraph"></span><p>Voyager由<a class="auto-entity-link" href="../../entry/7ae84aba481905/">Guanzhi Wang</a>等于2023年提出、2024年正式发表，Fan与<a class="auto-entity-link" href="../../entry/15e9ec41bebe5b/">阿尼玛·阿南德库马尔</a>（Anima Anandkumar）标记为共同指导；正式稿中他列第七位作者、单位为NVIDIA，同时为通讯作者之一。系统通过自动课程提出目标、调用语言模型生成行动程序，并把验证成功的程序存入<a class="auto-entity-link" href="../../entry/157ce1b13eda53/">技能库</a>。其持续学习主要通过上下文和外部记忆实现。<a href="https://voyager.minedojo.org/">Voyager项目</a></p>
 </div>
 <div class="reading-block" id="p-90506b5694e"><span class="anchor-alias" id="p-8309415736c" data-alias-for="p-90506b5694e" data-alias-scope="paragraph"></span><p>它将一次成功转换成后续可调用的资源。新任务可以检索旧技能，再组合成更长的行动序列；失败又通过环境反馈与执行错误进入修正。这样，系统的能力有机会随经历累积。</p>
 </div>
@@ -73,7 +73,7 @@
 <h2 id="h-4b27e27cdbe" data-heading><span class="anchor-alias" id="p-95cd0a45dac" data-alias-for="h-4b27e27cdbe" data-alias-scope="section"></span><span class="anchor-alias" id="s-11" data-alias-for="h-4b27e27cdbe"></span><span class="heading-chinese">十一、为什么接口是能力的一部分</span></h2>
 <div class="reading-block" id="p-2abb20a97a0"><p>Voyager以程序组织时间延展的动作，减少逐帧按键选择，并支持结构化状态读取、旧技能调用和错误修正。语言模型、程序接口与外部记忆共同形成了系统的行动能力。</p>
 </div>
-<div class="reading-block" id="p-f4e49b5ac5f"><p>接口并非实验中的无关包装。允许一次调用自动寻路、开采或合成，会改变任务的分解方式；只允许手柄或键盘动作，则要求代理处理更多感知与控制。两者都可以是合理研究对象，但直接比较得分必须交代动作成本和状态<a class="auto-entity-link" href="../../entry/625d1a149250e8/">可见性</a>。</p>
+<div class="reading-block" id="p-f4e49b5ac5f"><p>接口并非实验中的无关包装。允许一次调用自动寻路、开采或合成，会改变任务的分解方式；只允许手柄或键盘动作，则要求代理处理更多感知与控制。两者都可以是合理研究对象，但直接比较得分必须交代动作成本和状态可见性。</p>
 </div>
 <div class="reading-block" id="p-674cd2681b0"><p>这一分析对产品开发同样实用。若目标是做可靠伙伴，适当接口能够提高稳定性；若目标是检验人类式操作，就需要限制特权信息。研究目的决定应当保留什么能力边界。没有一种接口天然更真实，关键是它是否对应所宣称的问题。</p>
 </div>
@@ -135,7 +135,7 @@
 </div>
 <div class="reading-block" id="p-f7d292455ca"><p>其研究轨迹提供了一种理解通用代理的方式：能力由环境、数据、动作表示、学习算法和系统工程共同构成。游戏研究可以据此更精确地讨论代理在何种规则下行动、以何种证据表现出适应，以及这些行为对玩家有什么实际意义。</p>
 </div>
-<div class="reading-block" id="p-bb270c859c5"><p>模拟技术还会决定哪些失败容易被看见。精确状态可以帮助定位控制问题，却可能遮蔽现实感知中的<a class="auto-entity-link" href="../../entry/7ee8936ed06be7/">不确定性</a>；可随意重置让大量试验成为可能，也会使恢复行为显得不重要。设计跨世界评估时，应主动加入信息缺失与失败恢复的测试，使代理不只在理想开始状态下表现良好。</p>
+<div class="reading-block" id="p-bb270c859c5"><p>模拟技术还会决定哪些失败容易被看见。精确状态可以帮助定位控制问题，却可能遮蔽现实感知中的不确定性；可随意重置让大量试验成为可能，也会使恢复行为显得不重要。设计跨世界评估时，应主动加入信息缺失与失败恢复的测试，使代理不只在理想开始状态下表现良好。</p>
 </div>
 <div class="reading-block" id="p-91fcb4f9b06"><p>研究文档因此应把模拟的便利与缺省条件写清，使后续团队能够在新的身体、界面和任务中逐项重测。</p>
 </div>

@@ -53,7 +53,7 @@ $$
 </div>
 <div class="reading-block" id="p-76bf7d3a9fc"><p>在严格对称的零和模型中，negamax用“当前行动者立场的值”等于“后继对手值的负数”简化代码。每层取最大并翻转符号，可以得到与minimax相同的选择。它依赖价值立场一致和对称收益，若把最大化方固定视角的评价直接塞进来而忘记转换，就会在奇偶层交替偏爱错误结果。</p>
 </div>
-<div class="reading-block" id="p-3b2ddb5b9eb"><p><a class="auto-entity-link" href="../../entry/c7dbc70a33854f/">蒙特卡洛树搜索</a>通过有选择的采样逐渐估计行动价值，minimax则按明确的对抗备份规则回传一棵已展开的树。两者可以结合领域评价、学习模型和预算控制，适合性取决于分支、模拟成本与反馈结构。把它们简单划为“传统规则”与“现代智能”，会遮蔽各自处理<a class="auto-entity-link" href="../../entry/7ee8936ed06be7/">不确定性</a>的具体方式。</p>
+<div class="reading-block" id="p-3b2ddb5b9eb"><p><a class="auto-entity-link" href="../../entry/c7dbc70a33854f/">蒙特卡洛树搜索</a>通过有选择的采样逐渐估计行动价值，minimax则按明确的对抗备份规则回传一棵已展开的树。两者可以结合领域评价、学习模型和预算控制，适合性取决于分支、模拟成本与反馈结构。把它们简单划为“传统规则”与“现代智能”，会遮蔽各自处理不确定性的具体方式。</p>
 </div>
 <h2 id="h-c98f555ee13" data-heading><span class="anchor-alias" id="p-4e3416e4e4e" data-alias-for="h-c98f555ee13" data-alias-scope="section"></span><span class="anchor-alias" id="s-7" data-alias-for="h-c98f555ee13"></span><span class="heading-chinese">游戏设计中的对手与体验</span></h2>
 <div class="reading-block" id="p-8fa800faeed"><p>保障最坏情况适合需要可靠战术回应的棋盘对手，也适合小规模战斗决策或玩家解谜的对抗分析。用于战术动作游戏时，动作持续时间、同时运动与连续空间会提高建模难度。设计者可以将时间离散化或定义宏动作，但需检验抽象后的反击是否仍与玩家看到的规则相符。</p>

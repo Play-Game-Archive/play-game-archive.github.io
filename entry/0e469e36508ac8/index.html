@@ -16,7 +16,7 @@
 <h2 id="h-c6bcc90df20" data-heading><span class="anchor-alias" id="s-3" data-alias-for="h-c6bcc90df20"></span><span class="heading-chinese">欧拉式包含与文恩式分区</span></h2>
 <div class="reading-block" id="p-3a44a85515a"><p>欧拉式集合图常直接利用圆的包含、分离和交叠，表现类之间的关系。小圆完全画在大圆内，可以表达前一个类包含于后一个类；两圆分离可以表达无共同成员。这样的读法直观，但必须说明画出的关系是否穷尽了已知信息。</p>
 </div>
-<div class="reading-block" id="p-95baa8e4008"><span class="anchor-alias" id="p-b64b540f753" data-alias-for="p-95baa8e4008" data-alias-scope="paragraph"></span><p>“所有A都是B”只给出包含关系，没有决定是否所有B也是A，也没有决定B中是否实际存在非A的成员。若画图时强迫读者在严格包含与两类完全相等之间选择，图就要求作出原命题尚未作出的决定。文恩1880年的论文开头，正是从表达这种<a class="auto-entity-link" href="../../entry/7ee8936ed06be7/">不确定性</a>的问题批评既有圆图方案。</p>
+<div class="reading-block" id="p-95baa8e4008"><span class="anchor-alias" id="p-b64b540f753" data-alias-for="p-95baa8e4008" data-alias-scope="paragraph"></span><p>“所有A都是B”只给出包含关系，没有决定是否所有B也是A，也没有决定B中是否实际存在非A的成员。若画图时强迫读者在严格包含与两类完全相等之间选择，图就要求作出原命题尚未作出的决定。文恩1880年的论文开头，正是从表达这种不确定性的问题批评既有圆图方案。</p>
 </div>
 <div class="reading-block" id="p-884e4e9cfed"><p>文恩式方法预先展示各属性的可能组合，再通过标记排除不可能区域。图形因此可以保持通用，命题差别交给标记表达。画出一个区域，是为相应组合留出位置，并不自动宣称它非空。这个区分使不同前提可以累积在同一张底图上，减少反复重画时引入的额外假设。</p>
 </div>
@@ -75,7 +75,7 @@
 <div class="reading-block" id="p-d32276a2f20"><span class="anchor-alias" id="p-9a522d60739" data-alias-for="p-d32276a2f20" data-alias-scope="paragraph"></span><p>哈珀·诺特布姆（Harper Noteboom）等人的程序反演研究提供了具体例子：图块重写规则<a class="auto-entity-link" href="../../entry/07a1cefc5d5b4f/">行为树</a>同时组织循环、玩家可选的重写和终局检查。把原程序的部分结构与重写方向反过来，可以从已解棋盘探索新的起始关卡。其成立范围取决于作者限定的节点结构与检查方法；原论文将一般性的理论验证列为后续工作。这个例子显示，图既可以表现程序，也可以成为检查转换条件的工作对象，形式保证仍须由明确的语义与证明支持。</p>
 </div>
 <h2 id="h-88a796f287c" data-heading><span class="anchor-alias" id="s-12" data-alias-for="h-88a796f287c"></span><span class="heading-chinese">游戏与交互界面</span></h2>
-<div class="reading-block" id="p-10c0dad3176"><p>逻辑图天然适合把一步操作做成明确的行动：放置、移动、遮蔽、连接或拆分。要让玩法承担推理任务，操作后果须与规则语义一致。玩家应能看见自己排除了哪种可能、保留了哪种不确定性，以及一个结论为什么获得许可。</p>
+<div class="reading-block" id="p-10c0dad3176"><p>逻辑图天然适合把一步操作做成明确的行动：放置、移动、遮蔽、连接或拆分。要让玩法承担推理任务，操作后果须与规则语义一致。玩家应能看见自己排除了哪种可能、保留了哪种<a class="auto-entity-link" href="../../entry/7ee8936ed06be7/">不确定性</a>，以及一个结论为什么获得许可。</p>
 </div>
 <div class="reading-block" id="p-7ae1f7ec096"><p>地图谜题则可以围绕可达性、单向通道、钥匙条件与访问顺序展开。若一道门只有取得钥匙后才通行，单纯的静态邻接图不足以表示完整状态；同一个房间在“持有钥匙”与“没有钥匙”时，可能对应不同的状态节点。把物理地点与游戏状态分开，才能准确判断某条路线是否可执行。</p>
 </div>

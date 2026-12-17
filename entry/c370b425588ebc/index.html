@@ -8,7 +8,7 @@
 <div class="reading-block" id="p-ba261448c15"><p>以下对方法的比较属于对公开论文与项目材料的综合分析。共同第一作者、项目负责人和一般共同作者按各项目分别辨认；没有公开贡献说明的部分不进一步分配个人功劳。当前工作身份也不回填到早期论文的单位栏中。</p>
 </div>
 <h2 id="h-39fa68157d3" data-heading><span class="anchor-alias" id="s-2" data-alias-for="h-39fa68157d3"></span><span class="heading-chinese">二、Voyager：可执行代码构成的开放世界经验</span></h2>
-<div class="reading-block" id="p-a795e0f8deb"><span class="anchor-alias" id="p-06404a4c723" data-alias-for="p-a795e0f8deb" data-alias-scope="paragraph"></span><p>Voyager于2023年公开，2024年发表于机器学习研究汇刊（Transactions on Machine Learning Research），谢雨齐列第二作者。其环境是我的世界，系统结合<a class="auto-entity-link" href="../../entry/d5ceb82f3e94b6/">自动课程</a>、<a class="auto-entity-link" href="../../entry/157ce1b13eda53/">技能库</a>与迭代式提示：先根据状态选择探索目标，再生成可执行程序，通过环境反馈和错误信息修改程序，将成功行为保存为以后可调用的技能。它并非预先为每个任务手写完整解法。</p>
+<div class="reading-block" id="p-a795e0f8deb"><span class="anchor-alias" id="p-06404a4c723" data-alias-for="p-a795e0f8deb" data-alias-scope="paragraph"></span><p>Voyager于2023年公开，2024年发表于机器学习研究汇刊（Transactions on Machine Learning Research），谢雨齐列第二作者。其环境是我的世界，系统结合自动课程、<a class="auto-entity-link" href="../../entry/157ce1b13eda53/">技能库</a>与迭代式提示：先根据状态选择探索目标，再生成可执行程序，通过环境反馈和错误信息修改程序，将成功行为保存为以后可调用的技能。它并非预先为每个任务手写完整解法。</p>
 </div>
 <div class="reading-block" id="p-6da61404c1a"><p>代码在这里承担持续经验的载体。自然语言目标可以变化，而技能库中的程序能被检索、复用和组合。新目标不必每次从最低层动作开始，既有工具制造或资源采集过程可以构成后续探索的条件。课程也影响覆盖范围：如果总选择已知的容易任务，技能总数可能增加缓慢；过难目标则可能耗尽调用预算。</p>
 </div>
@@ -17,7 +17,7 @@
 <h2 id="h-51db1da08ae" data-heading><span class="anchor-alias" id="h-e0bdf5bd3e7" data-alias-for="h-51db1da08ae" data-alias-scope="heading"></span><span class="anchor-alias" id="p-f9f1d134e7e" data-alias-for="h-51db1da08ae" data-alias-scope="section"></span><span class="anchor-alias" id="s-3" data-alias-for="h-51db1da08ae"></span><span class="heading-chinese">三、Metamon：部分可观察的Pokémon决策</span></h2>
 <div class="reading-block" id="p-881237a40cd"><span class="anchor-alias" id="p-dc1ba65ac95" data-alias-for="p-881237a40cd" data-alias-scope="paragraph"></span><p>2025年的Metamon项目与Jake Grigsby、Justin Sasek、Steven Zheng、朱玉可合作，研究竞争性Pokémon单打。谢雨齐与项目中的部分作者标注同等贡献。环境基于Pokémon Showdown，重点在第一至第四世代的竞争规则。<a href="https://metamon.tech/">Metamon原始项目</a>。</p>
 </div>
-<div class="reading-block" id="p-2cde0f36133"><p>它同时具有长程规划、随机结果和隐藏信息。对手尚未出场的队员、招式和配置并不全部可知，某轮最优选择取决于对过去行动的记忆。一个立即造成高伤害的动作，可能牺牲后续克制关系；一轮看似保守的换人，也可能保存关键资源。因此，策略需要处理<a class="auto-entity-link" href="../../entry/7ee8936ed06be7/">不确定性</a>下的长期收益。</p>
+<div class="reading-block" id="p-2cde0f36133"><p>它同时具有长程规划、随机结果和隐藏信息。对手尚未出场的队员、招式和配置并不全部可知，某轮最优选择取决于对过去行动的记忆。一个立即造成高伤害的动作，可能牺牲后续克制关系；一轮看似保守的换人，也可能保存关键资源。因此，策略需要处理不确定性下的长期收益。</p>
 </div>
 <div class="reading-block" id="p-ae969dbba9b"><p>项目特别处理历史回放的视角转换。公开回放保存的是观众视角的比赛记录。用于策略训练时，需要据此重建玩家当时可获得的第一人称观察，使模型的输入与实际决策条件一致。模型采用Transformer序列策略、模仿学习和离线强化学习，并探索合成对局数据。其特点是以历史行为和记忆学习决策，而不依赖手写Pokémon战术规则或运行时显式搜索。</p>
 </div>

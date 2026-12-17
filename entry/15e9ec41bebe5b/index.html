@@ -43,7 +43,7 @@
 <h2 id="h-66419d979c1" data-heading><span class="anchor-alias" id="p-dfc2c2652de" data-alias-for="h-66419d979c1" data-alias-scope="section"></span><span class="anchor-alias" id="s-7" data-alias-for="h-66419d979c1"></span><span class="heading-chinese">七、FourCastNet：天气预测与集合推演</span></h2>
 <div class="reading-block" id="p-258a816c014"><span class="anchor-alias" id="p-56bff87e48c" data-alias-for="p-258a816c014" data-alias-scope="paragraph"></span><p>FourCastNet于2022年公开，Pathak等人与阿尼玛·阿南德库马尔合作，把自适应傅里叶神经算子用于高分辨率全球天气预测。论文讨论短中期预报以及快速生成集合成员的可能性。这里的效率价值不只是一条预测更快，还在于可用更多次推演考察结果分布。<a href="https://arxiv.org/abs/2202.11214">FourCastNet原始论文</a>。</p>
 </div>
-<div class="reading-block" id="p-ec1481a8ce3"><p>天气预测需要区分多个目标：典型状态的平均误差、极端事件的敏感性、长期滚动的稳定性以及<a class="auto-entity-link" href="../../entry/7ee8936ed06be7/">不确定性</a>的校准。一个模型在综合平均指标上进步，并不保证某个地区或罕见天气同样受益。集合预测可以帮助描述不确定性，但集合的差异是否覆盖真实误差，还需要验证。</p>
+<div class="reading-block" id="p-ec1481a8ce3"><p>天气预测需要区分多个目标：典型状态的平均误差、极端事件的敏感性、长期滚动的稳定性以及不确定性的校准。一个模型在综合平均指标上进步，并不保证某个地区或罕见天气同样受益。集合预测可以帮助描述不确定性，但集合的差异是否覆盖真实误差，还需要验证。</p>
 </div>
 <div class="reading-block" id="p-56edb6d17eb"><p>FourCastNet把历史天气数据中的空间与时间关系，转化为可以反复求值的预测映射。数据同化、观测覆盖、物理守恒与滚动稳定性，共同构成这类系统的运行条件。在数值天气预报的发展中，学习方法为高成本模拟增加了一条快速近似路径，也使大规模集合推演具有新的计算条件。</p>
 </div>
@@ -55,7 +55,7 @@
 <div class="reading-block" id="p-5f0a7a091b6"><span class="anchor-alias" id="p-1bc8333080b" data-alias-for="p-5f0a7a091b6" data-alias-scope="paragraph"></span><p>由此可以建立一个评价次序：先说明设计空间与约束，再评估代理模型误差，随后用高保真求解或实验检验候选，最后报告实际收益。科学发现的评价同时涉及候选的新颖性、结果的可复现性与真实功能；生成、模拟和实验分别为这些方面提供证据。这也是理解她从数学结构走向AI科学的核心问题。</p>
 </div>
 <h2 id="h-d7bc5b39e88" data-heading><span class="anchor-alias" id="s-9" data-alias-for="h-d7bc5b39e88"></span><span class="heading-chinese">九、开放世界与具身智能：另一种结构化经验</span></h2>
-<div class="reading-block" id="p-05e191cc013"><span class="anchor-alias" id="p-49211b4594f" data-alias-for="p-05e191cc013" data-alias-scope="paragraph"></span><p>阿尼玛·阿南德库马尔也参与MineDojo、VIMA、Voyager等合作。MineDojo把我的世界（Minecraft）交互环境与互联网知识材料连接；VIMA研究以多模态提示指定机器人操作；Voyager用<a class="auto-entity-link" href="../../entry/d5ceb82f3e94b6/">自动课程</a>、程序<a class="auto-entity-link" href="../../entry/157ce1b13eda53/">技能库</a>与反馈循环积累开放世界行为。它们分别处理数据环境、任务条件与经验复用。<a href="https://minedojo.org/">MineDojo</a>、<a href="https://vimalabs.github.io/">VIMA</a>、<a href="https://voyager.minedojo.org/">Voyager</a>。</p>
+<div class="reading-block" id="p-05e191cc013"><span class="anchor-alias" id="p-49211b4594f" data-alias-for="p-05e191cc013" data-alias-scope="paragraph"></span><p>阿尼玛·阿南德库马尔也参与MineDojo、VIMA、Voyager等合作。MineDojo把我的世界（Minecraft）交互环境与互联网知识材料连接；VIMA研究以多模态提示指定机器人操作；Voyager用自动课程、程序<a class="auto-entity-link" href="../../entry/157ce1b13eda53/">技能库</a>与反馈循环积累开放世界行为。它们分别处理数据环境、任务条件与经验复用。<a href="https://minedojo.org/">MineDojo</a>、<a href="https://vimalabs.github.io/">VIMA</a>、<a href="https://voyager.minedojo.org/">Voyager</a>。</p>
 </div>
 <div class="reading-block" id="p-3ceb9113742"><span class="anchor-alias" id="p-b8cc465ab6c" data-alias-for="p-3ceb9113742" data-alias-scope="paragraph"></span><p>在Voyager研究中，她与<a class="auto-entity-link" href="../../entry/edac44f6188c5d/">范麟熙</a>（Linxi Fan）共同指导。系统通过保存和检索程序技能，把基础语言模型的知识接入可执行游戏行为；神经算子则通过训练参数学习函数空间中的映射。二者较深的共同点，是把环境结构变成可以保存、组合或约束计算的表示。</p>
 </div>

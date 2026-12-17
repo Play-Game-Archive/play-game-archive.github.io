@@ -31,9 +31,9 @@
 <div class="reading-block" id="p-fbc4c9ce559"><span class="anchor-alias" id="p-29d8f6e98fb" data-alias-for="p-fbc4c9ce559" data-alias-scope="paragraph"></span><p>训练资料与任务信息影响对智能体能力的解释。利用已有解答、组合现成程序和通过探索发现新规律，依赖不同的知识来源。训练材料、任务划分与可见信息，因而决定一次成功体现的是怎样的先验利用和探索过程。</p>
 </div>
 <h2 id="h-596dfe6d917" data-heading><span class="anchor-alias" id="h-e57b91acc45" data-alias-for="h-596dfe6d917" data-alias-scope="heading"></span><span class="anchor-alias" id="s-5" data-alias-for="h-596dfe6d917"></span><span class="heading-chinese">五、Voyager的问题设定</span></h2>
-<div class="reading-block" id="p-bd4340adf2d"><span class="anchor-alias" id="p-b82c1b78e0c" data-alias-for="p-bd4340adf2d" data-alias-scope="paragraph"></span><p>Voyager于2023年公开，2024年发表于《机器学习研究汇刊（<em class="em-title">Transactions on Machine Learning Research</em>）》。Guanzhi Wang为首位作者，论文研究代理怎样在《我的世界》中持续提出目标、尝试行动并积累技能。系统通过黑箱接口调用语言模型，以外部程序和记忆组织学习过程。<a href="https://voyager.minedojo.org/">项目页面</a></p>
+<div class="reading-block" id="p-bd4340adf2d"><span class="anchor-alias" id="p-b82c1b78e0c" data-alias-for="p-bd4340adf2d" data-alias-scope="paragraph"></span><p>Voyager于2023年公开，2024年发表于<a class="auto-entity-link" href="../../entry/38bf1eb0549ada/">《机器学习研究汇刊（<em class="em-title">Transactions on Machine Learning Research</em>）》</a>。Guanzhi Wang为首位作者，论文研究代理怎样在《我的世界》中持续提出目标、尝试行动并积累技能。系统通过黑箱接口调用语言模型，以外部程序和记忆组织学习过程。<a href="https://voyager.minedojo.org/">项目页面</a></p>
 </div>
-<div class="reading-block" id="p-caef0d66580"><p>系统由<a class="auto-entity-link" href="../../entry/d5ceb82f3e94b6/">自动课程</a>、<a class="auto-entity-link" href="../../entry/157ce1b13eda53/">技能库</a>与迭代提示三个核心部分组成。自动课程提出适合当前状态的新任务，程序生成把任务变成行动，执行结果用于修正程序，成功经验再进入技能库。这种闭环使代理的后续行为能够利用前面已经积累的成果。</p>
+<div class="reading-block" id="p-caef0d66580"><p>系统由自动课程、<a class="auto-entity-link" href="../../entry/157ce1b13eda53/">技能库</a>与迭代提示三个核心部分组成。自动课程提出适合当前状态的新任务，程序生成把任务变成行动，执行结果用于修正程序，成功经验再进入技能库。这种闭环使代理的后续行为能够利用前面已经积累的成果。</p>
 </div>
 <div class="reading-block" id="p-be7ec780d5e"><span class="anchor-alias" id="p-170526afb6f" data-alias-for="p-be7ec780d5e" data-alias-scope="paragraph"></span><p>这里的持续学习主要发生在上下文和外部程序记忆中。基础语言模型不因每次游玩自动改变权重；系统通过更新可检索的技能和任务记录改变后续能力。因此，理解Voyager时必须把模型学习与系统学习区分开，否则会误读其实现方式。</p>
 </div>
@@ -89,7 +89,7 @@
 <h2 id="h-0be07319546" data-heading><span class="anchor-alias" id="h-1a23f4955f8" data-alias-for="h-0be07319546" data-alias-scope="heading"></span><span class="anchor-alias" id="s-13" data-alias-for="h-0be07319546"></span><span class="heading-chinese">十三、Strategist与多主体游戏</span></h2>
 <div class="reading-block" id="p-94c6deb5a82"><span class="anchor-alias" id="p-52cf7870e27" data-alias-for="p-94c6deb5a82" data-alias-scope="paragraph"></span><p>2025年ICLR论文Strategist将语言模型与双层树搜索结合，在Game of Pure Strategy和《抵抗组织：阿瓦隆》等多轮竞争环境中研究策略改进。Wang为共同作者，论文通过高层策略抽象与较细粒度执行之间的配合处理决策。<a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/439dbffb7a044ee4b636babff57d4994-Abstract-Conference.html">正式论文记录</a></p>
 </div>
-<div class="reading-block" id="p-904d58e4cf7"><p>这些任务与资源采集不同：其他参与者也会行动，部分信息被隐藏，发言还可能影响对手的判断。一个在固定物理规则中有效的计划，进入多主体环境后可能因别人改变策略而失效。代理需要对<a class="auto-entity-link" href="../../entry/7ee8936ed06be7/">不确定性</a>和他人行为作出反应。</p>
+<div class="reading-block" id="p-904d58e4cf7"><p>这些任务与资源采集不同：其他参与者也会行动，部分信息被隐藏，发言还可能影响对手的判断。一个在固定物理规则中有效的计划，进入多主体环境后可能因别人改变策略而失效。代理需要对不确定性和他人行为作出反应。</p>
 </div>
 <div class="reading-block" id="p-8c2d5030b6b"><p>社会推理测试也应谨慎设计。胜率可以衡量竞技表现，却不足以说明代理具有人的心智理解或适合真实社交。对手配置、角色分配、语言提示和可见历史都会影响结果。游戏规则为研究提供了可控制的实验边界。</p>
 </div>

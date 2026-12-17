@@ -54,7 +54,7 @@
 <h2 id="h-01624bd7f84" data-heading><span class="anchor-alias" id="s-8" data-alias-for="h-01624bd7f84"></span><span class="heading-chinese">八、τ-bench：把多次一致成功纳入评价</span></h2>
 <div class="reading-block" id="p-21aa9a16f40"><span class="anchor-alias" id="p-18af1736d81" data-alias-for="p-21aa9a16f40" data-alias-scope="paragraph"></span><p>τ-bench于2024年公开，研究工具、智能体与用户的动态交互。它提供领域API、业务规则以及由语言模型模拟的用户，以对话结束后的数据库状态与目标状态进行比较。这样可以检验系统是否真正完成操作，而不仅是输出了一段听起来正确的客服回复。<a href="https://arxiv.org/abs/2406.12045">τ-bench原始论文</a>。</p>
 </div>
-<div class="reading-block" id="p-872c1028227"><span class="anchor-alias" id="p-705e2eff919" data-alias-for="p-872c1028227" data-alias-scope="paragraph"></span><p>论文特别引入pass^k，观察同一任务多次运行能否持续成功。它与“多试几次，至少成功一次”的指标强调不同问题。实际服务关心重复执行是否稳定，偶尔极佳而经常失败的系统仍难以使用。用户表达变化、模型<a class="auto-entity-link" href="../../entry/4e501af3f87c32/">随机性</a>和规则遵循都可能造成不一致。</p>
+<div class="reading-block" id="p-872c1028227"><span class="anchor-alias" id="p-705e2eff919" data-alias-for="p-872c1028227" data-alias-scope="paragraph"></span><p>论文特别引入pass^k，观察同一任务多次运行能否持续成功。它与“多试几次，至少成功一次”的指标强调不同问题。实际服务关心重复执行是否稳定，偶尔极佳而经常失败的系统仍难以使用。用户表达变化、模型随机性和规则遵循都可能造成不一致。</p>
 </div>
 <div class="reading-block" id="p-b7924778cda"><p>模拟用户为规模化实验提供便利，同时也是模型化假设。若模拟用户总按预设方式合作，就可能低估真实沟通中的误解；若最终状态判定不够细，也可能忽略中间不当动作。因此，多轮任务至少需要最终结果、规则遵循和过程记录三个角度。它们可以共同描述可靠性，单独一个总分难以替代全部信息。</p>
 </div>

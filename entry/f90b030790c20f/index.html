@@ -93,7 +93,7 @@ $$
 </div>
 <div class="reading-block" id="p-86d79279663"><span class="anchor-alias" id="p-ffbeb8d59ef" data-alias-for="p-86d79279663" data-alias-scope="paragraph"></span><p>全局路线与局部势场可以合作：路线提供绕过墙体的中间目标，势场处理目标附近和短期障碍的连续修正。中间目标切换应避免突然产生反向力；距离过远又可能把局部主体重新吸向墙面。两层接口需要规定走廊、目标更新与失败反馈。</p>
 </div>
-<div class="reading-block" id="p-548a9766307"><p>对于战术避险，危险势应来自角色有权知道的信息。玩家的隐蔽位置若直接生成排斥区，会让敌人以看似合理的运动泄露全知能力。<a class="auto-entity-link" href="../../entry/9ed4e96a64861e/">感知层</a>先确定已知危险，运动层再计算引导，可以把知识、公平和运动效果分开调试。</p>
+<div class="reading-block" id="p-548a9766307"><p>对于战术避险，危险势应来自角色有权知道的信息。玩家的隐蔽位置若直接生成排斥区，会让敌人以看似合理的运动泄露全知能力。感知层先确定已知危险，运动层再计算引导，可以把知识、公平和运动效果分开调试。</p>
 </div>
 <h2 id="h-c4d36235c93" data-heading><span class="anchor-alias" id="s-9" data-alias-for="h-c4d36235c93"></span><span class="heading-chinese">参数尺度与数值实现</span></h2>
 <div class="reading-block" id="p-1b7c4da8598"><p>尺度改变会影响函数强度。把同一场景从米改成厘米，距离数位放大一百倍，平方项和倒数项的变化不同，原系数不再产生同样运动。记录单位并按新的尺度重定参数，比只复制某段代码中的常数更可靠。不同项目间看似相同的强度值，可能没有可比意义。</p>

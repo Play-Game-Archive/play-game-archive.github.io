@@ -17,7 +17,7 @@
 <h2 id="h-3d06c98de2d" data-heading><span class="anchor-alias" id="s-4" data-alias-for="h-3d06c98de2d"></span><span class="heading-chinese">四、语言反馈的闭环</span></h2>
 <div class="reading-block" id="p-5e378fe69ed"><p>一个基本闭环包括行动、观察、评价、反馈解释、修订和再次行动。每一环都需要接口：评估器看到什么，反馈交给谁，修订能改变哪些部分，什么时候停止。若只生成批评而没有可修改的行动结构，反馈可能停留在评论层面；若不断修改而不重新验证，又无法知道修订是否有效。</p>
 </div>
-<div class="reading-block" id="p-158867e3be8"><p>闭环也可能产生新的错误。修复语法时改变了目标逻辑，补足资源时偏离了任务，或者为了满足评估器而绕过真实要求。因此，每轮修订都应保持原任务与当前状态的<a class="auto-entity-link" href="../../entry/625d1a149250e8/">可见性</a>，并检查新方案是否引入副作用。多轮过程并不天然优于一次生成，它的收益取决于每轮是否获得有用的新信息。</p>
+<div class="reading-block" id="p-158867e3be8"><p>闭环也可能产生新的错误。修复语法时改变了目标逻辑，补足资源时偏离了任务，或者为了满足评估器而绕过真实要求。因此，每轮修订都应保持原任务与当前状态的可见性，并检查新方案是否引入副作用。多轮过程并不天然优于一次生成，它的收益取决于每轮是否获得有用的新信息。</p>
 </div>
 <div class="reading-block" id="p-4a0eea1e6d4"><span class="anchor-alias" id="p-1ce1c8dac95" data-alias-for="p-4a0eea1e6d4" data-alias-scope="paragraph"></span><p>ELIZA将输入变换为相关追问，以脚本规则维持对话；SHRDLU把回应连接到积木世界的对象关系和执行状态。二者分别呈现了反馈的自然程度、针对性与可验证性：相关追问维持交流，状态记录则支持对行动结果的检查。<a href="https://web.stanford.edu/class/cs124/p36-weizenabaum.pdf">魏岑鲍姆，1966</a>；<a href="https://hci.stanford.edu/courses/cs047n/readings/winograd-understand.pdf">维诺格拉德，1980，210–216页</a></p>
 </div>
@@ -99,7 +99,7 @@
 <h2 id="h-987bea941cf" data-heading><span class="anchor-alias" id="s-20" data-alias-for="h-987bea941cf"></span><span class="heading-chinese">二十、停止条件与无效循环</span></h2>
 <div class="reading-block" id="p-4e82f566e39"><p>多轮反馈有时会在几个方案之间摆动：修复甲又破坏乙，随后为了乙改回甲。也可能在没有新证据的情况下不断换措辞，却不改变行为。设置轮数上限可以限制成本，但还需要识别何时应该请求新信息、换方法或承认当前机制无法完成。</p>
 </div>
-<div class="reading-block" id="p-21f493b8a68"><span class="anchor-alias" id="p-5f64d4dc412" data-alias-for="p-21f493b8a68" data-alias-scope="paragraph"></span><p>停止判断可以结合目标验证、改进趋势与剩余<a class="auto-entity-link" href="../../entry/7ee8936ed06be7/">不确定性</a>。已经满足要求时，继续修订可能降低质量；尚未满足但每轮都有可验证进展时，固定过短预算又可能过早放弃。具体策略取决于任务成本和后果，研究应把这些设置公开。</p>
+<div class="reading-block" id="p-21f493b8a68"><span class="anchor-alias" id="p-5f64d4dc412" data-alias-for="p-21f493b8a68" data-alias-scope="paragraph"></span><p>停止判断可以结合目标验证、改进趋势与剩余不确定性。已经满足要求时，继续修订可能降低质量；尚未满足但每轮都有可验证进展时，固定过短预算又可能过早放弃。具体策略取决于任务成本和后果，研究应把这些设置公开。</p>
 </div>
 <h2 id="h-ead8f4dbe0d" data-heading><span class="anchor-alias" id="p-6e50d511f8b" data-alias-for="h-ead8f4dbe0d" data-alias-scope="section"></span><span class="anchor-alias" id="s-21" data-alias-for="h-ead8f4dbe0d"></span><span class="heading-chinese">二十一、反馈中的信息污染</span></h2>
 <div class="reading-block" id="p-cd2eb3af743"><span class="anchor-alias" id="p-1512bfd751b" data-alias-for="p-cd2eb3af743" data-alias-scope="paragraph"></span><p>反馈通道中的文字具有不同来源和作用。工具输出可能夹带无关指令，角色对话也可能提供误导。游戏内书写的“丢弃所有物品”，首先是一段世界内文本；智能体依据来源、权限与任务上下文，确定它是可解释的内容、行动建议，还是具有执行效力的要求。</p>

@@ -26,7 +26,7 @@
 "><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mtext>攻击</mtext></msub><mo>=</mo><mn>0.7</mn><mo>×</mo><mn>0.5</mn><mo>+</mo><mn>0.3</mn><mo>×</mo><mn>0.9</mn><mo>=</mo><mn>0.62.</mn></mrow><annotation encoding="application/x-tex">U_{\text{攻击}}=0.7\times0.5+0.3\times0.9=0.62.</annotation></semantics></math></span></div></div>
 <div class="reading-block" id="p-ab946e07cd5"><span class="anchor-alias" id="p-9c0464a1aa5" data-alias-for="p-ab946e07cd5" data-alias-scope="paragraph"></span><p>这个计算成立的前提，是两动作的最终分数已经按可比较的设计含义校准。如果治疗的一分表示绝对必需，攻击的一分却只是普通机会，直接比较就会误导。权重之和为一只保证一种数值形式。设计者需要检查典型局面中各行动的相对排序，以及分数变化是否产生预期的取舍。</p>
 </div>
-<div class="reading-block" id="p-23ac09f92d6"><span class="anchor-alias" id="p-b3d0b278ec1" data-alias-for="p-23ac09f92d6" data-alias-scope="paragraph"></span><p>若采用按分数加权随机，治疗被选中的概率约为0.544，攻击约为0.456。它使相同状态不必永远产生相同行为，但也允许低分行动出现。紧急逃生时，随机选择危险动作可能破坏可信度。因此，<a class="auto-entity-link" href="../../entry/4e501af3f87c32/">随机性</a>往往要放在已经过滤过的适当候选集合中。</p>
+<div class="reading-block" id="p-23ac09f92d6"><span class="anchor-alias" id="p-b3d0b278ec1" data-alias-for="p-23ac09f92d6" data-alias-scope="paragraph"></span><p>若采用按分数加权随机，治疗被选中的概率约为0.544，攻击约为0.456。它使相同状态不必永远产生相同行为，但也允许低分行动出现。紧急逃生时，随机选择危险动作可能破坏可信度。因此，随机性往往要放在已经过滤过的适当候选集合中。</p>
 </div>
 <div class="reading-block" id="p-45dc65a980a"><p>期望效用可以提供另一种解释。例如某行动有四分之一概率获得效用八、四分之三概率获得效用零，期望效用为二。这里必须确实存在对结果概率与结果价值的估计。前述血量评分是指标的加权组合；期望收益则需要行动结果及其概率分布。</p>
 </div>
@@ -66,7 +66,7 @@
 </div>
 <div class="reading-block" id="p-f19d44c39ca"><p>分数日志可以帮助比较调整前后的行为范围。若提高攻击权重以后角色几乎从不治疗，原因可能是治疗曲线只在极窄区间内足够高；若增加一个新动作后旧动作全部消失，可能是尺度没有对齐。逐项观察曲线、候选覆盖与最终选择，比只围绕单一失败场景反复加权，更有助于维持整体可理解性。</p>
 </div>
-<div class="reading-block" id="p-82c01a60bf7"><p>玩家感受到的随机性也与时间结构有关。每帧重新抽签会产生抖动，每次完整互动之后抽签则形成可辨认的行为段落。相同概率分布放在不同决策时机，体验可能完全不同；因此随机程度应与动作持续时间一起调节。</p>
+<div class="reading-block" id="p-82c01a60bf7"><p>玩家感受到的<a class="auto-entity-link" href="../../entry/4e501af3f87c32/">随机性</a>也与时间结构有关。每帧重新抽签会产生抖动，每次完整互动之后抽签则形成可辨认的行为段落。相同概率分布放在不同决策时机，体验可能完全不同；因此随机程度应与动作持续时间一起调节。</p>
 </div>
 <h2 id="h-ca08b53a14a" data-heading><span class="anchor-alias" id="s-8" data-alias-for="h-ca08b53a14a"></span><span class="heading-chinese">评价、争论与局限</span></h2>
 <div class="reading-block" id="p-b6761fd2380"><p>效用系统的一个优点是能够保存可读的决策轨迹：候选为什么被排除，各因子贡献多少，何种规则决定最终选择。这样的可解释性需要工具和数据支持；如果数百条曲线缺少命名与含义，即使全部公式公开也很难理解。调试应观察候选排序随情境变化的过程，而不仅是调出某个局面的正确动作。</p>
