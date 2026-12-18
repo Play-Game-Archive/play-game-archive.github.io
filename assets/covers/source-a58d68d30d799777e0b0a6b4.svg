@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#F6F3EC"/>
+  <rect x="48" y="48" width="1104" height="804" fill="none" stroke="#1E1E1C" stroke-width="3"/>
+  <rect x="64" y="64" width="1072" height="772" fill="none" stroke="#C84B28" stroke-width="1.5"/>
+  <line x1="120" y1="210" x2="1080" y2="210" stroke="#C84B28" stroke-width="2.5"/>
+  <circle cx="140" cy="145" r="14" fill="#C84B28"/>
+  <circle cx="184" cy="145" r="14" fill="none" stroke="#1E1E1C" stroke-width="2.5"/>
+  <line x1="154" y1="145" x2="170" y2="145" stroke="#1E1E1C" stroke-width="2.5"/>
+  <text x="220" y="154" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="4" fill="#5A554C">PLAY / GAME ARCHIVE · PERSONA ARCHIVE</text>
+  <text x="120" y="385" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', serif" font-size="76" font-weight="700" fill="#181816">维克托·佩克利斯</text>
+  <text x="120" y="475" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-style="italic" fill="#C84B28">Viktor Pekelis</text>
+  <text x="120" y="548" font-family="Georgia, 'Times New Roman', serif" font-size="32" fill="#3D3A35">Виктор Давыдович Пекелис (1921–1994)</text>
+  <line x1="120" y1="620" x2="540" y2="620" stroke="#1E1E1C" stroke-width="1.5"/>
+  <text x="120" y="680" font-family="'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="26" fill="#4A463F">苏联控制论科学作家 · 计算机文化传播与百科编纂先驱</text>
+  <text x="120" y="730" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#6E685F">Soviet Cybernetics Science Writer &amp; Historian of Computing Culture</text>
+</svg>

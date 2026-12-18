@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="label">
+<title id="label">Hannes Bajohr · 汉内斯·巴约尔</title>
+<rect width="1200" height="900" rx="68" fill="#e5edf3"/>
+<g transform="translate(600 0)" fill="#21425c" text-anchor="middle">
+<path d="M-452 300h226m452 0h226" stroke="#21425c" opacity=".42" stroke-width="3"/>
+<circle cy="300" r="158" fill="#21425c"/>
+<text y="351" fill="#e5edf3" font-size="136" font-family="Georgia,Times New Roman,Songti SC,serif">HB</text>
+<text y="595" font-size="82" font-family="Georgia,Times New Roman,Songti SC,serif">Hannes Bajohr</text>
+<text y="700" font-size="74" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">汉内斯·巴约尔</text></g></svg>

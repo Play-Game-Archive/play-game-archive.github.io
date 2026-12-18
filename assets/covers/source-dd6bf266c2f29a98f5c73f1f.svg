@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" data-id="1bc7e22ceec38f">
+  <rect width="1200" height="900" fill="#F2F4F7"/>
+  <rect x="48" y="48" width="1104" height="804" rx="16" fill="none" stroke="#1F2937" stroke-opacity="0.18" stroke-width="2"/>
+  <g font-family="Georgia, 'PingFang SC', 'Songti SC', serif" text-anchor="middle">
+    <text x="600" y="112" font-size="34" font-weight="700" fill="#111827">博弈语义学与博弈逻辑学：从交互规则到逻辑意义</text>
+    <text x="600" y="148" font-size="20" fill="#4B5563">Game Semantics &amp; Girard’s Ludics: Interaction, Copycat Strategy &amp; Orthogonality (D ⊥ E)</text>
+  </g>
+  <rect x="100" y="230" width="300" height="420" rx="14" fill="#1E3A5F"/>
+  <text x="250" y="290" font-family="Georgia, 'PingFang SC', serif" font-size="25" font-weight="600" fill="#F8FAFC" text-anchor="middle">立论者／设计 D</text>
+  <text x="250" y="326" font-family="Georgia, 'PingFang SC', serif" font-size="18" fill="#CBD5E1" text-anchor="middle">Proponent / Positive Action (+, ξ, I)</text>
+  <rect x="140" y="370" width="220" height="72" rx="8" fill="#2B547E"/>
+  <text x="250" y="413" font-family="Georgia, 'PingFang SC', serif" font-size="19" fill="#FFFFFF" text-anchor="middle">位点寻址 ξ.j.0.k</text>
+  <rect x="140" y="475" width="220" height="72" rx="8" fill="#2B547E"/>
+  <text x="250" y="518" font-family="Georgia, 'PingFang SC', serif" font-size="19" fill="#FFFFFF" text-anchor="middle">证明归一化／切消</text>
+  <rect x="450" y="260" width="300" height="360" rx="14" fill="#FEF3C7" stroke="#92400E" stroke-width="2.5"/>
+  <text x="600" y="320" font-family="Georgia, 'PingFang SC', serif" font-size="25" font-weight="700" fill="#92400E" text-anchor="middle">模仿猫与交互位点</text>
+  <text x="600" y="356" font-family="Georgia, 'PingFang SC', serif" font-size="18" fill="#78350F" text-anchor="middle">Copycat C : A ⊸ A ≡ A⊥ ⅋ A</text>
+  <text x="600" y="425" font-family="Georgia, 'PingFang SC', serif" font-size="19" fill="#1F2937" text-anchor="middle">先于真值指称的语用交互</text>
+  <text x="600" y="465" font-family="Georgia, 'PingFang SC', serif" font-size="19" fill="#1F2937" text-anchor="middle">正交检验：⟨D | E⟩ → †（收敛）</text>
+  <text x="600" y="505" font-family="Georgia, 'PingFang SC', serif" font-size="19" fill="#1F2937" text-anchor="middle">从“逻辑的规则”到“规则的逻辑”</text>
+  <rect x="800" y="230" width="300" height="420" rx="14" fill="#7F1D1D"/>
+  <text x="950" y="290" font-family="Georgia, 'PingFang SC', serif" font-size="25" font-weight="600" fill="#FEF2F2" text-anchor="middle">反驳者／反设计 E</text>
+  <text x="950" y="326" font-family="Georgia, 'PingFang SC', serif" font-size="18" fill="#FECACA" text-anchor="middle">Opponent / Negative Polarity (-, ξ, N)</text>
+  <rect x="840" y="370" width="220" height="72" rx="8" fill="#991B1B"/>
+  <text x="950" y="413" font-family="Georgia, 'PingFang SC', serif" font-size="19" fill="#FFFFFF" text-anchor="middle">反测试与环境质询 A⊥</text>
+  <rect x="840" y="475" width="220" height="72" rx="8" fill="#991B1B"/>
+  <text x="950" y="518" font-family="Georgia, 'PingFang SC', serif" font-size="19" fill="#FFFFFF" text-anchor="middle">守护灵终止符 † (Daimon)</text>
+  <g stroke="#374151" stroke-width="3">
+    <line x1="400" y1="390" x2="450" y2="390"/>
+    <line x1="750" y1="390" x2="800" y2="390"/>
+    <line x1="800" y1="490" x2="750" y2="490"/>
+    <line x1="450" y1="490" x2="400" y2="490"/>
+  </g>
+  <text x="600" y="812" font-family="Georgia, 'PingFang SC', serif" font-size="17" fill="#4B5563" text-anchor="middle">Play/Game Archive 概念拓扑图 · 洛伦岑—辛提卡—艾布拉姆斯基—吉拉尔博弈语义谱系</text>
+</svg>

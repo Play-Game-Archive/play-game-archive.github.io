@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" data-id="cb7bd1668fbb4f">
+  <rect width="1200" height="900" fill="#F4F2EC"/>
+  <rect x="48" y="48" width="1104" height="804" rx="16" fill="none" stroke="#1E2B37" stroke-opacity="0.18" stroke-width="2"/>
+  <g font-family="Georgia, 'PingFang SC', 'Songti SC', serif" text-anchor="middle">
+    <text x="600" y="112" font-size="34" font-weight="700" fill="#1E2B37">先验功能主义：康德—塞拉斯—人工智能多层实现架构</text>
+    <text x="600" y="148" font-size="20" fill="#5A6570">Transcendental Functionalism: Realizers, Normative Practices &amp; Discursive Geist</text>
+  </g>
+  <rect x="140" y="195" width="920" height="140" rx="12" fill="#1E2B37"/>
+  <text x="600" y="250" font-family="Georgia, 'PingFang SC', serif" font-size="26" font-weight="600" fill="#F4F2EC" text-anchor="middle">推论理性与精神之在（Discursive Reason &amp; Dasein of Geist）</text>
+  <text x="600" y="294" font-family="Georgia, 'PingFang SC', serif" font-size="19" fill="#CBD5E1" text-anchor="middle">社会推论理由空间 · 自我设定的规范性重塑 · 反思性概念工程</text>
+  <rect x="140" y="395" width="920" height="150" rx="12" fill="#E6E1D5" stroke="#8C3B2B" stroke-width="2.5"/>
+  <text x="600" y="452" font-family="Georgia, 'PingFang SC', serif" font-size="26" font-weight="600" fill="#8C3B2B" text-anchor="middle">先验统觉与三重综合（Apperception, Categories &amp; Schemata）</text>
+  <text x="600" y="498" font-family="Georgia, 'PingFang SC', serif" font-size="19" fill="#2D3748" text-anchor="middle">时空直观形式 · 生产性想象力构型 · 语言与交互计算中介（AS–AI–TP）</text>
+  <rect x="140" y="605" width="920" height="145" rx="12" fill="#DCE3E8" stroke="#2B547E" stroke-width="2.5"/>
+  <text x="600" y="662" font-family="Georgia, 'PingFang SC', serif" font-size="26" font-weight="600" fill="#1E3A5F" text-anchor="middle">因果—结构实现者层级（Causal-Structural Realizers S_n ⊸ C_n）</text>
+  <text x="600" y="706" font-family="Georgia, 'PingFang SC', serif" font-size="19" fill="#334155" text-anchor="middle">多重可实现基质（生物神经／硅基自动机）· 感觉—效应回路 · 模式受治行为</text>
+  <g stroke="#8C3B2B" stroke-width="3" fill="none">
+    <line x1="420" y1="605" x2="420" y2="548"/>
+    <polygon points="420,545 412,558 428,558" fill="#8C3B2B" stroke="none"/>
+    <line x1="420" y1="395" x2="420" y2="338"/>
+    <polygon points="420,335 412,348 428,348" fill="#8C3B2B" stroke="none"/>
+    <line x1="780" y1="335" x2="780" y2="392"/>
+    <polygon points="780,395 772,382 788,382" fill="#1E2B37" stroke="none"/>
+    <line x1="780" y1="545" x2="780" y2="602"/>
+    <polygon points="780,605 772,592 788,592" fill="#1E2B37" stroke="none"/>
+  </g>
+  <text x="300" y="582" font-family="Georgia, 'PingFang SC', serif" font-size="17" fill="#8C3B2B" text-anchor="middle">自下而上功能涌现</text>
+  <text x="895" y="372" font-family="Georgia, 'PingFang SC', serif" font-size="17" fill="#1E2B37" text-anchor="middle">自上而下规范重构</text>
+  <text x="600" y="812" font-family="Georgia, 'PingFang SC', serif" font-size="17" fill="#5A6570" text-anchor="middle">Play/Game Archive 概念拓扑图 ·《智能与精神》（Reza Negarestani, 2018）</text>
+</svg>

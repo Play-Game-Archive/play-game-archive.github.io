@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#151924"/>
+      <stop offset="100%" stop-color="#271E30"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect x="64" y="64" width="1072" height="772" fill="none" stroke="#D99B52" stroke-width="2.5" stroke-opacity="0.60"/>
+  <rect x="84" y="84" width="1032" height="732" fill="none" stroke="#D99B52" stroke-width="1" stroke-opacity="0.32"/>
+  <circle cx="600" cy="180" r="26" fill="none" stroke="#D99B52" stroke-width="1.5" stroke-opacity="0.55"/>
+  <circle cx="600" cy="180" r="8" fill="#D99B52" fill-opacity="0.65"/>
+  <line x1="160" y1="320" x2="1040" y2="320" stroke="#D99B52" stroke-width="1.5" stroke-opacity="0.45"/>
+  <line x1="160" y1="620" x2="1040" y2="620" stroke="#D99B52" stroke-width="1.5" stroke-opacity="0.45"/>
+  <text x="600" y="268" text-anchor="middle" fill="#D99B52" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="6">PLAY / GAME ARCHIVE · SCHOLAR ARCHIVE CARD</text>
+  <text x="600" y="438" text-anchor="middle" fill="#F6F3EC" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="bold" letter-spacing="2">Cathy O'Neil</text>
+  <text x="600" y="528" text-anchor="middle" fill="#E3DDD0" font-family="'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif" font-size="42" letter-spacing="4">凯西·奥尼尔</text>
+  <text x="600" y="692" text-anchor="middle" fill="#D99B52" font-family="Georgia, 'PingFang SC', serif" font-size="24" letter-spacing="3">1972– · MATHEMATICIAN · DATA SCIENTIST · ALGORITHMIC AUDITOR</text>
+</svg>

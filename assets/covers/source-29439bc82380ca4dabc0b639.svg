@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bgJS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bgJS)"/>
+  <rect x="64" y="64" width="1072" height="772" fill="none" stroke="#b89758" stroke-width="2.5" opacity="0.78"/>
+  <rect x="84" y="84" width="1032" height="732" fill="none" stroke="#94a3b8" stroke-width="1" opacity="0.38"/>
+  <line x1="220" y1="260" x2="980" y2="260" stroke="#b89758" stroke-width="1.5" opacity="0.6"/>
+  <text x="600" y="215" text-anchor="middle" fill="#b89758" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="6">PLAY / GAME ARCHIVE · SCHOLAR DOSSIER</text>
+  <text x="600" y="395" text-anchor="middle" fill="#f8fafc" font-family="'Noto Serif CJK SC', 'Songti SC', serif" font-size="68" font-weight="bold" letter-spacing="4">杰弗里·斯康斯</text>
+  <text x="600" y="485" text-anchor="middle" fill="#e2e8f0" font-family="Georgia, 'Times New Roman', serif" font-size="48" letter-spacing="3">Jeffrey Sconce</text>
+  <line x1="320" y1="545" x2="880" y2="545" stroke="#b89758" stroke-width="1.5" opacity="0.6"/>
+  <text x="600" y="615" text-anchor="middle" fill="#cbd5e1" font-family="'Noto Sans CJK SC', sans-serif" font-size="26" letter-spacing="2">美国媒介史与电视文化理论家 · 西北大学传播学院教授</text>
+  <text x="600" y="670" text-anchor="middle" fill="#94a3b8" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-style="italic">Haunted Media (2000) · Sleaze Artists (2007) · The Technical Delusion (2019)</text>
+</svg>

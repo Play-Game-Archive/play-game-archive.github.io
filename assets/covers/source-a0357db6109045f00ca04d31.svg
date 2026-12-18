@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="bgw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121F2D"/>
+      <stop offset="100%" stop-color="#1E354B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bgw)"/>
+  <rect x="64" y="64" width="1072" height="772" rx="16" fill="none" stroke="#5E97B2" stroke-width="2.5" stroke-opacity="0.65"/>
+  <circle cx="990" cy="240" r="96" fill="none" stroke="#D9A441" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="990" cy="240" r="62" fill="none" stroke="#5E97B2" stroke-width="2" stroke-opacity="0.45"/>
+  <line x1="120" y1="240" x2="290" y2="240" stroke="#D9A441" stroke-width="4"/>
+  <text x="120" y="205" fill="#9AB8CA" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="4">PLAY / GAME ARCHIVE · PERSON ARCHIVE</text>
+  <text x="120" y="365" fill="#F4F8FB" font-family="'PingFang SC', 'Source Han Serif SC', 'Noto Serif CJK SC', serif" font-size="70" font-weight="600">黄建龙</text>
+  <text x="120" y="450" fill="#D7E6F0" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-style="italic">Kelvin K. L. Wong</text>
+  <text x="120" y="520" fill="#E0B35A" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="2">1976–</text>
+  <line x1="120" y1="585" x2="1080" y2="585" stroke="#5E97B2" stroke-width="1.5" stroke-opacity="0.45"/>
+  <text x="120" y="650" fill="#C7DCE7" font-family="'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="28">生物医学工程与计算科学家 · “控制论智能”概念提出者</text>
+  <text x="120" y="702" fill="#8FAEC0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="23">Computational Scientist &amp; Theorist of Cybernetical Intelligence</text>
+</svg>

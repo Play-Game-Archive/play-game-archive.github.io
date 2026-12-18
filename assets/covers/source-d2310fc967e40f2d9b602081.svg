@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141821"/>
+      <stop offset="100%" stop-color="#1f2633"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect x="64" y="64" width="1072" height="772" fill="none" stroke="#c8a96e" stroke-opacity="0.38" stroke-width="2"/>
+  <rect x="84" y="84" width="1032" height="732" fill="none" stroke="#c8a96e" stroke-opacity="0.16" stroke-width="1"/>
+  <line x1="160" y1="310" x2="1040" y2="310" stroke="#c8a96e" stroke-opacity="0.32" stroke-width="1.5"/>
+  <line x1="160" y1="600" x2="1040" y2="600" stroke="#c8a96e" stroke-opacity="0.32" stroke-width="1.5"/>
+  <text x="600" y="250" text-anchor="middle" fill="#9aa5b4" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="6">PLAY / GAME ARCHIVE · SCHOLAR DOSSIER</text>
+  <text x="600" y="425" text-anchor="middle" fill="#f3efe6" font-family="'Noto Serif CJK SC', 'Songti SC', Georgia, serif" font-size="64" font-weight="600">埃利泽·尤德科夫斯基</text>
+  <text x="600" y="510" text-anchor="middle" fill="#d8c08e" font-family="Georgia, 'Times New Roman', serif" font-size="40" letter-spacing="2">Eliezer Yudkowsky · 1979–</text>
+  <text x="600" y="675" text-anchor="middle" fill="#aeb7c4" font-family="'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="26" letter-spacing="2">人工智能对齐理论家 · 机器智能研究所联合创始人</text>
+</svg>

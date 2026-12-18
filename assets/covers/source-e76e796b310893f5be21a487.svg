@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="bgi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E2238"/>
+      <stop offset="100%" stop-color="#193C5E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bgi)"/>
+  <rect x="64" y="64" width="1072" height="772" rx="16" fill="none" stroke="#64A3CC" stroke-width="2.5" stroke-opacity="0.65"/>
+  <polygon points="985,165 1045,225 985,285 925,225" fill="none" stroke="#64A3CC" stroke-width="3" stroke-opacity="0.55"/>
+  <circle cx="985" cy="225" r="22" fill="none" stroke="#E2B254" stroke-width="3" stroke-opacity="0.7"/>
+  <line x1="120" y1="240" x2="290" y2="240" stroke="#64A3CC" stroke-width="4"/>
+  <text x="120" y="205" fill="#99BFD8" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="4">PLAY / GAME ARCHIVE · INSTITUTION ARCHIVE</text>
+  <text x="120" y="365" fill="#F5F9FC" font-family="'PingFang SC', 'Source Han Serif SC', 'Noto Serif CJK SC', serif" font-size="68" font-weight="600">IEEE出版社</text>
+  <text x="120" y="450" fill="#D5E7F5" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-style="italic">IEEE Press</text>
+  <text x="120" y="520" fill="#8EC0E0" font-family="Georgia, 'Times New Roman', serif" font-size="28" letter-spacing="2">Est. 1971 · Piscataway, New Jersey</text>
+  <line x1="120" y1="585" x2="1080" y2="585" stroke="#64A3CC" stroke-width="1.5" stroke-opacity="0.45"/>
+  <text x="120" y="650" fill="#C8DFEE" font-family="'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="28">电气与电子工程师协会学术图书出版部（与Wiley联合出版）</text>
+  <text x="120" y="702" fill="#8EB2CA" font-family="'Helvetica Neue', Arial, sans-serif" font-size="23">Book Publishing Imprint of the Institute of Electrical and Electronics Engineers</text>
+</svg>

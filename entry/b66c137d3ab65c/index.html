@@ -5,7 +5,7 @@
 <div class="reading-block" id="p-56b41a4386a"><p>动作只有两个，观察却有四项：车的位置、车的速度、杆的角度和杆的角速度。动作施加的推力大小固定，方向由策略选择。默认每步给一分，杆倾斜超过约12度，或车离开中心约2.4个位置单位时，试次终止。v1的时限为500步，早期v0为200步。同一个“维持不倒”的目标因此有明确、可重复检验的条件。</p>
 </div>
 <h2 id="h-4deb9809555" data-heading><span class="anchor-alias" id="s-2" data-alias-for="h-4deb9809555"></span><span class="heading-chinese">从控制问题到游戏实验</span></h2>
-<div class="reading-block" id="p-65df40b4088"><p>小车倒立摆沿用安德鲁·G.巴托（Andrew G. Barto）、理查德·S.萨顿（Richard S. Sutton）和查尔斯·W.安德森（Charles W. Anderson）对学习控制问题的经典描述。OpenAI Gym把它做成标准环境，Gymnasium接续维护这一实现。它没有探索剧情或竞赛对手，玩它所需掌握的是一套在离散输入与连续运动之间反复修正的技能。简单的画面让动作反馈容易辨认，也适合比较不同策略对同一状态的选择。</p>
+<div class="reading-block" id="p-65df40b4088"><p>小车倒立摆沿用安德鲁·G.巴托（Andrew G. Barto）、<a class="auto-entity-link" href="../../entry/e18a0400000004/">理查德·S.萨顿</a>（Richard S. Sutton）和查尔斯·W.安德森（Charles W. Anderson）对学习控制问题的经典描述。OpenAI Gym把它做成标准环境，Gymnasium接续维护这一实现。它没有探索剧情或竞赛对手，玩它所需掌握的是一套在离散输入与连续运动之间反复修正的技能。简单的画面让动作反馈容易辨认，也适合比较不同策略对同一状态的选择。</p>
 </div>
 <h2 id="h-77bab337948" data-heading><span class="anchor-alias" id="s-3" data-alias-for="h-77bab337948"></span><span class="heading-chinese">作为框架基准</span></h2>
 <div class="reading-block" id="p-2b1a160b75b"><p>BordAX论文在固定训练步数与统一超参数下测量吞吐量。每秒训练步数反映计算速度，回合回报反映任务表现，观察控制行为则能看到策略怎样维持平衡。Gymnasium现行文档提供环境调用方式，其网页示意图展示小车与杆的实际渲染。</p>

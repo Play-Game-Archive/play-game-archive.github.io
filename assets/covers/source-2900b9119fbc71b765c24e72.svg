@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#1C2143"/>
+  <rect x="64" y="64" width="1072" height="772" fill="none" stroke="#E8DCCB" stroke-width="2"/>
+  <rect x="82" y="82" width="1036" height="736" fill="none" stroke="#E06348" stroke-width="1.2" opacity="0.8"/>
+  <polygon points="600,158 678,248 600,338 522,248" fill="none" stroke="#E8DCCB" stroke-width="2"/>
+  <circle cx="600" cy="248" r="34" fill="none" stroke="#E06348" stroke-width="1.8"/>
+  <line x1="440" y1="248" x2="760" y2="248" stroke="#E8DCCB" stroke-width="1" opacity="0.45"/>
+  <text x="600" y="458" text-anchor="middle" font-family="Songti SC, STSong, Noto Serif CJK SC, serif" font-size="68" font-weight="700" fill="#F5EBE2" letter-spacing="4">弗拉丹·约勒</text>
+  <text x="600" y="542" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="44" font-style="italic" fill="#E8DCCB" letter-spacing="2">Vladan Joler</text>
+  <line x1="420" y1="596" x2="780" y2="596" stroke="#E06348" stroke-width="2"/>
+  <text x="600" y="654" text-anchor="middle" font-family="PingFang SC, Heiti SC, sans-serif" font-size="23" fill="#CFC4B4" letter-spacing="3">1977– · 新媒介艺术 · 反制图学与算法黑箱调查</text>
+  <text x="600" y="700" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="19" fill="#A9A196" letter-spacing="2.5">SHARE LAB · COUNTER-CARTOGRAPHY · UNIVERSITY OF NOVI SAD</text>
+</svg>
