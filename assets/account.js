@@ -7,21 +7,36 @@
   // Forget credentials left by the retired personal-token sign-in.
   try { sessionStorage.removeItem('play-game-archive:github-session'); } catch {}
   const listeners = new Set();
-  let session = null, generation = 0;
+  let session = null, generation = 0, renewTimer;
   const OWNER_ID=358516810,channel=typeof BroadcastChannel==='function'?new BroadcastChannel('play-game-archive-personal-account-v1'):null;
 
   function failure(status, message) {
     return Object.assign(new Error(message), { status });
   }
 
-  async function github(path, token, data, signal) {
+  async function github(path, active, data, signal, retried = false) {
+    // Acquire the current grant just before each request, including in tabs left open overnight.
+    ensure(active);
+    const profile = await window.PlayGameMember.account();
+    ensure(active);
+    if (!profile || profile.id !== active.userId || profile.username !== active.account.username)
+      throw failure(409, '登入状态已改变，请刷新后重试。');
+    const token = profile.token;
     const headers = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token };
     if (data !== undefined) headers['Content-Type'] = 'application/json';
     const response = await fetch(new URL(path, api), {
       method: data === undefined ? 'GET' : 'PUT', credentials: 'omit', cache: 'no-store',
       redirect: 'error', headers, signal, body: data === undefined ? undefined : JSON.stringify(data)
     });
-    if (response.status === 401) throw failure(401, '访问令牌已失效。');
+    if (response.status === 401) {
+      if (!retried) {
+        const current = await window.PlayGameMember.account();
+        ensure(active);
+        if (current && current.id === active.userId && current.token !== token)
+          return github(path, active, data, signal, true);
+      }
+      throw failure(401, '访问令牌已失效。');
+    }
     if (response.status === 403) throw failure(403, '请检查笔记仓库的 Contents 读写权限。');
     if (response.status === 404) throw failure(404, '找不到私有笔记仓库或笔记文件，请检查令牌的仓库范围。');
     if (!response.ok) throw failure(response.status, 'GitHub 暂时无法保存此操作。');
@@ -29,6 +44,7 @@
   }
 
   function change(next) {
+    clearTimeout(renewTimer);
     const previous=session?.account||null;
     session?.controller?.abort();
     if(next)next.controller=new AbortController();
@@ -57,7 +73,7 @@
   }
 
   async function readNotebook(active) {
-    let file;try{file=await github(active.path+'/contents/notes.json',active.token,undefined,active.controller?.signal);}catch(e){if(e.status===404)return {notes:[],sha:null};throw e;}
+    let file;try{file=await github(active.path+'/contents/notes.json',active,undefined,active.controller?.signal);}catch(e){if(e.status===404)return {notes:[],sha:null};throw e;}
     if (file.type !== 'file' || file.encoding !== 'base64' || !file.sha) throw new Error('笔记文件格式无法读取。');
     const bytes = Uint8Array.from(atob(file.content.replace(/\s/g, '')), char => char.charCodeAt(0));
     const notebook = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
@@ -74,7 +90,7 @@
 
   async function saveNotebook(active, { note, expectedVersion }) {
     for (let attempt = 0; attempt < 3; attempt++) {
-      const repo = await github(active.path, active.token, undefined,active.controller?.signal);
+      const repo = await github(active.path, active, undefined,active.controller?.signal);
       if (!repo.private || repo.owner.id !== active.userId) throw new Error('请确认笔记仓库仍为私有。');
       const { notes, sha } = await readNotebook(active);
       const index = notes.findIndex(existing => existing.id === note.id);
@@ -93,7 +109,7 @@
       const content = encode(JSON.stringify({ format: 1, notes }, null, 2) + '\n');
       if (content.length > 1_300_000) throw new Error('笔记仓库接近容量上限。本机草稿已保留。');
       try {
-        await github(active.path + '/contents/notes.json', active.token, { message:'更新阅读笔记',content,...(sha?{sha}:{}) },active.controller?.signal);
+        await github(active.path + '/contents/notes.json', active, { message:'更新阅读笔记',content,...(sha?{sha}:{}) },active.controller?.signal);
         ensure(active);return saved;
       } catch (error) {
         if(![409,422].includes(error.status)||attempt===2)throw error;
@@ -134,7 +150,7 @@
     } catch {
       confirmed = false;
     }
-    if (!confirmed || !session) { loggingOut = false; return; }
+    if (!confirmed || !session) { loggingOut = false; if (session) restore(); return; }
     button.disabled = true;
     const active = session;
     try {
@@ -143,6 +159,7 @@
       if (session === active) change(null);
       channel?.postMessage({type:'logout', id:String(active.userId)});
     } catch {
+      loggingOut = false;
       await restore();
       if (session) {
         if (window.LibraryModal) await window.LibraryModal.alert({ title: '暂时无法登出', message: '暂时无法登出，请重试。', okLabel: '知道了' });
@@ -154,18 +171,41 @@
     }
   });
 
+  function schedule(ms) {
+    clearTimeout(renewTimer);
+    renewTimer = setTimeout(() => restore(), Math.max(1000, Math.min(ms, 2147483647)));
+  }
+
   async function restore() {
     const before = generation;
-    const profile = await window.PlayGameMember?.account().catch(() => null);
-    if (before !== generation) return;
-    if (!profile || !Number.isSafeInteger(profile.id) || !profile.username || !profile.token) {
-      if (session) change(null);
+    let profile;
+    try { profile = await window.PlayGameMember?.account(); }
+    catch {
+      if (before === generation && window.PlayGameMember) schedule(30000);
       return;
     }
-    change({
+    if (before !== generation || loggingOut) return;
+    if (!profile || !Number.isSafeInteger(profile.id) || !profile.username || !profile.token) {
+      if (session) change(null);
+      const current = generation;
+      if (window.top === window && navigator.onLine && document.visibilityState === 'visible' &&
+          await window.PlayGameMember?.resume?.().catch(() => false) && current === generation && !loggingOut) {
+        window.LibraryReader?.persist?.();
+        const login = new URL('/__access/login.html', location.origin);
+        login.searchParams.set('return', location.pathname + location.search + location.hash);
+        login.searchParams.set('resume', '1');
+        location.replace(login);
+      }
+      return;
+    }
+    if (session?.userId !== profile.id || session.controller?.signal.aborted) change({
       account:{id:'github-'+profile.id, githubId:String(profile.id), username:profile.username, role:'member', canReadPrivate:true},
-      userId:profile.id, token:profile.token, path:'repos/'+encodeURIComponent(profile.username)+'/'+repository
+      userId:profile.id, path:'repos/'+encodeURIComponent(profile.username)+'/'+repository
     });
+    if (profile.expires) {
+      const left = profile.expires - Date.now();
+      schedule(Math.min(10 * 60000, left > 120000 ? left - 90000 : Math.min(30000, left)));
+    }
   }
 
   // Each GitHub account writes only its own verified private repository. Current values
@@ -202,19 +242,19 @@
     throw failure(409,'研究记录的版本历史无法核对。');
   }
   function ensure(active){if(session!==active||active.controller?.signal.aborted)throw failure(409,'页面的登入账号已变化，请重新登入。');}
-  async function checkRepo(active){ensure(active);const repo=await github(active.path,active.token,undefined,active.controller.signal);ensure(active);if(!repo.private||repo.owner?.id!==active.userId||repo.archived||repo.disabled)throw failure(403,'个人笔记仓库必须保持私有、归当前账号所有且可写。');}
+  async function checkRepo(active){ensure(active);const repo=await github(active.path,active,undefined,active.controller.signal);ensure(active);if(!repo.private||repo.owner?.id!==active.userId||repo.archived||repo.disabled)throw failure(403,'个人笔记仓库必须保持私有、归当前账号所有且可写。');}
   function address(active,domain,id,leaf){
     if(!domains.has(domain)||!recordId.test(id||'')||(leaf&&!/^[a-f0-9]{64}$/.test(leaf)))throw failure(400,'记录标识无效。');
     return active.path+'/contents/librarian/'+(leaf?'history/'+domain+'/'+id+'/'+leaf+'.json':'records/'+domain+'/'+id+'.json');
   }
   async function getJSON(active,path){
-    ensure(active);let item;try{item=await github(path,active.token,undefined,active.controller.signal);}catch(e){if(e.status===404)return {value:null,sha:null};throw e;}
+    ensure(active);let item;try{item=await github(path,active,undefined,active.controller.signal);}catch(e){if(e.status===404)return {value:null,sha:null};throw e;}
     ensure(active);if(item.type!=='file'||item.encoding!=='base64'||typeof item.sha!=='string')throw failure(503,'私有研究记录格式有误，原文件未改动。');
     try{return {value:JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(item.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))),sha:item.sha};}catch{throw failure(503,'私有研究记录无法读取，原文件未改动。');}
   }
   async function putJSON(active,path,value,prior){
     ensure(active);if(bytes(value).length>750000)throw failure(413,'单项记录过长，请分成多个研究线程；云端旧版已保留。');
-    await github(path,active.token,{message:'同步个人资料馆记录',content:encode(JSON.stringify(value)),...(prior?{sha:prior}:{})},active.controller.signal);ensure(active);
+    await github(path,active,{message:'同步个人资料馆记录',content:encode(JSON.stringify(value)),...(prior?{sha:prior}:{})},active.controller.signal);ensure(active);
   }
   function verifyRecord(value,id,domain){
     if(value===null)return null;
@@ -238,7 +278,7 @@
     return saved;
   }
   async function storeList(active,domain,payload){
-    let files;try{files=await github(active.path+'/contents/librarian/records/'+domain,active.token,undefined,active.controller.signal);}catch(e){if(e.status===404)return {records:[],nextCursor:null};throw e;}
+    let files;try{files=await github(active.path+'/contents/librarian/records/'+domain,active,undefined,active.controller.signal);}catch(e){if(e.status===404)return {records:[],nextCursor:null};throw e;}
     if(!Array.isArray(files)||files.length>=1000)throw failure(507,'此分类的记录已达目录上限。');
     const ids=files.filter(f=>f.type==='file'&&f.name.endsWith('.json')&&recordId.test(f.name.slice(0,-5))).map(f=>f.name.slice(0,-5)).sort();
     const after=typeof payload.after==='string'?payload.after:'',limit=Math.max(1,Math.min(50,Number.isSafeInteger(payload.limit)?payload.limit:30)),selected=ids.filter(x=>x>after).slice(0,limit),records=[];
@@ -276,7 +316,9 @@
 
   channel?.addEventListener('message',event=>{if(event.data?.type==='logout'&&String(session?.userId)===event.data.id)change(null);});
   navigator.serviceWorker?.addEventListener('message',event=>{if(event.data?.type==='private-logout'&&session)change(null);});
-  window.addEventListener('pagehide',()=>session?.controller?.abort());
+  window.addEventListener('pagehide',()=>{ clearTimeout(renewTimer); session?.controller?.abort(); });
+  window.addEventListener('online', restore);
+  document.addEventListener('visibilitychange',()=>{ if (!document.hidden) restore(); });
   window.addEventListener('pageshow',e=>{if(e.persisted&&session){session.controller=new AbortController();restore().catch(()=>change(null));}});
   window.LibraryAccount = {
     get current() { return session?.account || null; },

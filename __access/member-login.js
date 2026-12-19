@@ -25,7 +25,7 @@
 
   async function activate() {
     if (!navigator.serviceWorker || !crypto.subtle) throw new Error('请在普通浏览窗口中打开资料馆。');
-    const worker = new URL('/vault-worker.js?auth=github-1', location.origin);
+    const worker = new URL('/vault-worker.js?auth=github-3', location.origin);
     const controlled = () => navigator.serviceWorker.controller?.scriptURL === worker.href;
     await navigator.serviceWorker.register(worker, { scope: '/' });
     if (controlled()) return;
@@ -47,15 +47,18 @@
   function destination() {
     return returnTo(new URL(location.href).searchParams.get('return') || '/');
   }
-  async function begin() {
+  async function begin(resume = null) {
     const verifier = random(), state = random();
     const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
-    sessionStorage.setItem(stateKey, JSON.stringify({ state, verifier, date: Date.now(), returnTo: destination() }));
+    sessionStorage.setItem(stateKey, JSON.stringify({ state, verifier, date: Date.now(), returnTo: destination(), resume: resume?.sid }));
     const url = new URL('https://github.com/login/oauth/authorize');
     url.search = new URLSearchParams({ client_id: client, redirect_uri: callback, state,
       code_challenge: base64url(new Uint8Array(bytes)), code_challenge_method: 'S256',
       allow_signup: 'false' });
-    location.assign(url);
+    if (resume) {
+      url.searchParams.set('login', resume.username);
+      location.replace(url);
+    } else location.assign(url);
   }
 
   async function redeem() {
@@ -68,12 +71,14 @@
         Date.now() - pending.date > 30 * 60000) throw new Error('本次登入已失效，请重新登入。');
     status.textContent = '正在核对 GitHub 授权…';
     const res = await fetch(relay, { method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error',
-      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: query.get('code'), verifier: pending.verifier }),
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: query.get('code'), verifier: pending.verifier, persistent: true }),
       signal: AbortSignal.timeout(25000) });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || '登入暂时失败。');
     await activate();
-    await window.PlayGameMember.login(data.token, data.expiresIn, data.unlock);
+    await window.PlayGameMember.login(data.token, data.expiresIn, data.unlock, data.ticket, pending.resume);
+    // Ask supporting browsers to retain this origin across long absences.
+    try { navigator.storage?.persist?.().catch(() => {}); } catch {}
     try{sessionStorage.removeItem('play-game-archive:github-session');}catch{}
     location.replace(returnTo(pending.returnTo));
   }
@@ -86,6 +91,13 @@
         else location.replace(target);
       } else {
         if(!location.pathname.startsWith('/__access/')){location.reload();return;}
+        if (new URL(location.href).searchParams.has('resume')) {
+          return window.PlayGameMember.resume(true).then(hint => {
+            if (hint) return begin(hint);
+            status.textContent = '';
+            button.disabled = false;
+          });
+        }
         status.textContent = '';
         button.disabled = false;
       }

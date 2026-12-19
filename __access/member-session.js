@@ -8,7 +8,7 @@
   } catch {}
   const ready = (async () => {
     if (!navigator.serviceWorker || !crypto.subtle) throw new Error('请使用支持安全登录的浏览器。');
-    await navigator.serviceWorker.register('/vault-worker.js?auth=github-1', { scope: '/' });
+    await navigator.serviceWorker.register('/vault-worker.js?auth=github-3', { scope: '/' });
     await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller) await new Promise((resolve,reject) => {
       const timer=setTimeout(()=>reject(new Error('访问服务暂未就绪，请刷新重试。')),10000);
@@ -37,9 +37,15 @@
     });
   }
 
+  const retryRemovals = () => call('cleanup').catch(() => {});
+  window.addEventListener('online', retryRemovals);
+  retryRemovals();
+
   window.PlayGameMember = {
     ready,
-    login: (token, expiresIn, unlock) => call('login', { token, expiresIn, unlock }),
+    login: (token, expiresIn, unlock, ticket, resume) =>
+      call('login', { token, expiresIn, unlock, ticket, resume }),
+    resume: (claim = false) => call('resume', { claim }),
     session: () => call('session'),
     account: () => call('account'),
     logout: () => call('logout')

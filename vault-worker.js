@@ -7,7 +7,7 @@ const vaultOwner = 'Play-Game-Archive-Vault';
 const vaultOwnerId = 365955276;
 const authorizedAccounts = new Map([[ownerId, owner] ,[242607956,"ailanwhite010-svg"]]);
 const repo = 'repos/' + vaultOwner + '/play-game-archive-notes';
-const revision = '6c8a3d6524cfd5f18b70f347546e6be3017360ec';
+const revision = 'c733f3a12d7f9b36cd15110f32abb9100ca19fc9';
 const oauthKeyPath = 'contents/reading-envelope.json?ref=owner-access';
 const publicFiles = new Set([
   '/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png',
@@ -30,11 +30,13 @@ const database = new Promise((resolve, reject) => {
   request.onerror = () => reject(request.error);
 });
 
-function db(type, value) {
+function db(type, value, key = 'owner') {
   return database.then(store => new Promise((resolve, reject) => {
     const tx = store.transaction('session', type === 'get' ? 'readonly' : 'readwrite');
     const bucket = tx.objectStore('session');
-    const command = type === 'get' ? bucket.get('owner') : type === 'put' ? bucket.put(value, 'owner') : bucket.delete('owner');
+    const command = type === 'get' ? bucket.get(key) : type === 'put' ? bucket.put(value, key) :
+      type === 'removals' ? bucket.getAllKeys(IDBKeyRange.bound('remove:', 'remove;')) : bucket.delete(key);
+    if (type === 'delete' && value) bucket.put(true, 'remove:' + value);
     tx.oncomplete = () => resolve(command.result);
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error);
@@ -45,26 +47,195 @@ let state, manifestPromise = null, generation = 0;
 const clearFiles = new Map();
 let clearBytes = 0;
 function clearReadingMemory() { clearFiles.clear(); clearBytes = 0; }
+const relay = 'https://play-game-archive-login-f0ca64.netlify.app/.netlify/functions/github-login';
+// The renewable device login survives browser restarts. Only short-lived
+// GitHub grants can open a vault, and a new worker revalidates its access.
+const verifyInterval = 10 * 60000;
+let verifiedAt = 0, verifying, flushing;
+const validTicket = ticket => typeof ticket === 'string' && /^pga2\.[\w-]{43}$/.test(ticket);
+const validToken = token => typeof token === 'string' && /^ghu_[A-Za-z0-9_]{24,255}$/.test(token);
+const validTTL = seconds => Number.isSafeInteger(seconds) && seconds >= 60 && seconds <= 28800;
+let refreshFlight, retryAt = 0;
+const expired = () => new Error('登入状态已改变，请重新登入。');
+const retryLater = () => new Error('暂时无法续期，请检查网络后重试。');
+
+// One writer per session. A request sent before logout cannot recreate the record,
+// including when a replacement worker has already taken control of the tabs.
+async function replaceCurrent(active, next, before) {
+  const lastAttempt = active.lastAttempt;
+  const store = await database;
+  if (before !== generation || state !== active) return false;
+  const updated = await new Promise((resolve, reject) => {
+    const tx = store.transaction('session', 'readwrite');
+    const bucket = tx.objectStore('session');
+    let found = false;
+    const read = bucket.get('owner');
+    read.onsuccess = () => {
+      if (read.result && read.result.sid === active.sid && read.result.ticket === active.ticket &&
+          read.result.lastAttempt === lastAttempt &&
+          read.result?.token === active.token && before === generation && state === active) {
+        found = true;
+        bucket.put(next, 'owner');
+      }
+    };
+    tx.oncomplete = () => resolve(found);
+    tx.onabort = () => reject(tx.error);
+  });
+  if (before !== generation || state !== active) return false;
+  if (!updated) {
+    generation++;
+    state = undefined;
+    clearReadingMemory();
+    manifestPromise = null;
+    return false;
+  }
+  // Keep the object identity stable for concurrent decryption and image requests.
+  Object.assign(active, next);
+  return true;
+}
+
+async function rotate(active, before) {
+  let response;
+  const start = Date.now();
+  try {
+    response = await fetch(relay, {
+      method: 'POST', credentials: 'omit', redirect: 'error', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ticket: active.ticket }),
+      signal: AbortSignal.timeout(24000)
+    });
+  } catch { throw retryLater(); }
+  if (generation !== before || state !== active) return;
+  if (response.status === 401 || response.status === 403) {
+    await forget();
+    return;
+  }
+  if (!response.ok) throw retryLater();
+  const data = await response.json();
+  if (generation !== before || state !== active) return;
+  if (data.id !== active.id || !validToken(data.token) || !validTTL(data.expiresIn)) throw retryLater();
+  const next = { ...active, token: data.token, expires: start + data.expiresIn * 1000 };
+  if (await replaceCurrent(active, next, before)) {
+    retryAt = 0;
+    verifiedAt = 0;
+  }
+}
+
+async function verifyAccess(active, before) {
+  const used = active.token;
+  try {
+    const repository = await github(repo, used);
+    if (generation !== before || state !== active || used !== active.token) return;
+    if (!repository.private || repository.owner?.id !== vaultOwnerId) return forget();
+    verifiedAt = Date.now();
+  } catch (error) {
+    if (generation !== before || state !== active || used !== active.token) return;
+    if ([401,403,404].includes(error.status) && !error.throttled) return forget();
+    throw retryLater();
+  }
+}
+
 async function session() {
   if (state === undefined) {
     const before = generation;
     const stored = await db('get');
-    if (before === generation && state === undefined) state = stored || null;
+    if (before === generation && state === undefined) {
+      state = stored || null;
+      verifiedAt = 0;
+    }
   }
-  if (state) {
-    const id = state.id ?? (state.username === owner ? ownerId : null);
-    if (state.expires <= Date.now() || state.vaultOwnerId !== vaultOwnerId || !authorizedAccounts.has(id) || authorizedAccounts.get(id) !== state.username) await forget();
+  const active = state;
+  if (!active) return null;
+  const id = active.id ?? (active.username === owner ? ownerId : null);
+  if (!Number.isSafeInteger(active.expires) || active.vaultOwnerId !== vaultOwnerId ||
+      !authorizedAccounts.has(id) || authorizedAccounts.get(id) !== active.username ||
+      (active.ticket && !validTicket(active.ticket))) {
+    await forget();
+    return null;
   }
-  return state;
+  if (active.ticket && active.expires - Date.now() < 120000) {
+    if (!refreshFlight && Date.now() >= retryAt) {
+      const before = generation;
+      const flight = rotate(active, before).catch(() => {
+        if (before === generation && state === active) retryAt = Date.now() + 5000;
+      }).finally(() => { if (refreshFlight === flight) refreshFlight = null; });
+      refreshFlight = flight;
+    }
+    await refreshFlight;
+    if (state !== active) return null;
+    if (active.expires <= Date.now()) throw retryLater();
+  }
+  if (active.expires <= Date.now()) {
+    // Convert a pre-upgrade session into an identity hint only. It cannot
+    // read or decrypt anything. A fresh GitHub authorization must match.
+    if (active.token) {
+      manifestPromise = null;
+      clearReadingMemory();
+      const hint = { id, username: active.username, vaultOwnerId, sid: active.sid || crypto.randomUUID(),
+        expires: 0, token: undefined, key: undefined };
+      await replaceCurrent(active, hint, generation);
+    }
+    return null;
+  }
+  if (!verifiedAt || Date.now() < verifiedAt || Date.now() - verifiedAt >= verifyInterval) {
+    if (!verifying) {
+      const pending = verifyAccess(active, generation).finally(() => { if (verifying === pending) verifying = null; });
+      verifying = pending;
+    }
+    await verifying;
+  }
+  return state === active ? active : null;
 }
+
+async function resumeHint(claim) {
+  if (await session() || !state?.sid || state.ticket || state.token) return null;
+  if (state.lastAttempt && Date.now() - state.lastAttempt < 10 * 60000) return null;
+  const active = state;
+  if (!claim) return true;
+  if (!await replaceCurrent(active, { ...active, lastAttempt: Date.now() }, generation)) return null;
+  return { sid: active.sid, username: active.username };
+}
+
+
+// Only a one-way removal proof survives offline logout. It cannot be used
+// for authentication. Retry on the next app visit, even after closing a tab.
+async function proofFor(ticket) {
+  if (!validTicket(ticket)) return null;
+  const hash = await crypto.subtle.digest('SHA-256', encoder.encode('logout:' + ticket));
+  return btoa(String.fromCharCode(...new Uint8Array(hash))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/, '');
+}
+async function flushRemovals() {
+  if (!flushing) flushing = (async () => {
+    const keys = await db('removals');
+    await Promise.all(keys.map(async key => {
+      const res = await fetch(relay, {
+        method:'POST', credentials:'omit', redirect:'error', cache:'no-store', keepalive:true,
+        headers:{'Content-Type':'application/json'}, body:JSON.stringify({remove:key.slice(7)}),
+        signal:AbortSignal.timeout(4500)
+      });
+      if (res.ok) await db('delete', null, key);
+    }));
+  })().catch(() => {}).finally(() => { flushing = null; });
+  return flushing;
+}
+
 async function forget() {
+  const active = state;
   state = null;
+  refreshFlight = null;
+  verifying = null;
+  retryAt = verifiedAt = 0;
   manifestPromise = null;
   clearReadingMemory();
   generation++;
-  await db('delete');
+  const stored = active ?? await db('get');
+  const proof = await proofFor(stored?.ticket);
+  await db('delete', proof);
   const tabs = await self.clients.matchAll({ type: 'window' });
   tabs.forEach(tab => tab.postMessage({ type: 'private-logout' }));
+  if (proof) {
+    if (flushing) await flushing;
+    await flushRemovals();
+  }
 }
 
 async function readingFetch(url, options) {
@@ -93,6 +264,7 @@ async function github(path, token, raw = false) {
     const error = new Error(response.status === 401 ? 'GitHub 授权已过期，请重新登入。' :
       response.status === 403 || response.status === 404 ? '请检查资料馆 GitHub App 的私有仓库权限。' : 'GitHub 连接暂时失败。');
     error.status = response.status;
+    error.throttled = response.status === 403 && (response.headers.has("retry-after") || response.headers.get("x-ratelimit-remaining") === "0");
     throw error;
   }
   return raw ? response.arrayBuffer() : response.json();
@@ -171,24 +343,36 @@ async function readingKey(token, unlock) {
   return crypto.subtle.importKey('raw', clear, 'AES-GCM', false, ['decrypt']);
 }
 
-async function signIn(token, expiresIn, unlock) {
-  if (typeof token !== 'string' || !/^ghu_[A-Za-z0-9_]{24,255}$/.test(token) ||
-      !Number.isSafeInteger(expiresIn) || expiresIn < 60 || expiresIn > 28800 ||
+async function signIn(token, expiresIn, unlock, ticket, resume) {
+  if (!validToken(token) || !validTTL(expiresIn) ||
+      (ticket !== undefined && !validTicket(ticket)) ||
       typeof unlock !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(unlock)) {
     throw new Error('GitHub 登入响应有误。');
   }
+  const start = Date.now();
+  if (resume && (await session() || !state || state.sid !== resume || !state.lastAttempt)) throw expired();
+  const hint = resume ? state : null;
   const before = generation;
   const profile = await github('user', token);
   if (!authorizedAccounts.has(profile.id) || authorizedAccounts.get(profile.id) !== profile.login) throw new Error('此 GitHub 账号没有资料馆访问权限。');
+  if (hint && hint.id !== profile.id) throw expired();
   const repository = await github(repo, token);
   if (!repository.private || repository.owner?.id !== vaultOwnerId) throw new Error('私有资料馆仓库不可用。');
   const key = await readingKey(token, unlock);
-  const next = { id: profile.id, username: profile.login, vaultOwnerId, token, key, expires: Date.now() + expiresIn * 1000 };
+  const next = { id: profile.id, username: profile.login, vaultOwnerId, token, key, expires: start + expiresIn * 1000,
+    sid: crypto.randomUUID(), ...(ticket ? { ticket } : {}) };
   const files = await manifest(next);
   if (generation !== before) throw new Error('会话已变化，请重新登入。');
-  await db('put', next);
+  if (next.expires <= Date.now()) throw expired();
+  if (hint) {
+    if (!await replaceCurrent(hint, next, before)) throw expired();
+  } else await db('put', next);
+  refreshFlight = null;
+  retryAt = 0;
   if (generation !== before) throw new Error('会话已变化，请重新登入。');
   clearReadingMemory();
+  verifiedAt = Date.now();
+  verifying = null;
   state = next;
   manifestPromise = Promise.resolve(files);
   generation++;
@@ -198,14 +382,28 @@ async function signIn(token, expiresIn, unlock) {
 async function receive(message) {
   switch (message.type) {
     case 'login':
-      return signIn(message.token, message.expiresIn, message.unlock);
+      try {
+        return await signIn(message.token, message.expiresIn, message.unlock, message.ticket, message.resume);
+      } catch (error) {
+        const proof = await proofFor(message.ticket);
+        if (proof && state?.ticket !== message.ticket) {
+          await db('put', true, 'remove:' + proof);
+          await flushRemovals();
+        }
+        throw error;
+      }
+    case 'cleanup':
+      await flushRemovals();
+      return null;
+    case 'resume':
+      return resumeHint(message.claim);
     case 'session': {
       const active = await session();
       return active ? { username: active.username } : null;
     }
     case 'account': {
       const active = await session();
-      return active ? { username: active.username, token: active.token, id: active.id ?? ownerId } : null;
+      return active ? { username: active.username, token: active.token, id: active.id ?? ownerId, expires: active.expires } : null;
     }
     case 'logout':
       await forget();
@@ -216,7 +414,7 @@ async function receive(message) {
 }
 
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
-self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+self.addEventListener('activate', event => event.waitUntil(Promise.all([self.clients.claim(), flushRemovals()])));
 self.addEventListener('message', event => {
   const port = event.ports[0];
   if (!port || !event.source?.url || new URL(event.source.url).origin !== self.location.origin) return;
@@ -359,8 +557,12 @@ async function handle(event, url) {
   const inactive = () => /^\/(?:texts|api)(?:\/|$)/.test(url.pathname)
     ? new Response(null, { status:401, headers:forcedHeaders })
     : fetch(request, {cache:'no-store'});
-  const active = await session();
+  let active;
+  try { active = await session(); } catch {
+    return navigation ? inactive() : new Response(null, { status: 503, headers: forcedHeaders });
+  }
   if (!active) return inactive();
+  const accessToken = active.token;
   const change = generation;
   let path;
   try {
@@ -378,8 +580,12 @@ async function handle(event, url) {
     if (file) return file;
     return inactive();
   } catch (error) {
+    if (generation !== change || state !== active) return inactive();
+    if (error.status === 401 && active.token !== accessToken) {
+      return (await openFile(active, path, change).catch(() => null)) || inactive();
+    }
     if (error.status === 401 || error.status === 403 || error.status === 404) {
-      await forget();
+      if (!error.throttled) await forget();
       return inactive();
     }
     return new Response('资料馆暂时无法读取，请刷新重试。', {
