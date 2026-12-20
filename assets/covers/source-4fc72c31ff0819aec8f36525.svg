@@ -2,7 +2,7 @@
   <rect width="1200" height="900" fill="#F5F3EE"/>
   <rect x="48" y="48" width="1104" height="804" rx="16" fill="none" stroke="#222930" stroke-opacity="0.18" stroke-width="2"/>
   <g font-family="Georgia, 'PingFang SC', 'Songti SC', serif" text-anchor="middle">
-    <text x="600" y="112" font-size="34" font-weight="700" fill="#182026">人工广义智能哲学：理性自人工化与去狭隘化纲领</text>
+    <text x="600" y="112" font-size="34" font-weight="700" fill="#182026">通用人工智能哲学：理性自人工化与去狭隘化纲领</text>
     <text x="600" y="148" font-size="20" fill="#5C6670">Philosophy of AGI: Sapience, Self-Artificialization of Mind &amp; Post-Parochial Geist</text>
   </g>
   <circle cx="600" cy="465" r="245" fill="none" stroke="#8A3A29" stroke-width="2.5" stroke-dasharray="10 6"/>
@@ -21,5 +21,5 @@
   <rect x="800" y="585" width="290" height="125" rx="10" fill="#E8E3D8" stroke="#8A3A29" stroke-width="2"/>
   <text x="945" y="637" font-family="Georgia, 'PingFang SC', serif" font-size="22" font-weight="600" fill="#8A3A29" text-anchor="middle">哲学作为世界建构杠杆</text>
   <text x="945" y="675" font-family="Georgia, 'PingFang SC', serif" font-size="17" fill="#4A5568" text-anchor="middle">认知与实践双重转变的无限工程</text>
-  <text x="600" y="812" font-family="Georgia, 'PingFang SC', serif" font-size="17" fill="#5C6670" text-anchor="middle">Play/Game Archive 概念拓扑图 · 新理性主义与人工广义智能哲学</text>
+  <text x="600" y="812" font-family="Georgia, 'PingFang SC', serif" font-size="17" fill="#5C6670" text-anchor="middle">Play/Game Archive 概念拓扑图 · 新理性主义与通用人工智能哲学</text>
 </svg>
