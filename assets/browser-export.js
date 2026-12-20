@@ -97,6 +97,15 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
         notes=notes.filter(n=>(n.anchorId&&source.querySelector(`[id="${CSS.escape(n.anchorId)}"]`))||(String(n.quote||'').trim()&&text.includes(String(n.quote).normalize('NFKC').replace(/\s/g,''))));
       }
       if(options.scope==='both')annotate(source,notes,options);
+      // Exported fragments have no access to the site's stylesheet. Preserve
+      // the reader's semantic distinction even inside links or quotations.
+      for(const mark of source.querySelectorAll(':is(.translation,.original-source[lang="zh"]) :is(em.em-emph,strong.prose-emphasis)')){
+        if(mark.closest('h1,h2,h3,h4,h5,h6,.source-toc,.source-note-heading,.source-reference-pair,.source-index-entry,.source-frontmatter,.source-authors,.source-caption'))continue;
+        const stress=source.ownerDocument.createElement('strong');
+        stress.className='prose-emphasis';
+        stress.setAttribute('style','font-style:inherit;font-weight:600;line-height:inherit;-webkit-text-emphasis:filled dot;-webkit-text-emphasis-position:under;text-emphasis:filled dot;text-emphasis-position:under right');
+        stress.append(...mark.childNodes);mark.replaceWith(stress);
+      }
       filterLanguage(source,options,row);
       source.querySelectorAll('.page-mark').forEach(n=>{n.textContent='[turn to page '+n.textContent.trim()+']';});
     }
@@ -148,6 +157,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
       }
       if(tag==='blockquote')return '\n\n<blockquote style="font-style:italic">'+node.innerHTML+'</blockquote>\n\n';
       // Keep inline HTML content literal inside emphasis; Markdown punctuation here must not become new syntax.
+      if(tag==='strong'&&node.classList.contains('prose-emphasis'))return node.outerHTML;
       if(tag==='em'||tag==='i')return '<em>'+node.innerHTML+'</em>';
       if(tag==='strong'||tag==='b')return '**'+text+'**';
       if(tag==='a'&&node.hasAttribute('href')){const href=node.getAttribute('href');return '['+text.replace(/(?<!\\)([\[\]])/g,'\\$1')+'](<'+href.replace(/</g,'%3C').replace(/>/g,'%3E')+'>)';}
@@ -258,7 +268,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
   const navList=items=>items.length?'<ol>'+items.map(n=>'<li><a href="'+esc(n.href)+'">'+esc(n.title)+'</a>'+navList(n.children)+'</li>').join('')+'</ol>':'';
   function ncxPoints(items,out){for(const n of items){out.count++;out.parts.push('<navPoint id="navPoint-'+out.count+'" playOrder="'+out.count+'"><navLabel><text>'+esc(n.title)+'</text></navLabel><content src="'+esc(n.href)+'"/>');ncxPoints(n.children,out);out.parts.push('</navPoint>');}}
   const noteHtml=note=>'<section class="epub-note"'+(note.id?' id="note-'+esc(String(note.id).replace(/[^A-Za-z0-9_-]/g,''))+'"':'')+'><blockquote><p>'+esc(note.quote)+'</p></blockquote>'+(String(note.body||'').trim()?'<p>'+esc(note.body)+'</p>':'')+'<p class="epub-note-time"><time datetime="'+esc(note.createdAt)+'">'+esc(when(note.createdAt))+'</time></p></section>';
-  const EPUB_CSS='body{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.75;margin:0 .6em;color:#111}'
+  const EPUB_CSS='em.em-title[data-script="zh"]{font-style:inherit}'+'body{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.75;margin:0 .6em;color:#111}'
     +'h1,h2,h3,h4,h5,h6{font-family:inherit;line-height:1.35;margin:1.5em 0 .6em}h1{font-size:1.6em}h2{font-size:1.35em}h3{font-size:1.18em}h4,h5,h6{font-size:1.05em}'
     +'p{margin:.45em 0}.bilingual-pair{margin:.9em 0}.bilingual-pair .original{margin-bottom:.25em;color:#444}.bilingual-pair .translation-en{margin:.25em 0;padding-top:.25em;border-top:1px solid #d5cfc0;color:#333}.bilingual-pair .original+.translation,.bilingual-pair .translation-en+.translation{margin-top:.25em;padding-top:.25em;border-top:1px solid #d5cfc0}.entry-summary{margin:0 0 1.2em}'
     +'.page-mark{font-size:.7em;color:#8a8a8a;vertical-align:super}img{max-width:100%;height:auto}figure,.book-illustration{margin:1.2em 0;text-align:center}figcaption{font-size:.85em;color:#555;text-align:center;margin:.4em 0}'
