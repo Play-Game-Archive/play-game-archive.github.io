@@ -388,21 +388,21 @@ html.reader-selection-painted #reading-body::selection,html.reader-selection-pai
 .reading-body .original em.em-emph,.reading-body .translation-en em.em-emph{font-style:italic}
 /* Paint each CJK dot within the inline padding. Vertical padding on inline text
    stays outside the line metrics, including wrapped runs and nested links. */
-.reading-body :is(.translation,.original-source[lang="zh"]) em.em-emph{
+.reading-body :is(.translation,.original-source[lang="zh"]) :is(em.em-emph,strong.prose-emphasis){
  font-family:inherit;font-size:inherit;line-height:inherit;font-style:inherit;font-weight:600;
  vertical-align:baseline;text-emphasis:none;-webkit-text-emphasis:none;
  padding-bottom:.30em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
  background-image:radial-gradient(circle at center,currentColor 0 .057em,transparent .074em);
  background-size:1em .18em;background-position:left bottom;background-repeat:repeat-x
 }
-.reading-body :is(h1,h2,h3,h4,h5,h6,.source-toc,.source-note-heading,.source-reference-pair,.source-index-entry,.source-frontmatter,.source-authors,.source-caption) em.em-emph{font-style:inherit;font-family:inherit;font-weight:inherit;text-emphasis:none;-webkit-text-emphasis:none;background-image:none;padding-bottom:0}
+.reading-body :is(h1,h2,h3,h4,h5,h6,.source-toc,.source-note-heading,.source-reference-pair,.source-index-entry,.source-frontmatter,.source-authors,.source-caption) :is(em.em-emph,strong.prose-emphasis){font-style:inherit;font-family:inherit;font-weight:inherit;text-emphasis:none;-webkit-text-emphasis:none;background-image:none;padding-bottom:0}
 .reading-body :is(.original,.translation-en) blockquote em.em-bq-emph,.reading-body :is(.original,.translation-en) .in-text-quotation em.em-title,.reading-body :is(.original,.translation-en) .in-text-quotation em.em-bq-emph{font-style:italic;font-weight:600;color:#3d3830}
 .reading-body .source-toc p{line-height:2.05}
 
 @media (forced-colors:active){
  .reader-selection-paint{display:none}
  html.reader-selection-painted #reading-body::selection,html.reader-selection-painted #reading-body ::selection{background:Highlight;color:HighlightText}
- .reading-body :is(.translation,.original-source[lang="zh"]) em.em-emph{text-decoration:underline dotted;text-underline-offset:.16em}
+ .reading-body :is(.translation,.original-source[lang="zh"]) :is(em.em-emph,strong.prose-emphasis){text-decoration:underline dotted;text-underline-offset:.16em}
 }
 
 /* Minimalist icon-only Day/Night toggle beside header tools (right of 馆员 / 导出). */
