@@ -159,7 +159,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
       // Keep inline HTML content literal inside emphasis; Markdown punctuation here must not become new syntax.
       if(tag==='strong'&&node.classList.contains('prose-emphasis'))return node.outerHTML;
       if(tag==='em'||tag==='i')return '<em>'+node.innerHTML+'</em>';
-      if(tag==='strong'||tag==='b')return '**'+text+'**';
+      if(tag==='strong'||tag==='b')return '<strong>'+node.innerHTML+'</strong>';
       if(tag==='a'&&node.hasAttribute('href')){const href=node.getAttribute('href');return '['+text.replace(/(?<!\\)([\[\]])/g,'\\$1')+'](<'+href.replace(/</g,'%3C').replace(/>/g,'%3E')+'>)';}
       if(tag==='p')return '\n\n'+anchor(node)+text.trim().replace(/^(\s*\d+)([.)])(?=\s)/gm,'$1\\$2')+'\n\n';
       if(tag==='mark')return text?'<mark'+(node.dataset.note?' data-note="'+esc(node.dataset.note)+'"':'')+'>'+text+'</mark>':'';
