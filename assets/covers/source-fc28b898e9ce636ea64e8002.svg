@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#F2F0E8"/>
+  <g stroke="#E2DDD0" stroke-width="1">
+    <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200 M0 320 H1200 M0 400 H1200 M0 480 H1200 M0 560 H1200 M0 640 H1200 M0 720 H1200"/>
+    <path d="M100 0 V800 M200 0 V800 M300 0 V800 M400 0 V800 M500 0 V800 M600 0 V800 M700 0 V800 M800 0 V800 M900 0 V800 M1000 0 V800 M1100 0 V800"/>
+  </g>
+  <!-- Resource flow arrows (solid) -->
+  <g fill="none" stroke="#24221F" stroke-width="3.5">
+    <line x1="215" y1="400" x2="365" y2="400"/>
+    <line x1="485" y1="355" x2="625" y2="255"/>
+    <line x1="485" y1="445" x2="625" y2="545"/>
+    <line x1="745" y1="240" x2="945" y2="370"/>
+    <line x1="745" y1="560" x2="945" y2="430"/>
+  </g>
+  <!-- Dashed state feedback arcs -->
+  <path d="M685 160 C685 75, 425 75, 425 320" fill="none" stroke="#8F3229" stroke-width="3" stroke-dasharray="10 7"/>
+  <path d="M685 640 C685 725, 425 725, 425 480" fill="none" stroke="#4A5A66" stroke-width="3" stroke-dasharray="10 7"/>
+  <!-- Arrowheads -->
+  <polygon points="365,400 347,390 347,410" fill="#24221F"/>
+  <polygon points="625,255 605,257 617,273" fill="#24221F"/>
+  <polygon points="625,545 617,527 605,543" fill="#24221F"/>
+  <polygon points="945,370 925,367 936,351" fill="#24221F"/>
+  <polygon points="945,430 936,449 925,433" fill="#24221F"/>
+  <polygon points="425,320 415,302 435,302" fill="#8F3229"/>
+  <polygon points="425,480 415,498 435,498" fill="#4A5A66"/>
+  <!-- Source (upward triangle) -->
+  <polygon points="165,345 215,435 115,435" fill="#8F3229" stroke="#1F1D1A" stroke-width="3"/>
+  <!-- Central Pool (circle with stacked token pips) -->
+  <circle cx="425" cy="400" r="68" fill="#FAF8F3" stroke="#1F1D1A" stroke-width="4"/>
+  <circle cx="403" cy="390" r="12" fill="#24221F"/>
+  <circle cx="447" cy="390" r="12" fill="#24221F"/>
+  <circle cx="425" cy="422" r="12" fill="#8F3229"/>
+  <!-- Upper Converter (diamond/triangle pair) -->
+  <polygon points="685,175 745,235 685,295 625,235" fill="#E8DCC8" stroke="#1F1D1A" stroke-width="3.5"/>
+  <circle cx="685" cy="235" r="16" fill="#8F3229"/>
+  <!-- Lower Pool (circle) -->
+  <circle cx="685" cy="565" r="62" fill="#DCE2D9" stroke="#1F1D1A" stroke-width="3.5"/>
+  <circle cx="668" cy="565" r="11" fill="#4A5A66"/>
+  <circle cx="702" cy="565" r="11" fill="#4A5A66"/>
+  <!-- Drain (downward triangle) -->
+  <polygon points="955,355 1065,355 1010,455" fill="#4A5A66" stroke="#1F1D1A" stroke-width="3"/>
+</svg>
