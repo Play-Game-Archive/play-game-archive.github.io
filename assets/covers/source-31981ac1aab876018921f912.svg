@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#f6f3ec"/>
+  <rect x="48" y="48" width="1104" height="804" fill="none" stroke="#5a4634" stroke-width="3"/>
+  <rect x="64" y="64" width="1072" height="772" fill="none" stroke="#5a4634" stroke-width="1" stroke-opacity="0.45"/>
+  <line x1="160" y1="260" x2="1040" y2="260" stroke="#5a4634" stroke-width="1.5" stroke-opacity="0.35"/>
+  <line x1="160" y1="640" x2="1040" y2="640" stroke="#5a4634" stroke-width="1.5" stroke-opacity="0.35"/>
+  <text x="600" y="210" text-anchor="middle" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="22" letter-spacing="6" fill="#5a4634" opacity="0.8">PLAY / GAME ARCHIVE · SCHOLAR DOSSIER</text>
+  <text x="600" y="415" text-anchor="middle" font-family="'Songti SC', 'Noto Serif CJK SC', Georgia, serif" font-size="64" font-weight="600" fill="#1d242b">玛丽亚姆·迪德</text>
+  <text x="600" y="510" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-style="italic" fill="#5a4634">Marijam Did</text>
+  <text x="600" y="585" text-anchor="middle" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="25" fill="#525c65">电子游戏产业评论家 · 劳工政治与数位文化研究者</text>
+  <circle cx="600" cy="720" r="6" fill="#5a4634" opacity="0.6"/>
+</svg>

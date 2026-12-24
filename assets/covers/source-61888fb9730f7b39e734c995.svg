@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#F2F0E8"/>
+  <g stroke="#D9D3C4" stroke-width="1">
+    <path d="M0 100 H1200 M0 200 H1200 M0 300 H1200 M0 400 H1200 M0 500 H1200 M0 600 H1200 M0 700 H1200"/>
+    <path d="M120 0 V800 M240 0 V800 M360 0 V800 M480 0 V800 M600 0 V800 M720 0 V800 M840 0 V800 M960 0 V800 M1080 0 V800"/>
+  </g>
+  <!-- Outer theatre/window frame -->
+  <rect x="140" y="95" width="920" height="610" fill="#FAF8F3" stroke="#24221F" stroke-width="3"/>
+  <!-- Second nested frame tilted slightly showing frame break -->
+  <rect x="235" y="160" width="730" height="480" fill="#E8E3D5" stroke="#4A5A66" stroke-width="2.5"/>
+  <!-- Broken right corner revealing computational grid & gears -->
+  <polygon points="620,160 965,160 965,640 540,640" fill="#24221F"/>
+  <g stroke="#5D6F7D" stroke-width="1.2" opacity="0.55">
+    <path d="M580 200 H940 M570 260 H940 M560 320 H940 M550 380 H940 M550 440 H940 M545 500 H940 M545 560 H940"/>
+    <path d="M620 170 V630 M680 170 V630 M740 170 V630 M800 170 V630 M860 170 V630 M920 170 V630"/>
+  </g>
+  <!-- Mechanical rings inside exposed system -->
+  <circle cx="790" cy="390" r="115" fill="none" stroke="#C87A55" stroke-width="4" stroke-dasharray="14 8"/>
+  <circle cx="790" cy="390" r="78" fill="none" stroke="#E8E3D5" stroke-width="2"/>
+  <circle cx="790" cy="390" r="24" fill="#8F3229"/>
+  <circle cx="670" cy="510" r="56" fill="none" stroke="#9AA9B5" stroke-width="3" stroke-dasharray="8 6"/>
+  <circle cx="670" cy="510" r="16" fill="#C87A55"/>
+  <!-- Left side: idyllic stylized geometric landscape inside diegetic frame -->
+  <clipPath id="leftScene"><polygon points="255,180 615,180 535,620 255,620"/></clipPath>
+  <g clip-path="url(#leftScene)">
+    <rect x="255" y="180" width="380" height="440" fill="#EAE4D3"/>
+    <circle cx="385" cy="290" r="48" fill="#8F3229" opacity="0.85"/>
+    <polygon points="240,620 390,390 540,620" fill="#5D6F7D"/>
+    <polygon points="360,620 510,430 660,620" fill="#3E4E59"/>
+    <path d="M255 560 Q400 520 560 565 L560 620 L255 620 Z" fill="#C9C0AA"/>
+  </g>
+  <!-- Third recursive mirror frame crossing boundary (metalepsis!) -->
+  <rect x="430" y="255" width="290" height="290" fill="none" stroke="#8F3229" stroke-width="4"/>
+  <rect x="452" y="277" width="246" height="246" fill="none" stroke="#24221F" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <!-- Metaleptic trajectory arrow breaking outer frame -->
+  <path d="M350 470 C470 430, 620 350, 990 230" fill="none" stroke="#8F3229" stroke-width="3.5"/>
+  <polygon points="998,227 974,225 984,244" fill="#8F3229"/>
+  <circle cx="350" cy="470" r="9" fill="#8F3229"/>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#F2F0E8"/>
+  <!-- Tabletop linen mat -->
+  <rect x="90" y="70" width="1020" height="660" rx="14" fill="#FAF8F3" stroke="#CFC8B8" stroke-width="2.5"/>
+  <!-- Cluster of interlocking hexagonal board tiles -->
+  <g stroke="#2C2A26" stroke-width="2.5" stroke-linejoin="round">
+    <polygon points="520,220 605,270 605,370 520,420 435,370 435,270" fill="#DCE2D9"/>
+    <polygon points="690,220 775,270 775,370 690,420 605,370 605,270" fill="#E8DCC8"/>
+    <polygon points="435,370 520,420 520,520 435,570 350,520 350,420" fill="#D5DEE3"/>
+    <polygon points="605,370 690,420 690,520 605,570 520,520 520,420" fill="#EAD7CE"/>
+    <polygon points="775,370 860,420 860,520 775,570 690,520 690,420" fill="#E2DEC9"/>
+  </g>
+  <!-- Subtle contour lines inside hex tiles -->
+  <g fill="none" stroke="#53685B" stroke-width="1.5" opacity="0.6">
+    <circle cx="520" cy="320" r="38"/>
+    <circle cx="520" cy="320" r="20"/>
+    <path d="M380 465 Q435 440 490 475 M380 490 Q435 465 490 500"/>
+  </g>
+  <!-- Stylized tactile wooden pawn / meeple silhouettes -->
+  <g stroke="#1F1D1A" stroke-width="2.5">
+    <!-- Terracotta meeple -->
+    <circle cx="605" cy="430" r="16" fill="#8F3229"/>
+    <path d="M578 462 L605 448 L632 462 L620 486 L628 518 L605 506 L582 518 L590 486 Z" fill="#8F3229"/>
+    <!-- Slate meeple -->
+    <circle cx="520" cy="292" r="14" fill="#4A5A66"/>
+    <path d="M498 318 L520 307 L542 318 L532 338 L538 364 L520 354 L502 364 L508 338 Z" fill="#4A5A66"/>
+    <!-- Ochre wooden cube & brass disc tokens -->
+    <rect x="676" y="295" width="32" height="32" rx="4" fill="#B8824B"/>
+    <circle cx="775" cy="468" r="24" fill="#C9A25B"/>
+    <circle cx="775" cy="468" r="15" fill="none" stroke="#FAF8F3" stroke-width="1.8"/>
+  </g>
+  <!-- Tactile six-sided die (top-right study) -->
+  <g transform="translate(885,150)">
+    <rect x="0" y="0" width="110" height="110" rx="18" fill="#F6F3EA" stroke="#24221F" stroke-width="3"/>
+    <circle cx="30" cy="30" r="8.5" fill="#8F3229"/>
+    <circle cx="80" cy="30" r="8.5" fill="#8F3229"/>
+    <circle cx="55" cy="55" r="8.5" fill="#8F3229"/>
+    <circle cx="30" cy="80" r="8.5" fill="#8F3229"/>
+    <circle cx="80" cy="80" r="8.5" fill="#8F3229"/>
+  </g>
+  <!-- Fanned linen-textured card backs (left study) -->
+  <g transform="translate(155,165)">
+    <rect x="0" y="20" width="115" height="165" rx="10" fill="#E8E2D2" stroke="#24221F" stroke-width="2.5" transform="rotate(-10 57 102)"/>
+    <rect x="28" y="12" width="115" height="165" rx="10" fill="#FAF8F3" stroke="#24221F" stroke-width="2.5"/>
+    <rect x="42" y="26" width="87" height="137" rx="5" fill="none" stroke="#8F3229" stroke-width="1.8"/>
+    <polygon points="85,68 106,95 85,122 64,95" fill="#8F3229" opacity="0.8"/>
+  </g>
+  <!-- Token tray / circular discs bottom-right -->
+  <g transform="translate(910,565)">
+    <circle cx="35" cy="35" r="28" fill="#53685B" stroke="#24221F" stroke-width="2.5"/>
+    <circle cx="88" cy="48" r="24" fill="#B8824B" stroke="#24221F" stroke-width="2.5"/>
+    <circle cx="52" cy="88" r="20" fill="#8F3229" stroke="#24221F" stroke-width="2.5"/>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#F2F0E8"/>
+  <!-- Subtle concentric resonance arcs -->
+  <g fill="none" stroke="#DDD7C8" stroke-width="1.5">
+    <circle cx="600" cy="400" r="140"/>
+    <circle cx="600" cy="400" r="240"/>
+    <circle cx="600" cy="400" r="340"/>
+  </g>
+  <!-- Five converging media ribbons from edges to center -->
+  <path d="M80 140 C300 160, 420 260, 600 400" fill="none" stroke="#8F3229" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+  <path d="M80 400 C260 400, 400 400, 600 400" fill="none" stroke="#4A5A66" stroke-width="12" stroke-linecap="round" opacity="0.85"/>
+  <path d="M80 660 C300 640, 420 540, 600 400" fill="none" stroke="#B8824B" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+  <path d="M1120 180 C900 200, 760 280, 600 400" fill="none" stroke="#53685B" stroke-width="12" stroke-linecap="round" opacity="0.85"/>
+  <path d="M1120 620 C900 600, 760 520, 600 400" fill="none" stroke="#2C2A26" stroke-width="12" stroke-linecap="round" opacity="0.8"/>
+  <!-- Fine constellation threads connecting peripheral collective nodes -->
+  <g stroke="#7A7366" stroke-width="1.5" stroke-dasharray="5 5">
+    <line x1="210" y1="165" x2="220" y2="400"/>
+    <line x1="220" y1="400" x2="210" y2="635"/>
+    <line x1="990" y1="205" x2="990" y2="595"/>
+    <line x1="210" y1="165" x2="600" y2="115"/>
+    <line x1="600" y1="115" x2="990" y2="205"/>
+    <line x1="210" y1="635" x2="600" y2="685"/>
+    <line x1="600" y1="685" x2="990" y2="595"/>
+  </g>
+  <!-- Central hexagonal participatory loom -->
+  <polygon points="600,255 726,327 726,473 600,545 474,473 474,327" fill="#FAF8F3" stroke="#24221F" stroke-width="3.5"/>
+  <polygon points="600,305 682,352 682,448 600,495 518,448 518,352" fill="#E8E2D2" stroke="#8F3229" stroke-width="2.5"/>
+  <!-- Inner hexagonal web -->
+  <g stroke="#4A5A66" stroke-width="1.8">
+    <line x1="600" y1="305" x2="600" y2="495"/>
+    <line x1="518" y1="352" x2="682" y2="448"/>
+    <line x1="682" y1="352" x2="518" y2="448"/>
+  </g>
+  <circle cx="600" cy="400" r="24" fill="#8F3229"/>
+  <circle cx="600" cy="400" r="10" fill="#FAF8F3"/>
+  <!-- Peripheral participatory nodes -->
+  <g stroke="#24221F" stroke-width="2.5">
+    <circle cx="210" cy="165" r="22" fill="#FAF8F3"/>
+    <circle cx="220" cy="400" r="22" fill="#FAF8F3"/>
+    <circle cx="210" cy="635" r="22" fill="#FAF8F3"/>
+    <circle cx="990" cy="205" r="22" fill="#FAF8F3"/>
+    <circle cx="990" cy="595" r="22" fill="#FAF8F3"/>
+    <circle cx="600" cy="115" r="18" fill="#8F3229"/>
+    <circle cx="600" cy="685" r="18" fill="#4A5A66"/>
+  </g>
+  <!-- Analog film strip / card motifs at source points -->
+  <rect x="65" y="122" width="38" height="36" rx="4" fill="#24221F"/>
+  <rect x="65" y="382" width="38" height="36" rx="4" fill="#4A5A66"/>
+  <rect x="65" y="642" width="38" height="36" rx="4" fill="#B8824B"/>
+  <rect x="1097" y="162" width="38" height="36" rx="4" fill="#53685B"/>
+  <rect x="1097" y="602" width="38" height="36" rx="4" fill="#24221F"/>
+</svg>
