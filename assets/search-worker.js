@@ -162,11 +162,6 @@ async function search(job,rows,paged=false){
  if(paged&&layout){await searchPaged(job,rows,terms,candidates,layout);return;}
  const chunks=new Map();for(const id of candidates){const chunk=Math.floor(id/manifest.chunkSize);if(!chunks.has(chunk))chunks.set(chunk,[]);chunks.get(chunk).push(id%manifest.chunkSize);}
  let scanned=0;
- if(chunks.size>96){
-  const blocks=await getJSON('../search-index.json',job);if(!Array.isArray(blocks)||blocks.length!==manifest.count)throw Error('搜索索引格式错误');
-  for(let lo=0;lo<candidates.length&&live(job);lo+=256){const hits=[];for(const id of candidates.subarray(lo,lo+256)){const block=blocks[id],score=matchScore(block,terms,rows);if(score!==null)hits.push({...block,score});}scanned=Math.min(lo+256,candidates.length);if(hits.length)emit(job,{hits,done:false,scanned,totalCandidates:candidates.length});}
-  emit(job,{hits:[],done:true,scanned,totalCandidates:candidates.length});return;
- }
  await parallel([...chunks],10,async([chunk,positions])=>{
   if(!live(job))return;
   const blocks=await getJSON('blocks/'+chunk+'.json',job,blockCache);if(!Array.isArray(blocks))throw Error('搜索正文索引格式错误');
