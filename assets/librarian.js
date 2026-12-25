@@ -917,6 +917,7 @@
       if (el.classList.contains('bilingual-pair') || /^H[2-6]$/.test(el.tagName)) {
         return {
           orig: cloneText('.original,.heading-original,.heading-native'),
+          fr: cloneText('.translation-fr,.heading-fr'),
           en: cloneText('.translation-en,.heading-en'),
           zh: cloneText('.translation,.heading-chinese'),
           pages: [...new Set(pages)].join(' / ')

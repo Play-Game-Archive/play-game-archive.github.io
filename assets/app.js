@@ -3,13 +3,13 @@
 // code listing. Copy the visual alone, never an ancestor containing prose.
 function shareReadingVisuals(root,active){
  root.querySelectorAll('.reader-shared-visuals').forEach(n=>n.remove());
- if(active.original&&active.zh&&active.en)return;
+ if(active.original&&active.zh&&active.en&&active.fr!==false)return;
  const pairs=new Set();
  for(const node of root.querySelectorAll('.bilingual-pair img,.source-code-pair pre'))pairs.add(node.closest('.bilingual-pair'));
  for(const pair of pairs){
   const present=new Set(),missing=new Map();
   for(const layer of pair.children){
-   const language=layer.classList.contains('original')?'original':layer.classList.contains('translation-en')?'en':layer.classList.contains('translation')?'zh':null;
+   const language=layer.classList.contains('original')?'original':layer.classList.contains('translation-fr')?'fr':layer.classList.contains('translation-en')?'en':layer.classList.contains('translation')?'zh':null;
    if(!language)continue;
    for(const node of layer.querySelectorAll('img:not(.source-inline-symbol,[data-inline-pictogram]),pre')){
     const key=node.localName==='img'?'img:'+node.getAttribute('src'):'pre:'+node.textContent.trim();
@@ -251,37 +251,60 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
  const tocLinks=[...document.querySelectorAll('[data-toc]')],linksById=new Map(tocLinks.map(a=>[a.dataset.toc,a]));
  const langButtons=[...document.querySelectorAll('.language-switch button[data-lang-layer]')];
  const availableLayers=new Set(langButtons.map(b=>b.dataset.langLayer));
+ const editionButtons=[...document.querySelectorAll('.edition-switch button[data-edition-layer]:not([disabled])')];
+ const availableEditions=new Set(editionButtons.map(b=>b.dataset.editionLayer));
+ const EDITION_ROLES=['first','definitive','second','third','fourth'];
+ const editionStorageKey='markdown-library:edition-layers:'+id;
  function initialLayers(){
-  if(params.get('q'))return {original:true,en:true,zh:true};
+  if(params.get('q'))return {original:true,fr:true,en:true,zh:true};
   const savedLayers=readStorage('markdown-library:lang-layers',null);
   if(savedLayers&&typeof savedLayers==='object'){
-   const state={original:savedLayers.original!==false,en:savedLayers.en!==false,zh:savedLayers.zh!==false};
-   if(availableLayers.size&&![...availableLayers].some(k=>state[k]))return {original:true,en:true,zh:true};
+   const state={original:savedLayers.original!==false,fr:savedLayers.fr!==false,en:savedLayers.en!==false,zh:savedLayers.zh!==false};
+   if(availableLayers.size&&![...availableLayers].some(k=>state[k]))return {original:true,fr:true,en:true,zh:true};
    return state;
   }
   let legacy=readStorage('markdown-library:language','both');if(legacy==='en')legacy='original';
-  if(legacy==='zh')return {original:false,en:false,zh:true};
-  if(legacy==='original')return {original:true,en:true,zh:false};
-  return {original:true,en:true,zh:true};
+  if(legacy==='zh')return {original:false,fr:false,en:false,zh:true};
+  if(legacy==='original')return {original:true,fr:true,en:true,zh:false};
+  return {original:true,fr:true,en:true,zh:true};
+ }
+ function initialEditions(){
+  const allOn=Object.fromEntries(EDITION_ROLES.map(r=>[r,true]));
+  if(params.get('q')||availableEditions.size<=1)return allOn;
+  const saved=readStorage(editionStorageKey,null);
+  if(saved&&typeof saved==='object'){
+   const st=Object.fromEntries(EDITION_ROLES.map(r=>[r,saved[r]!==false]));
+   if(availableEditions.size&&![...availableEditions].some(k=>st[k]))return allOn;
+   return st;
+  }
+  return allOn;
  }
  let layers=initialLayers();
+ let editions=initialEditions();
  let geometryDirty=true,geometry=null,scheduled=false,lastSave=0,lastOffset=0,activeLink=null,pinned=null,jumpSerial=0,jumpFrame=0,heldPlace=null,restoredTop=null;
  const headings=[...document.querySelectorAll('[data-heading]')],toolbar=reading.querySelector?.('.reading-toolbar')||document.querySelector('.reading-toolbar');
  function requestUpdate(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
  function invalidate(){geometryDirty=true;if(heldPlace&&heldPlace.serial===jumpSerial&&Date.now()<heldPlace.until)restoreReadingPlace(heldPlace.place,heldPlace.serial,heldPlace.exact);requestUpdate();}
  function deriveLegacyMode(){
-  const active=availableLayers.size?[...availableLayers].filter(k=>layers[k]):['original','en','zh'].filter(k=>layers[k]);
+  const active=availableLayers.size?[...availableLayers].filter(k=>layers[k]):['original','fr','en','zh'].filter(k=>layers[k]);
   if(active.length!==1)return 'both';
   return active[0]==='zh'?'zh':'original';
  }
  function applyLanguage(){
   const rootEl=document.documentElement;
   rootEl.dataset.showOriginal=layers.original?'1':'0';
+  rootEl.dataset.showFr=layers.fr?'1':'0';
   rootEl.dataset.showEn=layers.en?'1':'0';
   rootEl.dataset.showZh=layers.zh?'1':'0';
+  rootEl.dataset.showEdFirst=editions.first?'1':'0';
+  rootEl.dataset.showEdDefinitive=editions.definitive?'1':'0';
+  rootEl.dataset.showEdSecond=editions.second?'1':'0';
+  rootEl.dataset.showEdThird=editions.third?'1':'0';
+  rootEl.dataset.showEdFourth=editions.fourth?'1':'0';
   rootEl.dataset.language=deriveLegacyMode();
   if(body&&availableLayers.size)shareReadingVisuals(body,layers);
   langButtons.forEach(b=>b.setAttribute('aria-checked',String(!!layers[b.dataset.langLayer])));
+  editionButtons.forEach(b=>b.setAttribute('aria-checked',String(!!editions[b.dataset.editionLayer])));
  }
  applyLanguage();
  function captureCaretAt(layer,rect,anchorX,line){
@@ -321,10 +344,10 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
    let lo=0,hi=blocks.length;while(lo<hi){const mid=(lo+hi)>>1;if(blocks[mid].getBoundingClientRect().bottom<=line)lo=mid+1;else hi=mid;}node=blocks[lo];
   }
   if(!node)return null;
-  const childLayers=[...(node.children||[])].filter(n=>n.matches?.('.original,.translation-en,.translation,.heading-original,.heading-en,.heading-chinese'));
+  const childLayers=[...(node.children||[])].filter(n=>n.matches?.('.original,.translation-fr,.translation-en,.translation,.heading-original,.heading-fr,.heading-en,.heading-chinese'));
   const visible=childLayers.filter(n=>n.getBoundingClientRect().height>0),layer=visible.find(n=>n.getBoundingClientRect().bottom>line)||visible.at(-1)||node;
   const rect=layer.getBoundingClientRect(),within=rect.top<line;
-  const layerKind=layer.matches?.('.translation,.heading-chinese')?'zh':layer.matches?.('.translation-en,.heading-en')?'en':'original';
+  const layerKind=layer.matches?.('.translation,.heading-chinese')?'zh':layer.matches?.('.translation-en,.heading-en')?'en':layer.matches?.('.translation-fr,.heading-fr')?'fr':'original';
   const place={node,layer,language:layerKind,fraction:within?Math.max(0,Math.min(1,(line-rect.top)/Math.max(1,rect.height))):0,gap:within?0:rect.top-line,viewportY:within?line:rect.top};
   if(within){
    const hit=captureCaretAt(layer,rect,Math.max(rect.left+3,Math.min(rect.right-3,x)),line);
@@ -333,13 +356,13 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   return place;
  }
  function layerSelector(kind){
-  return kind==='zh'?':scope > .translation,:scope > .heading-chinese':kind==='en'?':scope > .translation-en,:scope > .heading-en':':scope > .original,:scope > .heading-original';
+  return kind==='zh'?':scope > .translation,:scope > .heading-chinese':kind==='en'?':scope > .translation-en,:scope > .heading-en':kind==='fr'?':scope > .translation-fr,:scope > .heading-fr':':scope > .original,:scope > .heading-original';
  }
  function restoreReadingPlace(place,serial,exact=false){
   if(!place||serial!==jumpSerial)return;
   if(place.atTop){if(scrollY>0)scrollTo({top:0,behavior:'instant'});geometryDirty=true;requestUpdate();return;}
   if(!place.node?.isConnected)return;
-  const order=[place.language,'zh','en','original'];
+  const order=[place.language,'zh','en','fr','original'];
   let layer=null;
   for(const k of order){
    if(!layers[k])continue;
@@ -365,6 +388,24 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   layers={...layers,[k]:next};
   writeStorage('markdown-library:lang-layers',layers);
   writeStorage('markdown-library:language',deriveLegacyMode());
+  heldPlace=place?{place,serial,until:Date.now()+1200}:null;
+  applyLanguage();
+  if(!place){invalidate();return;}
+  restoreReadingPlace(place,serial);
+  if(place.atTop)return;
+  let until=Date.now()+300,frames=0;
+  function settle(){restoreReadingPlace(place,serial);if(serial===jumpSerial&&++frames<12&&Date.now()<until)requestAnimationFrame(settle);}
+  requestAnimationFrame(settle);
+ }));
+ editionButtons.forEach(b=>b.addEventListener('pointerdown',ev=>{if(ev.button===0)ev.preventDefault();}));
+ editionButtons.forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.editionLayer;if(!k)return;
+  const next=!editions[k];
+  const checkedCount=editionButtons.filter(btn=>editions[btn.dataset.editionLayer]).length;
+  if(!next&&checkedCount<=1)return;
+  const place=readingPlace();stopJump();const serial=jumpSerial;
+  editions={...editions,[k]:next};
+  writeStorage(editionStorageKey,editions);
   heldPlace=place?{place,serial,until:Date.now()+1200}:null;
   applyLanguage();
   if(!place){invalidate();return;}
@@ -405,7 +446,7 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
  }
  function jump(anchor,initial=false,matchQuery=true){let target;if(typeof anchor==='string'){let key;try{key=decodeURIComponent(anchor);}catch{return;}target=document.getElementById(key);}else if(anchor?.nodeType===1)target=anchor;if(!target)return;if(target.classList.contains('anchor-alias'))target=target.parentElement;if(target.classList.contains('source-continuation')&&params.get('l')==='zh'&&matchQuery)target=document.getElementById(target.id+'--zh')||target;
   stopJump();const serial=jumpSerial;openParents(target);if(target.tagName==='DETAILS')target.open=true;pinned=linksById.has(target.id)?target.id:null;
-  requestAnimationFrame(()=>{if(serial!==jumpSerial)return;const q=matchQuery&&params.get('q'),lang=params.get('l'),scope=q?(lang==='zh'?target.querySelector?.('.translation,.heading-chinese'):lang==='en'?(target.querySelector?.('.translation-en,.heading-en')||target.querySelector?.('.original,.heading-original')):lang?target.querySelector?.('.original,.heading-original'):null)||target:target,mark=q?highlightTarget(scope,q):null,point=mark||target;
+  requestAnimationFrame(()=>{if(serial!==jumpSerial)return;const q=matchQuery&&params.get('q'),lang=params.get('l'),scope=q?(lang==='zh'?target.querySelector?.('.translation,.heading-chinese'):lang==='en'?(target.querySelector?.('.translation-en,.heading-en')||target.querySelector?.('.original,.heading-original')):lang==='fr'?(target.querySelector?.('.translation-fr,.heading-fr')||target.querySelector?.('.original,.heading-original')):lang?target.querySelector?.('.original,.heading-original'):null)||target:target,mark=q?highlightTarget(scope,q):null,point=mark||target;
    const destination=()=>Math.max(0,scrollY+point.getBoundingClientRect().top-readerOffset());
    const align=()=>{if(serial===jumpSerial){const top=destination();if(Math.abs(scrollY-top)>2)scrollTo({top,behavior:'instant'});}};
    const arrive=()=>{if(serial!==jumpSerial)return;jumpFrame=0;align();geometryDirty=true;update();revealToc(target);flash(mark||target.querySelector?.(':scope > summary,:scope > h2')||target);if(mark){mark.tabIndex=-1;mark.focus?.({preventScroll:true});}setTimeout(()=>{if(serial===jumpSerial){pinned=null;requestUpdate();}},220);};

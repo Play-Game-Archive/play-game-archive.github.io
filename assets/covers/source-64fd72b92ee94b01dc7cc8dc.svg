@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#F2F0E8"/>
+  <rect x="44" y="44" width="1112" height="812" fill="none" stroke="#C9C1B0" stroke-width="2"/>
+  <rect x="60" y="60" width="1080" height="780" fill="none" stroke="#DDD6C7" stroke-width="1"/>
+  <line x1="460" y1="305" x2="740" y2="305" stroke="#8C4A2F" stroke-width="2.5"/>
+  <text x="600" y="255" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="4" fill="#6E6659">PLAY / GAME ARCHIVE · PERSONA</text>
+  <text x="600" y="425" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="500" fill="#1F1D19">Édouard Fortin</text>
+  <text x="600" y="515" text-anchor="middle" font-family="'Songti SC', 'Noto Serif SC', 'STSong', serif" font-size="44" fill="#4C463D">爱德华·福坦</text>
+  <line x1="510" y1="570" x2="690" y2="570" stroke="#C9C1B0" stroke-width="1.5"/>
+  <text x="600" y="625" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#6B6458">1854–1947</text>
+  <text x="600" y="675" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="24" fill="#7D7568">French Socialist &amp; First Translator of the Brumaire (1891)</text>
+</svg>

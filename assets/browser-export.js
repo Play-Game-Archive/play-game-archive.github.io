@@ -38,7 +38,7 @@
     return selected;
   }
 
-function textNodes(root,language='both'){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n,list=[],text='';while(n=w.nextNode()){if(n.parentElement.closest('script,style,.katex-html'))continue;if(language==='zh'&&n.parentElement.closest('.original,.translation-en,.heading-original,.heading-en')&&!n.parentElement.closest('pre'))continue;if(language==='original'&&n.parentElement.closest('.translation,.translation-en,.heading-chinese,.heading-en'))continue;list.push({n,start:text.length,end:text.length+n.length});text+=n.nodeValue;}return{list,text};}
+function textNodes(root,language='both'){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n,list=[],text='';while(n=w.nextNode()){if(n.parentElement.closest('script,style,.katex-html'))continue;if(language==='zh'&&n.parentElement.closest('.original,.translation-fr,.translation-en,.heading-original,.heading-fr,.heading-en')&&!n.parentElement.closest('pre'))continue;if(language==='original'&&n.parentElement.closest('.translation,.translation-fr,.translation-en,.heading-chinese,.heading-fr,.heading-en'))continue;list.push({n,start:text.length,end:text.length+n.length});text+=n.nodeValue;}return{list,text};}
 function fold(text){let out='',map=[],pos=0;for(const ch of text){const s=ch.normalize('NFKC').toLowerCase().replace(/\s/g,'');for(let j=0;j<s.length;j++)map.push({start:pos,end:pos+ch.length});out+=s;pos+=ch.length;}return{out,map};}
 function anchorTextScope(root,anchor,wholeSection=false){
  if(!anchor||!root.contains(anchor))return()=>false;
@@ -63,10 +63,10 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
     if(both)source.querySelectorAll('.is-duplicate-source-image').forEach(n=>{
       if(!n.querySelector('img[data-inline-pictogram]'))n.remove();
     });
-    if(options.language==='zh')source.querySelectorAll('.original,.translation-en,.heading-original,.heading-en').forEach(n=>n.remove());
+    if(options.language==='zh')source.querySelectorAll('.original,.translation-fr,.translation-en,.heading-original,.heading-fr,.heading-en').forEach(n=>n.remove());
     if(options.language==='original'){
       if(['books','articles'].includes(row.category)&&row.language!=='zh'&&row.reading!=='bibliographic')source.querySelectorAll('.editorial-intro').forEach(n=>n.remove());
-      source.querySelectorAll('.translation,.translation-en,.heading-chinese,.heading-en').forEach(n=>n.remove());
+      source.querySelectorAll('.translation,.translation-fr,.translation-en,.heading-chinese,.heading-fr,.heading-en').forEach(n=>n.remove());
     }
   }
   async function prepare(row,options={},annotations=[],signal){
@@ -149,7 +149,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
       if(['table','dl','details'].includes(tag))return '\n\n'+node.outerHTML+'\n\n';
       const text=[...node.childNodes].map(md).join('');
       if(/^h[1-6]$/.test(tag)){
-        const layers=[...node.children].filter(n=>n.matches('.heading-original,.heading-en,.heading-native,.heading-chinese'));
+        const layers=[...node.children].filter(n=>n.matches('.heading-original,.heading-fr,.heading-en,.heading-native,.heading-chinese'));
         const heading=layers.length>1?layers.map(n=>md(n).trim()).join(' / '):text.trim();
         const depth=Number(node.getAttribute('aria-level'))||Number(tag[1]);
         if(depth>6)return '\n\n'+node.outerHTML+'\n\n';
@@ -238,7 +238,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
   function xhtmlDocument(title,language,body,depth=0){
     return '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="'+esc(language)+'"><head><meta charset="utf-8"/><title>'+esc(title)+'</title><link rel="stylesheet" type="text/css" href="'+(depth?'../':'')+'style.css"/></head><body>'+body+'</body></html>\n';
   }
-  const headingTitle=node=>{const layers=[...node.children].filter(n=>n.matches('.heading-original,.heading-en,.heading-native,.heading-chinese'));return (layers.length>1?layers.map(n=>n.textContent).join(' / '):node.textContent).replace(/\s+/g,' ').trim();};
+  const headingTitle=node=>{const layers=[...node.children].filter(n=>n.matches('.heading-original,.heading-fr,.heading-en,.heading-native,.heading-chinese'));return (layers.length>1?layers.map(n=>n.textContent).join(' / '):node.textContent).replace(/\s+/g,' ').trim();};
   // 按目录的主级标题拆成多个文件；篇幅很短的条目（卡片、标签）不拆
   function splitChapters(body,outline){
     const points=[];
