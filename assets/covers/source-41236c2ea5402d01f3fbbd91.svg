@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Rosalind Krauss 罗莎琳·克劳斯">
+  <rect width="1200" height="900" fill="#F2F0E8"/>
+  <rect x="44" y="44" width="1112" height="812" fill="none" stroke="#C8C2B4" stroke-width="2"/>
+  <rect x="60" y="60" width="1080" height="780" fill="none" stroke="#DDD8CC" stroke-width="1"/>
+  <line x1="480" y1="260" x2="720" y2="260" stroke="#8F3229" stroke-width="2.5"/>
+  <text x="600" y="405" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', Georgia, serif" font-size="76" font-weight="600" fill="#1F1D1A" letter-spacing="4">罗莎琳·克劳斯</text>
+  <text x="600" y="492" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-style="italic" fill="#4A453E" letter-spacing="1">Rosalind Krauss</text>
+  <text x="600" y="575" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="28" fill="#7A7368" letter-spacing="3">1941–</text>
+  <line x1="520" y1="645" x2="680" y2="645" stroke="#C8C2B4" stroke-width="1.5"/>
+  <text x="600" y="725" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#9A9387" letter-spacing="5">PLAY / GAME ARCHIVE</text>
+</svg>
