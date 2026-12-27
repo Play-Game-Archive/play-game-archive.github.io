@@ -168,7 +168,12 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
       if(tag==='strong'&&node.classList.contains('prose-emphasis'))return node.outerHTML;
       if(tag==='em'||tag==='i')return '<em>'+node.innerHTML+'</em>';
       if(tag==='strong'||tag==='b')return '<strong>'+node.innerHTML+'</strong>';
-      if(tag==='a'&&node.hasAttribute('href')){const href=node.getAttribute('href');return '['+text.replace(/(?<!\\)([\[\]])/g,'\\$1')+'](<'+href.replace(/</g,'%3C').replace(/>/g,'%3E')+'>)';}
+      if(tag==='a'&&node.hasAttribute('href')){
+        const href=node.getAttribute('href').replace(/</g,'%3C').replace(/>/g,'%3E');
+        // Escape link text, but keep a linked image's own delimiters intact.
+        const label=node.querySelector('img')?text:text.replace(/(?<!\\)([\[\]])/g,'\\$1');
+        return '['+label+'](<'+href+'>)';
+      }
       if(tag==='p')return '\n\n'+anchor(node)+text.trim().replace(/^(\s*\d+)([.)])(?=\s)/gm,'$1\\$2')+'\n\n';
       if(tag==='mark')return text?'<mark'+(node.dataset.note?' data-note="'+esc(node.dataset.note)+'"':'')+'>'+text+'</mark>':'';
       if(tag==='li'){
@@ -246,7 +251,12 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
   function xhtmlDocument(title,language,body,depth=0){
     return '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="'+esc(language)+'"><head><meta charset="utf-8"/><title>'+esc(title)+'</title><link rel="stylesheet" type="text/css" href="'+(depth?'../':'')+'style.css"/></head><body>'+body+'</body></html>\n';
   }
-  const headingTitle=node=>{const layers=[...node.children].filter(n=>n.matches('.heading-original,.heading-fr,.heading-en,.heading-native,.heading-chinese'));return (layers.length>1?layers.map(n=>n.textContent).join(' / '):node.textContent).replace(/\s+/g,' ').trim();};
+  const headingTitle=(node,label='')=>{
+    if(!node.matches('h1,h2,h3,h4,h5,h6,[role="heading"]')&&label)return label;
+    if(node.querySelector('.page-mark')){
+      node=node.cloneNode(true);node.querySelectorAll('.page-mark').forEach(mark=>mark.remove());
+    }
+    const layers=[...node.children].filter(n=>n.matches('.heading-original,.heading-fr,.heading-en,.heading-native,.heading-chinese'));return (layers.length>1?layers.map(n=>n.textContent).join(' / '):node.textContent).replace(/\s+/g,' ').trim();};
   // 按目录的主级标题拆成多个文件；篇幅很短的条目（卡片、标签）不拆
   function splitChapters(body,outline){
     const points=[];
@@ -256,9 +266,10 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
     }
     if(!points.length||body.textContent.length<15000)return [{title:'',top:null,fragment:body}];
     const copy=(start,end)=>{const range=body.ownerDocument.createRange();start?range.setStartBefore(start):range.setStart(body,0);end?range.setEndBefore(end):range.setEnd(body,body.childNodes.length);return range.cloneContents();};
+    const labels=new Map(outline.map(c=>[c.id,c.title]));
     const parts=[],opening=copy(null,points[0]),heading=opening.querySelector('h1,h2,h3,h4,h5,h6');
     if(opening.textContent.trim())parts.push({title:heading?headingTitle(heading):'开篇',top:null,fragment:opening});
-    for(let i=0;i<points.length;i++)parts.push({title:headingTitle(points[i]),top:points[i],fragment:copy(points[i],points[i+1])});
+    for(let i=0;i<points.length;i++)parts.push({title:headingTitle(points[i],labels.get(points[i].id)),top:points[i],fragment:copy(points[i],points[i+1])});
     return parts;
   }
   // 正文图片全部取回并放进包内（阅读软件不加载外部图片）；取不到的换成它的替代文字
@@ -305,13 +316,16 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
     const toc=[],images=new Map(),report={images:0,missing:0};
     if(options.scope!=='notes'&&job.semanticHtml){
       const main=new DOMParser().parseFromString('<main>'+job.semanticHtml+'</main>','text/html').querySelector('main'),body=main.ownerDocument.createDocumentFragment();body.append(...main.childNodes);
+      const labelById=new Map((job.outline||[]).map(c=>[c.id,c.title]));
       const levelById=new Map((job.outline||[]).map(c=>[c.id,c.level])),levelOf=node=>levelById.get(node.id)||Number(node.tagName[1])||2;
       for(const [n,part] of splitChapters(body,job.outline).entries()){
         const id='ch'+(n+1),href='text/'+id+'.xhtml';await embedImages(part.fragment,id,job.signal,images,report);check(job.signal);
         const level=part.top?levelOf(part.top):1,title=part.title||job.title;
-        files.push({name:'OEBPS/'+href,data:encoder.encode(xhtmlDocument(title,language,innerXml(part.fragment),1))});manifest.push({id,href,type:'application/xhtml+xml'});spine.push(id);
+        // Capture navigation and MathML before innerXml consumes the fragment.
+        const extra=part.fragment.querySelector('math')?' properties="mathml"':'';
         toc.push({href,title,level});
-        for(const heading of part.fragment.querySelectorAll('[data-heading]'))if(heading.id&&heading!==part.top)toc.push({href:href+'#'+heading.id,title:headingTitle(heading),level:Math.max(level+1,levelOf(heading))});
+        for(const heading of part.fragment.querySelectorAll('[data-heading]'))if(heading.id&&heading.id!==part.top?.id)toc.push({href:href+'#'+heading.id,title:headingTitle(heading,labelById.get(heading.id)),level:Math.max(level+1,levelOf(heading))});
+        files.push({name:'OEBPS/'+href,data:encoder.encode(xhtmlDocument(title,language,innerXml(part.fragment),1))});manifest.push({id,href,type:'application/xhtml+xml',extra});spine.push(id);
       }
     }
     for(const [name,blob] of images){files.push({name:'OEBPS/'+name,data:new Uint8Array(await blob.arrayBuffer())});manifest.push({id:'img-'+name.slice(7).replace(/[^A-Za-z0-9-]/g,'-'),href:name,type:blob.type.split(';')[0]||EXT_TYPE[name.split('.').pop()]||'image/jpeg',extra:''});}
