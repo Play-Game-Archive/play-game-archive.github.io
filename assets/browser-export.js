@@ -69,6 +69,9 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
       source.querySelectorAll('.translation,.translation-fr,.translation-en,.heading-chinese,.heading-fr,.heading-en').forEach(n=>n.remove());
     }
   }
+  // Standalone editions retain the source even where readers suppress colour.
+  const EDITION_NOTES={"wenji": "#2b547e", "quanji": "#7e3555", "mew": "#246654", "mecw": "#4d478c", "apparat": "#786026", "first": "#a24528", "karatani-1993": "#a24528", "karatani-2008": "#2b547e"};
+  const editionCSS=palette=>Object.entries(palette).map(([edition,color])=>'.ed-note-ref[data-note-ed="'+edition+'"]{color:'+color+'}').join('');
   async function prepare(row,options={},annotations=[],signal){
     check(signal);if(!row)throw Error('请选择要导出的条目。');
     options={scope:'both',language:'both',chapters:[],...options};const exportFormat=options.format==='epub'?'epub':'md';
@@ -138,6 +141,11 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
       const tag=node.localName;
       if(node.classList.contains('page-mark'))return node.textContent;if(node.classList.contains('source-continuation'))return [...node.childNodes].map(md).join('');
       if(node.classList.contains('image-page-spread'))return '\n\n'+node.outerHTML+'\n\n';
+      if(tag==='span'&&node.classList.contains('ed-note-ref')){
+        const color=EDITION_NOTES[node.dataset.noteEd];
+        if(color)node.style.color=color;
+        return node.outerHTML;
+      }
       if(tag==='img')return '!['+plain(node.alt||'')+']('+node.src+')';
       if(tag==='pre'){
         const raw=node.textContent,fence='`'.repeat(Math.max(3,...(raw.match(/`+/g)||[]).map(v=>v.length+1))),language=node.querySelector('code')?.className.match(/(?:^|\s)language-([^\s]+)/)?.[1]||'text';
@@ -268,7 +276,9 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
   const navList=items=>items.length?'<ol>'+items.map(n=>'<li><a href="'+esc(n.href)+'">'+esc(n.title)+'</a>'+navList(n.children)+'</li>').join('')+'</ol>':'';
   function ncxPoints(items,out){for(const n of items){out.count++;out.parts.push('<navPoint id="navPoint-'+out.count+'" playOrder="'+out.count+'"><navLabel><text>'+esc(n.title)+'</text></navLabel><content src="'+esc(n.href)+'"/>');ncxPoints(n.children,out);out.parts.push('</navPoint>');}}
   const noteHtml=note=>'<section class="epub-note"'+(note.id?' id="note-'+esc(String(note.id).replace(/[^A-Za-z0-9_-]/g,''))+'"':'')+'><blockquote><p>'+esc(note.quote)+'</p></blockquote>'+(String(note.body||'').trim()?'<p>'+esc(note.body)+'</p>':'')+'<p class="epub-note-time"><time datetime="'+esc(note.createdAt)+'">'+esc(when(note.createdAt))+'</time></p></section>';
-  const EPUB_CSS='em.em-title[data-script="zh"]{font-style:inherit}'+'body{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.75;margin:0 .6em;color:#111}'
+  const EPUB_CSS=editionCSS(EDITION_NOTES)+'@media (prefers-color-scheme:dark){'+editionCSS({"wenji": "#8ab8e6", "quanji": "#df92b3", "mew": "#7bc8b4", "mecw": "#aca6eb", "apparat": "#d4be7d", "first": "#e4947a", "karatani-1993": "#e4947a", "karatani-2008": "#8ab8e6"})+'}'
+    +'.ed-note-ref{font-size:.86em;white-space:nowrap}.edition-signature p{text-align:right}.edition-imprint p{font-size:.87em}.edition-badge{display:block;font-size:.82em}'
+    +'em.em-title[data-script="zh"]{font-style:inherit}'+'body{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.75;margin:0 .6em;color:#111}'
     +'h1,h2,h3,h4,h5,h6{font-family:inherit;line-height:1.35;margin:1.5em 0 .6em}h1{font-size:1.6em}h2{font-size:1.35em}h3{font-size:1.18em}h4,h5,h6{font-size:1.05em}'
     +'p{margin:.45em 0}.bilingual-pair{margin:.9em 0}.bilingual-pair .original{margin-bottom:.25em;color:#444}.bilingual-pair .translation-en{margin:.25em 0;padding-top:.25em;border-top:1px solid #d5cfc0;color:#333}.bilingual-pair .original+.translation,.bilingual-pair .translation-en+.translation{margin-top:.25em;padding-top:.25em;border-top:1px solid #d5cfc0}.entry-summary{margin:0 0 1.2em}'
     +'.page-mark{font-size:.7em;color:#8a8a8a;vertical-align:super}img{max-width:100%;height:auto}figure,.book-illustration{margin:1.2em 0;text-align:center}figcaption{font-size:.85em;color:#555;text-align:center;margin:.4em 0}'
