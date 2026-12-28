@@ -2,79 +2,7 @@
 // Shared by the reader and export. A hidden edition may own the only figure or
 // code listing. Copy the visual alone, never an ancestor containing prose.
 // Keep the existing anchor (and thus notes, page numbers and scroll position).
-// A source-only figure may also be a clone shared from a hidden language.
-function resetFigureLanguages(root){
- root.querySelectorAll('[data-figure-copy]').forEach(link=>link.remove());
- root.querySelectorAll('img[data-figure-native]').forEach(img=>{
-  const link=img.closest('a.original-image-link');
-  img.setAttribute('src',img.dataset.figureNative);
-  if(link)link.setAttribute('href',img.dataset.figureNative);
-  img.alt=img.dataset.nativeAlt||'';
-  if(img.hasAttribute('data-native-title')){if(img.dataset.nativeTitle)img.title=img.dataset.nativeTitle;else img.removeAttribute('title');delete img.dataset.nativeTitle;}
-  delete img.dataset.figureNative;delete img.dataset.nativeAlt;
- });
-}
-function applyFigureLanguages(root,active){
- if(!active.zh)return;
- const both=!!(active.original||active.en||active.fr);
- for(const img of root.querySelectorAll('img[data-figure-zh]')){
-  const link=img.closest('a.original-image-link');
-  if(!link||img.matches('.source-inline-symbol,[data-inline-pictogram]'))continue;
-  const pair=img.closest('.bilingual-pair');
-  if(pair){
-   const lane=img.closest('.original,.translation,.translation-en,.translation-fr');
-   if(lane&&!img.closest('.reader-shared-visuals')){
-    const lc=lane.classList.contains('original')?'original':lane.classList.contains('translation-en')?'en':lane.classList.contains('translation-fr')?'fr':'zh';
-    if(!active[lc]||(active.original&&link.closest('.is-duplicate-source-image')))continue;
-   }
-  }
-  // Distinct engravings of one illustration in parallel editions form
-  // one group. Render the Chinese file in its own lane when available.
-  const group=img.dataset.figureGroup;
-  if(group&&pair&&active.zh&&img.closest('.translation-en,.translation-fr')&&pair.querySelector('.translation img[data-figure-group="'+group+'"]'))continue;
-  // Some books have only English and Chinese for a particular figure
-  // even though the volume as a whole also has a French original.
-  let paired=false;
-  if(pair&&both){
-   const key=img.dataset.figureZh;
-   const zhNode=pair.querySelector('.translation img[data-figure-zh="'+key+'"]');
-   const ownLane=zhNode&&!(active.original&&zhNode.closest('.is-duplicate-source-image'));
-   const nativeLane=['original','en','fr'].some(k=>active[k]&&pair.querySelector((k==='original'?'.original':'.translation-'+k)+' img[data-figure-zh="'+key+'"]'));
-   if(ownLane&&nativeLane){
-    if(img!==zhNode)continue;
-    paired=true;
-   }else paired=group&&img.closest('.translation')&&!active.original;
-  }
-  const duplicate=both&&!paired;
-  const src=img.getAttribute('src')||'',name=img.dataset.figureZh;
-  if(!/^[a-f0-9]{20}\.(?:png|webp|jpg)$/.test(name))continue;
-  const zh=src.replace(/\/illustrations\/[a-f0-9]{20}\.(?:png|jpe?g|webp|gif|svg)$/i,'/figure-zh/'+name);
-  if(src===zh)continue;
-  const target=duplicate?link.cloneNode(true):link,variant=target.querySelector('img');
-  if(duplicate){
-   target.removeAttribute('id');variant.removeAttribute('id');
-   target.dataset.figureCopy='zh';target.lang='zh-CN';
-   target.style.display='block';target.style.marginTop='1em';
-  }else{
-   variant.dataset.figureNative=src;
-   variant.dataset.nativeAlt=img.alt;
-  }
-  if(variant.dataset.figureAssisted){
-   if(!duplicate)variant.dataset.nativeTitle=variant.getAttribute('title')||'';
-   variant.title='图中文字由机器辅助翻译，可勾选原图对照';
-  }
-  variant.alt='汉译图'+(img.alt?' · '+img.alt:'');
-  target.setAttribute('href',zh);variant.setAttribute('src',zh);
-  if(duplicate)link.after(target);
- }
-}
 function shareReadingVisuals(root,active){
- resetFigureLanguages(root);
- shareUnpairedVisuals(root,active);
- applyFigureLanguages(root,active);
-}
-
-function shareUnpairedVisuals(root,active){
  root.querySelectorAll('.reader-shared-visuals').forEach(n=>n.remove());
  if(active.original&&active.zh&&active.en&&active.fr!==false)return;
  const pairs=new Set();
@@ -353,16 +281,7 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   return allOn;
  }
  let layers=initialLayers();
- const figureButtons=[...document.querySelectorAll('[data-figure-layer]')];
- const figureChoice={original:layers.original,zh:layers.zh};
- if(!figureChoice.original&&!figureChoice.zh)figureChoice.zh=true;
- for(const b of figureButtons)b.addEventListener('click',()=>{
-  const k=b.dataset.figureLayer;
-  if(figureChoice[k]&&!figureChoice[k==='zh'?'original':'zh'])return;
-  const place=readingPlace();
-  figureChoice[k]=!figureChoice[k];applyLanguage();invalidate();
-  if(place)restoreReadingPlace(place,jumpSerial,false);
- });
+ document.querySelectorAll('[data-figure-layer]').forEach(b=>b.closest('.language-switch')?.remove());
  let editions=initialEditions();
  let geometryDirty=true,geometry=null,scheduled=false,lastSave=0,lastOffset=0,activeLink=null,pinned=null,jumpSerial=0,jumpFrame=0,heldPlace=null,restoredTop=null;
  const headings=[...document.querySelectorAll('[data-heading]')],toolbar=reading.querySelector?.('.reading-toolbar')||document.querySelector('.reading-toolbar');
@@ -386,10 +305,6 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   rootEl.dataset.showEdFourth=editions.fourth?'1':'0';
   rootEl.dataset.language=deriveLegacyMode();
   if(body&&availableLayers.size)shareReadingVisuals(body,Object.fromEntries(['original','fr','en','zh'].map(k=>[k,availableLayers.has(k)&&layers[k]])));
-  else if(body?.querySelector?.('img[data-figure-zh]')){
-   shareReadingVisuals(body,figureChoice);
-   figureButtons.forEach(b=>b.setAttribute('aria-checked',String(!!figureChoice[b.dataset.figureLayer])));
-  }
   langButtons.forEach(b=>b.setAttribute('aria-checked',String(!!layers[b.dataset.langLayer])));
   editionButtons.forEach(b=>b.setAttribute('aria-checked',String(!!editions[b.dataset.editionLayer])));
  }
