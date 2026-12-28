@@ -7,7 +7,7 @@ const vaultOwner = 'Play-Game-Archive-Vault';
 const vaultOwnerId = 365955276;
 const authorizedAccounts = new Map([[ownerId, owner] ,[242607956,"ailanwhite010-svg"]]);
 const repo = 'repos/' + vaultOwner + '/play-game-archive-notes';
-const revision = '889ca572c3b9416f8866d4df4a63e1144a4a551d';
+const revision = '8a3c133ca9d8e21113431b249ad26cdabbc6024c';
 const oauthKeyPath = 'contents/reading-envelope.json?ref=owner-access';
 const publicFiles = new Set([
   '/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png',

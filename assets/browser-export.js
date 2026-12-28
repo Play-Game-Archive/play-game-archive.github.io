@@ -60,6 +60,11 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
   function filterLanguage(source,options,row){
     const both=options.language==='both';
     window.shareReadingVisuals(source,{original:options.language!=='zh',en:both,zh:options.language!=='original'});
+    // Export only the selected image files; don't leak alternate file names
+    // or the original source path into standalone HTML inside Markdown/ePub.
+    for(const el of source.querySelectorAll('[data-figure-zh],[data-figure-copy]')){
+      for(const key of ['figureZh','figureCopy','figureNative','nativeAlt','nativeTitle','figureGroup','figureAssisted'])delete el.dataset[key];
+    }
     if(both)source.querySelectorAll('.is-duplicate-source-image').forEach(n=>{
       if(!n.querySelector('img[data-inline-pictogram]'))n.remove();
     });
@@ -172,7 +177,8 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
         const href=node.getAttribute('href').replace(/</g,'%3C').replace(/>/g,'%3E');
         // Escape link text, but keep a linked image's own delimiters intact.
         const label=node.querySelector('img')?text:text.replace(/(?<!\\)([\[\]])/g,'\\$1');
-        return '['+label+'](<'+href+'>)';
+        const sep=node.querySelector('img')&&node.previousElementSibling?.matches('a.original-image-link')?'\n\n':'';
+        return sep+'['+label+'](<'+href+'>)';
       }
       if(tag==='p')return '\n\n'+anchor(node)+text.trim().replace(/^(\s*\d+)([.)])(?=\s)/gm,'$1\\$2')+'\n\n';
       if(tag==='mark')return text?'<mark'+(node.dataset.note?' data-note="'+esc(node.dataset.note)+'"':'')+'>'+text+'</mark>':'';
