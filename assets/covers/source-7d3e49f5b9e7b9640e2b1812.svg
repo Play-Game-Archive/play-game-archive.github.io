@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="乔治·柯林斯 George Collins">
+  <rect x="0" y="0" width="800" height="480" fill="#F6F3EC"/>
+  <rect x="28" y="28" width="744" height="424" fill="none" stroke="#4A5D4E" stroke-width="2.5"/>
+  <rect x="40" y="40" width="720" height="400" fill="none" stroke="#C8BFA8" stroke-width="1"/>
+  <line x1="140" y1="248" x2="660" y2="248" stroke="#4A5D4E" stroke-width="1.5"/>
+  <text x="400" y="198" text-anchor="middle" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-size="44" font-weight="700" fill="#1F1D1A">乔治·柯林斯</text>
+  <text x="400" y="296" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-style="italic" fill="#3B3630">George Collins</text>
+  <text x="400" y="356" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'PingFang SC', sans-serif" font-size="16" letter-spacing="2" fill="#6E655A">PHILOSOPHY &amp; TRANSLATION · ARS INDUSTRIALIS CO-FOUNDER</text>
+</svg>

@@ -59,13 +59,8 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
 
   function filterLanguage(source,options,row){
     const both=options.language==='both';
-    window.shareReadingVisuals(source,{original:options.language!=='zh',en:both,zh:options.language!=='original'});
-    // Export only the selected image files; don't leak alternate file names
-    // or the original source path into standalone HTML inside Markdown/ePub.
-    for(const el of source.querySelectorAll('[data-figure-zh],[data-figure-copy]')){
-      for(const key of ['figureZh','figureCopy','figureNative','nativeAlt','nativeTitle','figureGroup','figureAssisted'])delete el.dataset[key];
-    }
-    if(both)source.querySelectorAll('.is-duplicate-source-image').forEach(n=>{
+    window.shareReadingVisuals(source,{original:options.language!=='zh',en:both,fr:both,zh:options.language!=='original'});
+    if(both)source.querySelectorAll('[data-duplicate-visual],.is-duplicate-source-image').forEach(n=>{
       if(!n.querySelector('img[data-inline-pictogram]'))n.remove();
     });
     if(options.language==='zh')source.querySelectorAll('.original,.translation-fr,.translation-en,.heading-original,.heading-fr,.heading-en').forEach(n=>n.remove());

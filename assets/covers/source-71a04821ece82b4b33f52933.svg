@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="bgL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#142622"/>
+      <stop offset="100%" stop-color="#0b1714"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bgL)"/>
+  <rect x="56" y="56" width="1088" height="788" fill="none" stroke="#8fb59f" stroke-width="2" stroke-opacity="0.65"/>
+  <rect x="72" y="72" width="1056" height="756" fill="none" stroke="#8fb59f" stroke-width="1" stroke-opacity="0.28"/>
+  <g stroke="#a8cbb7" stroke-opacity="0.38" fill="none" stroke-width="2">
+    <rect x="510" y="170" width="180" height="170" rx="8"/>
+    <line x1="510" y1="218" x2="690" y2="218"/>
+    <line x1="510" y1="266" x2="690" y2="266"/>
+    <circle cx="600" cy="194" r="7" fill="#a8cbb7" fill-opacity="0.5"/>
+    <circle cx="600" cy="242" r="7" fill="#a8cbb7" fill-opacity="0.5"/>
+    <circle cx="600" cy="303" r="14"/>
+  </g>
+  <text x="600" y="405" text-anchor="middle" fill="#b7d8c5" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="bold" letter-spacing="10">LGI · EST. 1999</text>
+  <line x1="340" y1="435" x2="860" y2="435" stroke="#8fb59f" stroke-width="1.5" stroke-opacity="0.55"/>
+  <text x="600" y="510" text-anchor="middle" fill="#f1f6f3" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="bold" letter-spacing="2.5">Learning Games Initiative</text>
+  <text x="600" y="575" text-anchor="middle" fill="#c5ded0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Serif CJK SC', serif" font-size="34" letter-spacing="6">学习游戏倡议</text>
+  <text x="600" y="655" text-anchor="middle" fill="#95b3a3" font-family="'Helvetica Neue', Arial, sans-serif" font-size="21" letter-spacing="3">TRANSDISCIPLINARY RESEARCH COLLECTIVE &amp; GAME ARCHIVE</text>
+  <text x="600" y="695" text-anchor="middle" fill="#7c9c8b" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" letter-spacing="2.5">LGIRA · TUCSON, ARIZONA &amp; PARTNER INSTITUTIONS</text>
+</svg>

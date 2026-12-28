@@ -2,19 +2,44 @@
 // Shared by the reader and export. A hidden edition may own the only figure or
 // code listing. Copy the visual alone, never an ancestor containing prose.
 // Keep the existing anchor (and thus notes, page numbers and scroll position).
+const nativeAlt=new WeakMap();
 function shareReadingVisuals(root,active){
+ // The source link and image bytes stay fixed. Use a nearby caption in the
+ // selected language as alternative text when the supplied alt is Chinese.
+ for(const img of root.querySelectorAll('img[src*="assets/illustrations/"]:not(.source-inline-symbol,[data-inline-pictogram])')){
+  if(!nativeAlt.has(img))nativeAlt.set(img,img.alt);
+  const original=nativeAlt.get(img);
+  const owner=img.closest('.book-illustration,.bilingual-pair,.reading-block');
+  const caption=owner?.nextElementSibling;
+  let alt=original;
+  if(!active.zh&&/[㐀-鿿]/.test(original)&&caption?.matches('.source-caption')){
+   const lane=active.original?'.original':active.en?'.translation-en':'.translation-fr';
+   const value=caption.querySelector(lane+' p')?.textContent.trim();
+   if(value)alt=value.length>240?value.slice(0,239)+'…':value;
+  }
+  if(alt!==img.alt)img.alt=alt;
+ }
  root.querySelectorAll('.reader-shared-visuals').forEach(n=>n.remove());
- if(active.original&&active.zh&&active.en&&active.fr!==false)return;
+
  const pairs=new Set();
  for(const node of root.querySelectorAll('.bilingual-pair img,.source-code-pair pre'))pairs.add(node.closest('.bilingual-pair'));
  for(const pair of pairs){
   const present=new Set(),missing=new Map();
+  for(const node of pair.querySelectorAll('[data-duplicate-visual]')){
+   node.hidden=false;node.removeAttribute('data-duplicate-visual');
+  }
   for(const layer of pair.children){
    const language=layer.classList.contains('original')?'original':layer.classList.contains('translation-fr')?'fr':layer.classList.contains('translation-en')?'en':layer.classList.contains('translation')?'zh':null;
    if(!language)continue;
    for(const node of layer.querySelectorAll('img:not(.source-inline-symbol,[data-inline-pictogram]),pre')){
-    const key=node.localName==='img'?'img:'+(node.dataset?.figureGroup||node.getAttribute('src')):'pre:'+node.textContent.trim();
-    if(active[language])present.add(key);
+    const key=node.localName==='img'?'img:'+node.getAttribute('src'):'pre:'+node.textContent.trim();
+    if(active[language]){
+     if(node.localName==='img'&&present.has(key)){
+      const link=node.closest('a.original-image-link')||node;
+      link.hidden=true;link.setAttribute('data-duplicate-visual','');
+     }
+     present.add(key);
+    }
     else if(!missing.has(key))missing.set(key,node);
    }
   }
@@ -251,17 +276,19 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
  const id=reading.dataset.entry,body=document.querySelector('#reading-body'),toc=document.querySelector('.reading-toc'),previewReading=document.querySelector('meta[name=archive-reading]')?.content==='preview',key='markdown-library:reading:'+id+(previewReading?':preview':''),params=new URLSearchParams(location.search);
  const tocLinks=[...document.querySelectorAll('[data-toc]')],linksById=new Map(tocLinks.map(a=>[a.dataset.toc,a]));
  const langButtons=[...document.querySelectorAll('.language-switch button[data-lang-layer]')];
+ const onlyIllustrations=!!document.querySelector('.language-switch[data-text-only]');
+ const selectionKey=onlyIllustrations?'markdown-library:illustration-layers':'markdown-library:lang-layers';
  const availableLayers=new Set(langButtons.map(b=>b.dataset.langLayer));
  const editionButtons=[...document.querySelectorAll('.edition-switch button[data-edition-layer]:not([disabled])')];
  const availableEditions=new Set(editionButtons.map(b=>b.dataset.editionLayer));
  const EDITION_ROLES=['first','definitive','second','third','fourth'];
  const editionStorageKey='markdown-library:edition-layers:'+id;
  function initialLayers(){
-  if(params.get('q'))return {original:true,fr:true,en:true,zh:true};
-  const savedLayers=readStorage('markdown-library:lang-layers',null);
+  // Search links honour the reader's selected languages, including figure text.
+  const savedLayers=readStorage(selectionKey,null) || readStorage('markdown-library:lang-layers',null);
   if(savedLayers&&typeof savedLayers==='object'){
    const state={original:savedLayers.original!==false,fr:savedLayers.fr!==false,en:savedLayers.en!==false,zh:savedLayers.zh!==false};
-   if(availableLayers.size&&![...availableLayers].some(k=>state[k]))return {original:true,fr:true,en:true,zh:true};
+   if(!onlyIllustrations&&availableLayers.size&&![...availableLayers].some(k=>state[k]))return {original:true,fr:true,en:true,zh:true};
    return state;
   }
   let legacy=readStorage('markdown-library:language','both');if(legacy==='en')legacy='original';
@@ -281,7 +308,6 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   return allOn;
  }
  let layers=initialLayers();
- document.querySelectorAll('[data-figure-layer]').forEach(b=>b.closest('.language-switch')?.remove());
  let editions=initialEditions();
  let geometryDirty=true,geometry=null,scheduled=false,lastSave=0,lastOffset=0,activeLink=null,pinned=null,jumpSerial=0,jumpFrame=0,heldPlace=null,restoredTop=null;
  const headings=[...document.querySelectorAll('[data-heading]')],toolbar=reading.querySelector?.('.reading-toolbar')||document.querySelector('.reading-toolbar');
@@ -294,16 +320,20 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
  }
  function applyLanguage(){
   const rootEl=document.documentElement;
-  rootEl.dataset.showOriginal=layers.original?'1':'0';
+  if(onlyIllustrations)for(const box of body.querySelectorAll('.figure-transcript')){
+   box.toggleAttribute('hidden',!layers.original&&!layers.zh);
+   for(const el of box.children)el.toggleAttribute('hidden',!layers[el.classList.contains('original')?'original':'zh']);
+  }
+  rootEl.dataset.showOriginal=onlyIllustrations||layers.original?'1':'0';
   rootEl.dataset.showFr=layers.fr?'1':'0';
   rootEl.dataset.showEn=layers.en?'1':'0';
-  rootEl.dataset.showZh=layers.zh?'1':'0';
+  rootEl.dataset.showZh=onlyIllustrations||layers.zh?'1':'0';
   rootEl.dataset.showEdFirst=editions.first?'1':'0';
   rootEl.dataset.showEdDefinitive=editions.definitive?'1':'0';
   rootEl.dataset.showEdSecond=editions.second?'1':'0';
   rootEl.dataset.showEdThird=editions.third?'1':'0';
   rootEl.dataset.showEdFourth=editions.fourth?'1':'0';
-  rootEl.dataset.language=deriveLegacyMode();
+  rootEl.dataset.language=onlyIllustrations?'both':deriveLegacyMode();
   if(body&&availableLayers.size)shareReadingVisuals(body,Object.fromEntries(['original','fr','en','zh'].map(k=>[k,availableLayers.has(k)&&layers[k]])));
   langButtons.forEach(b=>b.setAttribute('aria-checked',String(!!layers[b.dataset.langLayer])));
   editionButtons.forEach(b=>b.setAttribute('aria-checked',String(!!editions[b.dataset.editionLayer])));
@@ -385,11 +415,11 @@ const reading=document.querySelector('[data-entry].reading-shell');if(reading){
   const k=b.dataset.langLayer;if(!k)return;
   const next=!layers[k];
   const checkedCount=langButtons.filter(btn=>layers[btn.dataset.langLayer]).length;
-  if(!next&&checkedCount<=1)return;
+  if(!onlyIllustrations&&!next&&checkedCount<=1)return;
   const place=readingPlace();stopJump();const serial=jumpSerial;
   layers={...layers,[k]:next};
-  writeStorage('markdown-library:lang-layers',layers);
-  writeStorage('markdown-library:language',deriveLegacyMode());
+  writeStorage(selectionKey,layers);
+  if(!onlyIllustrations)writeStorage('markdown-library:language',deriveLegacyMode());
   heldPlace=place?{place,serial,until:Date.now()+1200}:null;
   applyLanguage();
   if(!place){invalidate();return;}

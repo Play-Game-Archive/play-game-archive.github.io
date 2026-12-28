@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="bgRHP" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d2233"/>
+      <stop offset="100%" stop-color="#10131e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bgRHP)"/>
+  <rect x="56" y="56" width="1088" height="788" fill="none" stroke="#c9a468" stroke-width="2" stroke-opacity="0.68"/>
+  <rect x="72" y="72" width="1056" height="756" fill="none" stroke="#c9a468" stroke-width="1" stroke-opacity="0.28"/>
+  <g stroke="#d8b984" stroke-opacity="0.38" fill="none" stroke-width="2">
+    <circle cx="600" cy="250" r="82"/>
+    <circle cx="600" cy="250" r="56" stroke-opacity="0.25"/>
+    <polygon points="600,174 666,288 534,288" stroke-opacity="0.45"/>
+    <line x1="518" y1="250" x2="682" y2="250" stroke-opacity="0.3"/>
+  </g>
+  <text x="600" y="402" text-anchor="middle" fill="#e4c690" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="bold" letter-spacing="8">ROUTLEDGE · ACADEMIC SERIES</text>
+  <line x1="310" y1="435" x2="890" y2="435" stroke="#c9a468" stroke-width="1.5" stroke-opacity="0.55"/>
+  <text x="600" y="508" text-anchor="middle" fill="#f5f2eb" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="bold" letter-spacing="1.5">Routledge Handbooks in Philosophy</text>
+  <text x="600" y="576" text-anchor="middle" fill="#dbc5a0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Serif CJK SC', serif" font-size="35" letter-spacing="6">劳特利奇哲学手册丛书</text>
+  <text x="600" y="655" text-anchor="middle" fill="#99a6bf" font-family="'Helvetica Neue', Arial, sans-serif" font-size="21" letter-spacing="3">STATE-OF-THE-ART PHILOSOPHICAL REFERENCE HANDBOOKS</text>
+  <text x="600" y="695" text-anchor="middle" fill="#808ea8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" letter-spacing="2.5">TAYLOR &amp; FRANCIS GROUP · LONDON &amp; NEW YORK</text>
+</svg>

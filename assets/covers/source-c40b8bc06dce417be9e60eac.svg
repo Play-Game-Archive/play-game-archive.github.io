@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#182436"/>
+      <stop offset="100%" stop-color="#0d1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect x="56" y="56" width="1088" height="788" fill="none" stroke="#c8a060" stroke-width="2" stroke-opacity="0.65"/>
+  <rect x="72" y="72" width="1056" height="756" fill="none" stroke="#c8a060" stroke-width="1" stroke-opacity="0.28"/>
+  <g stroke="#c8a060" stroke-opacity="0.25" fill="none" stroke-width="1.6">
+    <circle cx="600" cy="255" r="84"/>
+    <polygon points="600,178 672,218 672,292 600,332 528,292 528,218"/>
+  </g>
+  <text x="600" y="273" text-anchor="middle" fill="#c8a060" font-family="Georgia, 'Times New Roman', serif" font-size="50" font-weight="bold" letter-spacing="5">JRS</text>
+  <line x1="350" y1="435" x2="850" y2="435" stroke="#c8a060" stroke-width="1.5" stroke-opacity="0.55"/>
+  <text x="600" y="510" text-anchor="middle" fill="#f4f1ea" font-family="Georgia, 'Times New Roman', serif" font-size="50" font-weight="bold" letter-spacing="2">John R. Sageng</text>
+  <text x="600" y="576" text-anchor="middle" fill="#dac6a3" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Serif CJK SC', serif" font-size="34" letter-spacing="6">约翰·R·萨根</text>
+  <text x="600" y="655" text-anchor="middle" fill="#98a7bd" font-family="'Helvetica Neue', Arial, sans-serif" font-size="21" letter-spacing="3">PHILOSOPHY OF GAMES · ONTOLOGY OF VIRTUAL OBJECTS</text>
+  <text x="600" y="695" text-anchor="middle" fill="#7f90a8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" letter-spacing="2.5">GAME PHILOSOPHY NETWORK · UNIVERSITY OF OSLO</text>
+</svg>
