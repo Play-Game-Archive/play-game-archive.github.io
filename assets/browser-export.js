@@ -287,6 +287,8 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
       if(!blob){report.missing++;const alt=img.getAttribute('alt')||'';img.replaceWith(img.ownerDocument.createTextNode(alt?'〔图片：'+alt+'〕':'〔图片暂不可用〕'));continue;}
       const name='images/'+prefix+'-'+(++report.images)+'.'+await imageExt(blob);
       images.set(name,blob);img.setAttribute('alt',img.getAttribute('alt')||'');img.setAttribute('src','../'+name);
+      // A zoom link must open the same language image inside the EPUB, even offline.
+      img.closest('a.original-image-link')?.setAttribute('href','../'+name);
     }
   }
   const nest=items=>{const root=[],stack=[{level:0,children:root}];for(const item of items){const node={...item,children:[]};while(stack.at(-1).level>=node.level)stack.pop();stack.at(-1).children.push(node);stack.push(node);}return root;};
