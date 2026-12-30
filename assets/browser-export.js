@@ -92,7 +92,7 @@ function annotate(source,notes,config){const reanchored=new Set();for(const note
       });
       source.querySelectorAll('a[href]').forEach(a=>{
         const raw=a.getAttribute('href');if(raw.startsWith('#'))return;
-        const link=new URL(raw,url);if(['https:','http:','mailto:'].includes(link.protocol))a.href=link.href;else a.removeAttribute('href');
+        let link;try{link=new URL(raw,url);}catch{a.removeAttribute('href');return;}if(['https:','http:','mailto:'].includes(link.protocol))a.href=link.href;else a.removeAttribute('href');
       });
       outline=await chapters(row);source=selectChapters(source,options.chapters||[],outline);check(signal);
       if(options.chapters?.length){

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="bgjl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#192231"/>
+      <stop offset="100%" stop-color="#2b3d54"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bgjl)"/>
+  <rect x="68" y="68" width="1064" height="764" fill="none" stroke="#d9a760" stroke-width="2.5" opacity="0.72"/>
+  <circle cx="600" cy="245" r="78" fill="#213044" stroke="#d9a760" stroke-width="3"/>
+  <text x="600" y="267" text-anchor="middle" fill="#faf6ef" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="bold" letter-spacing="4">JL</text>
+  <text x="600" y="435" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="bold" letter-spacing="3">Josiah Lebowitz</text>
+  <text x="600" y="518" text-anchor="middle" fill="#f3dfc1" font-family="'PingFang SC', 'Noto Serif CJK SC', serif" font-size="42" letter-spacing="6">乔赛亚·莱博维茨</text>
+  <line x1="380" y1="575" x2="820" y2="575" stroke="#d9a760" stroke-width="1.8" opacity="0.6"/>
+  <text x="600" y="645" text-anchor="middle" fill="#cad6e5" font-family="Georgia, serif" font-size="24" letter-spacing="2">GEORGE MASON UNIVERSITY · INTERACTIVE NARRATIVE &amp; GAME WRITING</text>
+  <text x="600" y="702" text-anchor="middle" fill="#9fb2c9" font-family="'PingFang SC', 'Noto Serif CJK SC', serif" font-size="24" letter-spacing="3">游戏叙事设计师 · 玩家中心主义交互叙事研究者</text>
+</svg>
