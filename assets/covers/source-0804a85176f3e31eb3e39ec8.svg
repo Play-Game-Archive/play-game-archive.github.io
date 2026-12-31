@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-label="贝努瓦·迪莱 Benoît Dillet">
-  <rect x="0" y="0" width="720" height="420" fill="#181b20"/>
-  <rect x="28" y="28" width="664" height="364" fill="none" stroke="#c7a86d" stroke-width="1.5" opacity="0.72"/>
-  <line x1="84" y1="226" x2="636" y2="226" stroke="#c7a86d" stroke-width="1" opacity="0.5"/>
-  <text x="360" y="178" text-anchor="middle" fill="#f4f1ea" font-family="'Songti SC', 'Noto Serif CJK SC', serif" font-size="46" font-weight="600" letter-spacing="4">贝努瓦·迪莱</text>
-  <text x="360" y="276" text-anchor="middle" fill="#d3c5a8" font-family="'Georgia', 'Times New Roman', serif" font-size="28" font-style="italic" letter-spacing="1.5">Benoît Dillet</text>
-  <text x="360" y="332" text-anchor="middle" fill="#8e95a2" font-family="'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" letter-spacing="2">政治理论与技术哲学学者 · 斯蒂格勒英译编者</text>
-</svg>
